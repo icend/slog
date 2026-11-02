@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>选中文本复制粘贴工具</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: system-ui, sans-serif;
+        }
+        body {
+            padding: 20px;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        /* 外层水平容器：左文本框 + 中间按钮组 + 右文本框 */
+        .container {
+            display: flex;
+            flex: 1;
+            gap: 16px;
+        }
+        /* 左右文本框均分宽度 */
+        textarea {
+            flex: 1;
+            width: 100%;
+            height: 100%;
+            padding: 12px;
+            font-size: 14px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            resize: none;
+        }
+        textarea:focus {
+            outline: 2px solid #409eff;
+            border-color: #409eff;
+        }
+        /* 中间垂直按钮组 */
+        .btn-group {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            justify-content: center;
+        }
+        .btn-group button {
+            padding: 10px 14px;
+            border: none;
+            border-radius: 4px;
+            background: #409eff;
+            color: #fff;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+        .btn-group button:hover {
+            background: #337ecc;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- 左侧源文本框 -->
+        <textarea id="leftText" placeholder="在此输入文本，选中文字会自动处理并复制到右侧"></textarea>
+
+        <!-- 中间垂直6个功能按钮（原清空拆分为两个：清空左侧、清空右侧） -->
+        <div class="btn-group">
+            <button id="commaToSpace">逗点换成空格</button>
+            <button id="clearLeft">清空左侧</button>
+            <button id="clearRight">清空右侧</button>
+            <button id="undoStep">撤销上一步</button>
+            <button id="copyToRight">复制到右侧</button>
+            <button id="copyClipboard">复制到剪贴板</button>
+        </div>
+
+        <!-- 右侧目标文本框 -->
+        <textarea id="rightText" placeholder="处理后的文本会展示在这里"></textarea>
+    </div>
+
+    <script>
+        // DOM元素
+        const leftText = document.getElementById('leftText');
+        const rightText = document.getElementById('rightText');
+        const btnCommaSpace = document.getElementById('commaToSpace');
+        const btnClearLeft = document.getElementById('clearLeft');
+        const btnClearRight = document.getElementById('clearRight');
+        const btnUndo = document.getElementById('undoStep');
+        const btnCopyRight = document.getElementById('copyToRight');
+        const btnClipboard = document.getElementById('copyClipboard');
+
+        // 操作历史栈：用于撤销，仅记录右侧文本变更
+        let historyStack = [];
+
+        /**
+         * 核心处理函数：选中文字 -> 判断英文，逗号分隔拼接追加到右侧
+         * @param {string} selectedStr 选中的文本
+         */
+        function handleSelectText(selectedStr) {
+            if (!selectedStr.trim()) return;
+            // 判断是否纯英文（包含字母、数字、空格、标点）
+            const isEnglish = /^[a-zA-Z0-9\s,.!?-]+$/.test(selectedStr.trim());
+            let appendText = selectedStr.trim();
+            if (isEnglish) {
+                appendText += ',';
+            }
+            // 记录操作前右侧原始内容，存入历史栈
+            historyStack.push(rightText.value);
+            // 追加到右侧
+            rightText.value += appendText;
+        }
+
+        // 左侧文本框选中事件监听（鼠标松开时触发选中文本处理）
+        leftText.addEventListener('mouseup', function () {
+            const selectedText = leftText.value.substring(leftText.selectionStart, leftText.selectionEnd);
+            handleSelectText(selectedText);
+        });
+
+        // 按钮1：逗点换成空格
+        btnCommaSpace.addEventListener('click', () => {
+            historyStack.push(rightText.value);
+            rightText.value = rightText.value.replaceAll(',', ' ');
+        });
+
+        // 按钮2：清空左侧文本框
+        btnClearLeft.addEventListener('click', () => {
+            leftText.value = '';
+        });
+
+        // 按钮3：清空右侧文本框
+        btnClearRight.addEventListener('click', () => {
+            historyStack.push(rightText.value);
+            rightText.value = '';
+        });
+
+        // 按钮4：撤销上一步（读取栈中上次记录恢复）
+        btnUndo.addEventListener('click', () => {
+            if (historyStack.length === 0) {
+                alert('无操作可撤销');
+                return;
+            }
+            // 取出上一步操作前的内容覆盖
+            const prevContent = historyStack.pop();
+            rightText.value = prevContent;
+        });
+
+        // 按钮5：复制到右侧（与选中文本自动处理逻辑一致，冗余功能）
+        btnCopyRight.addEventListener('click', () => {
+            const selectedText = leftText.value.substring(leftText.selectionStart, leftText.selectionEnd);
+            handleSelectText(selectedText);
+        });
+
+        // 按钮6：复制右侧文本到系统剪贴板
+        btnClipboard.addEventListener('click', async () => {
+            const content = rightText.value;
+            if (!content) {
+                alert('右侧文本框为空');
+                return;
+            }
+            try {
+                await navigator.clipboard.writeText(content);
+                alert('复制剪贴板成功！');
+            } catch (err) {
+                // 兼容旧浏览器降级方案
+                rightText.select();
+                document.execCommand('copy');
+                alert('复制剪贴板成功！');
+            }
+        });
+    </script>
+</body>
+</html>

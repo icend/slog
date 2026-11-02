@@ -1,10 +1,13 @@
 # slog
 
-# tool
-
+## tool
+[AI生成视频](生成视频.html)
+[视频生成流程图](生成视频WorkBuddy视频生成流程.html)
 [静态内容分享网站模板](staticlogsite/index.html)
 [心算练习游戏](mental_arithmetic_practice_game.html)
+[数独游戏](sudoku.html)
 [superscript_phonetic_symbo](superscript_phonetic_symbol_1_1.html)
+[textCopyTool](textCopyTool.html)
 
 ## bbc news
 - [bbc singapore](x_news_bbc.html)

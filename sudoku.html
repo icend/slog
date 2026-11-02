@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>数独 Sudoku · 中级 / 高级 / 地狱级</title>
+<style>
+  :root{
+    --bg1:#1f2a44;
+    --bg2:#2d3c63;
+    --board-bg:#f7f8fc;
+    --cell:#ffffff;
+    --given:#1f2a44;
+    --user:#2563eb;
+    --error:#e23b3b;
+    --line:rgba(31,42,68,.85);
+    --thin:rgba(31,42,68,.18);
+    --sel:rgba(37,99,235,.18);
+    --same:#fff3c4;
+    --box:#e9edf7;
+    --accent:#f59e0b;
+    --txt:#eef2ff;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{
+    font-family:"Segoe UI","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+    background:linear-gradient(135deg,var(--bg1),var(--bg2));
+    min-height:100vh;color:var(--txt);
+    display:flex;flex-direction:column;align-items:center;
+    padding:18px 12px 40px;
+  }
+  h1{font-size:26px;letter-spacing:2px;margin-bottom:2px;text-align:center;}
+  .sub{font-size:13px;opacity:.72;margin-bottom:16px;letter-spacing:1px;}
+  .panel{
+    width:100%;max-width:520px;background:rgba(255,255,255,.06);
+    border:1px solid rgba(255,255,255,.12);border-radius:16px;
+    padding:14px 16px;backdrop-filter:blur(6px);
+    box-shadow:0 10px 30px rgba(0,0,0,.25);
+  }
+  .difficulty{display:flex;gap:8px;justify-content:center;margin-bottom:12px;flex-wrap:wrap;}
+  .diff-btn{
+    flex:1;min-width:96px;padding:9px 6px;border:none;border-radius:10px;cursor:pointer;
+    font-size:14px;font-weight:600;color:var(--txt);
+    background:rgba(255,255,255,.10);transition:.18s;border:1px solid transparent;
+  }
+  .diff-btn:hover{background:rgba(255,255,255,.18);}
+  .diff-btn.active{background:var(--accent);color:#1f2a44;border-color:#fff;}
+  .diff-btn small{display:block;font-size:11px;font-weight:400;opacity:.8;margin-top:2px;}
+
+  .stats{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;
+    font-size:14px;flex-wrap:wrap;gap:8px;}
+  .stats .item{background:rgba(0,0,0,.18);padding:6px 12px;border-radius:9px;display:flex;gap:6px;align-items:center;}
+  .stats b{color:var(--accent);}
+
+  .board{
+    display:grid;grid-template-columns:repeat(9,1fr);
+    width:100%;max-width:480px;margin:0 auto;background:var(--line);
+    border:3px solid var(--line);border-radius:8px;overflow:hidden;
+    aspect-ratio:1/1;user-select:none;
+  }
+  .cell{
+    background:var(--cell);position:relative;display:flex;align-items:center;justify-content:center;
+    font-size:clamp(18px,5.2vw,26px);font-weight:600;color:var(--user);cursor:pointer;
+    border-right:1px solid var(--thin);border-bottom:1px solid var(--thin);
+    transition:background .12s;
+  }
+  .cell.given{color:var(--given);font-weight:700;background:var(--box);cursor:default;}
+  .cell.error{color:var(--error);}
+  .cell.box-r{border-right:2px solid var(--line);}
+  .cell.box-b{border-bottom:2px solid var(--line);}
+  /* 选中格：仅用边框标识，不改变背景色 */
+  .cell.selected{box-shadow:inset 0 0 0 2px var(--user);}
+  /* 相同数字：用加粗强调，不改变背景色 */
+  .cell.same{font-weight:800;}
+  /* 3x3 宫：用淡边框标识，不改变背景色 */
+  .cell.hl{box-shadow:inset 0 0 0 1px rgba(37,99,235,.30);}
+  /* 选中格所在的“行 / 列”用边框高亮，背景色不变 */
+  .cell.hl-row{box-shadow:inset 0 2px 0 var(--user),inset 0 -2px 0 var(--user);}
+  .cell.hl-col{box-shadow:inset 2px 0 0 var(--user),inset -2px 0 0 var(--user);}
+  .cell .notes{
+    position:absolute;inset:2px;display:grid;grid-template-columns:repeat(3,1fr);
+    grid-template-rows:repeat(3,1fr);font-size:clamp(8px,2.1vw,11px);font-weight:500;
+    color:#6b7280;line-height:1;pointer-events:none;
+  }
+  .cell .notes span{display:flex;align-items:center;justify-content:center;}
+
+  .pad{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:14px;}
+  .num{
+    padding:12px 0;border:none;border-radius:10px;font-size:20px;font-weight:700;cursor:pointer;
+    background:rgba(255,255,255,.92);color:#1f2a44;transition:.15s;position:relative;
+  }
+  .num:hover{background:#fff;transform:translateY(-1px);}
+  .num:disabled{opacity:.35;cursor:not-allowed;transform:none;}
+  .num .left{position:absolute;top:2px;right:5px;font-size:10px;font-weight:600;color:#9aa3b2;}
+
+  .tools{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap;justify-content:center;}
+  .tool{
+    flex:1;min-width:80px;padding:10px 6px;border:none;border-radius:10px;cursor:pointer;
+    font-size:13px;font-weight:600;color:var(--txt);background:rgba(255,255,255,.12);transition:.15s;
+    border:1px solid transparent;
+  }
+  .tool:hover{background:rgba(255,255,255,.22);}
+  .tool.on{background:var(--accent);color:#1f2a44;}
+  .tool.primary{background:var(--user);}
+  .tool.primary:hover{background:#1d4ed8;}
+
+  .msg{text-align:center;margin-top:12px;min-height:20px;font-size:14px;font-weight:600;}
+  .win{color:#34d399;} .warn{color:#fbbf24;} .bad{color:#f87171;}
+
+  .overlay{
+    position:fixed;inset:0;background:rgba(15,20,35,.78);display:none;
+    align-items:center;justify-content:center;flex-direction:column;z-index:50;color:#fff;
+  }
+  .overlay.show{display:flex;}
+  .overlay .ring{width:54px;height:54px;border:5px solid rgba(255,255,255,.25);
+    border-top-color:var(--accent);border-radius:50%;animation:spin .8s linear infinite;margin-bottom:14px;}
+  @keyframes spin{to{transform:rotate(360deg);}}
+  .overlay p{font-size:16px;letter-spacing:1px;}
+
+  .help{font-size:12px;opacity:.62;margin-top:14px;text-align:center;line-height:1.6;max-width:480px;}
+  .legend{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;font-size:12px;opacity:.7;margin-top:6px;}
+  .legend i{display:inline-block;width:11px;height:11px;border-radius:3px;vertical-align:-1px;margin-right:4px;}
+</style>
+</head>
+<body>
+  <h1>数独 · SUDOKU</h1>
+  <div class="sub">国际标准难度 · 仅限 中级 / 高级 / 地狱级</div>
+
+  <div class="panel">
+    <div class="difficulty">
+      <button class="diff-btn active" data-diff="medium">中级<small>约 36 提示</small></button>
+      <button class="diff-btn" data-diff="hard">高级<small>约 30 提示</small></button>
+      <button class="diff-btn" data-diff="hell">地狱级<small>约 25 提示</small></button>
+    </div>
+
+    <div class="stats">
+      <div class="item">⏱ <b id="timer">00:00</b></div>
+      <div class="item">❌ 错误 <b id="mistakes">0</b></div>
+      <div class="item">💡 提示 <b id="hints">0</b></div>
+    </div>
+
+    <div class="board" id="board"></div>
+
+    <div class="pad" id="pad"></div>
+
+    <div class="tools">
+      <button class="tool" id="notesBtn">✏️ 笔记</button>
+      <button class="tool" id="eraseBtn">🧹 擦除</button>
+      <button class="tool" id="hintBtn">💡 提示</button>
+      <button class="tool" id="checkBtn">🔍 检查</button>
+      <button class="tool primary" id="newBtn">🔄 新游戏</button>
+    </div>
+
+    <div class="msg" id="msg">选择一个难度开始游戏</div>
+    <div class="legend">
+      <span><i style="background:#1f2a44"></i>题目数字</span>
+      <span><i style="background:#2563eb"></i>你的填写</span>
+      <span><i style="background:#e23b3b"></i>错误</span>
+    </div>
+    <div class="help">
+      点击格子后用数字键盘填入 · 键盘 1-9 填数、方向键移动、退格擦除 · 打开“笔记”可标记候选数
+    </div>
+  </div>
+
+  <div class="overlay" id="overlay"><div class="ring"></div><p>正在生成题目…</p></div>
+
+<script>
+(function(){
+  "use strict";
+
+  // ---------- 难度配置（国际数独标准参考） ----------
+  const DIFF = {
+    medium: { name:"中级", givens:36 },
+    hard:   { name:"高级", givens:30 },
+    hell:   { name:"地狱级", givens:25 }
+  };
+
+  // ---------- 状态 ----------
+  let solution = [];     // 完整解 9x9
+  let board = [];        // 当前 9x9（0 空）
+  let given = [];        // 是否题目固定
+  let notes = [];        // 笔记 9x9 -> Set
+  let selected = null;   // {r,c}
+  let curDiff = "medium";
+  let mistakes = 0;
+  let hintCount = 0;
+  let notesOn = false;
+  let startTime = 0;
+  let timerId = null;
+  let finished = false;
+
+  const boardEl = document.getElementById("board");
+  const padEl = document.getElementById("pad");
+  const msgEl = document.getElementById("msg");
+  const overlay = document.getElementById("overlay");
+
+  // ---------- 工具函数 ----------
+  function shuffle(a){
+    for(let i=a.length-1;i>0;i--){
+      const j=Math.floor(Math.random()*(i+1));
+      [a[i],a[j]]=[a[j],a[i]];
+    }
+    return a;
+  }
+
+  function canPlace(g,r,c,v){
+    for(let i=0;i<9;i++){
+      if(g[r][i]===v) return false;
+      if(g[i][c]===v) return false;
+    }
+    const br=Math.floor(r/3)*3, bc=Math.floor(c/3)*3;
+    for(let i=0;i<3;i++) for(let j=0;j<3;j++)
+      if(g[br+i][bc+j]===v) return false;
+    return true;
+  }
+
+  // 生成完整合法数独
+  function generateFull(){
+    const g = Array.from({length:9},()=>Array(9).fill(0));
+    function fill(){
+      // 找空位
+      let best=null;
+      for(let r=0;r<9;r++) for(let c=0;c<9;c++){
+        if(g[r][c]===0){ best=[r,c]; break; }
+        if(best) break;
+      }
+      if(!best) return true;
+      const [r,c]=best;
+      const nums=shuffle([1,2,3,4,5,6,7,8,9]);
+      for(const v of nums){
+        if(canPlace(g,r,c,v)){
+          g[r][c]=v;
+          if(fill()) return true;
+          g[r][c]=0;
+        }
+      }
+      return false;
+    }
+    fill();
+    return g;
+  }
+
+  // 统计解的数量（最多 limit 个），使用 MRV 启发式加速
+  function countSolutions(grid, limit){
+    const g = grid.map(row=>row.slice());
+    let count=0;
+    function bestEmpty(){
+      let best=null, min=10;
+      for(let r=0;r<9;r++) for(let c=0;c<9;c++){
+        if(g[r][c]===0){
+          let cand=0;
+          for(let v=1;v<=9;v++) if(canPlace(g,r,c,v)) cand++;
+          if(cand<min){ min=cand; best=[r,c]; if(cand<=1) return best; }
+        }
+      }
+      return best;
+    }
+    function solve(){
+      if(count>=limit) return;
+      const cell=bestEmpty();
+      if(!cell){ count++; return; }
+      const [r,c]=cell;
+      for(let v=1;v<=9;v++){
+        if(canPlace(g,r,c,v)){
+          g[r][c]=v;
+          solve();
+          g[r][c]=0;
+          if(count>=limit) return;
+        }
+      }
+    }
+    solve();
+    return count;
+  }
+
+  // 从完整解挖空，保持唯一解，目标保留 givens 个提示
+  function makePuzzle(full, targetGivens){
+    const p = full.map(row=>row.slice());
+    const idx = shuffle([...Array(81).keys()]);
+    let removed=0;
+    for(const i of idx){
+      if(81-removed<=targetGivens) break;
+      const r=Math.floor(i/9), c=i%9;
+      if(p[r][c]===0) continue;
+      const backup=p[r][c];
+      p[r][c]=0;
+      const copy=p.map(row=>row.slice());
+      if(countSolutions(copy,2)!==1){
+        p[r][c]=backup; // 破坏唯一性，撤销
+      }else{
+        removed++;
+      }
+    }
+    return p;
+  }
+
+  // ---------- 游戏流程 ----------
+  function startGame(diff){
+    curDiff=diff;
+    finished=false;
+    mistakes=0; hintCount=0; notesOn=false;
+    document.getElementById("notesBtn").classList.remove("on");
+    overlay.classList.add("show");
+    msgEl.className="msg"; msgEl.textContent="";
+
+    // 用 setTimeout 让遮罩先渲染
+    setTimeout(()=>{
+      const full=generateFull();
+      solution=full.map(row=>row.slice());
+      const puzzle=makePuzzle(full, DIFF[diff].givens);
+      board=puzzle.map(row=>row.slice());
+      given=puzzle.map(row=>row.map(v=>v!==0));
+      notes=Array.from({length:9},()=>Array.from({length:9},()=>new Set()));
+      selected=null;
+      overlay.classList.remove("show");
+
+      startTimer();
+      render();
+      setMsg("【"+DIFF[diff].name+"】已就绪，祝你好运！", "win");
+    }, 30);
+  }
+
+  function startTimer(){
+    startTime=Date.now();
+    if(timerId) clearInterval(timerId);
+    timerId=setInterval(updateTimer,1000);
+    updateTimer();
+  }
+  function updateTimer(){
+    const s=Math.floor((Date.now()-startTime)/1000);
+    const m=String(Math.floor(s/60)).padStart(2,"0");
+    const ss=String(s%60).padStart(2,"0");
+    document.getElementById("timer").textContent=m+":"+ss;
+  }
+
+  function setMsg(t,cls){ msgEl.textContent=t; msgEl.className="msg "+(cls||""); }
+
+  // ---------- 渲染 ----------
+  function render(){
+    boardEl.innerHTML="";
+    for(let r=0;r<9;r++){
+      for(let c=0;c<9;c++){
+        const cell=document.createElement("div");
+        cell.className="cell";
+        if(c%3===2 && c!==8) cell.classList.add("box-r");
+        if(r%3===2 && r!==8) cell.classList.add("box-b");
+        cell.dataset.r=r; cell.dataset.c=c;
+
+        if(given[r][c]) cell.classList.add("given");
+
+        const val=board[r][c];
+        if(val!==0){
+          cell.textContent=val;
+          if(!given[r][c] && val!==solution[r][c]) cell.classList.add("error");
+        }else if(notes[r][c].size>0){
+          const n=document.createElement("div");
+          n.className="notes";
+          for(let k=1;k<=9;k++){
+            const sp=document.createElement("span");
+            sp.textContent=notes[r][c].has(k)?k:"";
+            n.appendChild(sp);
+          }
+          cell.appendChild(n);
+        }
+
+        if(selected){
+          const sr=selected.r, sc=selected.c;
+          if(r===sr && c===sc){
+            cell.classList.add("selected");
+          }else{
+            const inRow=r===sr, inCol=c===sc;
+            const inBox=(Math.floor(r/3)===Math.floor(sr/3) && Math.floor(c/3)===Math.floor(sc/3));
+            if(inRow) cell.classList.add("hl-row");
+            if(inCol) cell.classList.add("hl-col");
+            // 3x3 宫仅对“既不在选中行也不在选中列”的格子保留背景高亮
+            if(inBox && !inRow && !inCol) cell.classList.add("hl");
+          }
+          if(val!==0 && board[sr][sc]===val) cell.classList.add("same");
+        }
+        boardEl.appendChild(cell);
+      }
+    }
+    renderPad();
+    document.getElementById("mistakes").textContent=mistakes;
+    document.getElementById("hints").textContent=hintCount;
+  }
+
+  function renderPad(){
+    padEl.innerHTML="";
+    const counts=Array(10).fill(0);
+    for(let r=0;r<9;r++) for(let c=0;c<9;c++)
+      if(board[r][c]!==0) counts[board[r][c]]++;
+    for(let n=1;n<=9;n++){
+      const b=document.createElement("button");
+      b.className="num"; b.dataset.num=n;
+      b.textContent=n;
+      const left=document.createElement("span");
+      left.className="left"; left.textContent=(9-counts[n]);
+      b.appendChild(left);
+      if(counts[n]>=9) b.disabled=true;
+      padEl.appendChild(b);
+    }
+  }
+
+  // ---------- 交互 ----------
+  function selectCell(r,c){
+    selected={r,c};
+    render();
+  }
+
+  function inputNumber(n){
+    if(!selected || finished) return;
+    const {r,c}=selected;
+    if(given[r][c]) return;
+    if(notesOn){
+      if(board[r][c]!==0) return;
+      if(notes[r][c].has(n)) notes[r][c].delete(n);
+      else notes[r][c].add(n);
+      render();
+      return;
+    }
+    // 直接填数
+    if(board[r][c]===n){ // 再次点相同数字 -> 清除
+      board[r][c]=0;
+    }else{
+      board[r][c]=n;
+      notes[r][c].clear();
+      if(n!==solution[r][c]){
+        mistakes++;
+        if(mistakes>=5){ // 超过5次错误
+          setMsg("错误过多（"+mistakes+"），可点“检查”或“提示”", "warn");
+        }
+      }
+    }
+    render();
+    checkWin();
+  }
+
+  function eraseCell(){
+    if(!selected || finished) return;
+    const {r,c}=selected;
+    if(given[r][c]) return;
+    board[r][c]=0;
+    notes[r][c].clear();
+    render();
+  }
+
+  function giveHint(){
+    if(finished) return;
+    const empties=[];
+    for(let r=0;r<9;r++) for(let c=0;c<9;c++)
+      if(board[r][c]===0 && !given[r][c]) empties.push([r,c]);
+    if(empties.length===0){ setMsg("已经没有可提示的格子啦", "warn"); return; }
+    const [r,c]=empties[Math.floor(Math.random()*empties.length)];
+    board[r][c]=solution[r][c];
+    notes[r][c].clear();
+    hintCount++;
+    selected={r,c};
+    render();
+    checkWin();
+  }
+
+  function checkSolution(){
+    if(finished) return;
+    let err=0, empty=0;
+    for(let r=0;r<9;r++) for(let c=0;c<9;c++){
+      if(board[r][c]===0){ empty++; continue; }
+      if(board[r][c]!==solution[r][c]) err++;
+    }
+    if(empty>0) setMsg("还有 "+empty+" 个空格未填，其中 "+err+" 处错误", "warn");
+    else if(err>0) setMsg("全部已填，但有 "+err+" 处错误，请修正", "bad");
+    else setMsg("全部正确！", "win");
+    render();
+  }
+
+  function checkWin(){
+    for(let r=0;r<9;r++) for(let c=0;c<9;c++){
+      if(board[r][c]===0 || board[r][c]!==solution[r][c]) return;
+    }
+    finished=true;
+    if(timerId) clearInterval(timerId);
+    setMsg("🎉 恭喜通关【"+DIFF[curDiff].name+"】！用时 "+document.getElementById("timer").textContent, "win");
+  }
+
+  // ---------- 事件绑定 ----------
+  boardEl.addEventListener("click", e=>{
+    const cell=e.target.closest(".cell");
+    if(!cell) return;
+    selectCell(+cell.dataset.r, +cell.dataset.c);
+  });
+  padEl.addEventListener("click", e=>{
+    const b=e.target.closest(".num");
+    if(!b || b.disabled) return;
+    inputNumber(+b.dataset.num);
+  });
+
+  document.getElementById("notesBtn").addEventListener("click", e=>{
+    notesOn=!notesOn;
+    e.currentTarget.classList.toggle("on", notesOn);
+    setMsg(notesOn?"笔记模式：点击数字标记候选":"已退出笔记模式", "");
+  });
+  document.getElementById("eraseBtn").addEventListener("click", eraseCell);
+  document.getElementById("hintBtn").addEventListener("click", giveHint);
+  document.getElementById("checkBtn").addEventListener("click", checkSolution);
+
+  document.querySelectorAll(".diff-btn").forEach(btn=>{
+    btn.addEventListener("click", ()=>{
+      document.querySelectorAll(".diff-btn").forEach(b=>b.classList.remove("active"));
+      btn.classList.add("active");
+      startGame(btn.dataset.diff);
+    });
+  });
+  document.getElementById("newBtn").addEventListener("click", ()=>startGame(curDiff));
+
+  document.addEventListener("keydown", e=>{
+    if(!selected) {
+      if(["1","2","3","4","5","6","7","8","9"].includes(e.key)) inputNumber(+e.key);
+      return;
+    }
+    const {r,c}=selected;
+    if(["ArrowUp","ArrowDown","ArrowLeft","ArrowRight"].includes(e.key)){
+      e.preventDefault();
+      let nr=r, nc=c;
+      if(e.key==="ArrowUp") nr=(r+8)%9;
+      if(e.key==="ArrowDown") nr=(r+1)%9;
+      if(e.key==="ArrowLeft") nc=(c+8)%9;
+      if(e.key==="ArrowRight") nc=(c+1)%9;
+      selectCell(nr,nc);
+    }else if(e.key>="1" && e.key<="9"){
+      inputNumber(+e.key);
+    }else if(e.key==="Backspace" || e.key==="Delete" || e.key==="0"){
+      eraseCell();
+    }
+  });
+
+  // 初始渲染空板
+  render();
+})();
+</script>
+</body>
+</html>
