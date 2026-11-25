@@ -1,0 +1,720 @@
+<!doctype html>
+<html>
+<head>
+<meta charset='UTF-8'><meta name='viewport' content='width=device-width initial-scale=1'>
+<title>z_photrans_content_ruby</title><link href='https://fonts.loli.net/css?family=Merriweather:900,900italic,300,300italic&subset=latin-ext' rel='stylesheet' type='text/css' /><link href='https://fonts.loli.net/css?family=Lato:900,300&subset=latin-ext' rel='stylesheet' type='text/css' /><style type='text/css'>html {overflow-x: initial !important;}:root { --bg-color:#ffffff; --text-color:#333333; --select-text-bg-color:#B5D6FC; --select-text-font-color:auto; --monospace:"Lucida Console",Consolas,"Courier",monospace; --title-bar-height:20px; }
+.mac-os-11 { --title-bar-height:28px; }
+html { font-size: 14px; background-color: var(--bg-color); color: var(--text-color); font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; -webkit-font-smoothing: antialiased; }
+body { margin: 0px; padding: 0px; height: auto; bottom: 0px; top: 0px; left: 0px; right: 0px; font-size: 1rem; line-height: 1.42857; overflow-x: hidden; background: inherit; tab-size: 4; }
+iframe { margin: auto; }
+a.url { word-break: break-all; }
+a:active, a:hover { outline: 0px; }
+.in-text-selection, ::selection { text-shadow: none; background: var(--select-text-bg-color); color: var(--select-text-font-color); }
+#write { margin: 0px auto; height: auto; width: inherit; word-break: normal; overflow-wrap: break-word; position: relative; white-space: normal; overflow-x: visible; padding-top: 36px; }
+#write.first-line-indent p { text-indent: 2em; }
+#write.first-line-indent li p, #write.first-line-indent p * { text-indent: 0px; }
+#write.first-line-indent li { margin-left: 2em; }
+.for-image #write { padding-left: 8px; padding-right: 8px; }
+body.typora-export { padding-left: 30px; padding-right: 30px; }
+.typora-export .footnote-line, .typora-export li, .typora-export p { white-space: pre-wrap; }
+.typora-export .task-list-item input { pointer-events: none; }
+@media screen and (max-width: 500px) {
+  body.typora-export { padding-left: 0px; padding-right: 0px; }
+  #write { padding-left: 20px; padding-right: 20px; }
+  .CodeMirror-sizer { margin-left: 0px !important; }
+  .CodeMirror-gutters { display: none !important; }
+}
+#write li > figure:last-child { margin-bottom: 0.5rem; }
+#write ol, #write ul { position: relative; }
+img { max-width: 100%; vertical-align: middle; image-orientation: from-image; }
+button, input, select, textarea { color: inherit; font: inherit; }
+input[type="checkbox"], input[type="radio"] { line-height: normal; padding: 0px; }
+*, ::after, ::before { box-sizing: border-box; }
+#write h1, #write h2, #write h3, #write h4, #write h5, #write h6, #write p, #write pre { width: inherit; }
+#write h1, #write h2, #write h3, #write h4, #write h5, #write h6, #write p { position: relative; }
+p { line-height: inherit; }
+h1, h2, h3, h4, h5, h6 { break-after: avoid-page; break-inside: avoid; orphans: 4; }
+p { orphans: 4; }
+h1 { font-size: 2rem; }
+h2 { font-size: 1.8rem; }
+h3 { font-size: 1.6rem; }
+h4 { font-size: 1.4rem; }
+h5 { font-size: 1.2rem; }
+h6 { font-size: 1rem; }
+.md-math-block, .md-rawblock, h1, h2, h3, h4, h5, h6, p { margin-top: 1rem; margin-bottom: 1rem; }
+.hidden { display: none; }
+.md-blockmeta { color: rgb(204, 204, 204); font-weight: 700; font-style: italic; }
+a { cursor: pointer; }
+sup.md-footnote { padding: 2px 4px; background-color: rgba(238, 238, 238, 0.7); color: rgb(85, 85, 85); border-radius: 4px; cursor: pointer; }
+sup.md-footnote a, sup.md-footnote a:hover { color: inherit; text-transform: inherit; text-decoration: inherit; }
+#write input[type="checkbox"] { cursor: pointer; width: inherit; height: inherit; }
+figure { overflow-x: auto; margin: 1.2em 0px; max-width: calc(100% + 16px); padding: 0px; }
+figure > table { margin: 0px; }
+tr { break-inside: avoid; break-after: auto; }
+thead { display: table-header-group; }
+table { border-collapse: collapse; border-spacing: 0px; width: 100%; overflow: auto; break-inside: auto; text-align: left; }
+table.md-table td { min-width: 32px; }
+.CodeMirror-gutters { border-right: 0px; background-color: inherit; }
+.CodeMirror-linenumber { user-select: none; }
+.CodeMirror { text-align: left; }
+.CodeMirror-placeholder { opacity: 0.3; }
+.CodeMirror pre { padding: 0px 4px; }
+.CodeMirror-lines { padding: 0px; }
+div.hr:focus { cursor: none; }
+#write pre { white-space: pre-wrap; }
+#write.fences-no-line-wrapping pre { white-space: pre; }
+#write pre.ty-contain-cm { white-space: normal; }
+.CodeMirror-gutters { margin-right: 4px; }
+.md-fences { font-size: 0.9rem; display: block; break-inside: avoid; text-align: left; overflow: visible; white-space: pre; background: inherit; position: relative !important; }
+.md-diagram-panel { width: 100%; margin-top: 10px; text-align: center; padding-top: 0px; padding-bottom: 8px; overflow-x: auto; }
+#write .md-fences.mock-cm { white-space: pre-wrap; }
+.md-fences.md-fences-with-lineno { padding-left: 0px; }
+#write.fences-no-line-wrapping .md-fences.mock-cm { white-space: pre; overflow-x: auto; }
+.md-fences.mock-cm.md-fences-with-lineno { padding-left: 8px; }
+.CodeMirror-line, twitterwidget { break-inside: avoid; }
+.footnotes { opacity: 0.8; font-size: 0.9rem; margin-top: 1em; margin-bottom: 1em; }
+.footnotes + .footnotes { margin-top: 0px; }
+.md-reset { margin: 0px; padding: 0px; border: 0px; outline: 0px; vertical-align: top; background: 0px 0px; text-decoration: none; text-shadow: none; float: none; position: static; width: auto; height: auto; white-space: nowrap; cursor: inherit; -webkit-tap-highlight-color: transparent; line-height: normal; font-weight: 400; text-align: left; box-sizing: content-box; direction: ltr; }
+li div { padding-top: 0px; }
+blockquote { margin: 1rem 0px; }
+li .mathjax-block, li p { margin: 0.5rem 0px; }
+li blockquote { margin: 1rem 0px; }
+li { margin: 0px; position: relative; }
+blockquote > :last-child { margin-bottom: 0px; }
+blockquote > :first-child, li > :first-child { margin-top: 0px; }
+.footnotes-area { color: rgb(136, 136, 136); margin-top: 0.714rem; padding-bottom: 0.143rem; white-space: normal; }
+#write .footnote-line { white-space: pre-wrap; }
+@media print {
+  body, html { border: 1px solid transparent; height: 99%; break-after: avoid; break-before: avoid; font-variant-ligatures: no-common-ligatures; }
+  #write { margin-top: 0px; padding-top: 0px; border-color: transparent !important; }
+  .typora-export * { -webkit-print-color-adjust: exact; }
+  .typora-export #write { break-after: avoid; }
+  .typora-export #write::after { height: 0px; }
+  .is-mac table { break-inside: avoid; }
+}
+.footnote-line { margin-top: 0.714em; font-size: 0.7em; }
+a img, img a { cursor: pointer; }
+pre.md-meta-block { font-size: 0.8rem; min-height: 0.8rem; white-space: pre-wrap; background: rgb(204, 204, 204); display: block; overflow-x: hidden; }
+p > .md-image:only-child:not(.md-img-error) img, p > img:only-child { display: block; margin: auto; }
+#write.first-line-indent p > .md-image:only-child:not(.md-img-error) img { left: -2em; position: relative; }
+p > .md-image:only-child { display: inline-block; width: 100%; }
+#write .MathJax_Display { margin: 0.8em 0px 0px; }
+.md-math-block { width: 100%; }
+.md-math-block:not(:empty)::after { display: none; }
+.MathJax_ref { fill: currentcolor; }
+[contenteditable="true"]:active, [contenteditable="true"]:focus, [contenteditable="false"]:active, [contenteditable="false"]:focus { outline: 0px; box-shadow: none; }
+.md-task-list-item { position: relative; list-style-type: none; }
+.task-list-item.md-task-list-item { padding-left: 0px; }
+.md-task-list-item > input { position: absolute; top: 0px; left: 0px; margin-left: -1.2em; margin-top: calc(1em - 10px); border: none; }
+.math { font-size: 1rem; }
+.md-toc { min-height: 3.58rem; position: relative; font-size: 0.9rem; border-radius: 10px; }
+.md-toc-content { position: relative; margin-left: 0px; }
+.md-toc-content::after, .md-toc::after { display: none; }
+.md-toc-item { display: block; color: rgb(65, 131, 196); }
+.md-toc-item a { text-decoration: none; }
+.md-toc-inner:hover { text-decoration: underline; }
+.md-toc-inner { display: inline-block; cursor: pointer; }
+.md-toc-h1 .md-toc-inner { margin-left: 0px; font-weight: 700; }
+.md-toc-h2 .md-toc-inner { margin-left: 2em; }
+.md-toc-h3 .md-toc-inner { margin-left: 4em; }
+.md-toc-h4 .md-toc-inner { margin-left: 6em; }
+.md-toc-h5 .md-toc-inner { margin-left: 8em; }
+.md-toc-h6 .md-toc-inner { margin-left: 10em; }
+@media screen and (max-width: 48em) {
+  .md-toc-h3 .md-toc-inner { margin-left: 3.5em; }
+  .md-toc-h4 .md-toc-inner { margin-left: 5em; }
+  .md-toc-h5 .md-toc-inner { margin-left: 6.5em; }
+  .md-toc-h6 .md-toc-inner { margin-left: 8em; }
+}
+a.md-toc-inner { font-size: inherit; font-style: inherit; font-weight: inherit; line-height: inherit; }
+.footnote-line a:not(.reversefootnote) { color: inherit; }
+.md-attr { display: none; }
+.md-fn-count::after { content: "."; }
+code, pre, samp, tt { font-family: var(--monospace); }
+kbd { margin: 0px 0.1em; padding: 0.1em 0.6em; font-size: 0.8em; color: rgb(36, 39, 41); background: rgb(255, 255, 255); border: 1px solid rgb(173, 179, 185); border-radius: 3px; box-shadow: rgba(12, 13, 14, 0.2) 0px 1px 0px, rgb(255, 255, 255) 0px 0px 0px 2px inset; white-space: nowrap; vertical-align: middle; }
+.md-comment { color: rgb(162, 127, 3); opacity: 0.8; font-family: var(--monospace); }
+code { text-align: left; vertical-align: initial; }
+a.md-print-anchor { white-space: pre !important; border-width: initial !important; border-style: none !important; border-color: initial !important; display: inline-block !important; position: absolute !important; width: 1px !important; right: 0px !important; outline: 0px !important; background: 0px 0px !important; text-decoration: initial !important; text-shadow: initial !important; }
+.md-inline-math .MathJax_SVG .noError { display: none !important; }
+.html-for-mac .inline-math-svg .MathJax_SVG { vertical-align: 0.2px; }
+.md-math-block .MathJax_SVG_Display { text-align: center; margin: 0px; position: relative; text-indent: 0px; max-width: none; max-height: none; min-height: 0px; min-width: 100%; width: auto; overflow-y: hidden; display: block !important; }
+.MathJax_SVG_Display, .md-inline-math .MathJax_SVG_Display { width: auto; margin: inherit; display: inline-block !important; }
+.MathJax_SVG .MJX-monospace { font-family: var(--monospace); }
+.MathJax_SVG .MJX-sans-serif { font-family: sans-serif; }
+.MathJax_SVG { display: inline; font-style: normal; font-weight: 400; line-height: normal; zoom: 90%; text-indent: 0px; text-align: left; text-transform: none; letter-spacing: normal; word-spacing: normal; overflow-wrap: normal; white-space: nowrap; float: none; direction: ltr; max-width: none; max-height: none; min-width: 0px; min-height: 0px; border: 0px; padding: 0px; margin: 0px; }
+.MathJax_SVG * { transition: none 0s ease 0s; }
+.MathJax_SVG_Display svg { vertical-align: middle !important; margin-bottom: 0px !important; margin-top: 0px !important; }
+.os-windows.monocolor-emoji .md-emoji { font-family: "Segoe UI Symbol", sans-serif; }
+.md-diagram-panel > svg { max-width: 100%; }
+[lang="flow"] svg, [lang="mermaid"] svg { max-width: 100%; height: auto; }
+[lang="mermaid"] .node text { font-size: 1rem; }
+table tr th { border-bottom: 0px; }
+video { max-width: 100%; display: block; margin: 0px auto; }
+iframe { max-width: 100%; width: 100%; border: none; }
+.highlight td, .highlight tr { border: 0px; }
+mark { background: rgb(255, 255, 0); color: rgb(0, 0, 0); }
+.md-html-inline .md-plain, .md-html-inline strong, mark .md-inline-math, mark strong { color: inherit; }
+mark .md-meta { color: rgb(0, 0, 0); opacity: 0.3 !important; }
+@media print {
+  .typora-export h1, .typora-export h2, .typora-export h3, .typora-export h4, .typora-export h5, .typora-export h6 { break-inside: avoid; }
+}
+.md-diagram-panel .messageText { stroke: none !important; }
+.md-diagram-panel .start-state { fill: var(--node-fill); }
+.md-diagram-panel .edgeLabel rect { opacity: 1 !important; }
+.md-require-zoom-fix foreignobject { font-size: var(--mermaid-font-zoom); }
+
+
+.CodeMirror { height: auto; }
+.CodeMirror.cm-s-inner { background: inherit; }
+.CodeMirror-scroll { overflow: auto hidden; z-index: 3; }
+.CodeMirror-gutter-filler, .CodeMirror-scrollbar-filler { background-color: rgb(255, 255, 255); }
+.CodeMirror-gutters { border-right: 1px solid rgb(221, 221, 221); background: inherit; white-space: nowrap; }
+.CodeMirror-linenumber { padding: 0px 3px 0px 5px; text-align: right; color: rgb(153, 153, 153); }
+.cm-s-inner .cm-keyword { color: rgb(119, 0, 136); }
+.cm-s-inner .cm-atom, .cm-s-inner.cm-atom { color: rgb(34, 17, 153); }
+.cm-s-inner .cm-number { color: rgb(17, 102, 68); }
+.cm-s-inner .cm-def { color: rgb(0, 0, 255); }
+.cm-s-inner .cm-variable { color: rgb(0, 0, 0); }
+.cm-s-inner .cm-variable-2 { color: rgb(0, 85, 170); }
+.cm-s-inner .cm-variable-3 { color: rgb(0, 136, 85); }
+.cm-s-inner .cm-string { color: rgb(170, 17, 17); }
+.cm-s-inner .cm-property { color: rgb(0, 0, 0); }
+.cm-s-inner .cm-operator { color: rgb(152, 26, 26); }
+.cm-s-inner .cm-comment, .cm-s-inner.cm-comment { color: rgb(170, 85, 0); }
+.cm-s-inner .cm-string-2 { color: rgb(255, 85, 0); }
+.cm-s-inner .cm-meta { color: rgb(85, 85, 85); }
+.cm-s-inner .cm-qualifier { color: rgb(85, 85, 85); }
+.cm-s-inner .cm-builtin { color: rgb(51, 0, 170); }
+.cm-s-inner .cm-bracket { color: rgb(153, 153, 119); }
+.cm-s-inner .cm-tag { color: rgb(17, 119, 0); }
+.cm-s-inner .cm-attribute { color: rgb(0, 0, 204); }
+.cm-s-inner .cm-header, .cm-s-inner.cm-header { color: rgb(0, 0, 255); }
+.cm-s-inner .cm-quote, .cm-s-inner.cm-quote { color: rgb(0, 153, 0); }
+.cm-s-inner .cm-hr, .cm-s-inner.cm-hr { color: rgb(153, 153, 153); }
+.cm-s-inner .cm-link, .cm-s-inner.cm-link { color: rgb(0, 0, 204); }
+.cm-negative { color: rgb(221, 68, 68); }
+.cm-positive { color: rgb(34, 153, 34); }
+.cm-header, .cm-strong { font-weight: 700; }
+.cm-del { text-decoration: line-through; }
+.cm-em { font-style: italic; }
+.cm-link { text-decoration: underline; }
+.cm-error { color: red; }
+.cm-invalidchar { color: red; }
+.cm-constant { color: rgb(38, 139, 210); }
+.cm-defined { color: rgb(181, 137, 0); }
+div.CodeMirror span.CodeMirror-matchingbracket { color: rgb(0, 255, 0); }
+div.CodeMirror span.CodeMirror-nonmatchingbracket { color: rgb(255, 34, 34); }
+.cm-s-inner .CodeMirror-activeline-background { background: inherit; }
+.CodeMirror { position: relative; overflow: hidden; }
+.CodeMirror-scroll { height: 100%; outline: 0px; position: relative; box-sizing: content-box; background: inherit; }
+.CodeMirror-sizer { position: relative; }
+.CodeMirror-gutter-filler, .CodeMirror-hscrollbar, .CodeMirror-scrollbar-filler, .CodeMirror-vscrollbar { position: absolute; z-index: 6; display: none; }
+.CodeMirror-vscrollbar { right: 0px; top: 0px; overflow: hidden; }
+.CodeMirror-hscrollbar { bottom: 0px; left: 0px; overflow: hidden; }
+.CodeMirror-scrollbar-filler { right: 0px; bottom: 0px; }
+.CodeMirror-gutter-filler { left: 0px; bottom: 0px; }
+.CodeMirror-gutters { position: absolute; left: 0px; top: 0px; padding-bottom: 30px; z-index: 3; }
+.CodeMirror-gutter { white-space: normal; height: 100%; box-sizing: content-box; padding-bottom: 30px; margin-bottom: -32px; display: inline-block; }
+.CodeMirror-gutter-wrapper { position: absolute; z-index: 4; background: 0px 0px !important; border: none !important; }
+.CodeMirror-gutter-background { position: absolute; top: 0px; bottom: 0px; z-index: 4; }
+.CodeMirror-gutter-elt { position: absolute; cursor: default; z-index: 4; }
+.CodeMirror-lines { cursor: text; }
+.CodeMirror pre { border-radius: 0px; border-width: 0px; background: 0px 0px; font-family: inherit; font-size: inherit; margin: 0px; white-space: pre; overflow-wrap: normal; color: inherit; z-index: 2; position: relative; overflow: visible; }
+.CodeMirror-wrap pre { overflow-wrap: break-word; white-space: pre-wrap; word-break: normal; }
+.CodeMirror-code pre { border-right: 30px solid transparent; width: fit-content; }
+.CodeMirror-wrap .CodeMirror-code pre { border-right: none; width: auto; }
+.CodeMirror-linebackground { position: absolute; left: 0px; right: 0px; top: 0px; bottom: 0px; z-index: 0; }
+.CodeMirror-linewidget { position: relative; z-index: 2; overflow: auto; }
+.CodeMirror-wrap .CodeMirror-scroll { overflow-x: hidden; }
+.CodeMirror-measure { position: absolute; width: 100%; height: 0px; overflow: hidden; visibility: hidden; }
+.CodeMirror-measure pre { position: static; }
+.CodeMirror div.CodeMirror-cursor { position: absolute; visibility: hidden; border-right: none; width: 0px; }
+.CodeMirror div.CodeMirror-cursor { visibility: hidden; }
+.CodeMirror-focused div.CodeMirror-cursor { visibility: inherit; }
+.cm-searching { background: rgba(255, 255, 0, 0.4); }
+@media print {
+  .CodeMirror div.CodeMirror-cursor { visibility: hidden; }
+}
+
+
+@include-when-export url(https://fonts.loli.net/css?family=Merriweather:900,900italic,300,300italic&subset=latin-ext);
+@include-when-export url(https://fonts.loli.net/css?family=Lato:900,300&subset=latin-ext);
+
+:root {
+	--control-text-color: #777;
+}
+
+/**
+ * forked from pixyll.com
+ * MIT license
+ */
+
+h1,
+.h1,
+.f1 {
+	font-size: 2rem;
+	line-height: 2.5rem;
+}
+h2,
+.h2,
+.f2 {
+	font-size: 1.5rem;
+	line-height: 2rem;
+}
+h3,
+.h3,
+.f3 {
+	font-size: 1.25rem;
+	line-height: 1.5rem;
+}
+p,
+.p,
+.f4,
+h4,
+h5,
+h6,
+dl,
+ol,
+ul,
+pre[cid],
+div[cid],
+#typora-source {
+	font-size: 1.125rem;
+	line-height: 1.5rem;
+}
+
+h4 {
+	font-size: 1.13rem;
+}
+/*
+ Pixyll
+ A simple, beautiful theme for Jekyll that emphasizes content rather than aesthetic fluff.
+ Best served with BASSCSS (http://jxnblk.github.io/basscss)
+ Crafted with <3 by John Otander (@4lpine) - ©2015 John Otander MIT License http://opensource.org/licenses/MIT
+
+*/
+
+body {
+	font-family: "Merriweather", "PT Serif", Georgia, "Times New Roman", "STSong", Serif;
+	line-height: 1.5rem;
+	font-weight: 400;
+}
+
+#write {
+	max-width: 914px;
+	color: #333;
+}
+
+@media only screen and (min-width: 1400px) {
+	#write {
+		max-width: 1100px;
+	}
+}
+
+@media only screen and (min-width: 1700px) {
+	#write {
+		max-width: 1200px;
+	}
+}
+
+img {
+	width: auto;
+	max-width: 100%;
+}
+body {
+	font-size: 1.5rem;
+	box-sizing: border-box;
+	-moz-box-sizing: border-box;
+	-webkit-box-sizing: border-box;
+}
+
+.ty-table-edit {
+	background: #ededed;
+}
+
+table {
+	width: 100%;
+	font-size: 1.125rem;
+}
+table > thead > tr > th,
+table > thead > tr > td,
+table > tbody > tr > th,
+table > tbody > tr > td,
+table > tfoot > tr > th,
+table > tfoot > tr > td {
+	padding: 12px;
+	line-height: 1.2;
+	vertical-align: top;
+	border-top: 1px solid #333;
+}
+table > thead > tr > th {
+	vertical-align: bottom;
+	border-bottom: 2px solid #333;
+}
+table > caption + thead > tr:first-child > th,
+table > caption + thead > tr:first-child > td,
+table > colgroup + thead > tr:first-child > th,
+table > colgroup + thead > tr:first-child > td,
+table > thead:first-child > tr:first-child > th,
+table > thead:first-child > tr:first-child > td {
+	border-top: 0;
+}
+table > tbody + tbody {
+	border-top: 2px solid #333;
+}
+p {
+	font-weight: 300;
+	line-height: 1.5;
+}
+abbr {
+	border-bottom: 1px black dotted;
+	cursor: help;
+}
+pre,
+code {
+	font-family: Menlo, Monaco, "Courier New", monospace;
+}
+
+code,
+.md-fences  {
+	color: #7a7a7a;
+}
+
+.md-fences {
+	padding: 1.125em;
+	margin-bottom: 0.88em;
+	font-size: 1rem;
+	border: 1px solid #7a7a7a;
+	padding-bottom: 0.5rem;
+	padding-top: 0.5rem;
+}
+
+blockquote {
+	padding: 1.33em;
+	font-style: italic;
+	border-left: 5px solid #7a7a7a;
+	color: #555;
+}
+blockquote em {
+	color: #000;
+}
+blockquote footer {
+	font-size: .85rem;
+	font-style: normal;
+	background-color: #fff;
+	color: #7a7a7a;
+	border-color: transparent;
+}
+h1,
+.h1,
+h2,
+.h2,
+h3,
+.h3,
+h4,
+.h4,
+h5,
+.h5,
+h6,
+.h6 {
+	font-family: "Lato", 'Helvetica Neue', Helvetica, sans-serif;
+	font-weight: bold;
+	line-height: 1.2;
+	margin: 1em 0 0.5em;
+}
+@media screen and (min-width: 48em) {
+	.h1,
+	h1 {
+		font-size: 3.250rem;
+	}
+	.h2,
+	h2 {
+		font-size: 2.298rem;
+	}
+	.h3,
+	h3 {
+		font-size: 1.625rem;
+	}
+	.h4,
+	h4 {
+		font-size: 1.3rem;
+	}
+	#write>h4.md-focus:before,
+	#write>h5.md-focus:before,
+	#write>h6.md-focus:before{
+		top: 1px;
+	}
+	.p,
+	p,
+	li {
+		font-size: 1.25rem;
+		line-height: 1.8;
+	}
+	table {
+		font-size: 1.25rem;
+	}
+}
+@media (max-width: 48em) {
+	blockquote {
+		margin-left: 1rem;
+		margin-right: 0;
+		padding: 0.5em;
+	}
+	.h1,
+	h1 {
+		font-size: 2.827rem;
+	}
+	.h2,
+	h2 {
+		font-size: 1.999rem;
+	}
+	.h3,
+	h3 {
+		font-size: 1.413rem;
+	}
+	.h4,
+	h4 {
+		font-size: 1.3rem;
+	}
+}
+@media screen and (min-width: 64em) {
+	.h1,
+	h1 {
+		font-size: 4.498rem;
+	}
+	.h2,
+	h2 {
+		font-size: 2.29rem;
+	}
+	.h3,
+	h3 {
+		font-size: 1.9rem;
+	}
+	.h4,
+	h4 {
+		font-size: 1.591rem;
+	}
+	#write>h4.md-focus:before{
+		top:4px;
+	}
+}
+a {
+	color: #463F5C;
+	text-decoration: underline;
+}
+
+#write {
+	padding-top: 2rem;
+}
+
+#write pre.md-meta-block {
+	min-height: 35px;
+	padding: 0.5em 1em;
+	white-space: pre;
+	border: 0px;
+
+	border-left: 30px #f8f8f8 solid;
+	border-right: 30px #f8f8f8 solid;
+	width: 100vw;
+	max-width: calc(100% + 60px);
+
+	margin-left: -30px;
+	margin-bottom: 2em;
+	margin-top: -2010px;
+	padding-top: 2000px;
+	padding-bottom: 10px;
+	line-height: 1.5em;
+	color: #7a7a7a;
+	background-color: #fafafa;
+	font-family: 'Lato', 'Helvetica Neue', Helvetica, sans-serif;
+	font-weight: 300;
+	clear: both;
+	padding-left: 0;
+	font-size:1.125rem;
+}
+.md-image>.md-meta {
+	color: #463F5C
+}
+.footnotes {
+	font-size:1.1rem;
+}
+.md-tag {
+	font-family: 'Lato', 'Helvetica Neue', Helvetica, sans-serif;
+}
+.code-tooltip {
+	background: white;
+}
+.code-tooltip-content {
+	font-size: 1.1rem;
+}
+
+.task-list{
+	padding-left: 0;
+}
+
+.md-task-list-item {
+	padding-left:34px;
+}
+
+.md-task-list-item > input{
+	width: 1.25rem;
+	height: 1.25rem;
+	display: block;
+	-webkit-appearance: initial;
+	top: -0.2rem;
+	margin-left: -1.6em;
+	margin-top: calc(1rem - 7px);
+	border: none;
+}
+
+.md-task-list-item > input:focus{
+	outline: none;
+	box-shadow: none;
+}
+
+.md-task-list-item > input:before{
+	border: 1px solid #555;
+	border-radius: 1.5rem;
+	width: 1.5rem;
+	height: 1.5rem;
+	background: #fff;
+	content: ' ';
+	transition: background-color 200ms ease-in-out;
+	display: block;
+}
+
+.md-task-list-item > input:checked:before,
+.md-task-list-item > input[checked]:before{
+	background: #333;
+	border-width: 2px;
+	display:inline-block;
+	transition: background-color 200ms ease-in-out;
+}
+
+.md-task-list-item > input:checked:after,
+.md-task-list-item > input[checked]:after {
+	opacity: 1;
+}
+
+.md-task-list-item > input:after {
+	opacity: 1;
+	-webkit-transition: opacity 0.05s ease-in-out;
+	-moz-transition: opacity 0.05s ease-in-out;
+	transition: opacity 0.05s ease-in-out;
+	-webkit-transform: rotate(-45deg);
+	-moz-transform: rotate(-45deg);
+	transform: rotate(-45deg);
+	position: absolute;
+	top: 0.4375rem;
+	left: 0.28125rem;
+	width: 0.9375rem;
+	height: 0.5rem;
+	border: 3px solid #fff;
+	border-top: 0;
+	border-right: 0;
+	content: ' ';
+	opacity: 0;
+}
+
+.md-tag {
+	color:inherit;
+}
+
+.md-toc:focus .md-toc-content{
+	margin-top: 19px;
+}
+
+#typora-sidebar {
+	font-size:1rem !important;
+}
+
+.html-for-mac #typora-sidebar {
+	background-color:white;
+}
+
+.outline-content li, .outline-content ul {
+	font-size:1rem !important;
+}
+
+.outline-title {
+	line-height: inherit;
+	margin-top: 10px;
+}
+
+.outline-expander {
+	width: 18px;
+}
+
+.outline-expander:before {
+ 	content: "+";
+	font-family: inherit;
+	color: rgb(108, 108, 108); 
+  font-size: 1.5rem;
+ 	top: -0.1rem;
+}
+
+.outline-expander:hover:before {
+	content: "+";
+}
+
+.outline-item-open>.outline-item>.outline-expander:before{
+	content: "-";
+}
+
+/** source code mode */
+#typora-source {
+	font-family: Courier, monospace;
+    color: #6A6A6A;
+}
+
+.os-windows #typora-source {
+	font-family: inherit;
+}
+
+.cm-s-typora-default .cm-header, 
+.cm-s-typora-default .cm-property,
+.CodeMirror.cm-s-typora-default div.CodeMirror-cursor {
+	color: #428bca;
+}
+
+.cm-s-typora-default .cm-atom, .cm-s-typora-default .cm-number {
+	color: #777777;
+}
+
+.md-diagram-panel {
+	margin-top: 24px;
+	margin-left: -1.2em;
+}
+
+.md-mathjax-midline {
+	background: #fafafa;
+}
+
+.enable-diagrams pre.md-fences[lang="sequence"] .code-tooltip,
+.enable-diagrams pre.md-fences[lang="flow"] .code-tooltip,
+.enable-diagrams pre.md-fences[lang="mermaid"] .code-tooltip {
+    bottom: -3.4em;
+}
+
+.dropdown-menu .divider {
+	border-color: #e5e5e5;
+}
+
+
+</style>
+</head>
+<body class='typora-export os-windows'>
+<div id='write'  class=''><h2><a name="original" class="md-header-anchor"></a><span>Original</span></h2><pre spellcheck="false" class="md-fences md-end-block ty-contain-cm modeLoaded" lang="" style="break-inside: unset;"><div class="CodeMirror cm-s-inner CodeMirror-wrap" lang=""><div style="overflow: hidden; position: relative; width: 3px; height: 0px; top: 0px; left: 4px;"><textarea autocorrect="off" autocapitalize="off" spellcheck="false" tabindex="0" style="position: absolute; bottom: -1em; padding: 0px; width: 1000px; height: 1em; outline: none;"></textarea></div><div class="CodeMirror-scrollbar-filler" cm-not-content="true"></div><div class="CodeMirror-gutter-filler" cm-not-content="true"></div><div class="CodeMirror-scroll" tabindex="-1"><div class="CodeMirror-sizer" style="margin-left: 0px; margin-bottom: 0px; border-right-width: 0px; padding-right: 0px; padding-bottom: 0px;"><div style="position: relative; top: 0px;"><div class="CodeMirror-lines" role="presentation"><div role="presentation" style="position: relative; outline: none;"><div class="CodeMirror-measure"><pre><span>xxxxxxxxxx</span></pre></div><div class="CodeMirror-measure"></div><div style="position: relative; z-index: 1;"></div><div class="CodeMirror-code" role="presentation" style=""><div class="CodeMirror-activeline" style="position: relative;"><div class="CodeMirror-activeline-background CodeMirror-linebackground"></div><div class="CodeMirror-gutter-background CodeMirror-activeline-gutter" style="left: 0px; width: 0px;"></div><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;">Army detonates unstable lead explosives at Iowa munitions plant despite community concerns.</span></pre></div><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;"><span cm-text="">​</span></span></pre><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;">The U.S. Army detonated a stockpile of degrading explosives at a munitions plant in Iowa on Wednesday morning, following community outcry and a legal fight that delayed the operation by several days.</span></pre><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;"><span cm-text="">​</span></span></pre><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;">Local officials told CBS News minutes after the explosion that the smoke plume was visible in Iowa. The Pentagon received a report from an explosive ordnance disposal specialist on the ground, and the operation appeared to go well.</span></pre><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;"><span cm-text="">​</span></span></pre><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;">"The explosion exceeded all expectations," a senior administration official told CBS News. "Maximum mitigation efforts achieved."</span></pre><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;"><span cm-text="">​</span></span></pre><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;">President Trump echoed that assessment in a social media post after the detonation, writing that "early reports from Iowa are that the Army's mitigation efforts have far exceeded expectations." An Army official told CBS News the detonation went "much better than projected," while current Iowa Gov. Kim Reynolds called it "successful." She said in a statement that the Army planned to share more information at a news conference set for noon ET.</span></pre><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;"><span cm-text="">​</span></span></pre><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;">"We remain in close contact with authorities on the ground, while state agencies continue to monitor incoming data from the State Emergency Operations Center," Reynolds said. "We will keep Iowans informed as details become available."</span></pre><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;"><span cm-text="">​</span></span></pre><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;">Five tons of unstable explosive material, containing the highly sensitive compound lead azide, were blown up in a controlled detonation at the Iowa Army Ammunition Plant in Middletown, which is a small community of about 350 people, located four hours west of Chicago by car.</span></pre><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;"><span cm-text="">​</span></span></pre><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;">As scheduled, the detonation took place at 9 a.m. local time. A few loud pops rang out in livestream footage of the explosion published by The Associated Press, followed by a faint smoke cloud that rose up above the rooftop of the Armed Forces Reserve Center building that separated its cameras from the detonation site.</span></pre></div></div></div></div></div><div style="position: absolute; height: 0px; width: 1px; border-bottom: 0px solid transparent; top: 588px;"></div><div class="CodeMirror-gutters" style="display: none; height: 588px;"></div></div></div></pre><h2><a name="ruby" class="md-header-anchor"></a><span>Ruby</span></h2><style>
+    p { font-size: 20px;}
+    p rt { color: #b45309; font-size: 0.8em;}
+</style>
+<p><ruby>Army<rt>[ˈɑː.mi]</rt></ruby> <ruby>detonates<rt>[ˈde.tə.neits]</rt></ruby> <ruby>unstable<rt>[ʌn.ˈsteib.l̩]</rt></ruby> <ruby>lead<rt>[liːd]</rt></ruby> <ruby>explosives<rt>[ik.ˈspləu.sivz]</rt></ruby> <ruby>at<rt>[ət]</rt></ruby> <ruby>Iowa<rt>[ˈaiə.wə]</rt></ruby> <ruby>munitions<rt>[mjuː.ˈniʃ.n̩z]</rt></ruby> <ruby>plant<rt>[plɑːnt]</rt></ruby> <ruby>despite<rt>[di.ˈspait]</rt></ruby> <ruby>community<rt>[kə.ˈmjuː.ni.ti]</rt></ruby> <ruby>concerns.<rt>[kən.ˈsɜːnz]</rt></ruby></p>
+<p><ruby>The<rt>[ðə]</rt></ruby> <ruby>U.S.<rt>[juːˈes]</rt></ruby> <ruby>Army<rt>[ˈɑː.mi]</rt></ruby> <ruby>detonated<rt>[ˈde.tə.nei.tid]</rt></ruby> <ruby>a<rt>[ə]</rt></ruby> <ruby>stockpile<rt>[ˈstɔk.pail]</rt></ruby> <ruby>of<rt>[əv]</rt></ruby> <ruby>degrading<rt>[di.ˈɡreid.iŋ]</rt></ruby> <ruby>explosives<rt>[ik.ˈspləu.sivz]</rt></ruby> <ruby>at<rt>[ət]</rt></ruby> <ruby>a<rt>[ə]</rt></ruby> <ruby>munitions<rt>[mjuː.ˈniʃ.n̩z]</rt></ruby> <ruby>plant<rt>[plɑːnt]</rt></ruby> <ruby>in<rt>[in]</rt></ruby> <ruby>Iowa<rt>[ˈaiə.wə]</rt></ruby> <ruby>on<rt>[ɔn]</rt></ruby> <ruby>Wednesday<rt>[ˌwenz.di]</rt></ruby> <ruby>morning,<rt>[ˈmɔːn.iŋ]</rt></ruby> <ruby>following<rt>[ˈfɔ.ləuiŋ]</rt></ruby> <ruby>community<rt>[kə.ˈmjuː.ni.ti]</rt></ruby> <ruby>outcry<rt>[ˈaut.krai]</rt></ruby> <ruby>and<rt>[ənd]</rt></ruby> <ruby>a<rt>[ə]</rt></ruby> <ruby>legal<rt>[ˈliːɡ.l̩]</rt></ruby> <ruby>fight<rt>[fait]</rt></ruby> <ruby>that<rt>[ðət]</rt></ruby> <ruby>delayed<rt>[di.ˈleid]</rt></ruby> <ruby>the<rt>[ði]</rt></ruby> <ruby>operation<rt>[ˌɔ.pə.ˈreiʃ.n̩]</rt></ruby> <ruby>by<rt>[bai]</rt></ruby> <ruby>several<rt>[ˈse.vrəl]</rt></ruby> <ruby>days.<rt>[ˈdeiz]</rt></ruby></p>
+<p><ruby>Local<rt>[ˈləuk.l̩]</rt></ruby> <ruby>officials<rt>[ə.ˈfiʃ.l̩z]</rt></ruby> <ruby>told<rt>[təuld]</rt></ruby> <ruby>CBS<rt>[<cbs>]</cbs></rt></ruby> <ruby>News<rt>[njuːz]</rt></ruby> <ruby>minutes<rt>[ˈmi.nits]</rt></ruby> <ruby>after<rt>[ˈɑːf.tə]</rt></ruby> <ruby>the<rt>[ði]</rt></ruby> <ruby>explosion<rt>[ik.ˈspləuʒ.n̩]</rt></ruby> <ruby>that<rt>[ðət]</rt></ruby> <ruby>the<rt>[ðə]</rt></ruby> <ruby>smoke<rt>[sməuk]</rt></ruby> <ruby>plume<rt>[pluːm]</rt></ruby> <ruby>was<rt>[wəz]</rt></ruby> <ruby>visible<rt>[ˈvi.zəb.l̩]</rt></ruby> <ruby>in<rt>[in]</rt></ruby> <ruby>Iowa.<rt>[ˈaiə.wə]</rt></ruby> <ruby>The<rt>[ðə]</rt></ruby> <ruby>Pentagon<rt>[ˈpen.tə.ɡən]</rt></ruby> <ruby>received<rt>[ri.ˈsiːvd]</rt></ruby> <ruby>a<rt>[ə]</rt></ruby> <ruby>report<rt>[ri.ˈpɔːt]</rt></ruby> <ruby>from<rt>[frəm]</rt></ruby> <ruby>an<rt>[ən]</rt></ruby> <ruby>explosive<rt>[ik.ˈspləu.siv]</rt></ruby> <ruby>ordnance<rt>[ˈɔːd.nəns]</rt></ruby> <ruby>disposal<rt>[di.ˈspəuz.l̩]</rt></ruby> <ruby>specialist<rt>[ˈspe.ʃə.list]</rt></ruby> <ruby>on<rt>[ɔn]</rt></ruby> <ruby>the<rt>[ðə]</rt></ruby> <ruby>ground,<rt>[ɡraund]</rt></ruby> <ruby>and<rt>[ənd]</rt></ruby> <ruby>the<rt>[ði]</rt></ruby> <ruby>operation<rt>[ˌɔ.pə.ˈreiʃ.n̩]</rt></ruby> <ruby>appeared<rt>[ə.ˈpiəd]</rt></ruby> <ruby>to<rt>[tə]</rt></ruby> <ruby>go<rt>[ˈɡəu]</rt></ruby> <ruby>well.<rt>[wel]</rt></ruby></p>
+<p><ruby>"The<rt>[ði]</rt></ruby> <ruby>explosion<rt>[ik.ˈspləuʒ.n̩]</rt></ruby> <ruby>exceeded<rt>[ik.ˈsiː.did]</rt></ruby> <ruby>all<rt>[ɔːl]</rt></ruby> <ruby>expectations,"<rt>[ˌek.spek.ˈteiʃ.n̩z]</rt></ruby> <ruby>a<rt>[ə]</rt></ruby> <ruby>senior<rt>[ˈsiː.niər]</rt></ruby> <ruby>administration<rt>[əd.ˌmi.ni.ˈstreiʃ.n̩]</rt></ruby> <ruby>official<rt>[ə.ˈfiʃ.l̩]</rt></ruby> <ruby>told<rt>[təuld]</rt></ruby> <ruby>CBS<rt>[<cbs>]</cbs></rt></ruby> <ruby>News.<rt>[njuːz]</rt></ruby> <ruby>"Maximum<rt>[ˈmæk.si.məm]</rt></ruby> <ruby>mitigation<rt>[ˌmi.ti.ˈɡeiʃ.n̩]</rt></ruby> <ruby>efforts<rt>[ˈe.fəts]</rt></ruby> <ruby>achieved."<rt>[ə.ˈtʃiːvd]</rt></ruby></p>
+<p><ruby>President<rt>[ˈpre.zi.dənt]</rt></ruby> <ruby>Trump<rt>[trʌmp]</rt></ruby> <ruby>echoed<rt>[ˈek.əud]</rt></ruby> <ruby>that<rt>[ðət]</rt></ruby> <ruby>assessment<rt>[ə.ˈse.smənt]</rt></ruby> <ruby>in<rt>[in]</rt></ruby> <ruby>a<rt>[ə]</rt></ruby> <ruby>social<rt>[ˈsəuʃ.l̩]</rt></ruby> <ruby>media<rt>[ˈmiː.diə]</rt></ruby> <ruby>post<rt>[pəust]</rt></ruby> <ruby>after<rt>[ˈɑːf.tə]</rt></ruby> <ruby>the<rt>[ðə]</rt></ruby> <ruby>detonation,<rt>[ˌde.tə.ˈneiʃ.n̩]</rt></ruby> <ruby>writing<rt>[ˈrait.iŋ]</rt></ruby> <ruby>that<rt>[ðət]</rt></ruby> <ruby>"early<rt>[ˈɜː.li]</rt></ruby> <ruby>reports<rt>[ri.ˈpɔːts]</rt></ruby> <ruby>from<rt>[frəm]</rt></ruby> <ruby>Iowa<rt>[ˈaiə.wə]</rt></ruby> <ruby>are<rt>[ə]</rt></ruby> <ruby>that<rt>[ðət]</rt></ruby> <ruby>the<rt>[ði]</rt></ruby> <ruby>Army's<rt>[ˈɑː.miz]</rt></ruby> <ruby>mitigation<rt>[ˌmi.ti.ˈɡeiʃ.n̩]</rt></ruby> <ruby>efforts<rt>[ˈe.fəts]</rt></ruby> <ruby>have<rt>[həv]</rt></ruby> <ruby>far<rt>[ˈfɑːr]</rt></ruby> <ruby>exceeded<rt>[ik.ˈsiː.did]</rt></ruby> <ruby>expectations."<rt>[ˌek.spek.ˈteiʃ.n̩z]</rt></ruby> <ruby>An<rt>[ən]</rt></ruby> <ruby>Army<rt>[ˈɑː.mi]</rt></ruby> <ruby>official<rt>[ə.ˈfiʃ.l̩]</rt></ruby> <ruby>told<rt>[təuld]</rt></ruby> <ruby>CBS<rt>[<cbs>]</cbs></rt></ruby> <ruby>News<rt>[njuːz]</rt></ruby> <ruby>the<rt>[ðə]</rt></ruby> <ruby>detonation<rt>[ˌde.tə.ˈneiʃ.n̩]</rt></ruby> <ruby>went<rt>[ˈwent]</rt></ruby> <ruby>"much<rt>[ˈmʌtʃ]</rt></ruby> <ruby>better<rt>[ˈbe.tə]</rt></ruby> <ruby>than<rt>[ðən]</rt></ruby> <ruby>projected,"<rt>[prə.ˈdʒekt.id]</rt></ruby> <ruby>while<rt>[wail]</rt></ruby> <ruby>current<rt>[ˈkʌ.rənt]</rt></ruby> <ruby>Iowa<rt>[ˈaiə.wə]</rt></ruby> <ruby>Gov.<rt>[ˈɡʌ.və.nə]</rt></ruby> <ruby>Kim<rt>[ˈkim]</rt></ruby> <ruby>Reynolds<rt>[ˈre.nəldz]</rt></ruby> <ruby>called<rt>[kɔːld]</rt></ruby> <ruby>it<rt>[ˈit]</rt></ruby> <ruby>"successful."<rt>[sək.ˈse.sfəl]</rt></ruby> <ruby>She<rt>[ʃi]</rt></ruby> <ruby>said<rt>[ˈsed]</rt></ruby> <ruby>in<rt>[in]</rt></ruby> <ruby>a<rt>[ə]</rt></ruby> <ruby>statement<rt>[ˈsteit.mənt]</rt></ruby> <ruby>that<rt>[ðət]</rt></ruby> <ruby>the<rt>[ði]</rt></ruby> <ruby>Army<rt>[ˈɑː.mi]</rt></ruby> <ruby>planned<rt>[plænd]</rt></ruby> <ruby>to<rt>[tə]</rt></ruby> <ruby>share<rt>[ʃeə]</rt></ruby> <ruby>more<rt>[mɔːr]</rt></ruby> <ruby>information<rt>[ˌin.fə.ˈmeiʃ.n̩]</rt></ruby> <ruby>at<rt>[ət]</rt></ruby> <ruby>a<rt>[ə]</rt></ruby> <ruby>news<rt>[njuːz]</rt></ruby> <ruby>conference<rt>[ˈkɔn.fə.rəns]</rt></ruby> <ruby>set<rt>[set]</rt></ruby> <ruby>for<rt>[fə]</rt></ruby> <ruby>noon<rt>[nuːn]</rt></ruby> <ruby>ET.<rt>[ˈet]</rt></ruby></p>
+<p><ruby>"We<rt>[wi]</rt></ruby> <ruby>remain<rt>[ri.ˈmein]</rt></ruby> <ruby>in<rt>[in]</rt></ruby> <ruby>close<rt>[kləuz]</rt></ruby> <ruby>contact<rt>[ˌkləus]</rt></ruby> <ruby>with<rt>[wið]</rt></ruby> <ruby>authorities<rt>[ɔː.ˈθɔ.rə.tiz]</rt></ruby> <ruby>on<rt>[ɔn]</rt></ruby> <ruby>the<rt>[ðə]</rt></ruby> <ruby>ground,<rt>[ɡraund]</rt></ruby> <ruby>while<rt>[wail]</rt></ruby> <ruby>state<rt>[steit]</rt></ruby> <ruby>agencies<rt>[ˈei.dʒən.siz]</rt></ruby> <ruby>continue<rt>[kən.ˈti.njuː]</rt></ruby> <ruby>to<rt>[tə]</rt></ruby> <ruby>monitor<rt>[ˈmɔ.ni.tər]</rt></ruby> <ruby>incoming<rt>[ˌinˈk.ʌm.iŋ]</rt></ruby> <ruby>data<rt>[ˈdeit.ə]</rt></ruby> <ruby>from<rt>[frəm]</rt></ruby> <ruby>the<rt>[ðə]</rt></ruby> <ruby>State<rt>[steit]</rt></ruby> <ruby>Emergency<rt>[i.ˈmɜː.dʒən.si]</rt></ruby> <ruby>Operations<rt>[ˌɔ.pə.ˈreiʃ.n̩z]</rt></ruby> <ruby>Center,"<rt>[ˈsen.tə]</rt></ruby> <ruby>Reynolds<rt>[ˈre.nəldz]</rt></ruby> <ruby>said.<rt>[ˈsed]</rt></ruby> <ruby>"We<rt>[wi]</rt></ruby> <ruby>will<rt>[wl̩]</rt></ruby> <ruby>keep<rt>[kiːp]</rt></ruby> <ruby>Iowans<rt>[ˈaiə.wənz]</rt></ruby> <ruby>informed<rt>[in.ˈfɔːmd]</rt></ruby> <ruby>as<rt>[əz]</rt></ruby> <ruby>details<rt>[ˈdiː.teilz]</rt></ruby> <ruby>become<rt>[biˈkʌm]</rt></ruby> <ruby>available."<rt>[ə.ˈvei.ləb.l̩]</rt></ruby></p>
+<p><ruby>Five<rt>[faiv]</rt></ruby> <ruby>tons<rt>[tʌnz]</rt></ruby> <ruby>of<rt>[əv]</rt></ruby> <ruby>unstable<rt>[ʌn.ˈsteib.l̩]</rt></ruby> <ruby>explosive<rt>[ik.ˈspləu.siv]</rt></ruby> <ruby>material,<rt>[mə.ˈtiə.riəl]</rt></ruby> <ruby>containing<rt>[kən.ˈtein.iŋ]</rt></ruby> <ruby>the<rt>[ðə]</rt></ruby> <ruby>highly<rt>[ˈhai.li]</rt></ruby> <ruby>sensitive<rt>[ˈsen.sə.tiv]</rt></ruby> <ruby>compound<rt>[kəm.ˈpaund]</rt></ruby> <ruby>lead<rt>[liːd]</rt></ruby> <ruby>azide,<rt>[<azide>]</azide></rt></ruby> <ruby>were<rt>[wə]</rt></ruby> <ruby>blown<rt>[bləun]</rt></ruby> <ruby>up<rt>[ʌp]</rt></ruby> <ruby>in<rt>[in]</rt></ruby> <ruby>a<rt>[ə]</rt></ruby> <ruby>controlled<rt>[kən.ˈtrəuld]</rt></ruby> <ruby>detonation<rt>[ˌde.tə.ˈneiʃ.n̩]</rt></ruby> <ruby>at<rt>[ət]</rt></ruby> <ruby>the<rt>[ði]</rt></ruby> <ruby>Iowa<rt>[ˈaiə.wə]</rt></ruby> <ruby>Army<rt>[ˈɑː.mi]</rt></ruby> <ruby>Ammunition<rt>[ˌæ.mju.ˈniʃ.n̩]</rt></ruby> <ruby>Plant<rt>[plɑːnt]</rt></ruby> <ruby>in<rt>[in]</rt></ruby> <ruby>Middletown,<rt>[ˈmid.l̩.ˌtɑːwn]</rt></ruby> <ruby>which<rt>[witʃ]</rt></ruby> <ruby>is<rt>[iz]</rt></ruby> <ruby>a<rt>[ə]</rt></ruby> <ruby>small<rt>[smɔːl]</rt></ruby> <ruby>community<rt>[kə.ˈmjuː.ni.ti]</rt></ruby> <ruby>of<rt>[əv]</rt></ruby> <ruby>about<rt>[ə.ˈbaut]</rt></ruby> <ruby>350<rt>[θriːˈhʌn.drədəndˈfif.ti]</rt></ruby> <ruby>people,<rt>[ˈpiːp.l̩]</rt></ruby> <ruby>located<rt>[ləuˈk.ei.tid]</rt></ruby> <ruby>four<rt>[fɔː]</rt></ruby> <ruby>hours<rt>[ˈau.əz]</rt></ruby> <ruby>west<rt>[west]</rt></ruby> <ruby>of<rt>[əv]</rt></ruby> <ruby>Chicago<rt>[ʃiˈk.ɑː.ɡəu]</rt></ruby> <ruby>by<rt>[bai]</rt></ruby> <ruby>car.<rt>[kɑː]</rt></ruby></p>
+<p><ruby>As<rt>[əz]</rt></ruby> <ruby>scheduled,<rt>[ˈʃed.juːld]</rt></ruby> <ruby>the<rt>[ðə]</rt></ruby> <ruby>detonation<rt>[ˌde.tə.ˈneiʃ.n̩]</rt></ruby> <ruby>took<rt>[ˈtuk]</rt></ruby> <ruby>place<rt>[ˈpleis]</rt></ruby> <ruby>at<rt>[ət]</rt></ruby> <ruby>9<rt>[nain]</rt></ruby> <ruby>a.m.<rt>[ˌeiˈem]</rt></ruby> <ruby>local<rt>[ˈləuk.l̩]</rt></ruby> <ruby>time.<rt>[ˈtaim]</rt></ruby> <ruby>A<rt>[ə]</rt></ruby> <ruby>few<rt>[fjuː]</rt></ruby> <ruby>loud<rt>[laud]</rt></ruby> <ruby>pops<rt>[pɔps]</rt></ruby> <ruby>rang<rt>[ræŋ]</rt></ruby> <ruby>out<rt>[ˈaut]</rt></ruby> <ruby>in<rt>[in]</rt></ruby> <ruby>livestream<rt>[<livestream>]</livestream></rt></ruby> <ruby>footage<rt>[ˈfu.tidʒ]</rt></ruby> <ruby>of<rt>[əv]</rt></ruby> <ruby>the<rt>[ði]</rt></ruby> <ruby>explosion<rt>[ik.ˈspləuʒ.n̩]</rt></ruby> <ruby>published<rt>[ˈpʌ.bliʃt]</rt></ruby> <ruby>by<rt>[bai]</rt></ruby> <ruby>The<rt>[ði]</rt></ruby> <ruby>Associated<rt>[ə.ˈsəu.ʃiei.tid]</rt></ruby> <ruby>Press,<rt>[pres]</rt></ruby> <ruby>followed<rt>[ˈfɔ.ləud]</rt></ruby> <ruby>by<rt>[bai]</rt></ruby> <ruby>a<rt>[ə]</rt></ruby> <ruby>faint<rt>[feint]</rt></ruby> <ruby>smoke<rt>[sməuk]</rt></ruby> <ruby>cloud<rt>[klaud]</rt></ruby> <ruby>that<rt>[ðət]</rt></ruby> <ruby>rose<rt>[rəuz]</rt></ruby> <ruby>up<rt>[ʌp]</rt></ruby> <ruby>above<rt>[ə.ˈbʌv]</rt></ruby> <ruby>the<rt>[ðə]</rt></ruby> <ruby>rooftop<rt>[ˈruːf.tɔp]</rt></ruby> <ruby>of<rt>[əv]</rt></ruby> <ruby>the<rt>[ði]</rt></ruby> <ruby>Armed<rt>[ɑːmd]</rt></ruby> <ruby>Forces<rt>[ˈfɔː.siz]</rt></ruby> <ruby>Reserve<rt>[ri.ˈzɜːv]</rt></ruby> <ruby>Center<rt>[ˈsen.tə]</rt></ruby> <ruby>building<rt>[ˈbild.iŋ]</rt></ruby> <ruby>that<rt>[ðət]</rt></ruby> <ruby>separated<rt>[ˈse.pə.rei.tid]</rt></ruby> <ruby>its<rt>[its]</rt></ruby> <ruby>cameras<rt>[ˈkæ.mə.rəz]</rt></ruby> <ruby>from<rt>[frəm]</rt></ruby> <ruby>the<rt>[ðə]</rt></ruby> <ruby>detonation<rt>[ˌde.tə.ˈneiʃ.n̩]</rt></ruby> <ruby>site.<rt>[sait]</rt></ruby></p><h2><a name="中文" class="md-header-anchor"></a><span>中文</span></h2><pre spellcheck="false" class="md-fences md-end-block ty-contain-cm modeLoaded" lang="txt" style="break-inside: unset;"><div class="CodeMirror cm-s-inner CodeMirror-wrap" lang="txt"><div style="overflow: hidden; position: relative; width: 3px; height: 0px; top: 0px; left: 4px;"><textarea autocorrect="off" autocapitalize="off" spellcheck="false" tabindex="0" style="position: absolute; bottom: -1em; padding: 0px; width: 1000px; height: 1em; outline: none;"></textarea></div><div class="CodeMirror-scrollbar-filler" cm-not-content="true"></div><div class="CodeMirror-gutter-filler" cm-not-content="true"></div><div class="CodeMirror-scroll" tabindex="-1"><div class="CodeMirror-sizer" style="margin-left: 0px; margin-bottom: 0px; border-right-width: 0px; padding-right: 0px; padding-bottom: 0px;"><div style="position: relative; top: 0px;"><div class="CodeMirror-lines" role="presentation"><div role="presentation" style="position: relative; outline: none;"><div class="CodeMirror-measure"><pre><span>xxxxxxxxxx</span></pre></div><div class="CodeMirror-measure"></div><div style="position: relative; z-index: 1;"></div><div class="CodeMirror-code" role="presentation" style=""><div class="CodeMirror-activeline" style="position: relative;"><div class="CodeMirror-activeline-background CodeMirror-linebackground"></div><div class="CodeMirror-gutter-background CodeMirror-activeline-gutter" style="left: 0px; width: 0px;"></div><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;">尽管遭到社区担忧，美国陆军仍在爱荷华州的一处军火厂引爆了不稳定的含铅炸药。</span></pre></div><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;"><span cm-text="">​</span></span></pre><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;">周三上午，美国陆军在爱荷华州的一处军火厂引爆了一批正在变质的炸药。此前，当地社区曾强烈反对，并引发了一场法律纠纷，导致此次行动推迟了数日。</span></pre><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;"><span cm-text="">​</span></span></pre><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;">爆炸发生后不久，当地官员向哥伦比亚广播公司新闻网（CBS News）表示，在爱荷华州可以看到升起的烟柱。五角大楼收到了现场爆炸物处理专家的报告，行动似乎进行得很顺利。</span></pre><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;"><span cm-text="">​</span></span></pre><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;">“此次爆炸的效果超出了所有预期，”一位政府高级官员告诉CBS News，“最大限度地采取了减灾措施，并取得了预期成效。”</span></pre><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;"><span cm-text="">​</span></span></pre><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;">特朗普总统在爆炸后通过社交媒体发文，呼应了这一评估，写道：“来自爱荷华州的初步报告显示，陆军采取的减灾措施远超预期。”一位陆军官员向CBS News表示，引爆过程“比预想的要好得多”；现任爱荷华州州长金·雷诺兹（Kim Reynolds）则称此次行动“很成功”。她在声明中表示，陆军计划在美东时间中午举行的新闻发布会上公布更多信息。</span></pre><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;"><span cm-text="">​</span></span></pre><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;">“我们与现场相关部门保持着密切联系，州政府机构也在持续监测来自州紧急行动中心的数据，”雷诺兹说，“一旦有更多细节，我们将及时告知爱荷华州民众。”</span></pre><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;"><span cm-text="">​</span></span></pre><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;">在爱荷华州米德尔敦（Middletown）的陆军弹药厂，五吨不稳定的爆炸物——其中含有高度敏感的叠氮化铅（lead azide）——被进行了受控引爆。米德尔敦是一个约有350名居民的小社区，位于芝加哥以西，车程约四小时。</span></pre><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;"><span cm-text="">​</span></span></pre><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;">引爆按计划于当地时间上午9点进行。美联社发布的爆炸现场直播画面中，传出了几声巨响；随后，在武装部队预备役中心（Armed Forces Reserve Center）大楼的屋顶上方，升起了一团淡淡的烟雾。该大楼恰好位于摄像机与引爆点之间。</span></pre></div></div></div></div></div><div style="position: absolute; height: 0px; width: 1px; border-bottom: 0px solid transparent; top: 462px;"></div><div class="CodeMirror-gutters" style="display: none; height: 462px;"></div></div></div></pre></div>
+</body>
+</html>
