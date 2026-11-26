@@ -2,22 +2,20 @@
 <html>
 <head>
 <meta charset='UTF-8'><meta name='viewport' content='width=device-width initial-scale=1'>
-<title>README</title><link href='https://fonts.loli.net/css?family=Merriweather:900,900italic,300,300italic&subset=latin-ext' rel='stylesheet' type='text/css' /><link href='https://fonts.loli.net/css?family=Lato:900,300&subset=latin-ext' rel='stylesheet' type='text/css' /><style type='text/css'>html {overflow-x: initial !important;}:root { --bg-color:#ffffff; --text-color:#333333; --select-text-bg-color:#B5D6FC; --select-text-font-color:auto; --monospace:"Lucida Console",Consolas,"Courier",monospace; --title-bar-height:20px; }
-.mac-os-11 { --title-bar-height:28px; }
+<title>README</title><link href='https://fonts.loli.net/css?family=Merriweather:900,900italic,300,300italic&subset=latin-ext' rel='stylesheet' type='text/css' /><link href='https://fonts.loli.net/css?family=Lato:900,300&subset=latin-ext' rel='stylesheet' type='text/css' /><style type='text/css'>html {overflow-x: initial !important;}:root { --bg-color:#ffffff; --text-color:#333333; --select-text-bg-color:#B5D6FC; --select-text-font-color:auto; --monospace:"Lucida Console",Consolas,"Courier",monospace; }
 html { font-size: 14px; background-color: var(--bg-color); color: var(--text-color); font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; -webkit-font-smoothing: antialiased; }
 body { margin: 0px; padding: 0px; height: auto; bottom: 0px; top: 0px; left: 0px; right: 0px; font-size: 1rem; line-height: 1.42857; overflow-x: hidden; background: inherit; tab-size: 4; }
 iframe { margin: auto; }
 a.url { word-break: break-all; }
 a:active, a:hover { outline: 0px; }
 .in-text-selection, ::selection { text-shadow: none; background: var(--select-text-bg-color); color: var(--select-text-font-color); }
-#write { margin: 0px auto; height: auto; width: inherit; word-break: normal; overflow-wrap: break-word; position: relative; white-space: normal; overflow-x: visible; padding-top: 36px; }
+#write { margin: 0px auto; height: auto; width: inherit; word-break: normal; overflow-wrap: break-word; position: relative; white-space: normal; overflow-x: visible; padding-top: 40px; }
 #write.first-line-indent p { text-indent: 2em; }
 #write.first-line-indent li p, #write.first-line-indent p * { text-indent: 0px; }
 #write.first-line-indent li { margin-left: 2em; }
 .for-image #write { padding-left: 8px; padding-right: 8px; }
 body.typora-export { padding-left: 30px; padding-right: 30px; }
 .typora-export .footnote-line, .typora-export li, .typora-export p { white-space: pre-wrap; }
-.typora-export .task-list-item input { pointer-events: none; }
 @media screen and (max-width: 500px) {
   body.typora-export { padding-left: 0px; padding-right: 0px; }
   #write { padding-left: 20px; padding-right: 20px; }
@@ -26,14 +24,14 @@ body.typora-export { padding-left: 30px; padding-right: 30px; }
 }
 #write li > figure:last-child { margin-bottom: 0.5rem; }
 #write ol, #write ul { position: relative; }
-img { max-width: 100%; vertical-align: middle; image-orientation: from-image; }
+img { max-width: 100%; vertical-align: middle; }
 button, input, select, textarea { color: inherit; font: inherit; }
 input[type="checkbox"], input[type="radio"] { line-height: normal; padding: 0px; }
 *, ::after, ::before { box-sizing: border-box; }
 #write h1, #write h2, #write h3, #write h4, #write h5, #write h6, #write p, #write pre { width: inherit; }
 #write h1, #write h2, #write h3, #write h4, #write h5, #write h6, #write p { position: relative; }
 p { line-height: inherit; }
-h1, h2, h3, h4, h5, h6 { break-after: avoid-page; break-inside: avoid; orphans: 4; }
+h1, h2, h3, h4, h5, h6 { break-after: avoid-page; break-inside: avoid; orphans: 2; }
 p { orphans: 4; }
 h1 { font-size: 2rem; }
 h2 { font-size: 1.8rem; }
@@ -49,7 +47,7 @@ sup.md-footnote { padding: 2px 4px; background-color: rgba(238, 238, 238, 0.7); 
 sup.md-footnote a, sup.md-footnote a:hover { color: inherit; text-transform: inherit; text-decoration: inherit; }
 #write input[type="checkbox"] { cursor: pointer; width: inherit; height: inherit; }
 figure { overflow-x: auto; margin: 1.2em 0px; max-width: calc(100% + 16px); padding: 0px; }
-figure > table { margin: 0px; }
+figure > table { margin: 0px !important; }
 tr { break-inside: avoid; break-after: auto; }
 thead { display: table-header-group; }
 table { border-collapse: collapse; border-spacing: 0px; width: 100%; overflow: auto; break-inside: auto; text-align: left; }
@@ -78,31 +76,28 @@ div.hr:focus { cursor: none; }
 li div { padding-top: 0px; }
 blockquote { margin: 1rem 0px; }
 li .mathjax-block, li p { margin: 0.5rem 0px; }
-li blockquote { margin: 1rem 0px; }
 li { margin: 0px; position: relative; }
 blockquote > :last-child { margin-bottom: 0px; }
 blockquote > :first-child, li > :first-child { margin-top: 0px; }
 .footnotes-area { color: rgb(136, 136, 136); margin-top: 0.714rem; padding-bottom: 0.143rem; white-space: normal; }
 #write .footnote-line { white-space: pre-wrap; }
 @media print {
-  body, html { border: 1px solid transparent; height: 99%; break-after: avoid; break-before: avoid; font-variant-ligatures: no-common-ligatures; }
+  body, html { border: 1px solid transparent; height: 99%; break-after: avoid; break-before: avoid; }
   #write { margin-top: 0px; padding-top: 0px; border-color: transparent !important; }
   .typora-export * { -webkit-print-color-adjust: exact; }
-  .typora-export #write { break-after: avoid; }
+  html.blink-to-pdf { font-size: 13px; }
+  .typora-export #write { padding-left: 32px; padding-right: 32px; padding-bottom: 0px; break-after: avoid; }
   .typora-export #write::after { height: 0px; }
-  .is-mac table { break-inside: avoid; }
 }
 .footnote-line { margin-top: 0.714em; font-size: 0.7em; }
 a img, img a { cursor: pointer; }
 pre.md-meta-block { font-size: 0.8rem; min-height: 0.8rem; white-space: pre-wrap; background: rgb(204, 204, 204); display: block; overflow-x: hidden; }
 p > .md-image:only-child:not(.md-img-error) img, p > img:only-child { display: block; margin: auto; }
-#write.first-line-indent p > .md-image:only-child:not(.md-img-error) img { left: -2em; position: relative; }
 p > .md-image:only-child { display: inline-block; width: 100%; }
 #write .MathJax_Display { margin: 0.8em 0px 0px; }
 .md-math-block { width: 100%; }
 .md-math-block:not(:empty)::after { display: none; }
-.MathJax_ref { fill: currentcolor; }
-[contenteditable="true"]:active, [contenteditable="true"]:focus, [contenteditable="false"]:active, [contenteditable="false"]:focus { outline: 0px; box-shadow: none; }
+[contenteditable="true"]:active, [contenteditable="true"]:focus { outline: 0px; box-shadow: none; }
 .md-task-list-item { position: relative; list-style-type: none; }
 .task-list-item.md-task-list-item { padding-left: 0px; }
 .md-task-list-item > input { position: absolute; top: 0px; left: 0px; margin-left: -1.2em; margin-top: calc(1em - 10px); border: none; }
@@ -146,22 +141,16 @@ a.md-print-anchor { white-space: pre !important; border-width: initial !importan
 .MathJax_SVG_Display svg { vertical-align: middle !important; margin-bottom: 0px !important; margin-top: 0px !important; }
 .os-windows.monocolor-emoji .md-emoji { font-family: "Segoe UI Symbol", sans-serif; }
 .md-diagram-panel > svg { max-width: 100%; }
-[lang="flow"] svg, [lang="mermaid"] svg { max-width: 100%; height: auto; }
+[lang="mermaid"] svg, [lang="flow"] svg { max-width: 100%; height: auto; }
 [lang="mermaid"] .node text { font-size: 1rem; }
 table tr th { border-bottom: 0px; }
 video { max-width: 100%; display: block; margin: 0px auto; }
 iframe { max-width: 100%; width: 100%; border: none; }
 .highlight td, .highlight tr { border: 0px; }
+svg[id^="mermaidChart"] { line-height: 1em; }
 mark { background: rgb(255, 255, 0); color: rgb(0, 0, 0); }
 .md-html-inline .md-plain, .md-html-inline strong, mark .md-inline-math, mark strong { color: inherit; }
 mark .md-meta { color: rgb(0, 0, 0); opacity: 0.3 !important; }
-@media print {
-  .typora-export h1, .typora-export h2, .typora-export h3, .typora-export h4, .typora-export h5, .typora-export h6 { break-inside: avoid; }
-}
-.md-diagram-panel .messageText { stroke: none !important; }
-.md-diagram-panel .start-state { fill: var(--node-fill); }
-.md-diagram-panel .edgeLabel rect { opacity: 1 !important; }
-.md-require-zoom-fix foreignobject { font-size: var(--mermaid-font-zoom); }
 
 
 @include-when-export url(https://fonts.loli.net/css?family=Merriweather:900,900italic,300,300italic&subset=latin-ext);
@@ -230,18 +219,6 @@ body {
 #write {
 	max-width: 914px;
 	color: #333;
-}
-
-@media only screen and (min-width: 1400px) {
-	#write {
-		max-width: 1100px;
-	}
-}
-
-@media only screen and (min-width: 1700px) {
-	#write {
-		max-width: 1200px;
-	}
 }
 
 img {
@@ -576,8 +553,8 @@ a {
  	content: "+";
 	font-family: inherit;
 	color: rgb(108, 108, 108); 
-  font-size: 1.5rem;
- 	top: -0.1rem;
+  	font-size: 1.5rem;
+ 	top: 0.1rem;
 }
 
 .outline-expander:hover:before {
@@ -630,13 +607,13 @@ a {
 
 </style>
 </head>
-<body class='typora-export os-windows'>
-<div id='write'  class=''><h1><a name="slog" class="md-header-anchor"></a><span>slog</span></h1><h2><a name="tool" class="md-header-anchor"></a><span>tool</span></h2><p><a href='生成视频.html'><span>AI生成视频</span></a>
+<body class='typora-export os-windows' >
+<div  id='write'  class = 'is-node'><h1><a name="slog" class="md-header-anchor"></a><span>slog</span></h1><h2><a name="tool" class="md-header-anchor"></a><span>tool</span></h2><p><a href='生成视频.html'><span>AI生成视频</span></a>
 <a href='生成视频WorkBuddy视频生成流程.html'><span>视频生成流程图</span></a>
 <a href='staticlogsite/index.html'><span>静态内容分享网站模板</span></a>
 <a href='mental_arithmetic_practice_game.html'><span>心算练习游戏</span></a>
 <a href='sudoku.html'><span>数独游戏</span></a>
 <a href='superscript_phonetic_symbol_1_1.html'><span>superscript_phonetic_symbo</span></a>
-<a href='textCopyTool.html'><span>textCopyTool</span></a></p><h2><a name="bbc-news" class="md-header-anchor"></a><span>bbc news</span></h2><ul><li><a href='Armydetonates.html'><span>Armydetonates</span></a></li><li><a href='Judgeblocksconstruction.html'><span>Judgeblocksconstruction</span></a></li><li><a href='x_news_bbc.html'><span>bbc singapore</span></a></li><li><a href='x_bbc_news_0925_1_h.html'><span>x_bbc_news_0925_1</span></a></li><li><a href='x_bbc_news_0925_2_h.html'><span>x_bbc_news_0925_2</span></a></li><li><a href='x_reuters_ICC_deputy.html'><span>x_reuters_ICC_deputy</span></a></li><li><a href='x_news_bbc_0926_1.html'><span>x_news_bbc_0926_1</span></a></li><li><a href='No_Premier_League_appetite.html'><span>No_Premier_League_appetite_to_strip_Man_City_of_titles_but_threat_remains</span></a></li><li><a href='x_new_conception_4_lesson06_ruby.html'><span>x_new_conception_4_lesson06_ruby</span></a></li><li><a href='a_fitness_girl_in_a_gym_setting_ruby.html'><span>a_fitness_girl_in_a_gym_setting</span></a></li><li><a href='x_bbc_openai_ruby.html'><span>x_bbc_openai_ruby</span></a></li><li><a href='x_reuters_florence_ruby.html'><span>x_reuters_florence_ruby.html</span></a></li><li><a href='x_bbc_housing_crisis_ruby.html'><span>x_bbc_housing_crisis_ruby.html</span></a></li><li><a href='x_bbc_Kyivbridgehit_ruby.html'><span>x_bbc_Kyivbridgehit_ruby.html</span></a></li><li><a href='x_bbc_ChemistryNobelawarded_ruby.html'><span>x_bbc_ChemistryNobelawarded_ruby.html</span></a></li><li><a href='nce4_25_ruby.html'><span>nce4_25_ruby</span></a></li><li><a href='nce4_26_section.html'><span>nce4_26_section</span></a></li><li><a href='nce4_27_section.html'><span>nce4_27_section</span></a></li><li><a href='newscientist_ai_section.html.html'><span>newscientist_ai_section.html</span></a></li><li><a href='newscientist_OpenAImistranslatedmathematics_section.html'><span>newscientist_OpenAImistranslatedmathematics_section</span></a></li><li><a href='x_bbc_rogue_ambassadors_section.html'><span>x_bbc_rogue_ambassadors_section</span></a></li><li><a href='x_news_cbs_Federal_election_section.html'><span>x_news_cbs_Federal_election_section</span></a></li><li><a href='x_mila_ruby.html'><span>x_mila_ruby.html</span></a></li><li><a href='x_cbs_DOJtakesstepstocharge.html'><span>x_cbs_DOJtakesstepstocharge</span></a></li><li><a href='x_cbs_Israeli_election.html'><span>x_cbs_Israeli_election.html</span></a></li></ul></div>
+<a href='textCopyTool.html'><span>textCopyTool</span></a></p><h2><a name="bbc-news" class="md-header-anchor"></a><span>bbc news</span></h2><ul><li><a href='2Californiacompaniesy.html'><span>2Californiacompaniesy</span></a></li><li><a href='Armydetonates.html'><span>Armydetonates</span></a></li><li><a href='Judgeblocksconstruction.html'><span>Judgeblocksconstruction</span></a></li><li><a href='x_news_bbc.html'><span>bbc singapore</span></a></li><li><a href='x_bbc_news_0925_1_h.html'><span>x_bbc_news_0925_1</span></a></li><li><a href='x_bbc_news_0925_2_h.html'><span>x_bbc_news_0925_2</span></a></li><li><a href='x_reuters_ICC_deputy.html'><span>x_reuters_ICC_deputy</span></a></li><li><a href='x_news_bbc_0926_1.html'><span>x_news_bbc_0926_1</span></a></li><li><a href='No_Premier_League_appetite.html'><span>No_Premier_League_appetite_to_strip_Man_City_of_titles_but_threat_remains</span></a></li><li><a href='x_new_conception_4_lesson06_ruby.html'><span>x_new_conception_4_lesson06_ruby</span></a></li><li><a href='a_fitness_girl_in_a_gym_setting_ruby.html'><span>a_fitness_girl_in_a_gym_setting</span></a></li><li><a href='x_bbc_openai_ruby.html'><span>x_bbc_openai_ruby</span></a></li><li><a href='x_reuters_florence_ruby.html'><span>x_reuters_florence_ruby.html</span></a></li><li><a href='x_bbc_housing_crisis_ruby.html'><span>x_bbc_housing_crisis_ruby.html</span></a></li><li><a href='x_bbc_Kyivbridgehit_ruby.html'><span>x_bbc_Kyivbridgehit_ruby.html</span></a></li><li><a href='x_bbc_ChemistryNobelawarded_ruby.html'><span>x_bbc_ChemistryNobelawarded_ruby.html</span></a></li><li><a href='nce4_25_ruby.html'><span>nce4_25_ruby</span></a></li><li><a href='nce4_26_section.html'><span>nce4_26_section</span></a></li><li><a href='nce4_27_section.html'><span>nce4_27_section</span></a></li><li><a href='newscientist_ai_section.html.html'><span>newscientist_ai_section.html</span></a></li><li><a href='newscientist_OpenAImistranslatedmathematics_section.html'><span>newscientist_OpenAImistranslatedmathematics_section</span></a></li><li><a href='x_bbc_rogue_ambassadors_section.html'><span>x_bbc_rogue_ambassadors_section</span></a></li><li><a href='x_news_cbs_Federal_election_section.html'><span>x_news_cbs_Federal_election_section</span></a></li><li><a href='x_mila_ruby.html'><span>x_mila_ruby.html</span></a></li><li><a href='x_cbs_DOJtakesstepstocharge.html'><span>x_cbs_DOJtakesstepstocharge</span></a></li><li><a href='x_cbs_Israeli_election.html'><span>x_cbs_Israeli_election.html</span></a></li></ul></div>
 </body>
 </html>

@@ -10,6 +10,7 @@
 [textCopyTool](textCopyTool.html)
 
 ## bbc news
+- [2Californiacompaniesy](2Californiacompaniesy.html)
 - [Armydetonates](Armydetonates.html)
 - [Judgeblocksconstruction](Judgeblocksconstruction.html)
 - [bbc singapore](x_news_bbc.html)
