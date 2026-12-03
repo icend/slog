@@ -13,8 +13,9 @@
 - [Treasure_Island_01](Treasure_Island_01.html)
 
 ## DANKOE_Howtofixyourentirelifein1day
--[DANKOE_Howtofixyourentirelifein1day_01](DANKOE_Howtofixyourentirelifein1day_01.html)
--[DANKOE_Howtofixyourentirelifein1day_02](DANKOE_Howtofixyourentirelifein1day_02.html)
+- [DANKOE_Howtofixyourentirelifein1day_01](DANKOE_Howtofixyourentirelifein1day_01.html)
+- [DANKOE_Howtofixyourentirelifein1day_02](DANKOE_Howtofixyourentirelifein1day_02.html)
+- [DANKOE_Howtofixyourentirelifein1day_03](DANKOE_Howtofixyourentirelifein1day_03.html)
 
 ## bbc news
 - [mila_jinyindao](mila_jinyindao.html)

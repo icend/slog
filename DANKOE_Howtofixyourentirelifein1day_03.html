@@ -1,0 +1,556 @@
+<!doctype html>
+<html>
+<head>
+<meta charset='UTF-8'><meta name='viewport' content='width=device-width initial-scale=1'>
+<title>DANKOE_Howtofixyourentirelifein1day_03</title><style type='text/css'>html {overflow-x: initial !important;}:root { --bg-color:#ffffff; --text-color:#333333; --select-text-bg-color:#B5D6FC; --select-text-font-color:auto; --monospace:"Lucida Console",Consolas,"Courier",monospace; --title-bar-height:20px; }
+.mac-os-11 { --title-bar-height:28px; }
+html { font-size: 14px; background-color: var(--bg-color); color: var(--text-color); font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; -webkit-font-smoothing: antialiased; }
+body { margin: 0px; padding: 0px; height: auto; bottom: 0px; top: 0px; left: 0px; right: 0px; font-size: 1rem; line-height: 1.42857; overflow-x: hidden; background: inherit; tab-size: 4; }
+iframe { margin: auto; }
+a.url { word-break: break-all; }
+a:active, a:hover { outline: 0px; }
+.in-text-selection, ::selection { text-shadow: none; background: var(--select-text-bg-color); color: var(--select-text-font-color); }
+#write { margin: 0px auto; height: auto; width: inherit; word-break: normal; overflow-wrap: break-word; position: relative; white-space: normal; overflow-x: visible; padding-top: 36px; }
+#write.first-line-indent p { text-indent: 2em; }
+#write.first-line-indent li p, #write.first-line-indent p * { text-indent: 0px; }
+#write.first-line-indent li { margin-left: 2em; }
+.for-image #write { padding-left: 8px; padding-right: 8px; }
+body.typora-export { padding-left: 30px; padding-right: 30px; }
+.typora-export .footnote-line, .typora-export li, .typora-export p { white-space: pre-wrap; }
+.typora-export .task-list-item input { pointer-events: none; }
+@media screen and (max-width: 500px) {
+  body.typora-export { padding-left: 0px; padding-right: 0px; }
+  #write { padding-left: 20px; padding-right: 20px; }
+  .CodeMirror-sizer { margin-left: 0px !important; }
+  .CodeMirror-gutters { display: none !important; }
+}
+#write li > figure:last-child { margin-bottom: 0.5rem; }
+#write ol, #write ul { position: relative; }
+img { max-width: 100%; vertical-align: middle; image-orientation: from-image; }
+button, input, select, textarea { color: inherit; font: inherit; }
+input[type="checkbox"], input[type="radio"] { line-height: normal; padding: 0px; }
+*, ::after, ::before { box-sizing: border-box; }
+#write h1, #write h2, #write h3, #write h4, #write h5, #write h6, #write p, #write pre { width: inherit; }
+#write h1, #write h2, #write h3, #write h4, #write h5, #write h6, #write p { position: relative; }
+p { line-height: inherit; }
+h1, h2, h3, h4, h5, h6 { break-after: avoid-page; break-inside: avoid; orphans: 4; }
+p { orphans: 4; }
+h1 { font-size: 2rem; }
+h2 { font-size: 1.8rem; }
+h3 { font-size: 1.6rem; }
+h4 { font-size: 1.4rem; }
+h5 { font-size: 1.2rem; }
+h6 { font-size: 1rem; }
+.md-math-block, .md-rawblock, h1, h2, h3, h4, h5, h6, p { margin-top: 1rem; margin-bottom: 1rem; }
+.hidden { display: none; }
+.md-blockmeta { color: rgb(204, 204, 204); font-weight: 700; font-style: italic; }
+a { cursor: pointer; }
+sup.md-footnote { padding: 2px 4px; background-color: rgba(238, 238, 238, 0.7); color: rgb(85, 85, 85); border-radius: 4px; cursor: pointer; }
+sup.md-footnote a, sup.md-footnote a:hover { color: inherit; text-transform: inherit; text-decoration: inherit; }
+#write input[type="checkbox"] { cursor: pointer; width: inherit; height: inherit; }
+figure { overflow-x: auto; margin: 1.2em 0px; max-width: calc(100% + 16px); padding: 0px; }
+figure > table { margin: 0px; }
+tr { break-inside: avoid; break-after: auto; }
+thead { display: table-header-group; }
+table { border-collapse: collapse; border-spacing: 0px; width: 100%; overflow: auto; break-inside: auto; text-align: left; }
+table.md-table td { min-width: 32px; }
+.CodeMirror-gutters { border-right: 0px; background-color: inherit; }
+.CodeMirror-linenumber { user-select: none; }
+.CodeMirror { text-align: left; }
+.CodeMirror-placeholder { opacity: 0.3; }
+.CodeMirror pre { padding: 0px 4px; }
+.CodeMirror-lines { padding: 0px; }
+div.hr:focus { cursor: none; }
+#write pre { white-space: pre-wrap; }
+#write.fences-no-line-wrapping pre { white-space: pre; }
+#write pre.ty-contain-cm { white-space: normal; }
+.CodeMirror-gutters { margin-right: 4px; }
+.md-fences { font-size: 0.9rem; display: block; break-inside: avoid; text-align: left; overflow: visible; white-space: pre; background: inherit; position: relative !important; }
+.md-diagram-panel { width: 100%; margin-top: 10px; text-align: center; padding-top: 0px; padding-bottom: 8px; overflow-x: auto; }
+#write .md-fences.mock-cm { white-space: pre-wrap; }
+.md-fences.md-fences-with-lineno { padding-left: 0px; }
+#write.fences-no-line-wrapping .md-fences.mock-cm { white-space: pre; overflow-x: auto; }
+.md-fences.mock-cm.md-fences-with-lineno { padding-left: 8px; }
+.CodeMirror-line, twitterwidget { break-inside: avoid; }
+.footnotes { opacity: 0.8; font-size: 0.9rem; margin-top: 1em; margin-bottom: 1em; }
+.footnotes + .footnotes { margin-top: 0px; }
+.md-reset { margin: 0px; padding: 0px; border: 0px; outline: 0px; vertical-align: top; background: 0px 0px; text-decoration: none; text-shadow: none; float: none; position: static; width: auto; height: auto; white-space: nowrap; cursor: inherit; -webkit-tap-highlight-color: transparent; line-height: normal; font-weight: 400; text-align: left; box-sizing: content-box; direction: ltr; }
+li div { padding-top: 0px; }
+blockquote { margin: 1rem 0px; }
+li .mathjax-block, li p { margin: 0.5rem 0px; }
+li blockquote { margin: 1rem 0px; }
+li { margin: 0px; position: relative; }
+blockquote > :last-child { margin-bottom: 0px; }
+blockquote > :first-child, li > :first-child { margin-top: 0px; }
+.footnotes-area { color: rgb(136, 136, 136); margin-top: 0.714rem; padding-bottom: 0.143rem; white-space: normal; }
+#write .footnote-line { white-space: pre-wrap; }
+@media print {
+  body, html { border: 1px solid transparent; height: 99%; break-after: avoid; break-before: avoid; font-variant-ligatures: no-common-ligatures; }
+  #write { margin-top: 0px; padding-top: 0px; border-color: transparent !important; }
+  .typora-export * { -webkit-print-color-adjust: exact; }
+  .typora-export #write { break-after: avoid; }
+  .typora-export #write::after { height: 0px; }
+  .is-mac table { break-inside: avoid; }
+}
+.footnote-line { margin-top: 0.714em; font-size: 0.7em; }
+a img, img a { cursor: pointer; }
+pre.md-meta-block { font-size: 0.8rem; min-height: 0.8rem; white-space: pre-wrap; background: rgb(204, 204, 204); display: block; overflow-x: hidden; }
+p > .md-image:only-child:not(.md-img-error) img, p > img:only-child { display: block; margin: auto; }
+#write.first-line-indent p > .md-image:only-child:not(.md-img-error) img { left: -2em; position: relative; }
+p > .md-image:only-child { display: inline-block; width: 100%; }
+#write .MathJax_Display { margin: 0.8em 0px 0px; }
+.md-math-block { width: 100%; }
+.md-math-block:not(:empty)::after { display: none; }
+.MathJax_ref { fill: currentcolor; }
+[contenteditable="true"]:active, [contenteditable="true"]:focus, [contenteditable="false"]:active, [contenteditable="false"]:focus { outline: 0px; box-shadow: none; }
+.md-task-list-item { position: relative; list-style-type: none; }
+.task-list-item.md-task-list-item { padding-left: 0px; }
+.md-task-list-item > input { position: absolute; top: 0px; left: 0px; margin-left: -1.2em; margin-top: calc(1em - 10px); border: none; }
+.math { font-size: 1rem; }
+.md-toc { min-height: 3.58rem; position: relative; font-size: 0.9rem; border-radius: 10px; }
+.md-toc-content { position: relative; margin-left: 0px; }
+.md-toc-content::after, .md-toc::after { display: none; }
+.md-toc-item { display: block; color: rgb(65, 131, 196); }
+.md-toc-item a { text-decoration: none; }
+.md-toc-inner:hover { text-decoration: underline; }
+.md-toc-inner { display: inline-block; cursor: pointer; }
+.md-toc-h1 .md-toc-inner { margin-left: 0px; font-weight: 700; }
+.md-toc-h2 .md-toc-inner { margin-left: 2em; }
+.md-toc-h3 .md-toc-inner { margin-left: 4em; }
+.md-toc-h4 .md-toc-inner { margin-left: 6em; }
+.md-toc-h5 .md-toc-inner { margin-left: 8em; }
+.md-toc-h6 .md-toc-inner { margin-left: 10em; }
+@media screen and (max-width: 48em) {
+  .md-toc-h3 .md-toc-inner { margin-left: 3.5em; }
+  .md-toc-h4 .md-toc-inner { margin-left: 5em; }
+  .md-toc-h5 .md-toc-inner { margin-left: 6.5em; }
+  .md-toc-h6 .md-toc-inner { margin-left: 8em; }
+}
+a.md-toc-inner { font-size: inherit; font-style: inherit; font-weight: inherit; line-height: inherit; }
+.footnote-line a:not(.reversefootnote) { color: inherit; }
+.md-attr { display: none; }
+.md-fn-count::after { content: "."; }
+code, pre, samp, tt { font-family: var(--monospace); }
+kbd { margin: 0px 0.1em; padding: 0.1em 0.6em; font-size: 0.8em; color: rgb(36, 39, 41); background: rgb(255, 255, 255); border: 1px solid rgb(173, 179, 185); border-radius: 3px; box-shadow: rgba(12, 13, 14, 0.2) 0px 1px 0px, rgb(255, 255, 255) 0px 0px 0px 2px inset; white-space: nowrap; vertical-align: middle; }
+.md-comment { color: rgb(162, 127, 3); opacity: 0.8; font-family: var(--monospace); }
+code { text-align: left; vertical-align: initial; }
+a.md-print-anchor { white-space: pre !important; border-width: initial !important; border-style: none !important; border-color: initial !important; display: inline-block !important; position: absolute !important; width: 1px !important; right: 0px !important; outline: 0px !important; background: 0px 0px !important; text-decoration: initial !important; text-shadow: initial !important; }
+.md-inline-math .MathJax_SVG .noError { display: none !important; }
+.html-for-mac .inline-math-svg .MathJax_SVG { vertical-align: 0.2px; }
+.md-math-block .MathJax_SVG_Display { text-align: center; margin: 0px; position: relative; text-indent: 0px; max-width: none; max-height: none; min-height: 0px; min-width: 100%; width: auto; overflow-y: hidden; display: block !important; }
+.MathJax_SVG_Display, .md-inline-math .MathJax_SVG_Display { width: auto; margin: inherit; display: inline-block !important; }
+.MathJax_SVG .MJX-monospace { font-family: var(--monospace); }
+.MathJax_SVG .MJX-sans-serif { font-family: sans-serif; }
+.MathJax_SVG { display: inline; font-style: normal; font-weight: 400; line-height: normal; zoom: 90%; text-indent: 0px; text-align: left; text-transform: none; letter-spacing: normal; word-spacing: normal; overflow-wrap: normal; white-space: nowrap; float: none; direction: ltr; max-width: none; max-height: none; min-width: 0px; min-height: 0px; border: 0px; padding: 0px; margin: 0px; }
+.MathJax_SVG * { transition: none 0s ease 0s; }
+.MathJax_SVG_Display svg { vertical-align: middle !important; margin-bottom: 0px !important; margin-top: 0px !important; }
+.os-windows.monocolor-emoji .md-emoji { font-family: "Segoe UI Symbol", sans-serif; }
+.md-diagram-panel > svg { max-width: 100%; }
+[lang="flow"] svg, [lang="mermaid"] svg { max-width: 100%; height: auto; }
+[lang="mermaid"] .node text { font-size: 1rem; }
+table tr th { border-bottom: 0px; }
+video { max-width: 100%; display: block; margin: 0px auto; }
+iframe { max-width: 100%; width: 100%; border: none; }
+.highlight td, .highlight tr { border: 0px; }
+mark { background: rgb(255, 255, 0); color: rgb(0, 0, 0); }
+.md-html-inline .md-plain, .md-html-inline strong, mark .md-inline-math, mark strong { color: inherit; }
+mark .md-meta { color: rgb(0, 0, 0); opacity: 0.3 !important; }
+@media print {
+  .typora-export h1, .typora-export h2, .typora-export h3, .typora-export h4, .typora-export h5, .typora-export h6 { break-inside: avoid; }
+}
+.md-diagram-panel .messageText { stroke: none !important; }
+.md-diagram-panel .start-state { fill: var(--node-fill); }
+.md-diagram-panel .edgeLabel rect { opacity: 1 !important; }
+.md-require-zoom-fix foreignobject { font-size: var(--mermaid-font-zoom); }
+
+
+.CodeMirror { height: auto; }
+.CodeMirror.cm-s-inner { background: inherit; }
+.CodeMirror-scroll { overflow: auto hidden; z-index: 3; }
+.CodeMirror-gutter-filler, .CodeMirror-scrollbar-filler { background-color: rgb(255, 255, 255); }
+.CodeMirror-gutters { border-right: 1px solid rgb(221, 221, 221); background: inherit; white-space: nowrap; }
+.CodeMirror-linenumber { padding: 0px 3px 0px 5px; text-align: right; color: rgb(153, 153, 153); }
+.cm-s-inner .cm-keyword { color: rgb(119, 0, 136); }
+.cm-s-inner .cm-atom, .cm-s-inner.cm-atom { color: rgb(34, 17, 153); }
+.cm-s-inner .cm-number { color: rgb(17, 102, 68); }
+.cm-s-inner .cm-def { color: rgb(0, 0, 255); }
+.cm-s-inner .cm-variable { color: rgb(0, 0, 0); }
+.cm-s-inner .cm-variable-2 { color: rgb(0, 85, 170); }
+.cm-s-inner .cm-variable-3 { color: rgb(0, 136, 85); }
+.cm-s-inner .cm-string { color: rgb(170, 17, 17); }
+.cm-s-inner .cm-property { color: rgb(0, 0, 0); }
+.cm-s-inner .cm-operator { color: rgb(152, 26, 26); }
+.cm-s-inner .cm-comment, .cm-s-inner.cm-comment { color: rgb(170, 85, 0); }
+.cm-s-inner .cm-string-2 { color: rgb(255, 85, 0); }
+.cm-s-inner .cm-meta { color: rgb(85, 85, 85); }
+.cm-s-inner .cm-qualifier { color: rgb(85, 85, 85); }
+.cm-s-inner .cm-builtin { color: rgb(51, 0, 170); }
+.cm-s-inner .cm-bracket { color: rgb(153, 153, 119); }
+.cm-s-inner .cm-tag { color: rgb(17, 119, 0); }
+.cm-s-inner .cm-attribute { color: rgb(0, 0, 204); }
+.cm-s-inner .cm-header, .cm-s-inner.cm-header { color: rgb(0, 0, 255); }
+.cm-s-inner .cm-quote, .cm-s-inner.cm-quote { color: rgb(0, 153, 0); }
+.cm-s-inner .cm-hr, .cm-s-inner.cm-hr { color: rgb(153, 153, 153); }
+.cm-s-inner .cm-link, .cm-s-inner.cm-link { color: rgb(0, 0, 204); }
+.cm-negative { color: rgb(221, 68, 68); }
+.cm-positive { color: rgb(34, 153, 34); }
+.cm-header, .cm-strong { font-weight: 700; }
+.cm-del { text-decoration: line-through; }
+.cm-em { font-style: italic; }
+.cm-link { text-decoration: underline; }
+.cm-error { color: red; }
+.cm-invalidchar { color: red; }
+.cm-constant { color: rgb(38, 139, 210); }
+.cm-defined { color: rgb(181, 137, 0); }
+div.CodeMirror span.CodeMirror-matchingbracket { color: rgb(0, 255, 0); }
+div.CodeMirror span.CodeMirror-nonmatchingbracket { color: rgb(255, 34, 34); }
+.cm-s-inner .CodeMirror-activeline-background { background: inherit; }
+.CodeMirror { position: relative; overflow: hidden; }
+.CodeMirror-scroll { height: 100%; outline: 0px; position: relative; box-sizing: content-box; background: inherit; }
+.CodeMirror-sizer { position: relative; }
+.CodeMirror-gutter-filler, .CodeMirror-hscrollbar, .CodeMirror-scrollbar-filler, .CodeMirror-vscrollbar { position: absolute; z-index: 6; display: none; }
+.CodeMirror-vscrollbar { right: 0px; top: 0px; overflow: hidden; }
+.CodeMirror-hscrollbar { bottom: 0px; left: 0px; overflow: hidden; }
+.CodeMirror-scrollbar-filler { right: 0px; bottom: 0px; }
+.CodeMirror-gutter-filler { left: 0px; bottom: 0px; }
+.CodeMirror-gutters { position: absolute; left: 0px; top: 0px; padding-bottom: 30px; z-index: 3; }
+.CodeMirror-gutter { white-space: normal; height: 100%; box-sizing: content-box; padding-bottom: 30px; margin-bottom: -32px; display: inline-block; }
+.CodeMirror-gutter-wrapper { position: absolute; z-index: 4; background: 0px 0px !important; border: none !important; }
+.CodeMirror-gutter-background { position: absolute; top: 0px; bottom: 0px; z-index: 4; }
+.CodeMirror-gutter-elt { position: absolute; cursor: default; z-index: 4; }
+.CodeMirror-lines { cursor: text; }
+.CodeMirror pre { border-radius: 0px; border-width: 0px; background: 0px 0px; font-family: inherit; font-size: inherit; margin: 0px; white-space: pre; overflow-wrap: normal; color: inherit; z-index: 2; position: relative; overflow: visible; }
+.CodeMirror-wrap pre { overflow-wrap: break-word; white-space: pre-wrap; word-break: normal; }
+.CodeMirror-code pre { border-right: 30px solid transparent; width: fit-content; }
+.CodeMirror-wrap .CodeMirror-code pre { border-right: none; width: auto; }
+.CodeMirror-linebackground { position: absolute; left: 0px; right: 0px; top: 0px; bottom: 0px; z-index: 0; }
+.CodeMirror-linewidget { position: relative; z-index: 2; overflow: auto; }
+.CodeMirror-wrap .CodeMirror-scroll { overflow-x: hidden; }
+.CodeMirror-measure { position: absolute; width: 100%; height: 0px; overflow: hidden; visibility: hidden; }
+.CodeMirror-measure pre { position: static; }
+.CodeMirror div.CodeMirror-cursor { position: absolute; visibility: hidden; border-right: none; width: 0px; }
+.CodeMirror div.CodeMirror-cursor { visibility: hidden; }
+.CodeMirror-focused div.CodeMirror-cursor { visibility: inherit; }
+.cm-searching { background: rgba(255, 255, 0, 0.4); }
+@media print {
+  .CodeMirror div.CodeMirror-cursor { visibility: hidden; }
+}
+
+
+html {
+	font-size: 19px;
+}
+
+html, body {
+	margin: auto;
+	background: #fefefe;
+}
+body {
+	font-family: "Vollkorn", Palatino, Times;
+	color: #333;
+	line-height: 1.4;
+	text-align: justify;
+}
+
+#write {
+	max-width: 960px;
+	margin: 0 auto;
+	margin-bottom: 2em;
+	line-height: 1.53;
+	padding-top: 40px;
+}
+
+@media only screen and (min-width: 1400px) {
+	#write {
+		max-width: 1100px;
+	}
+}
+
+@media print {
+	html {
+		font-size: 13px;
+	}
+}
+
+/* Typography
+-------------------------------------------------------- */
+
+#write>h1:first-child,
+h1 {
+	margin-top: 1.6em;
+	font-weight: normal;
+}
+
+h1 {
+	font-size:3em;
+}
+
+h2 {
+	margin-top:2em;
+	font-weight: normal;
+}
+
+h3 {
+	font-weight: normal;
+	font-style: italic;
+	margin-top: 3em;
+}
+
+h1, 
+h2, 
+h3{
+	text-align: center;
+}
+
+h2:after{
+	border-bottom: 1px solid #2f2f2f;
+    content: '';
+    width: 100px;
+    display: block;
+    margin: 0 auto;
+    height: 1px;
+}
+
+h1+h2, h2+h3 {
+	margin-top: 0.83em;
+}
+
+p,
+.mathjax-block {
+	margin-top: 0;
+	-webkit-hypens: auto;
+	-moz-hypens: auto;
+	hyphens: auto;
+}
+ul {
+	list-style: square;
+	padding-left: 1.2em;
+}
+ol {
+	padding-left: 1.2em;
+}
+blockquote {
+	margin-left: 1em;
+	padding-left: 1em;
+	border-left: 1px solid #ddd;
+}
+code,
+pre {
+	font-family: "Consolas", "Menlo", "Monaco", monospace, serif;
+	font-size: .9em;
+	background: white;
+}
+.md-fences{
+	margin-left: 1em;
+	padding-left: 1em;
+	border: 1px solid #ddd;
+	padding-bottom: 8px;
+	padding-top: 6px;
+	margin-bottom: 1.5em;
+}
+
+a {
+	color: #2484c1;
+	text-decoration: none;
+}
+a:hover {
+	text-decoration: underline;
+}
+a img {
+	border: none;
+}
+h1 a,
+h1 a:hover {
+	color: #333;
+	text-decoration: none;
+}
+hr {
+	color: #ddd;
+	height: 1px;
+	margin: 2em 0;
+	border-top: solid 1px #ddd;
+	border-bottom: none;
+	border-left: 0;
+	border-right: 0;
+}
+.ty-table-edit {
+	background: #ededed;
+    padding-top: 4px;
+}
+table {
+	margin-bottom: 1.333333rem
+}
+table th,
+table td {
+	padding: 8px;
+	line-height: 1.333333rem;
+	vertical-align: top;
+	border-top: 1px solid #ddd
+}
+table th {
+	font-weight: bold
+}
+table thead th {
+	vertical-align: bottom
+}
+table caption+thead tr:first-child th,
+table caption+thead tr:first-child td,
+table colgroup+thead tr:first-child th,
+table colgroup+thead tr:first-child td,
+table thead:first-child tr:first-child th,
+table thead:first-child tr:first-child td {
+	border-top: 0
+}
+table tbody+tbody {
+	border-top: 2px solid #ddd
+}
+
+.task-list{
+	padding:0;
+}
+
+.md-task-list-item {
+	padding-left: 1.6rem;
+}
+
+.md-task-list-item > input:before {
+	content: '\221A';
+	display: inline-block;
+	width: 1.33333333rem;
+  	height: 1.6rem;
+	vertical-align: middle;
+	text-align: center;
+	color: #ddd;
+	background-color: #fefefe;
+}
+
+.md-task-list-item > input:checked:before,
+.md-task-list-item > input[checked]:before{
+	color: inherit;
+}
+.md-tag {
+	color: inherit;
+	font: inherit;
+}
+#write pre.md-meta-block {
+	min-height: 35px;
+	padding: 0.5em 1em;
+}
+#write pre.md-meta-block {
+	white-space: pre;
+	background: #f8f8f8;
+	border: 0px;
+	color: #999;
+	
+	width: 100vw;
+	max-width: calc(100% + 60px);
+	margin-left: -30px;
+	border-left: 30px #f8f8f8 solid;
+	border-right: 30px #f8f8f8 solid;
+
+	margin-bottom: 2em;
+	margin-top: -1.3333333333333rem;
+	padding-top: 26px;
+	padding-bottom: 10px;
+	line-height: 1.8em;
+	font-size: 0.9em;
+	font-size: 0.76em;
+	padding-left: 0;
+}
+.md-img-error.md-image>.md-meta{
+	vertical-align: bottom;
+}
+#write>h5.md-focus:before {
+	top: 2px;
+}
+
+.md-toc {
+	margin-top: 40px;
+}
+
+.md-toc-content {
+	padding-bottom: 20px;
+}
+
+.outline-expander:before {
+	color: inherit;
+	font-size: 14px;
+	top: auto;
+	content: "\f0da";
+	font-family: FontAwesome;
+}
+
+.outline-expander:hover:before,
+.outline-item-open>.outline-item>.outline-expander:before {
+  	content: "\f0d7";
+}
+
+/** source code mode */
+#typora-source {
+	font-family: Courier, monospace;
+    color: #6A6A6A;
+}
+
+.html-for-mac #typora-sidebar {
+    -webkit-box-shadow: 0 6px 12px rgba(0, 0, 0, .175);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, .175);
+}
+
+.cm-s-typora-default .cm-header, 
+.cm-s-typora-default .cm-property,
+.CodeMirror.cm-s-typora-default div.CodeMirror-cursor {
+	color: #428bca;
+}
+
+.cm-s-typora-default .cm-atom, .cm-s-typora-default .cm-number {
+	color: #777777;
+}
+
+.typora-node .file-list-item-parent-loc, 
+.typora-node .file-list-item-time, 
+.typora-node .file-list-item-summary {
+	font-family: arial, sans-serif;
+}
+
+.md-task-list-item>input {
+    margin-left: -1.3em;
+    margin-top: calc(1rem - 12px);
+}
+
+.md-mathjax-midline {
+	background: #fafafa;
+}
+
+.md-fences .code-tooltip {
+	bottom: -2em !important;
+}
+
+.dropdown-menu .divider {
+	border-color: #e5e5e5;
+}
+
+
+</style>
+</head>
+<body class='typora-export os-windows'>
+<div id='write'  class=''><h2><a name="ruby" class="md-header-anchor"></a><span>Ruby</span></h2><style>
+    p { font-size: 20px;}
+    p ruby { color: #808080; font-size: 0.9em; ruby-position: under; /* 注音放在下方，默认是 over（上方） */}
+    p rt { color: #373737; font-size: 0.9em;}
+</style>
+<p><ruby>II<rt>tuː</rt></ruby> <ruby>–<rt>–</rt></ruby> <ruby>You<rt>ju</rt></ruby> <ruby>aren’t<rt>ɑːnt</rt></ruby> <ruby>where<rt>weə</rt></ruby> <ruby>you<rt>ju</rt></ruby> <ruby>want<rt>ˈwɔnt</rt></ruby> <ruby>to<rt>tə</rt></ruby> <ruby>be<rt>bi</rt></ruby> <ruby>because<rt>biˈkɔz</rt></ruby> <ruby>you<rt>ju</rt></ruby> <ruby>don’t<rt>dəunt</rt></ruby> <ruby>want<rt>ˈwɔnt</rt></ruby> <ruby>to<rt>tə</rt></ruby> <ruby>be<rt>bi</rt></ruby> <ruby>there<rt>ðeə</rt></ruby></p>
+<p><ruby>Trust<rt>trʌst</rt></ruby> <ruby>only<rt>ˈəun.li</rt></ruby> <ruby>movement.<rt>ˈmuːv.mənt</rt></ruby> <ruby>Life<rt>laif</rt></ruby> <ruby>happens<rt>ˈhæ.pənz</rt></ruby> <ruby>at<rt>ət</rt></ruby> <ruby>the<rt>ðə</rt></ruby> <ruby>level<rt>ˈlev.l̩</rt></ruby> <ruby>of<rt>əv</rt></ruby> <ruby>events,<rt>i.ˈvents</rt></ruby> <ruby>not<rt>nɔt</rt></ruby> <ruby>of<rt>əv</rt></ruby> <ruby>words.<rt>ˈwɜːdz</rt></ruby> <ruby>Trust<rt>trʌst</rt></ruby> <ruby>movement.<rt>ˈmuːv.mənt</rt></ruby></p>
+<p><ruby>–<rt>–</rt></ruby> <ruby>Alfred<rt>ˈæl.frid</rt></ruby> <ruby>Adler<rt>ˈæd.lə</rt></ruby></p>
+<p><ruby>If<rt>if</rt></ruby> <ruby>you<rt>ju</rt></ruby> <ruby>want<rt>ˈwɔnt</rt></ruby> <ruby>to<rt>tə</rt></ruby> <ruby>change<rt>tʃeindʒ</rt></ruby> <ruby>who<rt>ˈhuː</rt></ruby> <ruby>you<rt>ju</rt></ruby> <ruby>are,<rt>ɑː</rt></ruby> <ruby>you<rt>ju</rt></ruby> <ruby>must<rt>məst</rt></ruby> <ruby>understand<rt>ˌʌn.də.ˈstænd</rt></ruby> <ruby>how<rt>ˈhau</rt></ruby> <ruby>the<rt>ðə</rt></ruby> <ruby>mind<rt>maind</rt></ruby> <ruby>works<rt>ˈwɜːks</rt></ruby> <ruby>so<rt>ˈsəu</rt></ruby> <ruby>that<rt>ðət</rt></ruby> <ruby>you<rt>ju</rt></ruby> <ruby>can<rt>kən</rt></ruby> <ruby>start<rt>stɑːt</rt></ruby> <ruby>to<rt>tə</rt></ruby> <ruby>reprogram<rt>riˈpro.ˌɡræm</rt></ruby> <ruby>it.<rt>ˈit</rt></ruby></p>
+<p><ruby>The<rt>ðə</rt></ruby> <ruby>first<rt>ˈfɜːst</rt></ruby> <ruby>step<rt>step</rt></ruby> <ruby>to<rt>tu</rt></ruby> <ruby>understanding<rt>ˌʌn.də.ˈstænd.iŋ</rt></ruby> <ruby>the<rt>ðə</rt></ruby> <ruby>mind<rt>maind</rt></ruby> <ruby>is<rt>z</rt></ruby> <ruby>to<rt>tu</rt></ruby> <ruby>understand<rt>ˌʌn.də.ˈstænd</rt></ruby> <ruby>that<rt>ðət</rt></ruby> <ruby>all<rt>ɔːl</rt></ruby> <ruby>behavior<rt>bi.ˈhei.vjə</rt></ruby> <ruby>is<rt>z</rt></ruby> <ruby>goal-oriented.<rt>ɡəʊl-ˈɔːrientɪd</rt></ruby> <ruby>It's<rt>ˈits</rt></ruby> <ruby>teleological.<rt>ˌte.liə.ˈlɔ.dʒik.l̩</rt></ruby> <ruby>When<rt>wen</rt></ruby> <ruby>you<rt>ju</rt></ruby> <ruby>think<rt>ˈθiŋk</rt></ruby> <ruby>about<rt>ə.ˈbaut</rt></ruby> <ruby>it,<rt>ˈit</rt></ruby> <ruby>this<rt>ðis</rt></ruby> <ruby>is<rt>iz</rt></ruby> <ruby>kinda<rt>ˈkain.də</rt></ruby> <ruby>obvious,<rt>ˈɔb.viəs</rt></ruby> <ruby>but<rt>bət</rt></ruby> <ruby>when<rt>wen</rt></ruby> <ruby>we<rt>wi</rt></ruby> <ruby>dig<rt>diɡ</rt></ruby> <ruby>into<rt>ˈin.tə</rt></ruby> <ruby>it,<rt>ˈit</rt></ruby> <ruby>most<rt>məust</rt></ruby> <ruby>people<rt>ˈpiːp.l̩</rt></ruby> <ruby>don’t<rt>dəunt</rt></ruby> <ruby>want<rt>ˈwɔnt</rt></ruby> <ruby>to<rt>tə</rt></ruby> <ruby>hear<rt>hiər</rt></ruby> <ruby>it.<rt>ˈit</rt></ruby></p>
+<p><ruby>You<rt>ju</rt></ruby> <ruby>take<rt>ˈteik</rt></ruby> <ruby>a<rt>ə</rt></ruby> <ruby>step<rt>step</rt></ruby> <ruby>forward<rt>ˈfɔː.wəd</rt></ruby> <ruby>because<rt>biˈkɔz</rt></ruby> <ruby>you<rt>ju</rt></ruby> <ruby>want<rt>ˈwɔnt</rt></ruby> <ruby>to<rt>tə</rt></ruby> <ruby>reach<rt>riːtʃ</rt></ruby> <ruby>a<rt>ə</rt></ruby> <ruby>certain<rt>ˈsɜːt.n̩</rt></ruby> <ruby>location.<rt>ləuˈk.eiʃ.n̩</rt></ruby></p>
+<p><ruby>You<rt>ju</rt></ruby> <ruby>scratch<rt>skrætʃ</rt></ruby> <ruby>your<rt>jə</rt></ruby> <ruby>nose<rt>nəuz</rt></ruby> <ruby>because<rt>biˈkɔz</rt></ruby> <ruby>you<rt>ju</rt></ruby> <ruby>want<rt>ˈwɔnt</rt></ruby> <ruby>to<rt>tə</rt></ruby> <ruby>make<rt>ˈmeik</rt></ruby> <ruby>the<rt>ði</rt></ruby> <ruby>itch<rt>itʃ</rt></ruby> <ruby>go<rt>ˈɡəu</rt></ruby> <ruby>away.<rt>ə.ˈwei</rt></ruby></p>
+<p><ruby>Those<rt>ðəuz</rt></ruby> <ruby>ones<rt>wʌnz</rt></ruby> <ruby>are<rt>ə</rt></ruby> <ruby>clear,<rt>kliə</rt></ruby> <ruby>but<rt>bət</rt></ruby> <ruby>most<rt>məust</rt></ruby> <ruby>of<rt>əv</rt></ruby> <ruby>the<rt>ðə</rt></ruby> <ruby>time,<rt>ˈtaim</rt></ruby> <ruby>your<rt>jə</rt></ruby> <ruby>goals<rt>ɡəulz</rt></ruby> <ruby>are<rt>ər</rt></ruby> <ruby>unconscious.<rt>ʌnˈk.ɔn.ʃəs</rt></ruby> <ruby>You<rt>ju</rt></ruby> <ruby>may<rt>mei</rt></ruby> <ruby>not<rt>nɔt</rt></ruby> <ruby>realize<rt>ˈriə.laiz</rt></ruby> <ruby>that<rt>ðət</rt></ruby> <ruby>when<rt>wen</rt></ruby> <ruby>you<rt>ju</rt></ruby> <ruby>sit<rt>sit</rt></ruby> <ruby>on<rt>ɔn</rt></ruby> <ruby>the<rt>ðə</rt></ruby> <ruby>couch<rt>kautʃ</rt></ruby> <ruby>in<rt>in</rt></ruby> <ruby>the<rt>ðə</rt></ruby> <ruby>middle<rt>ˈmid.l̩</rt></ruby> <ruby>of<rt>əv</rt></ruby> <ruby>the<rt>ðə</rt></ruby> <ruby>day,<rt>ˈdei</rt></ruby> <ruby>you<rt>ju</rt></ruby> <ruby>are<rt>ə</rt></ruby> <ruby>trying<rt>ˈtrai.iŋ</rt></ruby> <ruby>to<rt>tə</rt></ruby> <ruby>burn<rt>bɜːn</rt></ruby> <ruby>time<rt>ˈtaim</rt></ruby> <ruby>before<rt>bi.ˈfɔː</rt></ruby> <ruby>your<rt>jə</rt></ruby> <ruby>next<rt>nekst</rt></ruby> <ruby>responsibility,<rt>ri.ˌspɔn.sə.ˈbi.li.ti</rt></ruby> <ruby>as<rt>əz</rt></ruby> <ruby>one<rt>wʌn</rt></ruby> <ruby>simple<rt>ˈsim.pl̩</rt></ruby> <ruby>example.<rt>iɡ.ˈzɑːmp.l̩</rt></ruby></p>
+<p><ruby>On<rt>ɔn</rt></ruby> <ruby>an<rt>ən</rt></ruby> <ruby>even<rt>ˈiːv.n̩</rt></ruby> <ruby>more<rt>mɔːr</rt></ruby> <ruby>unconscious<rt>ʌnˈk.ɔn.ʃəs</rt></ruby> <ruby>and<rt>ənd</rt></ruby> <ruby>complex<rt>ˈkɔm.pleks</rt></ruby> <ruby>level,<rt>ˈlev.l̩</rt></ruby> <ruby>you<rt>ju</rt></ruby> <ruby>pursue<rt>pə.ˈsjuː</rt></ruby> <ruby>goals<rt>ɡəulz</rt></ruby> <ruby>that<rt>ðət</rt></ruby> <ruby>can<rt>kən</rt></ruby> <ruby>harm<rt>hɑːm</rt></ruby> <ruby>you,<rt>ju</rt></ruby> <ruby>but<rt>bət</rt></ruby> <ruby>you<rt>ju</rt></ruby> <ruby>justify<rt>ˈdʒʌ.sti.fai</rt></ruby> <ruby>your<rt>jə</rt></ruby> <ruby>actions<rt>ˈæk.ʃn̩z</rt></ruby> <ruby>in<rt>in</rt></ruby> <ruby>a<rt>ə</rt></ruby> <ruby>way<rt>ˈwei</rt></ruby> <ruby>that<rt>ðət</rt></ruby> <ruby>is<rt>s</rt></ruby> <ruby>socially<rt>ˈsəu.ʃə.li</rt></ruby> <ruby>acceptable<rt>ək.ˈsep.təb.l̩</rt></ruby> <ruby>and<rt>ənd</rt></ruby> <ruby>doesn’t<rt>ˈdʌznt</rt></ruby> <ruby>make<rt>ˈmeik</rt></ruby> <ruby>you<rt>ju</rt></ruby> <ruby>seem<rt>siːm</rt></ruby> <ruby>like<rt>ˈlaik</rt></ruby> <ruby>a<rt>ə</rt></ruby> <ruby>loser.<rt>ˈluː.zə</rt></ruby></p>
+<p><ruby>As<rt>əz</rt></ruby> <ruby>an<rt>ən</rt></ruby> <ruby>example,<rt>iɡ.ˈzɑːmp.l̩</rt></ruby> <ruby>if<rt>if</rt></ruby> <ruby>you<rt>ju</rt></ruby> <ruby>can’t<rt>kɑːnt</rt></ruby> <ruby>stop<rt>stɔp</rt></ruby> <ruby>procrastinating<rt>prəu.ˈkræ.sti.neit.iŋ</rt></ruby> <ruby>your<rt>jə</rt></ruby> <ruby>work,<rt>ˈwɜːk</rt></ruby> <ruby>you<rt>ju</rt></ruby> <ruby>may<rt>mei</rt></ruby> <ruby>justify<rt>ˈdʒʌ.sti.fai</rt></ruby> <ruby>it<rt>ˈit</rt></ruby> <ruby>with<rt>wið</rt></ruby> <ruby>the<rt>ðə</rt></ruby> <ruby>fact<rt>fækt</rt></ruby> <ruby>that<rt>ðət</rt></ruby> <ruby>you<rt>ju</rt></ruby> <ruby>“lack<rt>læk</rt></ruby> <ruby>discipline,”<rt>ˈdi.si.plin</rt></ruby> <ruby>but<rt>bət</rt></ruby> <ruby>in<rt>in</rt></ruby> <ruby>reality,<rt>ri.ˈæ.li.ti</rt></ruby> <ruby>you<rt>ju</rt></ruby> <ruby>are<rt>ər</rt></ruby> <ruby>attempting<rt>ə.ˈtempt.iŋ</rt></ruby> <ruby>to<rt>tu</rt></ruby> <ruby>achieve<rt>ə.ˈtʃiːv</rt></ruby> <ruby>a<rt>ə</rt></ruby> <ruby>goal<rt>ɡəul</rt></ruby> <ruby>like<rt>ˈlaik</rt></ruby> <ruby>you<rt>ju</rt></ruby> <ruby>always<rt>ˈɔːl.weiz</rt></ruby> <ruby>are.<rt>ɑː</rt></ruby> <ruby>In<rt>in</rt></ruby> <ruby>this<rt>ðis</rt></ruby> <ruby>case,<rt>keis</rt></ruby> <ruby>that<rt>ðət</rt></ruby> <ruby>goal<rt>ɡəul</rt></ruby> <ruby>could<rt>kəd</rt></ruby> <ruby>be<rt>bi</rt></ruby> <ruby>to<rt>tə</rt></ruby> <ruby>protect<rt>prə.ˈtekt</rt></ruby> <ruby>yourself<rt>jɔː.ˈself</rt></ruby> <ruby>from<rt>frəm</rt></ruby> <ruby>the<rt>ðə</rt></ruby> <ruby>judgment<rt>ˈdʒʌdʒ.mənt</rt></ruby> <ruby>that<rt>ðət</rt></ruby> <ruby>comes<rt>ˈkʌmz</rt></ruby> <ruby>from<rt>frəm</rt></ruby> <ruby>finishing<rt>ˈfi.niʃ.iŋ</rt></ruby> <ruby>and<rt>ənd</rt></ruby> <ruby>sharing<rt>ˈʃeər.iŋ</rt></ruby> <ruby>your<rt>jə</rt></ruby> <ruby>work.<rt>ˈwɜːk</rt></ruby></p>
+<p><ruby>If<rt>if</rt></ruby> <ruby>you<rt>ju</rt></ruby> <ruby>say<rt>ˈsei</rt></ruby> <ruby>you<rt>ju</rt></ruby> <ruby>want<rt>ˈwɔnt</rt></ruby> <ruby>to<rt>tə</rt></ruby> <ruby>quit<rt>kwit</rt></ruby> <ruby>your<rt>jə</rt></ruby> <ruby>dead-end<rt>ˈded.ˈend</rt></ruby> <ruby>job,<rt>dʒɔb</rt></ruby> <ruby>but<rt>bət</rt></ruby> <ruby>stay<rt>stei</rt></ruby> <ruby>in<rt>in</rt></ruby> <ruby>it<rt>ˈit</rt></ruby> <ruby>without<rt>wið.ˈaut</rt></ruby> <ruby>any<rt>ˈe.ni</rt></ruby> <ruby>real<rt>riəl</rt></ruby> <ruby>reason,<rt>ˈriː.zən</rt></ruby> <ruby>you<rt>ju</rt></ruby> <ruby>may<rt>mei</rt></ruby> <ruby>start<rt>stɑːt</rt></ruby> <ruby>to<rt>tə</rt></ruby> <ruby>think<rt>ˈθiŋk</rt></ruby> <ruby>you<rt>ju</rt></ruby> <ruby>don’t<rt>dəunt</rt></ruby> <ruby>have<rt>həv</rt></ruby> <ruby>enough<rt>i.ˈnʌf</rt></ruby> <ruby>courage,<rt>ˈkʌ.ridʒ</rt></ruby> <ruby>or<rt>ɔː</rt></ruby> <ruby>that<rt>ðət</rt></ruby> <ruby>you<rt>ju</rt></ruby> <ruby>were<rt>wə</rt></ruby> <ruby>never<rt>ˈne.və</rt></ruby> <ruby>really<rt>ˈriə.li</rt></ruby> <ruby>a<rt>ə</rt></ruby> <ruby>“risk<rt>rɪsk</rt></ruby> <ruby>taker,”<rt>ˈteikə</rt></ruby> <ruby>but<rt>bət</rt></ruby> <ruby>the<rt>ðə</rt></ruby> <ruby>truth<rt>truːθ</rt></ruby> <ruby>is<rt>s</rt></ruby> <ruby>that<rt>ðət</rt></ruby> <ruby>you<rt>ju</rt></ruby> <ruby>are<rt>ə</rt></ruby> <ruby>pursuing<rt>pə.ˈsjuːiŋ</rt></ruby> <ruby>the<rt>ðə</rt></ruby> <ruby>goal<rt>ɡəul</rt></ruby> <ruby>of<rt>əv</rt></ruby> <ruby>safety,<rt>ˈseif.ti</rt></ruby> <ruby>predictability,<rt>pri.ˌdik.tə.ˈbi.li.ti</rt></ruby> <ruby>and<rt>ənd</rt></ruby> <ruby>an<rt>ən</rt></ruby> <ruby>excuse<rt>ik.ˈskjuːz</rt></ruby> <ruby>to<rt>tə</rt></ruby> <ruby>not<rt>nɔt</rt></ruby> <ruby>look<rt>ˈluk</rt></ruby> <ruby>like<rt>ˈlaik</rt></ruby> <ruby>a<rt>ə</rt></ruby> <ruby>failure<rt>ˈfei.ljə</rt></ruby> <ruby>to<rt>tu</rt></ruby> <ruby>everyone<rt>ˈev.ri.wʌn</rt></ruby> <ruby>else<rt>els</rt></ruby> <ruby>in<rt>in</rt></ruby> <ruby>your<rt>jə</rt></ruby> <ruby>life<rt>laif</rt></ruby> <ruby>who<rt>ˈhuː</rt></ruby> <ruby>sees<rt>ˈsiːz</rt></ruby> <ruby>working<rt>ˈwɜːk.iŋ</rt></ruby> <ruby>a<rt>ə</rt></ruby> <ruby>dead-end<rt>ˈded.ˈend</rt></ruby> <ruby>job<rt>dʒɔb</rt></ruby> <ruby>as<rt>əz</rt></ruby> <ruby>a<rt>ə</rt></ruby> <ruby>sign<rt>sain</rt></ruby> <ruby>of<rt>əv</rt></ruby> <ruby>success.<rt>sək.ˈses</rt></ruby></p>
+<p><ruby>The<rt>ðə</rt></ruby> <ruby>lesson<rt>ˈles.n̩</rt></ruby> <ruby>here<rt>hiə</rt></ruby> <ruby>is<rt>z</rt></ruby> <ruby>that<rt>ðət</rt></ruby> <ruby>real<rt>riəl</rt></ruby> <ruby>change<rt>tʃeindʒ</rt></ruby> <ruby>requires<rt>ri.ˈkwaiəz</rt></ruby> <ruby>changing<rt>ˈtʃeindʒ.iŋ</rt></ruby> <ruby>your<rt>jə</rt></ruby> <ruby>goals.<rt>ɡəulz</rt></ruby></p>
+<p><ruby>I<rt>ˈai</rt></ruby> <ruby>don’t<rt>dəunt</rt></ruby> <ruby>mean<rt>miːn</rt></ruby> <ruby>setting<rt>ˈset.iŋ</rt></ruby> <ruby>some<rt>səm</rt></ruby> <ruby>surface-level<rt>surface-level</rt></ruby> <ruby>goal<rt>ɡəul</rt></ruby> <ruby>because<rt>biˈkɔz</rt></ruby> <ruby>the<rt>ði</rt></ruby> <ruby>act<rt>ækt</rt></ruby> <ruby>of<rt>əv</rt></ruby> <ruby>doing<rt>ˈduːiŋ</rt></ruby> <ruby>that<rt>ðət</rt></ruby> <ruby>serves<rt>sɜːvz</rt></ruby> <ruby>an<rt>ən</rt></ruby> <ruby>unconscious<rt>ʌnˈk.ɔn.ʃəs</rt></ruby> <ruby>goal<rt>ɡəul</rt></ruby> <ruby>that<rt>ðət</rt></ruby> <ruby>is<rt>s</rt></ruby> <ruby>actually<rt>ˈæk.tʃuə.li</rt></ruby> <ruby>harming<rt>ˈhɑːm.iŋ</rt></ruby> <ruby>you.<rt>ju</rt></ruby> <ruby>That’s<rt>ðæts</rt></ruby> <ruby>been<rt>biːn</rt></ruby> <ruby>ran<rt>ræn</rt></ruby> <ruby>through<rt>θruː</rt></ruby> <ruby>enough<rt>i.ˈnʌf</rt></ruby> <ruby>in<rt>in</rt></ruby> <ruby>the<rt>ðə</rt></ruby> <ruby>productivity<rt>ˌprɔ.dʌk.ˈti.vi.ti</rt></ruby> <ruby>space.<rt>speis</rt></ruby> <ruby>I<rt>ˈai</rt></ruby> <ruby>mean<rt>miːn</rt></ruby> <ruby>changing<rt>ˈtʃeindʒ.iŋ</rt></ruby> <ruby>your<rt>jə</rt></ruby> <ruby>point<rt>pɔint</rt></ruby> <ruby>of<rt>əv</rt></ruby> <ruby>view.<rt>vjuː</rt></ruby> <ruby>Because<rt>biˈkɔz</rt></ruby> <ruby>that’s<rt>ðæts</rt></ruby> <ruby>what<rt>ˈwɔt</rt></ruby> <ruby>a<rt>ə</rt></ruby> <ruby>goal<rt>ɡəul</rt></ruby> <ruby>is.<rt>iz</rt></ruby> <ruby>A<rt>ə</rt></ruby> <ruby>goal<rt>ɡəul</rt></ruby> <ruby>is<rt>z</rt></ruby> <ruby>a<rt>ə</rt></ruby> <ruby>projection<rt>prə.ˈdʒek.ʃn̩</rt></ruby> <ruby>into<rt>ˈin.tə</rt></ruby> <ruby>the<rt>ðə</rt></ruby> <ruby>future<rt>ˈfjuː.tʃə</rt></ruby> <ruby>that<rt>ðət</rt></ruby> <ruby>acts<rt>ækts</rt></ruby> <ruby>as<rt>əz</rt></ruby> <ruby>a<rt>ə</rt></ruby> <ruby>lens<rt>lenz</rt></ruby> <ruby>of<rt>əv</rt></ruby> <ruby>perception<rt>pə.ˈsep.ʃn̩</rt></ruby> <ruby>which<rt>witʃ</rt></ruby> <ruby>allows<rt>ə.ˈlauz</rt></ruby> <ruby>you<rt>ju</rt></ruby> <ruby>to<rt>tə</rt></ruby> <ruby>notice<rt>ˈnəu.tis</rt></ruby> <ruby>information,<rt>ˌin.fə.ˈmeiʃ.n̩</rt></ruby> <ruby>ideas,<rt>ai.ˈdiəz</rt></ruby> <ruby>and<rt>ənd</rt></ruby> <ruby>resources<rt>ri.ˈzɔː.siz</rt></ruby> <ruby>that<rt>ðət</rt></ruby> <ruby>aid<rt>eid</rt></ruby> <ruby>in<rt>in</rt></ruby> <ruby>you<rt>ju</rt></ruby> <ruby>achieving<rt>ə.ˈtʃiːv.iŋ</rt></ruby> <ruby>that<rt>ðət</rt></ruby> <ruby>goal.<rt>ɡəul</rt></ruby></p>
+<p><ruby>Now<rt>nau</rt></ruby> <ruby>let’s<rt>lets</rt></ruby> <ruby>dig<rt>diɡ</rt></ruby> <ruby>a<rt>ə</rt></ruby> <ruby>bit<rt>bit</rt></ruby> <ruby>deeper,<rt>ˈdiː.pə</rt></ruby> <ruby>because<rt>biˈkɔz</rt></ruby> <ruby>if<rt>if</rt></ruby> <ruby>you<rt>ju</rt></ruby> <ruby>don’t<rt>dəunt</rt></ruby> <ruby>understand<rt>ˌʌn.də.ˈstænd</rt></ruby> <ruby>this,<rt>ðis</rt></ruby> <ruby>it<rt>ˈit</rt></ruby> <ruby>only<rt>ˈəun.li</rt></ruby> <ruby>becomes<rt>bi.ˈkʌmz</rt></ruby> <ruby>more<rt>mɔː</rt></ruby> <ruby>difficult<rt>ˈdi.fikəlt</rt></ruby> <ruby>to<rt>tə</rt></ruby> <ruby>get<rt>ˈɡet</rt></ruby> <ruby>out.<rt>ˈaut</rt></ruby></p><h2><a name="中文" class="md-header-anchor"></a><span>中文</span></h2><pre spellcheck="false" class="md-fences md-end-block ty-contain-cm modeLoaded" lang="txt" style="break-inside: unset;"><div class="CodeMirror cm-s-inner CodeMirror-wrap" lang="txt"><div style="overflow: hidden; position: relative; width: 3px; height: 0px; top: 0px; left: 4px;"><textarea autocorrect="off" autocapitalize="off" spellcheck="false" tabindex="0" style="position: absolute; bottom: -1em; padding: 0px; width: 1000px; height: 1em; outline: none;"></textarea></div><div class="CodeMirror-scrollbar-filler" cm-not-content="true"></div><div class="CodeMirror-gutter-filler" cm-not-content="true"></div><div class="CodeMirror-scroll" tabindex="-1"><div class="CodeMirror-sizer" style="margin-left: 0px; margin-bottom: 0px; border-right-width: 0px; padding-right: 0px; padding-bottom: 0px;"><div style="position: relative; top: 0px;"><div class="CodeMirror-lines" role="presentation"><div role="presentation" style="position: relative; outline: none;"><div class="CodeMirror-measure"><pre><span>xxxxxxxxxx</span></pre></div><div class="CodeMirror-measure"></div><div style="position: relative; z-index: 1;"></div><div class="CodeMirror-code" role="presentation" style=""><div class="CodeMirror-activeline" style="position: relative;"><div class="CodeMirror-activeline-background CodeMirror-linebackground"></div><div class="CodeMirror-gutter-background CodeMirror-activeline-gutter" style="left: 0px; width: 0px;"></div><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;">II – 你之所以没能达到理想的状态，是因为你内心深处并不想达到那种状态。</span></pre></div><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;"><span cm-text="">​</span></span></pre><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;">只相信行动。生活是在具体事件中展开的，而非言语。相信行动。</span></pre><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;"><span cm-text="">​</span></span></pre><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;">—— 阿尔弗雷德·阿德勒（Alfred Adler）</span></pre><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;"><span cm-text="">​</span></span></pre><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;">如果你想改变自我，就必须了解心智的运作方式，从而着手对其进行“重编程”。</span></pre><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;"><span cm-text="">​</span></span></pre><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;">理解心智的第一步，是认识到所有行为都是“以目标为导向”的——即具有“目的论”特征。细想之下，这似乎显而易见；但若深入探讨，你会发现大多数人并不愿接受这一点。</span></pre><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;"><span cm-text="">​</span></span></pre><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;">你向前迈步，是因为你想抵达某个位置。</span></pre><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;"><span cm-text="">​</span></span></pre><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;">你抓挠鼻子，是因为你想消除瘙痒感。</span></pre><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;"><span cm-text="">​</span></span></pre><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;">这些例子显而易见，但多数情况下，你的目标处于潜意识层面。举个简单的例子：当你白天坐在沙发上时，你可能并未意识到，自己其实是在通过这种方式“打发时间”，以等待下一项任务的到来。</span></pre><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;"><span cm-text="">​</span></span></pre><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;">在更深层、更复杂的潜意识层面，你甚至会追求那些对自己有害的目标；但为了不让自己显得像个“失败者”，你会为这些行为寻找一套在社会层面看来“合理”的借口。</span></pre><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;"><span cm-text="">​</span></span></pre><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;">比如，如果你总是拖延工作，可能会将其归咎于自己“缺乏自律”；但实际上，你依然是在追求某个目标——例如，为了保护自己，免受因完成并展示工作成果而可能招致的评价或审视。</span></pre><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;"><span cm-text="">​</span></span></pre><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;">再比如，如果你声称想辞掉一份毫无前途的工作，却又毫无正当理由地继续留任，你可能会认为自己“缺乏勇气”，或者觉得自己“天生不是冒险的人”。但真相是，你在追求“安全感”和“可预测性”；同时，这也为你提供了一个借口，让你在那些将“从事一份稳定但无前途的工作”视为成功的人眼中，不至于显得像个失败者。</span></pre><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;"><span cm-text="">​</span></span></pre><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;">由此得出的启示是：真正的改变，必须从改变你的目标开始。我指的并非设定某种表层目标——因为这种行为往往服务于一个潜意识里的目标，而该目标实际上是在损害你。（这类观点在“生产力”领域已经被讨论得够多了。）我所说的是改变你的视角。因为“目标”本质上就是一种视角：它是一种投射向未来的构想，充当着“感知透镜”的作用，让你能够注意到那些有助于你实现目标的信息、想法和资源。</span></pre><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;"><span cm-text="">​</span></span></pre><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;">让我们再深入探讨一下；因为如果你不理解这一点，想要摆脱当前的困境只会变得更加困难。</span></pre></div></div></div></div></div><div style="position: absolute; height: 0px; width: 1px; border-bottom: 0px solid transparent; top: 884px;"></div><div class="CodeMirror-gutters" style="display: none; height: 884px;"></div></div></div></pre><h2><a name="original" class="md-header-anchor"></a><span>Original</span></h2><pre spellcheck="false" class="md-fences md-end-block ty-contain-cm modeLoaded" lang="txt" style="break-inside: unset;"><div class="CodeMirror cm-s-inner CodeMirror-wrap" lang="txt"><div style="overflow: hidden; position: relative; width: 3px; height: 0px; top: 0px; left: 4px;"><textarea autocorrect="off" autocapitalize="off" spellcheck="false" tabindex="0" style="position: absolute; bottom: -1em; padding: 0px; width: 1000px; height: 1em; outline: none;"></textarea></div><div class="CodeMirror-scrollbar-filler" cm-not-content="true"></div><div class="CodeMirror-gutter-filler" cm-not-content="true"></div><div class="CodeMirror-scroll" tabindex="-1"><div class="CodeMirror-sizer" style="margin-left: 0px; margin-bottom: 0px; border-right-width: 0px; padding-right: 0px; padding-bottom: 0px;"><div style="position: relative; top: 0px;"><div class="CodeMirror-lines" role="presentation"><div role="presentation" style="position: relative; outline: none;"><div class="CodeMirror-measure"><pre><span>xxxxxxxxxx</span></pre></div><div class="CodeMirror-measure"></div><div style="position: relative; z-index: 1;"></div><div class="CodeMirror-code" role="presentation" style=""><div class="CodeMirror-activeline" style="position: relative;"><div class="CodeMirror-activeline-background CodeMirror-linebackground"></div><div class="CodeMirror-gutter-background CodeMirror-activeline-gutter" style="left: 0px; width: 0px;"></div><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;">II – You aren’t where you want to be because you don’t want to be there</span></pre></div><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;"><span cm-text="">​</span></span></pre><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;">Trust only movement. Life happens at the level of events, not of words. Trust movement.</span></pre><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;"><span cm-text="">​</span></span></pre><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;">– Alfred Adler</span></pre><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;"><span cm-text="">​</span></span></pre><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;">If you want to change who you are, you must understand how the mind works so that you can start to reprogram it.</span></pre><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;"><span cm-text="">​</span></span></pre><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;">The first step to understanding the mind is to understand that all behavior is goal-oriented. It's teleological. When you think about it, this is kinda obvious, but when we dig into it, most people don’t want to hear it.</span></pre><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;"><span cm-text="">​</span></span></pre><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;">You take a step forward because you want to reach a certain location.</span></pre><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;"><span cm-text="">​</span></span></pre><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;">You scratch your nose because you want to make the itch go away.</span></pre><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;"><span cm-text="">​</span></span></pre><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;">Those ones are clear, but most of the time, your goals are unconscious. You may not realize that when you sit on the couch in the middle of the day, you are trying to burn time before your next responsibility, as one simple example.</span></pre><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;"><span cm-text="">​</span></span></pre><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;">On an even more unconscious and complex level, you pursue goals that can harm you, but you justify your actions in a way that is socially acceptable and doesn’t make you seem like a loser.</span></pre><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;"><span cm-text="">​</span></span></pre><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;">As an example, if you can’t stop procrastinating your work, you may justify it with the fact that you “lack discipline,” but in reality, you are attempting to achieve a goal like you always are. In this case, that goal could be to protect yourself from the judgment that comes from finishing and sharing your work.</span></pre><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;"><span cm-text="">​</span></span></pre><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;">If you say you want to quit your dead-end job, but stay in it without any real reason, you may start to think you don’t have enough courage, or that you were never really a “risk taker,” but the truth is that you are pursuing the goal of safety, predictability, and an excuse to not look like a failure to everyone else in your life who sees working a dead-end job as a sign of success.</span></pre><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;"><span cm-text="">​</span></span></pre><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;">The lesson here is that real change requires changing your goals.</span></pre><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;"><span cm-text="">​</span></span></pre><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;">I don’t mean setting some surface-level goal because the act of doing that serves an unconscious goal that is actually harming you. That’s been ran through enough in the productivity space. I mean changing your point of view. Because that’s what a goal is. A goal is a projection into the future that acts as a lens of perception which allows you to notice information, ideas, and resources that aid in you achieving that goal.</span></pre><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;"><span cm-text="">​</span></span></pre><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;">Now let’s dig a bit deeper, because if you don’t understand this, it only becomes more difficult to get out.</span></pre></div></div></div></div></div><div style="position: absolute; height: 0px; width: 1px; border-bottom: 0px solid transparent; top: 1144px;"></div><div class="CodeMirror-gutters" style="display: none; height: 1144px;"></div></div></div></pre></div>
+</body>
+</html>
