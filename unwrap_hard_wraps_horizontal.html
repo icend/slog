@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>硬换行转段落</title>
+<style>
+:root{
+  --bg:#f4f6fb; --panel:#ffffff; --line:#e3e7f0; --ink:#1f2430; --muted:#6b7280;
+  --accent:#4f46e5; --accent2:#6366f1; --radius:14px;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0; display:flex; flex-direction:column; overflow:hidden;
+  background:radial-gradient(1100px 560px at 12% -12%, #e7ebff 0%, transparent 62%), var(--bg);
+  color:var(--ink);
+  font:15px/1.7 -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  -webkit-font-smoothing:antialiased;
+}
+
+/* ---------- 按钮行 ---------- */
+.toolbar{
+  display:flex; align-items:center; gap:14px; flex-wrap:wrap;
+  padding:13px 22px;
+  background:rgba(255,255,255,.8); backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--line);
+  position:relative; z-index:2;
+}
+.brand{display:flex; align-items:center; gap:9px; font-weight:650; font-size:15px; letter-spacing:.3px}
+.brand .dot{width:9px;height:9px;border-radius:50%;background:linear-gradient(135deg,var(--accent),#22d3ee);box-shadow:0 0 0 4px rgba(79,70,229,.12)}
+.brand small{font-weight:400;color:var(--muted);font-size:12px;letter-spacing:0}
+.actions{display:flex; gap:9px; flex-wrap:wrap; margin-left:auto}
+.btn{
+  appearance:none; border:1px solid var(--line); background:#fff; color:var(--ink);
+  padding:9px 16px; border-radius:10px; font:inherit; font-size:14px; font-weight:500;
+  cursor:pointer; white-space:nowrap; transition:transform .16s ease, box-shadow .16s ease, border-color .16s ease, background .16s ease;
+  box-shadow:0 1px 2px rgba(16,24,40,.05);
+}
+.btn:hover{border-color:#c9d0de; transform:translateY(-1px); box-shadow:0 5px 14px rgba(16,24,40,.09)}
+.btn:active{transform:translateY(0); box-shadow:0 1px 2px rgba(16,24,40,.06)}
+.btn:focus-visible{outline:2px solid rgba(99,102,241,.45); outline-offset:2px}
+.btn-primary{
+  border-color:transparent; color:#fff;
+  background:linear-gradient(135deg,var(--accent),var(--accent2));
+  box-shadow:0 6px 18px rgba(79,70,229,.28);
+}
+.btn-primary:hover{box-shadow:0 9px 24px rgba(79,70,229,.36)}
+.btn-ghost{background:transparent; box-shadow:none}
+.btn-ghost:hover{background:#fff}
+
+/* ---------- 文本域工作区 ---------- */
+main{flex:1; min-height:0; padding:20px 22px 22px}
+main.layout-vertical{display:flex; flex-direction:column; gap:18px; overflow:auto}
+main.layout-vertical .pane{width:80%; max-width:1040px; margin:0 auto; flex:0 0 auto}
+
+main.layout-horizontal{display:flex; flex-direction:row; gap:18px; overflow:hidden}
+main.layout-horizontal .pane{flex:1 1 0; min-width:0; min-height:0}
+
+.pane{
+  display:flex; flex-direction:column; padding:11px 14px 13px;
+  background:var(--panel); border:1px solid var(--line); border-radius:var(--radius);
+  box-shadow:0 10px 30px rgba(16,24,40,.06), 0 1px 2px rgba(16,24,40,.04);
+}
+.pane-head{display:flex; align-items:center; gap:9px; padding:2px 3px 9px}
+.pane-title{font-size:13.5px; font-weight:650; letter-spacing:.4px; color:#2b3242}
+.pane-badge{font-size:11px; color:#7c8698; background:#f1f3f9; border:1px solid #e7eaf3;
+  padding:1px 8px; border-radius:999px; letter-spacing:.2px}
+.meter{margin-left:auto; font-size:12px; color:var(--muted); font-variant-numeric:tabular-nums}
+.meter b{font-weight:600; color:#4b5468}
+
+textarea{
+  width:100%; flex:1 1 auto; min-height:0; display:block;
+  border:1px solid #e8ecf4; border-radius:10px; background:#fbfcfe; color:var(--ink);
+  padding:11px 14px; font:inherit; line-height:1.7; resize:none; outline:none;
+  transition:background .16s ease, border-color .16s ease, box-shadow .16s ease;
+}
+textarea::placeholder{color:#a9b1c2}
+textarea:focus{background:#fff; border-color:#c7cdfb; box-shadow:0 0 0 4px rgba(99,102,241,.13)}
+
+/* 垂直布局：固定 10 行高度 */
+main.layout-vertical textarea{flex:0 0 auto; height:calc(10 * 1.7em + 28px)}
+/* 水平布局：高度自适应浏览器高度 */
+main.layout-horizontal textarea{height:auto}
+
+/* ---------- 提示 ---------- */
+.toast{
+  position:fixed; left:50%; bottom:26px; z-index:20;
+  transform:translate(-50%, 14px); opacity:0; pointer-events:none;
+  padding:10px 19px; border-radius:999px; font-size:13.5px; line-height:1.5;
+  background:rgba(24,28,38,.93); color:#fff; max-width:82vw; text-align:center;
+  box-shadow:0 12px 32px rgba(16,24,40,.24); transition:opacity .22s ease, transform .22s ease;
+}
+.toast.show{opacity:1; transform:translate(-50%, 0)}
+.toast.err{background:rgba(186,44,44,.95)}
+.toast.ok{background:rgba(15,110,86,.95)}
+</style>
+</head>
+<body>
+
+<header class="toolbar">
+  <div class="brand"><span class="dot"></span>硬换行转段落 <small>Ctrl / ⌘ + Enter 快速执行</small></div>
+  <div class="actions">
+    <button id="btnPaste"  class="btn" type="button">粘贴自系统</button>
+    <button id="btnRun"    class="btn btn-primary" type="button">执行换行</button>
+    <button id="btnCopy"   class="btn" type="button">复制到系统</button>
+    <button id="btnClear"  class="btn btn-ghost" type="button">清空</button>
+    <button id="btnLayout" class="btn btn-ghost" type="button" title="在当前垂直布局与水平布局之间切换">⇄ 切换为垂直布局</button>
+  </div>
+</header>
+
+<main id="workspace" class="layout-horizontal">
+  <section class="pane">
+    <div class="pane-head">
+      <span class="pane-title">原始文本</span>
+      <span class="pane-badge">强制换行</span>
+      <span class="meter" id="meterSrc">0 字 · 0 行</span>
+    </div>
+    <textarea id="src" rows="10" spellcheck="false"
+      placeholder="把被强制换行（每行末尾硬断行）的文本粘贴到这里……"></textarea>
+  </section>
+
+  <section class="pane">
+    <div class="pane-head">
+      <span class="pane-title">目标文本</span>
+      <span class="pane-badge">按段落换行</span>
+      <span class="meter" id="meterDst">0 字 · 0 行</span>
+    </div>
+    <textarea id="dst" rows="10" spellcheck="false"
+      placeholder="点【执行换行】后，这里输出自动合并软折行、保留段落边界的文本……"></textarea>
+  </section>
+</main>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* ============================================================
+   一、文本处理核心：把强制换行的文本还原为按段落换行的文本
+   ============================================================ */
+const SENT_END   = '.!?。！？…';                       // 句末标点
+const CLOSERS    = '"\'”’)]）】」』';                    // 行尾闭引号 / 闭括号，判定前先剥掉
+const CJK_RE     = /[\u3400-\u9fff\u3000-\u303f\uff00-\uffef]/;
+const LIST_HEAD  = /^(\d+[.)、]|[-*•·]|[（(]\d+[)）])\s/; // 列表项开头
+const HEAD_HEAD  = /^(第[一二三四五六七八九十百\d]+[章节回篇]|CHAPTER|Chapter|PART|Part)\b/;
+const WRAP_RATIO = 0.85;   // 折行宽度系数：断行规整（如固定 78 字符）可调到 0.95，参差不齐用 0.85
+
+const coreOf = (s) => {
+  s = s.replace(/\s+$/, '');
+  while (s && CLOSERS.includes(s[s.length - 1])) s = s.slice(0, -1).replace(/\s+$/, '');
+  return s;
+};
+const endsSentence = (line) => {
+  const s = coreOf(line);
+  return !!s && SENT_END.includes(s[s.length - 1]);
+};
+const isCJK = (ch) => !!ch && CJK_RE.test(ch);
+
+function median(nums){
+  const s = [...nums].sort((a, b) => a - b), n = s.length;
+  if (!n) return 0;
+  return n % 2 ? s[(n - 1) / 2] : (s[n / 2 - 1] + s[n / 2]) / 2;
+}
+
+/* 拼接两行时是否要补空格（连字符断词、中日韩之间都不补） */
+function needsSpace(left, right){
+  if (!left || !right) return false;
+  if (left.endsWith('-')) return false;
+  if (isCJK(left[left.length - 1]) && isCJK(right[0])) return false;
+  return true;
+}
+const joinLine = (l, r) => l + (needsSpace(l, r) ? ' ' : '') + r;
+
+/* 判断 prev 与 cur 之间是否为真实段落边界 */
+function shouldBreak(prev, cur, threshold){
+  if (LIST_HEAD.test(cur) || HEAD_HEAD.test(cur)) return true;              // 列表项 / 章节标题
+  if (prev.length >= threshold && !endsSentence(prev)) return false;        // 满行且句中断开 → 软折行
+  if (endsSentence(prev)){                                                  // 句末标点之后
+    const ch = cur[0];
+    if (/[a-z0-9]/.test(ch) || ',;，；、'.includes(ch)) return false;        // 句子还在继续
+    return true;                                                            // 大写 / 引号 / 中文开头 → 新段落
+  }
+  if (prev.length < threshold){                                             // 不满行的句中断开
+    return !(/[a-z]/.test(cur[0]) || ',;，；、'.includes(cur[0]));
+  }
+  return false;
+}
+
+function unwrapHardWraps(text){
+  const raw = String(text).replace(/\r\n?/g, '\n');
+  const lines = raw.split('\n').map((l) => l.trim());
+  const lengths = lines.filter(Boolean).map((l) => l.length);
+  if (!lengths.length) return '';
+
+  // 用较长那批行的中位数估计折行宽度，避免被个别超长行带偏
+  const sorted = [...lengths].sort((a, b) => a - b);
+  const top = sorted.slice(Math.floor(sorted.length * 0.7));
+  const width = median(top.length ? top : sorted);
+  const threshold = Math.max(1, Math.round(width * WRAP_RATIO));
+
+  const out = [];
+  let buf = '', prevBlank = false;
+
+  for (const line of lines){
+    if (!line){                                  // 空行 = 硬段落分隔
+      if (buf){ out.push(buf); buf = ''; }
+      if (out.length && !prevBlank) out.push('');
+      prevBlank = true;
+      continue;
+    }
+    prevBlank = false;
+    if (!buf) buf = line;
+    else if (shouldBreak(buf, line, threshold)){ out.push(buf); buf = line; }
+    else buf = joinLine(buf, line);
+  }
+  if (buf) out.push(buf);
+  while (out.length && out[out.length - 1] === '') out.pop();
+  return out.join('\n');
+}
+
+/* ============================================================
+   二、界面逻辑
+   ============================================================ */
+const $ = (id) => document.getElementById(id);
+const src = $('src'), dst = $('dst');
+const workspace = $('workspace');
+const btnPaste = $('btnPaste'), btnRun = $('btnRun'), btnCopy = $('btnCopy');
+const btnClear = $('btnClear'), btnLayout = $('btnLayout');
+
+/* ---------- 轻提示 ---------- */
+let toastTimer = null;
+function toast(msg, type = ''){
+  const el = $('toast');
+  el.textContent = msg;
+  el.className = 'toast show' + (type ? ' ' + type : '');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => { el.className = 'toast' + (type ? ' ' + type : ''); }, 2200);
+}
+
+/* ---------- 字数 / 行数统计 ---------- */
+function updateMeter(){
+  const stat = (t) => {
+    if (!t) return '0 字 · 0 行';
+    const chars = t.replace(/\n/g, '').length;
+    const lines = t.split('\n').length;
+    return chars + ' 字 · ' + lines + ' 行';
+  };
+  $('meterSrc').textContent = stat(src.value);
+  $('meterDst').textContent = stat(dst.value);
+}
+
+/* ---------- 剪贴板：读 ---------- */
+async function readClipboard(){
+  if (navigator.clipboard && window.isSecureContext && navigator.clipboard.readText){
+    try { return { ok: true, text: await navigator.clipboard.readText() }; }
+    catch (e) { return { ok: false, reason: e && e.name || 'error' }; }
+  }
+  return { ok: false, reason: 'unsupported' };
+}
+
+/* ---------- 剪贴板：写（带 execCommand 兜底） ---------- */
+async function writeClipboard(text){
+  if (navigator.clipboard && window.isSecureContext && navigator.clipboard.writeText){
+    try { await navigator.clipboard.writeText(text); return true; }
+    catch (e) { /* 落到兜底 */ }
+  }
+  const ta = document.createElement('textarea');
+  ta.value = text;
+  ta.setAttribute('readonly', '');
+  ta.style.cssText = 'position:fixed;top:0;left:-9999px;opacity:0';
+  document.body.appendChild(ta);
+  ta.select();
+  ta.setSelectionRange(0, text.length);
+  let ok = false;
+  try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+  ta.remove();
+  return ok;
+}
+
+/* 在光标处插入文本（无光标时追加到末尾） */
+function insertAtCaret(el, text){
+  const start = el.selectionStart ?? el.value.length;
+  const end = el.selectionEnd ?? el.value.length;
+  el.value = el.value.slice(0, start) + text + el.value.slice(end);
+  const pos = start + text.length;
+  el.focus();
+  el.setSelectionRange(pos, pos);
+}
+
+/* ---------- 按钮：粘贴自系统 ---------- */
+btnPaste.addEventListener('click', async () => {
+  const res = await readClipboard();
+  if (res.ok){
+    if (!res.text){ toast('剪贴板是空的', 'err'); return; }
+    if (src.value.trim()){
+      insertAtCaret(src, (src.value.endsWith('\n') ? '' : '\n') + res.text);
+      toast('已插入剪贴板内容');
+    } else {
+      src.value = res.text;
+      toast('已粘贴剪贴板内容', 'ok');
+    }
+    updateMeter();
+    return;
+  }
+  // 权限被拒 / 非安全上下文：引导手动粘贴
+  src.focus();
+  const end = src.value.length;
+  src.setSelectionRange(end, end);
+  toast('浏览器未授权读取剪贴板，请按 Ctrl+V（Mac 为 ⌘V）手动粘贴', 'err');
+});
+
+/* ---------- 按钮：执行换行 ---------- */
+btnRun.addEventListener('click', () => {
+  const text = src.value;
+  if (!text.trim()){ toast('请先粘贴或输入原始文本', 'err'); src.focus(); return; }
+  const result = unwrapHardWraps(text);
+  dst.value = result;
+  updateMeter();
+  dst.scrollTop = 0;
+  const before = text.trim().split('\n').length;
+  const after = result ? result.split('\n').length : 0;
+  toast(before === after ? '已完成（未检测到可合并的软折行）' : '已合并为 ' + after + ' 个段落', 'ok');
+});
+
+/* ---------- 按钮：复制到系统 ---------- */
+btnCopy.addEventListener('click', async () => {
+  const text = dst.value;
+  if (!text.trim()){ toast('目标文本为空，先执行换行', 'err'); return; }
+  const ok = await writeClipboard(text);
+  toast(ok ? '已复制到系统剪贴板' : '复制失败，请手动全选复制', ok ? 'ok' : 'err');
+});
+
+/* ---------- 按钮：清空 ---------- */
+btnClear.addEventListener('click', () => {
+  src.value = '';
+  dst.value = '';
+  updateMeter();
+  src.focus();
+  toast('已清空');
+});
+
+/* ---------- 按钮：水平 / 垂直布局切换 ---------- */
+let horizontal = true;   // 默认左右水平布局
+btnLayout.setAttribute('aria-pressed', 'true');
+btnLayout.addEventListener('click', () => {
+  horizontal = !horizontal;
+  workspace.classList.toggle('layout-horizontal', horizontal);
+  workspace.classList.toggle('layout-vertical', !horizontal);
+  btnLayout.textContent = horizontal ? '⇄ 切换为垂直布局' : '⇄ 切换为水平布局';
+  btnLayout.setAttribute('aria-pressed', String(horizontal));
+  toast(horizontal ? '已切换为左右水平布局' : '已切换为上下垂直布局');
+});
+
+/* ---------- 实时统计 ---------- */
+src.addEventListener('input', updateMeter);
+dst.addEventListener('input', updateMeter);
+
+/* ---------- 快捷键：Ctrl / ⌘ + Enter 执行 ---------- */
+document.addEventListener('keydown', (e) => {
+  if ((e.ctrlKey || e.metaKey) && e.key === 'Enter'){ e.preventDefault(); btnRun.click(); }
+});
+
+updateMeter();
+</script>
+</body>
+</html>
