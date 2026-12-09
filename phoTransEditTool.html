@@ -407,12 +407,36 @@
     bracketAnnotate();
   });
 
+  function hasBlockDiv(str) {
+    // 使用单引号包裹整个字符串，避免内部双引号冲突
+    const target = '<div class="block">';
+    return str.includes(target);
+  }
+  function extractTextFromDiv(htmlString) {
+    // 1. 创建 DOM 解析器
+    const parser = new DOMParser();
+    
+    // 2. 将字符串解析为 HTML 文档
+    // 'text/html' 告诉解析器这是 HTML 内容
+    const doc = parser.parseFromString(htmlString, 'text/html');
+    
+    // 3. 获取 div 元素并提取纯文本
+    // querySelector 会自动找到第一个匹配的 div
+    const divElement = doc.querySelector('div.block');
+    
+    // textContent 会返回元素内所有子节点的文本内容，不包含 HTML 标签
+    return divElement ? divElement.textContent : '';
+  }
+
   // 复制到系统：复制右侧显示区的 HTML 源码，以模态提示反馈，不改动右侧内容
   document.getElementById('btnCopy').addEventListener('click', function () {
     var text = resultView.innerHTML.trim();
     if (!text) {
       showToast('暂无可复制的内容。');
       return;
+    }
+    if (hasBlockDiv(text)) {
+      text = extractTextFromDiv(text);
     }
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(text).then(function () {
