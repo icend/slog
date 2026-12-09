@@ -8,6 +8,7 @@
 [数独游戏](sudoku.html)
 [superscript_phonetic_symbo](superscript_phonetic_symbol_1_1.html)
 [textCopyTool](textCopyTool.html)
+[phoTransEdit辅助工具](phoTransEditTool.html)
 [硬换行转段落默认水平布局unwrap_hard_wraps_horizontal](unwrap_hard_wraps_horizontal.html)
 [硬换行转段落默认垂直布局unwrap_hard_wraps_vertical](unwrap_hard_wraps_vertical.html)
 ## Treasure Island

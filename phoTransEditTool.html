@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>phoTransEdit注音辅助工具</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; }
+  body {
+    font-family: "Segoe UI", "Microsoft YaHei", system-ui, sans-serif;
+    background: #f4f6f8;
+    color: #1f2933;
+    display: flex;
+    flex-direction: column;
+    padding: 12px;
+    gap: 12px;
+  }
+
+  /* ===== 第一行：按钮行 ===== */
+  .toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    justify-content: center;
+  }
+  .toolbar button {
+    padding: 8px 16px;
+    border: 1px solid #cbd2d9;
+    background: #fff;
+    border-radius: 6px;
+    font-size: 14px;
+    cursor: pointer;
+    transition: background .15s, border-color .15s;
+  }
+  .toolbar button:hover { background: #eef2f5; border-color: #9aa5b1; }
+  .toolbar button.primary { background: #2f80ed; border-color: #2f80ed; color: #fff; }
+  .toolbar button.primary:hover { background: #1f6fd6; }
+
+  /* ===== 第二行：左右两列 ===== */
+  .main {
+    flex: 1;
+    display: flex;
+    gap: 12px;
+    min-height: 0;
+  }
+  .col {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    min-height: 0;
+    gap: 12px;
+  }
+
+  .panel {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    background: #fff;
+    border: 1px solid #e4e7eb;
+    border-radius: 8px;
+    overflow: hidden;
+  }
+  .panel label {
+    padding: 8px 12px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #52606d;
+    border-bottom: 1px solid #e4e7eb;
+    background: #fafbfc;
+  }
+  textarea, .result-view {
+    flex: 1;
+    width: 100%;
+    border: none;
+    outline: none;
+    resize: none;
+    padding: 12px;
+    font-size: 14px;
+    line-height: 1.7;
+    font-family: "Consolas", "Menlo", monospace;
+    min-height: 0;
+  }
+  textarea { background: #fff; }
+  .result-view {
+    overflow: auto;
+    background: #fdfdfd;
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
+
+  .result-view .block { margin-bottom: 14px; }
+  .result-view .idx { font-weight: 700; color: #2f80ed; }
+  .result-view .meta { color: #52606d; }
+  .result-view .ok { color: #27ab83; }
+  .result-view .warn { color: #d97706; }
+  .result-view .err { color: #c0392b; }
+
+  /* ===== ruby 注音样式 ===== */
+  p { font-size: 20px; }
+  p ruby { color: #808080; font-size: 0.9em; ruby-position: under; }
+  p rt { color: #373737; font-size: 0.9em; }
+
+  /* ===== 模态提示（toast） ===== */
+  .modal-mask {
+    position: fixed;
+    inset: 0;
+    background: rgba(31, 41, 51, 0.35);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+  }
+  .modal-mask.show { display: flex; }
+  .modal-toast {
+    background: #fff;
+    border-radius: 10px;
+    padding: 18px 28px;
+    font-size: 15px;
+    color: #1f2933;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+    max-width: 70%;
+    text-align: center;
+  }
+</style>
+</head>
+<body>
+
+  <!-- 第一行：按钮行 -->
+  <div class="toolbar">
+    <button id="btnValidate" class="primary">校验</button>
+    <button id="btnRuby">注音（ruby）</button>
+    <button id="btnBracket">注音（中括号）</button>
+    <button id="btnCopy">复制到系统</button>
+    <button id="btnClear">清空</button>
+  </div>
+
+  <!-- 第二行：左右两列 -->
+  <div class="main">
+    <!-- 左列：上下两部分 -->
+    <div class="col">
+      <div class="panel">
+        <label for="symbolInput">英语音标</label>
+        <textarea id="symbolInput" spellcheck="false" placeholder="每行对应一句原文，音标之间用空格分隔，例如：/həˈloʊ/ /wɜːld/"></textarea>
+      </div>
+      <div class="panel">
+        <label for="wordInput">英语原文</label>
+        <textarea id="wordInput" spellcheck="false" placeholder="每行对应一句音标，单词之间用空格分隔，例如：hello world"></textarea>
+      </div>
+    </div>
+
+    <!-- 右列：显示区 -->
+    <div class="col">
+      <div class="panel">
+        <label>校验/注音</label>
+        <div id="resultView" class="result-view">请在左侧填写“英语音标”和“英语原文”，然后点击【校验】。</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 模态提示窗口 -->
+  <div id="modalMask" class="modal-mask">
+    <div id="modalToast" class="modal-toast">已复制到系统剪贴板。</div>
+  </div>
+
+<script>
+(function () {
+  'use strict';
+
+  var symbolInput = document.getElementById('symbolInput');
+  var wordInput   = document.getElementById('wordInput');
+  var resultView  = document.getElementById('resultView');
+  var modalMask   = document.getElementById('modalMask');
+  var modalToast  = document.getElementById('modalToast');
+  var toastTimer  = null;
+
+  /* ---------- 工具函数 ---------- */
+
+  // 按行分割，保留非空行（去除首尾空白后判断）
+  function splitNonEmptyLines(text) {
+    return text.split(/\r?\n/).map(function (line) {
+      return line.trim();
+    }).filter(function (line) {
+      return line.length > 0;
+    });
+  }
+
+  // 一行按空格分割，保留非空元素
+  function splitNonEmptyTokens(line) {
+    return line.split(/\s+/).filter(function (tok) {
+      return tok.length > 0;
+    });
+  }
+
+  // 解析音标文本
+  // 2.1 去除 “| ”、“ |” 字符；2.2 非空行；2.3 每行按空格非空元素；2.4 存入二维数组
+  function parseSymbol(raw) {
+    var cleaned = raw.replace(/\| /g, '').replace(/ \|/g, '');
+    var symbolLines = splitNonEmptyLines(cleaned);
+    return symbolLines.map(function (line) {
+      return splitNonEmptyTokens(line);
+    });
+  }
+
+  // 解析原文文本
+  // 3.1 非空行；3.2 每行按空格非空元素；3.2 存入二维数组
+  function parseWord(raw) {
+    var sentenceLines = splitNonEmptyLines(raw);
+    return sentenceLines.map(function (line) {
+      return splitNonEmptyTokens(line);
+    });
+  }
+
+  // 解析结果缓存
+  var parsed = { wordLines: [], symbolLines: [] };
+
+  // 非空校验：两个文本域都不能为空，通过后解析并缓存
+  function validateAndParse() {
+    var symbolEmpty = symbolInput.value.trim().length === 0;
+    var wordEmpty   = wordInput.value.trim().length === 0;
+    if (symbolEmpty || wordEmpty) {
+      var msg = [];
+      if (symbolEmpty) msg.push('“英语音标”不能为空');
+      if (wordEmpty) msg.push('“英语原文”不能为空');
+      renderError('校验未通过：' + msg.join('；'));
+      return false;
+    }
+    parsed.wordLines   = parseWord(wordInput.value);
+    parsed.symbolLines = parseSymbol(symbolInput.value);
+    return true;
+  }
+
+  // 兼容旧调用名
+  function validate() { return validateAndParse(); }
+
+  /* ---------- 渲染 ---------- */
+
+  // HTML 转义，避免用户输入破坏标签结构
+  function escapeHtml(str) {
+    return String(str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  // 模态提示：0.5 秒后自动消失，不改动右侧内容
+  function showToast(message) {
+    modalToast.textContent = message;
+    modalMask.classList.add('show');
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () {
+      modalMask.classList.remove('show');
+    }, 500);
+  }
+
+  function renderError(text) {
+    resultView.innerHTML = '';
+    var div = document.createElement('div');
+    div.className = 'block err';
+    div.textContent = text;
+    resultView.appendChild(div);
+  }
+
+  // 4. 遍历两个二维数组，按下标序号相同的元素对比
+  function compareAndRender() {
+    var symbolArrayLines = parsed.symbolLines;
+    var wordArrayLines   = parsed.wordLines;
+    var maxLen = Math.max(symbolArrayLines.length, wordArrayLines.length);
+
+    if (maxLen === 0) {
+      renderError('校验通过，但未解析到任何有效内容。');
+      return;
+    }
+
+    resultView.innerHTML = '';
+
+    var summary = document.createElement('div');
+    summary.className = 'block meta';
+    summary.textContent = '共 ' + maxLen + ' 行（原文 ' + wordArrayLines.length + ' 行 / 音标 ' + symbolArrayLines.length + ' 行）';
+    resultView.appendChild(summary);
+
+    for (var i = 0; i < maxLen; i++) {
+      var words = wordArrayLines[i] || [];
+      var symbols = symbolArrayLines[i] || [];
+
+      var block = document.createElement('div');
+      block.className = 'block';
+
+      var idx = document.createElement('div');
+      idx.className = 'idx';
+      idx.textContent = String(i + 1);
+      block.appendChild(idx);
+
+      var wordSum = document.createElement('div');
+      wordSum.className = 'meta';
+      wordSum.textContent = 'word_sum:' + words.length;
+      block.appendChild(wordSum);
+
+      var wordContent = document.createElement('div');
+      wordContent.textContent = words.length > 0 ? words.join(' ') : '（无）';
+      block.appendChild(wordContent);
+
+      var symbolSum = document.createElement('div');
+      symbolSum.className = 'meta';
+      symbolSum.textContent = 'symbol_sum:' + symbols.length;
+      block.appendChild(symbolSum);
+
+      var symbolContent = document.createElement('div');
+      symbolContent.textContent = symbols.length > 0 ? symbols.join(' ') : '（无）';
+      block.appendChild(symbolContent);
+
+      // 长度不一致提示
+      if (words.length !== symbols.length) {
+        var diff = document.createElement('div');
+        diff.className = 'warn';
+        diff.textContent = '⚠ 该行单词数与音标号数不一致（' + words.length + ' ≠ ' + symbols.length + '）';
+        block.appendChild(diff);
+      } else {
+        var ok = document.createElement('div');
+        ok.className = 'ok';
+        ok.textContent = '✓ 该行数量一致（' + words.length + '）';
+        block.appendChild(ok);
+      }
+
+      resultView.appendChild(block);
+    }
+  }
+
+  /* ---------- 按钮事件 ---------- */
+
+  // 校验
+  document.getElementById('btnValidate').addEventListener('click', function () {
+    if (!validate()) return;
+    compareAndRender();
+  });
+
+  // 注音（ruby）：<ruby>word<rt>symbol</rt></ruby>，每行用 <p> 包裹
+  function rubyAnnotate() {
+    var wordArrayLines   = parsed.wordLines;
+    var symbolArrayLines = parsed.symbolLines;
+    var maxLen = Math.max(wordArrayLines.length, symbolArrayLines.length);
+
+    resultView.innerHTML = '';
+    for (var i = 0; i < maxLen; i++) {
+      var words   = wordArrayLines[i] || [];
+      var symbols = symbolArrayLines[i] || [];
+      var htmlParts = [];
+
+      for (var j = 0; j < words.length; j++) {
+        var word = escapeHtml(words[j]);
+        if (symbols[j]) {
+          var symbol = escapeHtml(symbols[j]);
+          htmlParts.push('<ruby>' + word + '<rt>' + symbol + '</rt></ruby>');
+        } else {
+          // 音标缺失，保留原单词
+          htmlParts.push(word);
+        }
+      }
+
+      var p = document.createElement('p');
+      p.innerHTML = htmlParts.join(' ');
+      resultView.appendChild(p);
+    }
+  }
+
+  document.getElementById('btnRuby').addEventListener('click', function () {
+    if (!validateAndParse()) return;
+    rubyAnnotate();
+  });
+
+  // 注音（中括号）：word_array[symbol_array]
+  function bracketAnnotate() {
+    var wordArrayLines   = parsed.wordLines;
+    var symbolArrayLines = parsed.symbolLines;
+    var maxLen = Math.max(wordArrayLines.length, symbolArrayLines.length);
+
+    var lines = [];
+    for (var i = 0; i < maxLen; i++) {
+      var words   = wordArrayLines[i] || [];
+      var symbols = symbolArrayLines[i] || [];
+      var tokens  = [];
+      for (var j = 0; j < words.length; j++) {
+        if (symbols[j]) {
+          tokens.push(words[j] + '[' + symbols[j] + ']');
+        } else {
+          // 音标缺失，保留原单词
+          tokens.push(words[j]);
+        }
+      }
+      lines.push(tokens.join(' '));
+    }
+
+    var output = lines.join('\n');
+    resultView.innerHTML = '';
+    var div = document.createElement('div');
+    div.className = 'block';
+    div.textContent = output;
+    resultView.appendChild(div);
+  }
+
+  document.getElementById('btnBracket').addEventListener('click', function () {
+    if (!validateAndParse()) return;
+    bracketAnnotate();
+  });
+
+  // 复制到系统：复制右侧显示区的 HTML 源码，以模态提示反馈，不改动右侧内容
+  document.getElementById('btnCopy').addEventListener('click', function () {
+    var text = resultView.innerHTML.trim();
+    if (!text) {
+      showToast('暂无可复制的内容。');
+      return;
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () {
+        showToast('已复制到系统剪贴板。');
+      }, function () {
+        fallbackCopy(text);
+      });
+    } else {
+      fallbackCopy(text);
+    }
+  });
+
+  function fallbackCopy(text) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    document.body.appendChild(ta);
+    ta.select();
+    try {
+      document.execCommand('copy');
+      showToast('已复制到系统剪贴板。');
+    } catch (e) {
+      showToast('复制失败，请手动选择文本复制。');
+    }
+    document.body.removeChild(ta);
+  }
+
+  // 清空
+  document.getElementById('btnClear').addEventListener('click', function () {
+    symbolInput.value = '';
+    wordInput.value = '';
+    resultView.textContent = '请在左侧填写“英语音标”和“英语原文”，然后点击【校验】。';
+  });
+})();
+</script>
+</body>
+</html>
+
