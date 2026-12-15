@@ -19,6 +19,11 @@
 - [DANKOE_Howtofixyourentirelifein1day_02](DANKOE_Howtofixyourentirelifein1day_02.html)
 - [DANKOE_Howtofixyourentirelifein1day_03](DANKOE_Howtofixyourentirelifein1day_03.html)
 
+## cbs news
+- [cbs_NYCsubwayattack](cbs_NYCsubwayattack.html)
+- [x_cbs_DOJtakesstepstocharge](x_cbs_DOJtakesstepstocharge.html)
+- [x_cbs_Israeli_election.html](x_cbs_Israeli_election.html)
+
 ## bbc news
 - [mila_jinyindao](mila_jinyindao.html)
 - [2Californiacompaniesy](2Californiacompaniesy.html)
@@ -45,5 +50,3 @@
 - [x_bbc_rogue_ambassadors_section](x_bbc_rogue_ambassadors_section.html)
 - [x_news_cbs_Federal_election_section](x_news_cbs_Federal_election_section.html)
 - [x_mila_ruby.html](x_mila_ruby.html)
-- [x_cbs_DOJtakesstepstocharge](x_cbs_DOJtakesstepstocharge.html)
-- [x_cbs_Israeli_election.html](x_cbs_Israeli_election.html)
