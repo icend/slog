@@ -1,0 +1,529 @@
+<!doctype html>
+<html>
+<head>
+<meta charset='UTF-8'><meta name='viewport' content='width=device-width initial-scale=1'>
+<title>z_photrans_ruby</title><style type='text/css'>html {overflow-x: initial !important;}:root { --bg-color:#ffffff; --text-color:#333333; --select-text-bg-color:#B5D6FC; --select-text-font-color:auto; --monospace:"Lucida Console",Consolas,"Courier",monospace; }
+html { font-size: 14px; background-color: var(--bg-color); color: var(--text-color); font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; -webkit-font-smoothing: antialiased; }
+body { margin: 0px; padding: 0px; height: auto; bottom: 0px; top: 0px; left: 0px; right: 0px; font-size: 1rem; line-height: 1.42857; overflow-x: hidden; background: inherit; tab-size: 4; }
+iframe { margin: auto; }
+a.url { word-break: break-all; }
+a:active, a:hover { outline: 0px; }
+.in-text-selection, ::selection { text-shadow: none; background: var(--select-text-bg-color); color: var(--select-text-font-color); }
+#write { margin: 0px auto; height: auto; width: inherit; word-break: normal; overflow-wrap: break-word; position: relative; white-space: normal; overflow-x: visible; padding-top: 40px; }
+#write.first-line-indent p { text-indent: 2em; }
+#write.first-line-indent li p, #write.first-line-indent p * { text-indent: 0px; }
+#write.first-line-indent li { margin-left: 2em; }
+.for-image #write { padding-left: 8px; padding-right: 8px; }
+body.typora-export { padding-left: 30px; padding-right: 30px; }
+.typora-export .footnote-line, .typora-export li, .typora-export p { white-space: pre-wrap; }
+@media screen and (max-width: 500px) {
+  body.typora-export { padding-left: 0px; padding-right: 0px; }
+  #write { padding-left: 20px; padding-right: 20px; }
+  .CodeMirror-sizer { margin-left: 0px !important; }
+  .CodeMirror-gutters { display: none !important; }
+}
+#write li > figure:last-child { margin-bottom: 0.5rem; }
+#write ol, #write ul { position: relative; }
+img { max-width: 100%; vertical-align: middle; }
+button, input, select, textarea { color: inherit; font: inherit; }
+input[type="checkbox"], input[type="radio"] { line-height: normal; padding: 0px; }
+*, ::after, ::before { box-sizing: border-box; }
+#write h1, #write h2, #write h3, #write h4, #write h5, #write h6, #write p, #write pre { width: inherit; }
+#write h1, #write h2, #write h3, #write h4, #write h5, #write h6, #write p { position: relative; }
+p { line-height: inherit; }
+h1, h2, h3, h4, h5, h6 { break-after: avoid-page; break-inside: avoid; orphans: 2; }
+p { orphans: 4; }
+h1 { font-size: 2rem; }
+h2 { font-size: 1.8rem; }
+h3 { font-size: 1.6rem; }
+h4 { font-size: 1.4rem; }
+h5 { font-size: 1.2rem; }
+h6 { font-size: 1rem; }
+.md-math-block, .md-rawblock, h1, h2, h3, h4, h5, h6, p { margin-top: 1rem; margin-bottom: 1rem; }
+.hidden { display: none; }
+.md-blockmeta { color: rgb(204, 204, 204); font-weight: 700; font-style: italic; }
+a { cursor: pointer; }
+sup.md-footnote { padding: 2px 4px; background-color: rgba(238, 238, 238, 0.7); color: rgb(85, 85, 85); border-radius: 4px; cursor: pointer; }
+sup.md-footnote a, sup.md-footnote a:hover { color: inherit; text-transform: inherit; text-decoration: inherit; }
+#write input[type="checkbox"] { cursor: pointer; width: inherit; height: inherit; }
+figure { overflow-x: auto; margin: 1.2em 0px; max-width: calc(100% + 16px); padding: 0px; }
+figure > table { margin: 0px !important; }
+tr { break-inside: avoid; break-after: auto; }
+thead { display: table-header-group; }
+table { border-collapse: collapse; border-spacing: 0px; width: 100%; overflow: auto; break-inside: auto; text-align: left; }
+table.md-table td { min-width: 32px; }
+.CodeMirror-gutters { border-right: 0px; background-color: inherit; }
+.CodeMirror-linenumber { user-select: none; }
+.CodeMirror { text-align: left; }
+.CodeMirror-placeholder { opacity: 0.3; }
+.CodeMirror pre { padding: 0px 4px; }
+.CodeMirror-lines { padding: 0px; }
+div.hr:focus { cursor: none; }
+#write pre { white-space: pre-wrap; }
+#write.fences-no-line-wrapping pre { white-space: pre; }
+#write pre.ty-contain-cm { white-space: normal; }
+.CodeMirror-gutters { margin-right: 4px; }
+.md-fences { font-size: 0.9rem; display: block; break-inside: avoid; text-align: left; overflow: visible; white-space: pre; background: inherit; position: relative !important; }
+.md-diagram-panel { width: 100%; margin-top: 10px; text-align: center; padding-top: 0px; padding-bottom: 8px; overflow-x: auto; }
+#write .md-fences.mock-cm { white-space: pre-wrap; }
+.md-fences.md-fences-with-lineno { padding-left: 0px; }
+#write.fences-no-line-wrapping .md-fences.mock-cm { white-space: pre; overflow-x: auto; }
+.md-fences.mock-cm.md-fences-with-lineno { padding-left: 8px; }
+.CodeMirror-line, twitterwidget { break-inside: avoid; }
+.footnotes { opacity: 0.8; font-size: 0.9rem; margin-top: 1em; margin-bottom: 1em; }
+.footnotes + .footnotes { margin-top: 0px; }
+.md-reset { margin: 0px; padding: 0px; border: 0px; outline: 0px; vertical-align: top; background: 0px 0px; text-decoration: none; text-shadow: none; float: none; position: static; width: auto; height: auto; white-space: nowrap; cursor: inherit; -webkit-tap-highlight-color: transparent; line-height: normal; font-weight: 400; text-align: left; box-sizing: content-box; direction: ltr; }
+li div { padding-top: 0px; }
+blockquote { margin: 1rem 0px; }
+li .mathjax-block, li p { margin: 0.5rem 0px; }
+li { margin: 0px; position: relative; }
+blockquote > :last-child { margin-bottom: 0px; }
+blockquote > :first-child, li > :first-child { margin-top: 0px; }
+.footnotes-area { color: rgb(136, 136, 136); margin-top: 0.714rem; padding-bottom: 0.143rem; white-space: normal; }
+#write .footnote-line { white-space: pre-wrap; }
+@media print {
+  body, html { border: 1px solid transparent; height: 99%; break-after: avoid; break-before: avoid; }
+  #write { margin-top: 0px; padding-top: 0px; border-color: transparent !important; }
+  .typora-export * { -webkit-print-color-adjust: exact; }
+  html.blink-to-pdf { font-size: 13px; }
+  .typora-export #write { padding-left: 32px; padding-right: 32px; padding-bottom: 0px; break-after: avoid; }
+  .typora-export #write::after { height: 0px; }
+}
+.footnote-line { margin-top: 0.714em; font-size: 0.7em; }
+a img, img a { cursor: pointer; }
+pre.md-meta-block { font-size: 0.8rem; min-height: 0.8rem; white-space: pre-wrap; background: rgb(204, 204, 204); display: block; overflow-x: hidden; }
+p > .md-image:only-child:not(.md-img-error) img, p > img:only-child { display: block; margin: auto; }
+p > .md-image:only-child { display: inline-block; width: 100%; }
+#write .MathJax_Display { margin: 0.8em 0px 0px; }
+.md-math-block { width: 100%; }
+.md-math-block:not(:empty)::after { display: none; }
+[contenteditable="true"]:active, [contenteditable="true"]:focus { outline: 0px; box-shadow: none; }
+.md-task-list-item { position: relative; list-style-type: none; }
+.task-list-item.md-task-list-item { padding-left: 0px; }
+.md-task-list-item > input { position: absolute; top: 0px; left: 0px; margin-left: -1.2em; margin-top: calc(1em - 10px); border: none; }
+.math { font-size: 1rem; }
+.md-toc { min-height: 3.58rem; position: relative; font-size: 0.9rem; border-radius: 10px; }
+.md-toc-content { position: relative; margin-left: 0px; }
+.md-toc-content::after, .md-toc::after { display: none; }
+.md-toc-item { display: block; color: rgb(65, 131, 196); }
+.md-toc-item a { text-decoration: none; }
+.md-toc-inner:hover { text-decoration: underline; }
+.md-toc-inner { display: inline-block; cursor: pointer; }
+.md-toc-h1 .md-toc-inner { margin-left: 0px; font-weight: 700; }
+.md-toc-h2 .md-toc-inner { margin-left: 2em; }
+.md-toc-h3 .md-toc-inner { margin-left: 4em; }
+.md-toc-h4 .md-toc-inner { margin-left: 6em; }
+.md-toc-h5 .md-toc-inner { margin-left: 8em; }
+.md-toc-h6 .md-toc-inner { margin-left: 10em; }
+@media screen and (max-width: 48em) {
+  .md-toc-h3 .md-toc-inner { margin-left: 3.5em; }
+  .md-toc-h4 .md-toc-inner { margin-left: 5em; }
+  .md-toc-h5 .md-toc-inner { margin-left: 6.5em; }
+  .md-toc-h6 .md-toc-inner { margin-left: 8em; }
+}
+a.md-toc-inner { font-size: inherit; font-style: inherit; font-weight: inherit; line-height: inherit; }
+.footnote-line a:not(.reversefootnote) { color: inherit; }
+.md-attr { display: none; }
+.md-fn-count::after { content: "."; }
+code, pre, samp, tt { font-family: var(--monospace); }
+kbd { margin: 0px 0.1em; padding: 0.1em 0.6em; font-size: 0.8em; color: rgb(36, 39, 41); background: rgb(255, 255, 255); border: 1px solid rgb(173, 179, 185); border-radius: 3px; box-shadow: rgba(12, 13, 14, 0.2) 0px 1px 0px, rgb(255, 255, 255) 0px 0px 0px 2px inset; white-space: nowrap; vertical-align: middle; }
+.md-comment { color: rgb(162, 127, 3); opacity: 0.8; font-family: var(--monospace); }
+code { text-align: left; vertical-align: initial; }
+a.md-print-anchor { white-space: pre !important; border-width: initial !important; border-style: none !important; border-color: initial !important; display: inline-block !important; position: absolute !important; width: 1px !important; right: 0px !important; outline: 0px !important; background: 0px 0px !important; text-decoration: initial !important; text-shadow: initial !important; }
+.md-inline-math .MathJax_SVG .noError { display: none !important; }
+.html-for-mac .inline-math-svg .MathJax_SVG { vertical-align: 0.2px; }
+.md-math-block .MathJax_SVG_Display { text-align: center; margin: 0px; position: relative; text-indent: 0px; max-width: none; max-height: none; min-height: 0px; min-width: 100%; width: auto; overflow-y: hidden; display: block !important; }
+.MathJax_SVG_Display, .md-inline-math .MathJax_SVG_Display { width: auto; margin: inherit; display: inline-block !important; }
+.MathJax_SVG .MJX-monospace { font-family: var(--monospace); }
+.MathJax_SVG .MJX-sans-serif { font-family: sans-serif; }
+.MathJax_SVG { display: inline; font-style: normal; font-weight: 400; line-height: normal; zoom: 90%; text-indent: 0px; text-align: left; text-transform: none; letter-spacing: normal; word-spacing: normal; overflow-wrap: normal; white-space: nowrap; float: none; direction: ltr; max-width: none; max-height: none; min-width: 0px; min-height: 0px; border: 0px; padding: 0px; margin: 0px; }
+.MathJax_SVG * { transition: none 0s ease 0s; }
+.MathJax_SVG_Display svg { vertical-align: middle !important; margin-bottom: 0px !important; margin-top: 0px !important; }
+.os-windows.monocolor-emoji .md-emoji { font-family: "Segoe UI Symbol", sans-serif; }
+.md-diagram-panel > svg { max-width: 100%; }
+[lang="mermaid"] svg, [lang="flow"] svg { max-width: 100%; height: auto; }
+[lang="mermaid"] .node text { font-size: 1rem; }
+table tr th { border-bottom: 0px; }
+video { max-width: 100%; display: block; margin: 0px auto; }
+iframe { max-width: 100%; width: 100%; border: none; }
+.highlight td, .highlight tr { border: 0px; }
+svg[id^="mermaidChart"] { line-height: 1em; }
+mark { background: rgb(255, 255, 0); color: rgb(0, 0, 0); }
+.md-html-inline .md-plain, .md-html-inline strong, mark .md-inline-math, mark strong { color: inherit; }
+mark .md-meta { color: rgb(0, 0, 0); opacity: 0.3 !important; }
+
+
+.CodeMirror { height: auto; }
+.CodeMirror.cm-s-inner { background: inherit; }
+.CodeMirror-scroll { overflow: auto hidden; z-index: 3; }
+.CodeMirror-gutter-filler, .CodeMirror-scrollbar-filler { background-color: rgb(255, 255, 255); }
+.CodeMirror-gutters { border-right: 1px solid rgb(221, 221, 221); background: inherit; white-space: nowrap; }
+.CodeMirror-linenumber { padding: 0px 3px 0px 5px; text-align: right; color: rgb(153, 153, 153); }
+.cm-s-inner .cm-keyword { color: rgb(119, 0, 136); }
+.cm-s-inner .cm-atom, .cm-s-inner.cm-atom { color: rgb(34, 17, 153); }
+.cm-s-inner .cm-number { color: rgb(17, 102, 68); }
+.cm-s-inner .cm-def { color: rgb(0, 0, 255); }
+.cm-s-inner .cm-variable { color: rgb(0, 0, 0); }
+.cm-s-inner .cm-variable-2 { color: rgb(0, 85, 170); }
+.cm-s-inner .cm-variable-3 { color: rgb(0, 136, 85); }
+.cm-s-inner .cm-string { color: rgb(170, 17, 17); }
+.cm-s-inner .cm-property { color: rgb(0, 0, 0); }
+.cm-s-inner .cm-operator { color: rgb(152, 26, 26); }
+.cm-s-inner .cm-comment, .cm-s-inner.cm-comment { color: rgb(170, 85, 0); }
+.cm-s-inner .cm-string-2 { color: rgb(255, 85, 0); }
+.cm-s-inner .cm-meta { color: rgb(85, 85, 85); }
+.cm-s-inner .cm-qualifier { color: rgb(85, 85, 85); }
+.cm-s-inner .cm-builtin { color: rgb(51, 0, 170); }
+.cm-s-inner .cm-bracket { color: rgb(153, 153, 119); }
+.cm-s-inner .cm-tag { color: rgb(17, 119, 0); }
+.cm-s-inner .cm-attribute { color: rgb(0, 0, 204); }
+.cm-s-inner .cm-header, .cm-s-inner.cm-header { color: rgb(0, 0, 255); }
+.cm-s-inner .cm-quote, .cm-s-inner.cm-quote { color: rgb(0, 153, 0); }
+.cm-s-inner .cm-hr, .cm-s-inner.cm-hr { color: rgb(153, 153, 153); }
+.cm-s-inner .cm-link, .cm-s-inner.cm-link { color: rgb(0, 0, 204); }
+.cm-negative { color: rgb(221, 68, 68); }
+.cm-positive { color: rgb(34, 153, 34); }
+.cm-header, .cm-strong { font-weight: 700; }
+.cm-del { text-decoration: line-through; }
+.cm-em { font-style: italic; }
+.cm-link { text-decoration: underline; }
+.cm-error { color: red; }
+.cm-invalidchar { color: red; }
+.cm-constant { color: rgb(38, 139, 210); }
+.cm-defined { color: rgb(181, 137, 0); }
+div.CodeMirror span.CodeMirror-matchingbracket { color: rgb(0, 255, 0); }
+div.CodeMirror span.CodeMirror-nonmatchingbracket { color: rgb(255, 34, 34); }
+.cm-s-inner .CodeMirror-activeline-background { background: inherit; }
+.CodeMirror { position: relative; overflow: hidden; }
+.CodeMirror-scroll { height: 100%; outline: 0px; position: relative; box-sizing: content-box; background: inherit; }
+.CodeMirror-sizer { position: relative; }
+.CodeMirror-gutter-filler, .CodeMirror-hscrollbar, .CodeMirror-scrollbar-filler, .CodeMirror-vscrollbar { position: absolute; z-index: 6; display: none; }
+.CodeMirror-vscrollbar { right: 0px; top: 0px; overflow: hidden; }
+.CodeMirror-hscrollbar { bottom: 0px; left: 0px; overflow: hidden; }
+.CodeMirror-scrollbar-filler { right: 0px; bottom: 0px; }
+.CodeMirror-gutter-filler { left: 0px; bottom: 0px; }
+.CodeMirror-gutters { position: absolute; left: 0px; top: 0px; padding-bottom: 30px; z-index: 3; }
+.CodeMirror-gutter { white-space: normal; height: 100%; box-sizing: content-box; padding-bottom: 30px; margin-bottom: -32px; display: inline-block; }
+.CodeMirror-gutter-wrapper { position: absolute; z-index: 4; background: 0px 0px !important; border: none !important; }
+.CodeMirror-gutter-background { position: absolute; top: 0px; bottom: 0px; z-index: 4; }
+.CodeMirror-gutter-elt { position: absolute; cursor: default; z-index: 4; }
+.CodeMirror-lines { cursor: text; }
+.CodeMirror pre { border-radius: 0px; border-width: 0px; background: 0px 0px; font-family: inherit; font-size: inherit; margin: 0px; white-space: pre; overflow-wrap: normal; color: inherit; z-index: 2; position: relative; overflow: visible; }
+.CodeMirror-wrap pre { overflow-wrap: break-word; white-space: pre-wrap; word-break: normal; }
+.CodeMirror-code pre { border-right: 30px solid transparent; width: fit-content; }
+.CodeMirror-wrap .CodeMirror-code pre { border-right: none; width: auto; }
+.CodeMirror-linebackground { position: absolute; left: 0px; right: 0px; top: 0px; bottom: 0px; z-index: 0; }
+.CodeMirror-linewidget { position: relative; z-index: 2; overflow: auto; }
+.CodeMirror-wrap .CodeMirror-scroll { overflow-x: hidden; }
+.CodeMirror-measure { position: absolute; width: 100%; height: 0px; overflow: hidden; visibility: hidden; }
+.CodeMirror-measure pre { position: static; }
+.CodeMirror div.CodeMirror-cursor { position: absolute; visibility: hidden; border-right: none; width: 0px; }
+.CodeMirror div.CodeMirror-cursor { visibility: hidden; }
+.CodeMirror-focused div.CodeMirror-cursor { visibility: inherit; }
+.cm-searching { background: rgba(255, 255, 0, 0.4); }
+@media print {
+  .CodeMirror div.CodeMirror-cursor { visibility: hidden; }
+}
+
+
+html {
+	font-size: 19px;
+}
+
+html, body {
+	margin: auto;
+	background: #fefefe;
+}
+body {
+	font-family: "Vollkorn", Palatino, Times;
+	color: #333;
+	line-height: 1.4;
+	text-align: justify;
+}
+#write {
+	max-width: 960px;
+	margin: 0 auto;
+	margin-bottom: 2em;
+	line-height: 1.53;
+	padding-top: 40px;
+}
+
+/* Typography
+-------------------------------------------------------- */
+
+#write>h1:first-child,
+h1 {
+	margin-top: 1.6em;
+	font-weight: normal;
+}
+
+h1 {
+	font-size:3em;
+}
+
+h2 {
+	margin-top:2em;
+	font-weight: normal;
+}
+
+h3 {
+	font-weight: normal;
+	font-style: italic;
+	margin-top: 3em;
+}
+
+h1, 
+h2, 
+h3{
+	text-align: center;
+}
+
+h2:after{
+	border-bottom: 1px solid #2f2f2f;
+    content: '';
+    width: 100px;
+    display: block;
+    margin: 0 auto;
+    height: 1px;
+}
+
+h1+h2, h2+h3 {
+	margin-top: 0.83em;
+}
+
+p,
+.mathjax-block {
+	margin-top: 0;
+	-webkit-hypens: auto;
+	-moz-hypens: auto;
+	hyphens: auto;
+}
+ul {
+	list-style: square;
+	padding-left: 1.2em;
+}
+ol {
+	padding-left: 1.2em;
+}
+blockquote {
+	margin-left: 1em;
+	padding-left: 1em;
+	border-left: 1px solid #ddd;
+}
+code,
+pre {
+	font-family: "Consolas", "Menlo", "Monaco", monospace, serif;
+	font-size: .9em;
+	background: white;
+}
+.md-fences{
+	margin-left: 1em;
+	padding-left: 1em;
+	border: 1px solid #ddd;
+	padding-bottom: 8px;
+	padding-top: 6px;
+	margin-bottom: 1.5em;
+}
+
+a {
+	color: #2484c1;
+	text-decoration: none;
+}
+a:hover {
+	text-decoration: underline;
+}
+a img {
+	border: none;
+}
+h1 a,
+h1 a:hover {
+	color: #333;
+	text-decoration: none;
+}
+hr {
+	color: #ddd;
+	height: 1px;
+	margin: 2em 0;
+	border-top: solid 1px #ddd;
+	border-bottom: none;
+	border-left: 0;
+	border-right: 0;
+}
+.ty-table-edit {
+	background: #ededed;
+    padding-top: 4px;
+}
+table {
+	margin-bottom: 1.333333rem
+}
+table th,
+table td {
+	padding: 8px;
+	line-height: 1.333333rem;
+	vertical-align: top;
+	border-top: 1px solid #ddd
+}
+table th {
+	font-weight: bold
+}
+table thead th {
+	vertical-align: bottom
+}
+table caption+thead tr:first-child th,
+table caption+thead tr:first-child td,
+table colgroup+thead tr:first-child th,
+table colgroup+thead tr:first-child td,
+table thead:first-child tr:first-child th,
+table thead:first-child tr:first-child td {
+	border-top: 0
+}
+table tbody+tbody {
+	border-top: 2px solid #ddd
+}
+
+.task-list{
+	padding:0;
+}
+
+.md-task-list-item {
+	padding-left: 1.6rem;
+}
+
+.md-task-list-item > input:before {
+	content: '\221A';
+	display: inline-block;
+	width: 1.33333333rem;
+  	height: 1.6rem;
+	vertical-align: middle;
+	text-align: center;
+	color: #ddd;
+	background-color: #fefefe;
+}
+
+.md-task-list-item > input:checked:before,
+.md-task-list-item > input[checked]:before{
+	color: inherit;
+}
+.md-tag {
+	color: inherit;
+	font: inherit;
+}
+#write pre.md-meta-block {
+	min-height: 35px;
+	padding: 0.5em 1em;
+}
+#write pre.md-meta-block {
+	white-space: pre;
+	background: #f8f8f8;
+	border: 0px;
+	color: #999;
+	
+	width: 100vw;
+	max-width: calc(100% + 60px);
+	margin-left: -30px;
+	border-left: 30px #f8f8f8 solid;
+	border-right: 30px #f8f8f8 solid;
+
+	margin-bottom: 2em;
+	margin-top: -1.3333333333333rem;
+	padding-top: 26px;
+	padding-bottom: 10px;
+	line-height: 1.8em;
+	font-size: 0.9em;
+	font-size: 0.76em;
+	padding-left: 0;
+}
+.md-img-error.md-image>.md-meta{
+	vertical-align: bottom;
+}
+#write>h5.md-focus:before {
+	top: 2px;
+}
+
+.md-toc {
+	margin-top: 40px;
+}
+
+.md-toc-content {
+	padding-bottom: 20px;
+}
+
+.outline-expander:before {
+	color: inherit;
+	font-size: 14px;
+	top: auto;
+	content: "\f0da";
+	font-family: FontAwesome;
+}
+
+.outline-expander:hover:before,
+.outline-item-open>.outline-item>.outline-expander:before {
+  	content: "\f0d7";
+}
+
+/** source code mode */
+#typora-source {
+	font-family: Courier, monospace;
+    color: #6A6A6A;
+}
+
+.html-for-mac #typora-sidebar {
+    -webkit-box-shadow: 0 6px 12px rgba(0, 0, 0, .175);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, .175);
+}
+
+.cm-s-typora-default .cm-header, 
+.cm-s-typora-default .cm-property,
+.CodeMirror.cm-s-typora-default div.CodeMirror-cursor {
+	color: #428bca;
+}
+
+.cm-s-typora-default .cm-atom, .cm-s-typora-default .cm-number {
+	color: #777777;
+}
+
+.typora-node .file-list-item-parent-loc, 
+.typora-node .file-list-item-time, 
+.typora-node .file-list-item-summary {
+	font-family: arial, sans-serif;
+}
+
+.md-task-list-item>input {
+    margin-left: -1.3em;
+    margin-top: calc(1rem - 12px);
+}
+
+.md-mathjax-midline {
+	background: #fafafa;
+}
+
+.md-fences .code-tooltip {
+	bottom: -2em !important;
+}
+
+.dropdown-menu .divider {
+	border-color: #e5e5e5;
+}
+
+
+</style>
+</head>
+<body class='typora-export os-windows' >
+<div  id='write'  class = 'is-node'><h2><a name="ruby" class="md-header-anchor"></a><span>Ruby</span></h2><style>
+    p { font-size: 20px;}
+    p ruby { color: #808080; font-size: 0.9em; ruby-position: under; /* 注音放在下方，默认是 over（上方） */}
+    p rt { color: #373737; font-size: 0.9em;}
+</style>
+<p><ruby>SpaceX<rt>SpaceX</rt></ruby> <ruby>launches<rt>ˈlɔːn.tʃiz</rt></ruby> <ruby>Starship<rt>ˈstɑː.ʃip</rt></ruby> <ruby>to<rt>tu</rt></ruby> <ruby>orbit<rt>ˈɔː.bit</rt></ruby> <ruby>and<rt>ənd</rt></ruby> <ruby>back<rt>ˈbæk</rt></ruby> <ruby>in<rt>in</rt></ruby> <ruby>latest<rt>ˈlei.tist</rt></ruby> <ruby>test<rt>ˈtest</rt></ruby> <ruby>of<rt>əv</rt></ruby> <ruby>world's<rt>wəːldz</rt></ruby> <ruby>most<rt>məust</rt></ruby> <ruby>powerful<rt>ˈpauə.fəl</rt></ruby> <ruby>rocket.<rt>ˈrɔkit</rt></ruby></p>
+<p><ruby>Wrapping<rt>ˈræp.iŋ</rt></ruby> <ruby>up<rt>ʌp</rt></ruby> <ruby>a<rt>ə</rt></ruby> <ruby>successful<rt>sək.ˈse.sfəl</rt></ruby> <ruby>test<rt>ˈtest</rt></ruby> <ruby>flight,<rt>flait</rt></ruby> <ruby>a<rt>ə</rt></ruby> <ruby>SpaceX<rt>SpaceX</rt></ruby> <ruby>Starship<rt>ˈstɑː.ʃip</rt></ruby> <ruby>rocket<rt>ˈrɔkit</rt></ruby> <ruby>dropped<rt>drɔpt</rt></ruby> <ruby>out<rt>ˈaut</rt></ruby> <ruby>of<rt>əv</rt></ruby> <ruby>orbit<rt>ˈɔː.bit</rt></ruby> <ruby>Tuesday<rt>ˈtjuːz.di</rt></ruby> <ruby>and<rt>ənd</rt></ruby> <ruby>plunged<rt>plʌndʒd</rt></ruby> <ruby>back<rt>ˈbæk</rt></ruby> <ruby>to<rt>tu</rt></ruby> <ruby>Earth<rt>əːθ</rt></ruby> <ruby>before<rt>bi.ˈfɔː</rt></ruby> <ruby>flipping<rt>ˈflip.iŋ</rt></ruby> <ruby>upright<rt>ˈʌ.prait</rt></ruby> <ruby>and<rt>ənd</rt></ruby> <ruby>descending<rt>di.ˈsend.iŋ</rt></ruby> <ruby>to<rt>tə</rt></ruby> <ruby>be<rt>bi</rt></ruby> <ruby>captured<rt>ˈkæp.tʃəd</rt></ruby> <ruby>by<rt>bai</rt></ruby> <ruby>huge<rt>hjuːdʒ</rt></ruby> <ruby>mechanical<rt>miˈk.æ.nik.əl</rt></ruby> <ruby>arms<rt>ɑːmz</rt></ruby> <ruby>on<rt>ɔn</rt></ruby> <ruby>the<rt>ðə</rt></ruby> <ruby>same<rt>seim</rt></ruby> <ruby>launch<rt>lɔːntʃ</rt></ruby> <ruby>gantry<rt>ˈɡæn.tri</rt></ruby> <ruby>that<rt>ðət</rt></ruby> <ruby>helped<rt>helpt</rt></ruby> <ruby>send<rt>send</rt></ruby> <ruby>the<rt>ðə</rt></ruby> <ruby>ship<rt>ʃip</rt></ruby> <ruby>aloft<rt>ə.ˈlɔft</rt></ruby> <ruby>Monday.<rt>ˈmʌnd.ei</rt></ruby></p>
+<p><ruby>The<rt>ðə</rt></ruby> <ruby>trip<rt>trip</rt></ruby> <ruby>home<rt>həum</rt></ruby> <ruby>began<rt>bi.ˈɡæn</rt></ruby> <ruby>with<rt>wið</rt></ruby> <ruby>an<rt>ən</rt></ruby> <ruby>engine<rt>ˈen.dʒin</rt></ruby> <ruby>firing<rt>ˈfaiər.iŋ</rt></ruby> <ruby>above<rt>ə.ˈbʌv</rt></ruby> <ruby>the<rt>ði</rt></ruby> <ruby>Indian<rt>ˈin.diən</rt></ruby> <ruby>Ocean,<rt>ˈəuʃ.ən</rt></ruby> <ruby>slowing<rt>ˈsləuiŋ</rt></ruby> <ruby>the<rt>ðə</rt></ruby> <ruby>ship<rt>ʃip</rt></ruby> <ruby>just<rt>dʒəst</rt></ruby> <ruby>enough<rt>i.ˈnʌf</rt></ruby> <ruby>to<rt>tə</rt></ruby> <ruby>set<rt>set</rt></ruby> <ruby>up<rt>ʌp</rt></ruby> <ruby>a<rt>ə</rt></ruby> <ruby>long<rt>ˈlɔŋ</rt></ruby> <ruby>fall<rt>fɔːl</rt></ruby> <ruby>back<rt>ˈbæk</rt></ruby> <ruby>into<rt>ˈin.tə</rt></ruby> <ruby>the<rt>ðə</rt></ruby> <ruby>discernible<rt>di.ˈsəː.nəb.əl</rt></ruby> <ruby>atmosphere.<rt>ˈæt.mə.sfiə</rt></ruby> <ruby>Enduring<rt>in.ˈdjuər.iŋ</rt></ruby> <ruby>temperatures<rt>ˈtem.prə.tʃəz</rt></ruby> <ruby>higher<rt>ˈhaiə</rt></ruby> <ruby>than<rt>ðən</rt></ruby> <ruby>2,500<rt>ˈtuːfaivˈhʌn.drəd</rt></ruby> <ruby>degrees<rt>di.ˈɡriːz</rt></ruby> <ruby>on<rt>ɔn</rt></ruby> <ruby>its<rt>its</rt></ruby> <ruby>heat<rt>hiːt</rt></ruby> <ruby>shield-protected<rt>shield-protected</rt></ruby> <ruby>belly,<rt>ˈbe.li</rt></ruby> <ruby>the<rt>ðə</rt></ruby> <ruby>falling<rt>ˈfɔːl.iŋ</rt></ruby> <ruby>rocket<rt>ˈrɔkit</rt></ruby> <ruby>streaked<rt>striːkt</rt></ruby> <ruby>across<rt>ə.ˈkrɔs</rt></ruby> <ruby>Mexico<rt>ˈmek.sik.əu</rt></ruby> <ruby>and<rt>ənd</rt></ruby> <ruby>out<rt>ˈaut</rt></ruby> <ruby>over<rt>ˈəuv.ə</rt></ruby> <ruby>the<rt>ðə</rt></ruby> <ruby>south<rt>sauθ</rt></ruby> <ruby>Texas<rt>ˈtek.səs</rt></ruby> <ruby>coast<rt>kəust</rt></ruby> <ruby>before<rt>bi.ˈfɔː</rt></ruby> <ruby>dropping<rt>ˈdrɔp.iŋ</rt></ruby> <ruby>toward<rt>tə.ˈwɔːd</rt></ruby> <ruby>the<rt>ðə</rt></ruby> <ruby>launch<rt>lɔːntʃ</rt></ruby> <ruby>pad<rt>pæd</rt></ruby> <ruby>at<rt>ət</rt></ruby> <ruby>SpaceX's<rt>SpaceX's</rt></ruby> <ruby>Starbase<rt>Starbase</rt></ruby> <ruby>facility.<rt>fə.ˈsi.li.ti</rt></ruby></p>
+<p><ruby>Restarting<rt>riː.ˈstɑːt.iŋ</rt></ruby> <ruby>three<rt>θriː</rt></ruby> <ruby>engines,<rt>ˈen.dʒinz</rt></ruby> <ruby>the<rt>ðə</rt></ruby> <ruby>171-foot-tall<rt>171-foot-tall</rt></ruby> <ruby>Starship<rt>ˈstɑː.ʃip</rt></ruby> <ruby>flipped<rt>flipt</rt></ruby> <ruby>upright<rt>ˈʌ.prait</rt></ruby> <ruby>and<rt>ənd</rt></ruby> <ruby>angled<rt>ˈæŋ.ɡəld</rt></ruby> <ruby>toward<rt>tə.ˈwɔːd</rt></ruby> <ruby>the<rt>ðə</rt></ruby> <ruby>launch<rt>lɔːntʃ</rt></ruby> <ruby>gantry<rt>ˈɡæn.tri</rt></ruby> <ruby>tail<rt>teil</rt></ruby> <ruby>first,<rt>ˈfəːst</rt></ruby> <ruby>appearing<rt>ə.ˈpiər.iŋ</rt></ruby> <ruby>to<rt>tu</rt></ruby> <ruby>almost<rt>ˈɔːl.məust</rt></ruby> <ruby>hover<rt>ˈhɔ.vər</rt></ruby> <ruby>as<rt>əz</rt></ruby> <ruby>it<rt>ˈit</rt></ruby> <ruby>dropped<rt>drɔpt</rt></ruby> <ruby>the<rt>ðə</rt></ruby> <ruby>few<rt>fjuː</rt></ruby> <ruby>final<rt>ˈfain.əl</rt></ruby> <ruby>feet<rt>fiːt</rt></ruby> <ruby>into<rt>ˈin.tə</rt></ruby> <ruby>the<rt>ðə</rt></ruby> <ruby>grasp<rt>ɡrɑːsp</rt></ruby> <ruby>of<rt>əv</rt></ruby> <ruby>the<rt>ðə</rt></ruby> <ruby>tower's<rt>ˈtauərz</rt></ruby> <ruby>mechanical<rt>miˈk.æ.nik.əl</rt></ruby> <ruby>arms.<rt>ɑːmz</rt></ruby> <ruby>The<rt>ðə</rt></ruby> <ruby>Starship's<rt>ˈstɑː.ʃipiz</rt></ruby> <ruby>engines<rt>ˈen.dʒinz</rt></ruby> <ruby>finally<rt>ˈfai.nə.li</rt></ruby> <ruby>shut<rt>ʃʌt</rt></ruby> <ruby>down<rt>daun</rt></ruby> <ruby>at<rt>ət</rt></ruby> <ruby>2:45<rt>ˈtuːˈfɔː.tifaiv</rt></ruby> <ruby>p.m.<rt>ˌpiː.ˈem</rt></ruby> <ruby>ET,<rt>ˈet</rt></ruby> <ruby>prompting<rt>ˈprɔmpt.iŋ</rt></ruby> <ruby>cheers<rt>tʃiəz</rt></ruby> <ruby>and<rt>ənd</rt></ruby> <ruby>applause<rt>ə.ˈplɔːz</rt></ruby> <ruby>from<rt>frəm</rt></ruby> <ruby>a<rt>ə</rt></ruby> <ruby>throng<rt>θrɔŋ</rt></ruby> <ruby>of<rt>əv</rt></ruby> <ruby>SpaceX<rt>SpaceX</rt></ruby> <ruby>workers<rt>ˈwəːk.əz</rt></ruby> <ruby>near<rt>niə</rt></ruby> <ruby>the<rt>ðə</rt></ruby> <ruby>launch<rt>lɔːntʃ</rt></ruby> <ruby>complex.<rt>ˈkɔm.pleks</rt></ruby></p>
+<p><ruby>The<rt>ðə</rt></ruby> <ruby>Starship's<rt>ˈstɑː.ʃipiz</rt></ruby> <ruby>booster<rt>ˈbuː.stə</rt></ruby> <ruby>—<rt>-</rt></ruby> <ruby>the<rt>ðə</rt></ruby> <ruby>Super<rt>ˈsuː.pə</rt></ruby> <ruby>Heavy<rt>ˈhe.vi</rt></ruby> <ruby>first<rt>ˈfəːst</rt></ruby> <ruby>stage<rt>steidʒ</rt></ruby> <ruby>—<rt>-</rt></ruby> <ruby>successfully<rt>sək.ˈse.sfə.li</rt></ruby> <ruby>flew<rt>fluː</rt></ruby> <ruby>itself<rt>it.ˈself</rt></ruby> <ruby>back<rt>ˈbæk</rt></ruby> <ruby>to<rt>tə</rt></ruby> <ruby>the<rt>ðə</rt></ruby> <ruby>pad<rt>pæd</rt></ruby> <ruby>minutes<rt>ˈmi.nits</rt></ruby> <ruby>after<rt>ˈɑːf.tə</rt></ruby> <ruby>liftoff<rt>ˈlif.ˌtɔf</rt></ruby> <ruby>Monday.<rt>ˈmʌnd.ei</rt></ruby> <ruby>With<rt>wið</rt></ruby> <ruby>the<rt>ðə</rt></ruby> <ruby>Starship's<rt>ˈstɑː.ʃipiz</rt></ruby> <ruby>successful<rt>sək.ˈse.sfəl</rt></ruby> <ruby>return<rt>ri.ˈtəːn</rt></ruby> <ruby>22<rt>ˈtwen.tiˈtuː</rt></ruby> <ruby>1/2<rt>hʌf</rt></ruby> <ruby>hours<rt>ˈau.əz</rt></ruby> <ruby>later,<rt>ˈlei.tə</rt></ruby> <ruby>SpaceX<rt>SpaceX</rt></ruby> <ruby>chalked<rt>ˈtʃɔːkt</rt></ruby> <ruby>up<rt>ʌp</rt></ruby> <ruby>the<rt>ðə</rt></ruby> <ruby>first<rt>ˈfəːst</rt></ruby> <ruby>full<rt>ful</rt></ruby> <ruby>recovery<rt>riˈk.ʌ.və.ri</rt></ruby> <ruby>of<rt>əv</rt></ruby> <ruby>an<rt>ən</rt></ruby> <ruby>orbit-class<rt>orbit-class</rt></ruby> <ruby>vehicle,<rt>ˈviːik.əl</rt></ruby> <ruby>a<rt>ə</rt></ruby> <ruby>major<rt>ˈmei.dʒə</rt></ruby> <ruby>milestone<rt>ˈmail.stəun</rt></ruby> <ruby>in<rt>in</rt></ruby> <ruby>company<rt>ˈkʌm.pə.ni</rt></ruby> <ruby>founder<rt>ˈfaun.də</rt></ruby> <ruby>Elon<rt>Elon</rt></ruby> <ruby>Musk's<rt>mʌskiz</rt></ruby> <ruby>drive<rt>draiv</rt></ruby> <ruby>to<rt>tə</rt></ruby> <ruby>perfect<rt>pə.ˈfekt</rt></ruby> <ruby>a<rt>ə</rt></ruby> <ruby>fully<rt>ˈfu.li</rt></ruby> <ruby>reusable<rt>ˌriː.ˈjuː.zəb.əl</rt></ruby> <ruby>heavy<rt>ˈhe.vi</rt></ruby> <ruby>lift<rt>lift</rt></ruby> <ruby>launcher.<rt>ˈlɔːn.tʃə</rt></ruby></p>
+<p><ruby>"Today<rt>tə.ˈdei</rt></ruby> <ruby>marks<rt>mɑːks</rt></ruby> <ruby>the<rt>ðə</rt></ruby> <ruby>first<rt>ˈfəːst</rt></ruby> <ruby>time<rt>ˈtaim</rt></ruby> <ruby>in<rt>in</rt></ruby> <ruby>history<rt>ˈhi.str̩i</rt></ruby> <ruby>that<rt>ðət</rt></ruby> <ruby>an<rt>ən</rt></ruby> <ruby>orbital<rt>ˈɔː.bit.əl</rt></ruby> <ruby>rocket<rt>ˈrɔkit</rt></ruby> <ruby>has<rt>həz</rt></ruby> <ruby>been<rt>biːn</rt></ruby> <ruby>recovered<rt>riˈk.ʌ.vəd</rt></ruby> <ruby>in<rt>in</rt></ruby> <ruby>its<rt>its</rt></ruby> <ruby>entirety!!"<rt>in.ˈtaiə.ri.ti</rt></ruby> <ruby>Musk<rt>mʌsk</rt></ruby> <ruby>said<rt>ˈsed</rt></ruby> <ruby>in<rt>in</rt></ruby> <ruby>a<rt>ə</rt></ruby> <ruby>post<rt>pəust</rt></ruby> <ruby>on<rt>ɔn</rt></ruby> <ruby>the<rt>ðə</rt></ruby> <ruby>social<rt>ˈsəuʃ.əl</rt></ruby> <ruby>media<rt>ˈmiː.diə</rt></ruby> <ruby>platform<rt>ˈplæt.fɔːm</rt></ruby> <ruby>X.<rt>eks</rt></ruby> <ruby>"Both<rt>bəuθ</rt></ruby> <ruby>ship<rt>ʃip</rt></ruby> <ruby>and<rt>ənd</rt></ruby> <ruby>booster<rt>ˈbuː.stər</rt></ruby> <ruby>are<rt>ər</rt></ruby> <ruby>in<rt>in</rt></ruby> <ruby>good<rt>ɡud</rt></ruby> <ruby>shape<rt>ʃeip</rt></ruby> <ruby>and<rt>ənd</rt></ruby> <ruby>will<rt>wəl</rt></ruby> <ruby>be<rt>bi</rt></ruby> <ruby>reflown.<rt>reflown.</rt></ruby> <ruby>Reusability<rt>Reusability</rt></ruby> <ruby>is<rt>z</rt></ruby> <ruby>the<rt>ðə</rt></ruby> <ruby>fundamental<rt>ˌfʌn.də.ˈmen.təl</rt></ruby> <ruby>breakthrough<rt>ˈbreik.θruː</rt></ruby> <ruby>needed<rt>ˈniː.did</rt></ruby> <ruby>to<rt>tə</rt></ruby> <ruby>make<rt>ˈmeik</rt></ruby> <ruby>life<rt>laif</rt></ruby> <ruby>multiplanetary,<rt>multiplanetary,</rt></ruby> <ruby>as<rt>əz</rt></ruby> <ruby>it<rt>ˈit</rt></ruby> <ruby>is,<rt>iz</rt></ruby> <ruby>for<rt>fə</rt></ruby> <ruby>practical<rt>ˈpræk.tik.əl</rt></ruby> <ruby>purposes,<rt>ˈpəː.pə.siz</rt></ruby> <ruby>impossible<rt>im.ˈpɔ.səb.əl</rt></ruby> <ruby>to<rt>tə</rt></ruby> <ruby>do<rt>də</rt></ruby> <ruby>so<rt>ˈsəu</rt></ruby> <ruby>with<rt>wið</rt></ruby> <ruby>expendable<rt>ik.ˈspen.dəb.əl</rt></ruby> <ruby>rockets.<rt>ˈrɔkits</rt></ruby></p>
+<p><ruby>"Congratulations<rt>kən.ˌɡræ.tʃu.ˈleiʃ.ənz</rt></ruby> <ruby>to<rt>tə</rt></ruby> <ruby>the<rt>ði</rt></ruby> <ruby>incredible<rt>in.ˈkre.dəb.əl</rt></ruby> <ruby>SpaceX<rt>SpaceX</rt></ruby> <ruby>team!<rt>tiːm</rt></ruby> <ruby>Best<rt>best</rt></ruby> <ruby>rocket<rt>ˈrɔkit</rt></ruby> <ruby>engineers<rt>ˌen.dʒi.ˈniəz</rt></ruby> <ruby>ever."<rt>ˈev.ə</rt></ruby></p>
+<p><ruby>A<rt>ə</rt></ruby> <ruby>camera<rt>ˈkæ.mə.rə</rt></ruby> <ruby>mounted<rt>ˈmaun.tid</rt></ruby> <ruby>on<rt>ɔn</rt></ruby> <ruby>the<rt>ðə</rt></ruby> <ruby>Starship<rt>ˈstɑː.ʃip</rt></ruby> <ruby>captured<rt>ˈkæp.tʃəd</rt></ruby> <ruby>the<rt>ðə</rt></ruby> <ruby>fiery<rt>ˈfaiə.ri</rt></ruby> <ruby>glow<rt>ɡləu</rt></ruby> <ruby>of<rt>əv</rt></ruby> <ruby>re-entry<rt>ˌriːˈen.tri</rt></ruby> <ruby>heating<rt>ˈhiːt.iŋ</rt></ruby> <ruby>as<rt>əz</rt></ruby> <ruby>the<rt>ðə</rt></ruby> <ruby>spacecraft<rt>ˈspei.skrɑːft</rt></ruby> <ruby>descended<rt>di.ˈsen.did</rt></ruby> <ruby>over<rt>ˈəuv.ə</rt></ruby> <ruby>the<rt>ðə</rt></ruby> <ruby>Pacific<rt>pə.ˈsi.fik</rt></ruby> <ruby>Ocean<rt>ˈəuʃ.ən</rt></ruby> <ruby>on<rt>ɔn</rt></ruby> <ruby>a<rt>ə</rt></ruby> <ruby>trajectory<rt>trə.ˈdʒek.tə.ri</rt></ruby> <ruby>back<rt>ˈbæk</rt></ruby> <ruby>toward<rt>tə.ˈwɔːd</rt></ruby> <ruby>its<rt>its</rt></ruby> <ruby>launch<rt>lɔːntʃ</rt></ruby> <ruby>site<rt>sait</rt></ruby> <ruby>on<rt>ɔn</rt></ruby> <ruby>the<rt>ðə</rt></ruby> <ruby>Texas<rt>ˈtek.səs</rt></ruby> <ruby>Gulf<rt>ɡʌlf</rt></ruby> <ruby>Coast.<rt>kəust</rt></ruby></p>
+<p><ruby>NASA's<rt>ˈnæ.səz</rt></ruby> <ruby>space<rt>speis</rt></ruby> <ruby>shuttle<rt>ˈʃʌt.əl</rt></ruby> <ruby>and<rt>ənd</rt></ruby> <ruby>its<rt>its</rt></ruby> <ruby>twin<rt>twin</rt></ruby> <ruby>solid-propellant<rt>solid-propellant</rt></ruby> <ruby>boosters<rt>ˈbuː.stəz</rt></ruby> <ruby>were<rt>wə</rt></ruby> <ruby>reusable<rt>ˌriː.ˈjuː.zəb.əl</rt></ruby> <ruby>but<rt>bət</rt></ruby> <ruby>the<rt>ði</rt></ruby> <ruby>orbiter's<rt>ˈɔː.bi.təiz</rt></ruby> <ruby>huge<rt>hjuːdʒ</rt></ruby> <ruby>external<rt>ik.ˈstəːn.əl</rt></ruby> <ruby>tank<rt>tæŋk</rt></ruby> <ruby>was<rt>wəz</rt></ruby> <ruby>discarded<rt>di.ˈskɑː.did</rt></ruby> <ruby>to<rt>tə</rt></ruby> <ruby>burn<rt>bəːn</rt></ruby> <ruby>up<rt>ʌp</rt></ruby> <ruby>in<rt>in</rt></ruby> <ruby>the<rt>ði</rt></ruby> <ruby>atmosphere.<rt>ˈæt.mə.sfiə</rt></ruby> <ruby>Likewise,<rt>ˈlaik.waiz</rt></ruby> <ruby>SpaceX's<rt>SpaceX's</rt></ruby> <ruby>Falcon<rt>ˈfɔːlkən</rt></ruby> <ruby>9<rt>nain</rt></ruby> <ruby>features<rt>ˈfiː.tʃəz</rt></ruby> <ruby>a<rt>ə</rt></ruby> <ruby>reusable<rt>ˌriː.ˈjuː.zəb.əl</rt></ruby> <ruby>first<rt>ˈfəːst</rt></ruby> <ruby>stage<rt>steidʒ</rt></ruby> <ruby>but<rt>bət</rt></ruby> <ruby>the<rt>ðə</rt></ruby> <ruby>rocket's<rt>ˈrɑːkəts</rt></ruby> <ruby>upper<rt>ˈʌ.pə</rt></ruby> <ruby>stage<rt>steidʒ</rt></ruby> <ruby>is<rt>iz</rt></ruby> <ruby>thrown<rt>ˈθrəun</rt></ruby> <ruby>away<rt>ə.ˈwei</rt></ruby> <ruby>after<rt>ˈɑːf.tə</rt></ruby> <ruby>use.<rt>ˈjuːs</rt></ruby></p>
+<p><ruby>SpaceX<rt>SpaceX</rt></ruby> <ruby>is<rt>z</rt></ruby> <ruby>counting<rt>ˈkaunt.iŋ</rt></ruby> <ruby>on<rt>ɔn</rt></ruby> <ruby>the<rt>ðə</rt></ruby> <ruby>fully<rt>ˈfu.li</rt></ruby> <ruby>reusable<rt>ˌriː.ˈjuː.zəb.əl</rt></ruby> <ruby>Super<rt>ˈsuː.pə</rt></ruby> <ruby>Heavy-Starship,<rt>Heavy-Starship,</rt></ruby> <ruby>the<rt>ðə</rt></ruby> <ruby>most<rt>məust</rt></ruby> <ruby>powerful<rt>ˈpauə.fəl</rt></ruby> <ruby>rocket<rt>ˈrɔkit</rt></ruby> <ruby>ever<rt>ˈev.ə</rt></ruby> <ruby>built,<rt>bilt</rt></ruby> <ruby>to<rt>tə</rt></ruby> <ruby>dramatically<rt>drə.ˈmæ.tik.əli</rt></ruby> <ruby>lower<rt>ˈləu.ə</rt></ruby> <ruby>launch<rt>lɔːntʃ</rt></ruby> <ruby>costs<rt>kɔsts</rt></ruby> <ruby>while<rt>wail</rt></ruby> <ruby>increasing<rt>in.ˈkriːs.iŋ</rt></ruby> <ruby>the<rt>ðə</rt></ruby> <ruby>cargo<rt>ˈkɑː.ɡəu</rt></ruby> <ruby>that<rt>ðət</rt></ruby> <ruby>can<rt>kən</rt></ruby> <ruby>be<rt>bi</rt></ruby> <ruby>carried<rt>ˈkæ.rid</rt></ruby> <ruby>to<rt>tu</rt></ruby> <ruby>Earth<rt>əːθ</rt></ruby> <ruby>orbit<rt>ˈɔː.bit</rt></ruby> <ruby>on<rt>ɔn</rt></ruby> <ruby>a<rt>ə</rt></ruby> <ruby>single<rt>ˈsiŋ.ɡəl</rt></ruby> <ruby>flight.<rt>flait</rt></ruby></p>
+<p><ruby>The<rt>ðə</rt></ruby> <ruby>407-foot-tall<rt>407-foot-tall</rt></ruby> <ruby>two-stage<rt>two-stage</rt></ruby> <ruby>rocket<rt>ˈrɔkit</rt></ruby> <ruby>roared<rt>rɔːd</rt></ruby> <ruby>to<rt>tə</rt></ruby> <ruby>life<rt>laif</rt></ruby> <ruby>at<rt>ət</rt></ruby> <ruby>4:14<rt>fɔːˌfɔː.ˈtiːn</rt></ruby> <ruby>p.m.<rt>ˌpiː.ˈem</rt></ruby> <ruby>Monday,<rt>ˈmʌnd.ei</rt></ruby> <ruby>majestically<rt>mə.ˈdʒe.stik.əli</rt></ruby> <ruby>climbing<rt>ˈklaim.iŋ</rt></ruby> <ruby>away<rt>ə.ˈwei</rt></ruby> <ruby>from<rt>frəm</rt></ruby> <ruby>SpaceX's<rt>SpaceX's</rt></ruby> <ruby>Starbase<rt>Starbase</rt></ruby> <ruby>facility<rt>fə.ˈsi.li.ti</rt></ruby> <ruby>on<rt>ɔn</rt></ruby> <ruby>the<rt>ðə</rt></ruby> <ruby>Texas<rt>ˈtek.səs</rt></ruby> <ruby>Gulf<rt>ɡʌlf</rt></ruby> <ruby>Coast,<rt>kəust</rt></ruby> <ruby>pounding<rt>ˈpaund.iŋ</rt></ruby> <ruby>the<rt>ðə</rt></ruby> <ruby>launch<rt>lɔːntʃ</rt></ruby> <ruby>site<rt>sait</rt></ruby> <ruby>with<rt>wið</rt></ruby> <ruby>17<rt>ˌsevn.ˈtiːn</rt></ruby> <ruby>million<rt>ˈmi.liən</rt></ruby> <ruby>pounds<rt>paundz</rt></ruby> <ruby>of<rt>əv</rt></ruby> <ruby>thrust<rt>ˈθrʌst</rt></ruby> <ruby>from<rt>frəm</rt></ruby> <ruby>its<rt>its</rt></ruby> <ruby>33<rt>ˈθəːt.iθriː</rt></ruby> <ruby>methane-burning<rt>methane-burning</rt></ruby> <ruby>first<rt>ˈfəːst</rt></ruby> <ruby>stage<rt>steidʒ</rt></ruby> <ruby>engines.<rt>ˈen.dʒinz</rt></ruby></p><h2><a name="中文" class="md-header-anchor"></a><span>中文</span></h2><pre spellcheck="false" class="md-fences md-end-block ty-contain-cm modeLoaded" lang="txt" style="break-inside: unset;"><div class="CodeMirror cm-s-inner CodeMirror-wrap" lang="txt"><div style="overflow: hidden; position: relative; width: 3px; height: 0px; top: 0px; left: 4px;"><textarea autocorrect="off" autocapitalize="off" spellcheck="false" tabindex="0" style="position: absolute; bottom: -1em; padding: 0px; width: 1000px; height: 1em; outline: none;"></textarea></div><div class="CodeMirror-scrollbar-filler" cm-not-content="true"></div><div class="CodeMirror-gutter-filler" cm-not-content="true"></div><div class="CodeMirror-scroll" tabindex="-1"><div class="CodeMirror-sizer" style="margin-left: 0px; margin-bottom: 0px; border-right-width: 0px; padding-right: 0px; padding-bottom: 0px;"><div style="position: relative; top: 0px;"><div class="CodeMirror-lines" role="presentation"><div role="presentation" style="position: relative; outline: none;"><div class="CodeMirror-measure"><pre><span>xxxxxxxxxx</span></pre></div><div class="CodeMirror-measure"></div><div style="position: relative; z-index: 1;"></div><div class="CodeMirror-code" role="presentation" style=""><div class="CodeMirror-activeline" style="position: relative;"><div class="CodeMirror-activeline-background CodeMirror-linebackground"></div><div class="CodeMirror-gutter-background CodeMirror-activeline-gutter" style="left: 0px; width: 0px;"></div><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;">SpaceX公司对其“星舰”（Starship）——全球推力最强的火箭——进行了最新一轮测试，成功实现了从入轨到返回的全过程。</span></pre></div><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;"><span cm-text="">​</span></span></pre><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;">在这次圆满的试飞中，SpaceX的“星舰”于周二脱离轨道，重返地球大气层。随后，它在空中调整姿态转为垂直状态，缓缓下降，最终被发射塔架上的巨型机械臂稳稳“捕获”——而正是这座塔架，在周一将它送入了太空。</span></pre><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;"><span cm-text="">​</span></span></pre><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;">“星舰”的返程始于印度洋上空的一次发动机点火；这次点火使其速度适度降低，从而进入了重返大气层的轨迹。在隔热罩的保护下，火箭底部承受着超过2500摄氏度的高温，一路飞越墨西哥，掠过德克萨斯州南部海岸，最终朝SpaceX“星舰基地”（Starbase）的发射台降落。</span></pre><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;"><span cm-text="">​</span></span></pre><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;">在重新启动三台发动机后，这枚高约171英尺（约52米）的“星舰”调整为垂直姿态，尾部朝向发射塔架。在下降至最后几英尺时，它看起来几乎处于悬停状态，随后被塔架上的机械臂精准捕获。美东时间下午2点45分，“星舰”的发动机彻底关闭，现场的SpaceX工作人员爆发出阵阵欢呼与掌声。</span></pre><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;"><span cm-text="">​</span></span></pre><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;">周一发射后仅几分钟，“星舰”的助推器——即“超重型”（Super Heavy）一级火箭——便已成功自主返回发射台。随着“星舰”在22.5小时后成功回收，SpaceX实现了轨道级运载器的首次完整回收。对于SpaceX创始人埃隆·马斯克（Elon Musk）而言，这是其致力于完善“完全可重复使用重型运载火箭”这一目标过程中的一个重要里程碑。</span></pre><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;"><span cm-text="">​</span></span></pre><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;">“今天，人类历史上首次实现了轨道级火箭的完整回收！！”马斯克在社交媒体平台X上写道，“飞船和助推器目前状态良好，未来都将再次执行飞行任务。可重复使用性是实现人类多行星生存的关键突破；毕竟，如果仅依靠一次性火箭，要实现这一目标在实际操作中是不可能的。”</span></pre><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;"><span cm-text="">​</span></span></pre><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;">“祝贺了不起的SpaceX团队！” “史上最棒的火箭工程师。”</span></pre><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;"><span cm-text="">​</span></span></pre><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;">当“星舰”（Starship）飞船在太平洋上空沿返回德克萨斯州墨西哥湾沿岸发射场的轨迹下降时，安装在飞船上的一台摄像机捕捉到了它在再入大气层时因高温而产生的炽热光芒。</span></pre><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;"><span cm-text="">​</span></span></pre><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;">美国国家航空航天局（NASA）的航天飞机及其配套的固体燃料助推器虽然可重复使用，但其巨大的外储箱在任务中会被抛弃，并在大气层中烧毁。同样，SpaceX公司的“猎鹰9号”（Falcon 9）火箭虽然第一级可重复使用，但其上面级在使用后也会被丢弃。</span></pre><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;"><span cm-text="">​</span></span></pre><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;">SpaceX寄希望于完全可重复使用的“超重型助推器-星舰”（Super Heavy-Starship）——这是迄今为止建造的最强大的火箭——旨在大幅降低发射成本，同时增加单次飞行可运送至地球轨道的载荷量。</span></pre><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;"><span cm-text="">​</span></span></pre><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;">周一下午4点14分，这枚高达407英尺（约124米）的两级火箭轰然启动，从位于德克萨斯州墨西哥湾沿岸的SpaceX“星际基地”（Starbase）壮观地腾空而起。其第一级配备的33台以甲烷为燃料的发动机迸发出1700万磅（约7700千牛）的推力，震撼着整个发射场。</span></pre></div></div></div></div></div><div style="position: absolute; height: 0px; width: 1px; border-bottom: 0px solid transparent; top: 1014px;"></div><div class="CodeMirror-gutters" style="display: none; height: 1014px;"></div></div></div></pre><h2><a name="original" class="md-header-anchor"></a><span>Original</span></h2><pre spellcheck="false" class="md-fences md-end-block ty-contain-cm modeLoaded" lang="txt" style="break-inside: unset;"><div class="CodeMirror cm-s-inner CodeMirror-wrap" lang="txt"><div style="overflow: hidden; position: relative; width: 3px; height: 0px; top: 0px; left: 4px;"><textarea autocorrect="off" autocapitalize="off" spellcheck="false" tabindex="0" style="position: absolute; bottom: -1em; padding: 0px; width: 1000px; height: 1em; outline: none;"></textarea></div><div class="CodeMirror-scrollbar-filler" cm-not-content="true"></div><div class="CodeMirror-gutter-filler" cm-not-content="true"></div><div class="CodeMirror-scroll" tabindex="-1"><div class="CodeMirror-sizer" style="margin-left: 0px; margin-bottom: 0px; border-right-width: 0px; padding-right: 0px; padding-bottom: 0px;"><div style="position: relative; top: 0px;"><div class="CodeMirror-lines" role="presentation"><div role="presentation" style="position: relative; outline: none;"><div class="CodeMirror-measure"><pre><span>xxxxxxxxxx</span></pre></div><div class="CodeMirror-measure"></div><div style="position: relative; z-index: 1;"></div><div class="CodeMirror-code" role="presentation" style=""><div class="CodeMirror-activeline" style="position: relative;"><div class="CodeMirror-activeline-background CodeMirror-linebackground"></div><div class="CodeMirror-gutter-background CodeMirror-activeline-gutter" style="left: 0px; width: 0px;"></div><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;">SpaceX launches Starship to orbit and back in latest test of world's most powerful rocket.</span></pre></div><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;"><span cm-text="">​</span></span></pre><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;">Wrapping up a successful test flight, a SpaceX Starship rocket dropped out of orbit Tuesday and plunged back to Earth before flipping upright and descending to be captured by huge mechanical arms on the same launch gantry that helped send the ship aloft Monday.</span></pre><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;"><span cm-text="">​</span></span></pre><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;">The trip home began with an engine firing above the Indian Ocean, slowing the ship just enough to set up a long fall back into the discernible atmosphere. Enduring temperatures higher than 2,500 degrees on its heat shield-protected belly, the falling rocket streaked across Mexico and out over the south Texas coast before dropping toward the launch pad at SpaceX's Starbase facility.</span></pre><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;"><span cm-text="">​</span></span></pre><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;">Restarting three engines, the 171-foot-tall Starship flipped upright and angled toward the launch gantry tail first, appearing to almost hover as it dropped the few final feet into the grasp of the tower's mechanical arms. The Starship's engines finally shut down at 2:45 p.m. ET, prompting cheers and applause from a throng of SpaceX workers near the launch complex.</span></pre><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;"><span cm-text="">​</span></span></pre><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;">The Starship's booster — the Super Heavy first stage — successfully flew itself back to the pad minutes after liftoff Monday. With the Starship's successful return 22 1/2 hours later, SpaceX chalked up the first full recovery of an orbit-class vehicle, a major milestone in company founder Elon Musk's drive to perfect a fully reusable heavy lift launcher.</span></pre><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;"><span cm-text="">​</span></span></pre><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;">"Today marks the first time in history that an orbital rocket has been recovered in its entirety!!" Musk said in a post on the social media platform X. "Both ship and booster are in good shape and will be reflown. Reusability is the fundamental breakthrough needed to make life multiplanetary, as it is, for practical purposes, impossible to do so with expendable rockets.</span></pre><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;"><span cm-text="">​</span></span></pre><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;">"Congratulations to the incredible SpaceX team! Best rocket engineers ever."</span></pre><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;"><span cm-text="">​</span></span></pre><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;">A camera mounted on the Starship captured the fiery glow of re-entry heating as the spacecraft descended over the Pacific Ocean on a trajectory back toward its launch site on the Texas Gulf Coast.</span></pre><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;"><span cm-text="">​</span></span></pre><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;">NASA's space shuttle and its twin solid-propellant boosters were reusable but the orbiter's huge external tank was discarded to burn up in the atmosphere. Likewise, SpaceX's Falcon 9 features a reusable first stage but the rocket's upper stage is thrown away after use.</span></pre><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;"><span cm-text="">​</span></span></pre><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;">SpaceX is counting on the fully reusable Super Heavy-Starship, the most powerful rocket ever built, to dramatically lower launch costs while increasing the cargo that can be carried to Earth orbit on a single flight.</span></pre><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;"><span cm-text="">​</span></span></pre><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;">The 407-foot-tall two-stage rocket roared to life at 4:14 p.m. Monday, majestically climbing away from SpaceX's Starbase facility on the Texas Gulf Coast, pounding the launch site with 17 million pounds of thrust from its 33 methane-burning first stage engines.</span></pre></div></div></div></div></div><div style="position: absolute; height: 0px; width: 1px; border-bottom: 0px solid transparent; top: 1196px;"></div><div class="CodeMirror-gutters" style="display: none; height: 1196px;"></div></div></div></pre></div>
+</body>
+</html>

@@ -294,7 +294,8 @@
                     const res = a * b;
                     return {
                         expression: `${a} × ${b} - ${c}`,
-                        answer: res - c > 0 ? res - c : res + c // 避免负数结果
+                        //answer: res - c > 0 ? res - c : res + c // 避免负数结果
+                        answer: res - c
                     };
                 },
                 // 类型3：a * (b + c)
