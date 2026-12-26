@@ -1,0 +1,446 @@
+<!doctype html>
+<html>
+<head>
+<meta charset='UTF-8'><meta name='viewport' content='width=device-width initial-scale=1'>
+<title>x_cbs_xbox</title><style type='text/css'>html {overflow-x: initial !important;}:root { --bg-color:#ffffff; --text-color:#333333; --select-text-bg-color:#B5D6FC; --select-text-font-color:auto; --monospace:"Lucida Console",Consolas,"Courier",monospace; }
+html { font-size: 14px; background-color: var(--bg-color); color: var(--text-color); font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; -webkit-font-smoothing: antialiased; }
+body { margin: 0px; padding: 0px; height: auto; bottom: 0px; top: 0px; left: 0px; right: 0px; font-size: 1rem; line-height: 1.42857; overflow-x: hidden; background: inherit; tab-size: 4; }
+iframe { margin: auto; }
+a.url { word-break: break-all; }
+a:active, a:hover { outline: 0px; }
+.in-text-selection, ::selection { text-shadow: none; background: var(--select-text-bg-color); color: var(--select-text-font-color); }
+#write { margin: 0px auto; height: auto; width: inherit; word-break: normal; overflow-wrap: break-word; position: relative; white-space: normal; overflow-x: visible; padding-top: 40px; }
+#write.first-line-indent p { text-indent: 2em; }
+#write.first-line-indent li p, #write.first-line-indent p * { text-indent: 0px; }
+#write.first-line-indent li { margin-left: 2em; }
+.for-image #write { padding-left: 8px; padding-right: 8px; }
+body.typora-export { padding-left: 30px; padding-right: 30px; }
+.typora-export .footnote-line, .typora-export li, .typora-export p { white-space: pre-wrap; }
+@media screen and (max-width: 500px) {
+  body.typora-export { padding-left: 0px; padding-right: 0px; }
+  #write { padding-left: 20px; padding-right: 20px; }
+  .CodeMirror-sizer { margin-left: 0px !important; }
+  .CodeMirror-gutters { display: none !important; }
+}
+#write li > figure:last-child { margin-bottom: 0.5rem; }
+#write ol, #write ul { position: relative; }
+img { max-width: 100%; vertical-align: middle; }
+button, input, select, textarea { color: inherit; font: inherit; }
+input[type="checkbox"], input[type="radio"] { line-height: normal; padding: 0px; }
+*, ::after, ::before { box-sizing: border-box; }
+#write h1, #write h2, #write h3, #write h4, #write h5, #write h6, #write p, #write pre { width: inherit; }
+#write h1, #write h2, #write h3, #write h4, #write h5, #write h6, #write p { position: relative; }
+p { line-height: inherit; }
+h1, h2, h3, h4, h5, h6 { break-after: avoid-page; break-inside: avoid; orphans: 2; }
+p { orphans: 4; }
+h1 { font-size: 2rem; }
+h2 { font-size: 1.8rem; }
+h3 { font-size: 1.6rem; }
+h4 { font-size: 1.4rem; }
+h5 { font-size: 1.2rem; }
+h6 { font-size: 1rem; }
+.md-math-block, .md-rawblock, h1, h2, h3, h4, h5, h6, p { margin-top: 1rem; margin-bottom: 1rem; }
+.hidden { display: none; }
+.md-blockmeta { color: rgb(204, 204, 204); font-weight: 700; font-style: italic; }
+a { cursor: pointer; }
+sup.md-footnote { padding: 2px 4px; background-color: rgba(238, 238, 238, 0.7); color: rgb(85, 85, 85); border-radius: 4px; cursor: pointer; }
+sup.md-footnote a, sup.md-footnote a:hover { color: inherit; text-transform: inherit; text-decoration: inherit; }
+#write input[type="checkbox"] { cursor: pointer; width: inherit; height: inherit; }
+figure { overflow-x: auto; margin: 1.2em 0px; max-width: calc(100% + 16px); padding: 0px; }
+figure > table { margin: 0px !important; }
+tr { break-inside: avoid; break-after: auto; }
+thead { display: table-header-group; }
+table { border-collapse: collapse; border-spacing: 0px; width: 100%; overflow: auto; break-inside: auto; text-align: left; }
+table.md-table td { min-width: 32px; }
+.CodeMirror-gutters { border-right: 0px; background-color: inherit; }
+.CodeMirror-linenumber { user-select: none; }
+.CodeMirror { text-align: left; }
+.CodeMirror-placeholder { opacity: 0.3; }
+.CodeMirror pre { padding: 0px 4px; }
+.CodeMirror-lines { padding: 0px; }
+div.hr:focus { cursor: none; }
+#write pre { white-space: pre-wrap; }
+#write.fences-no-line-wrapping pre { white-space: pre; }
+#write pre.ty-contain-cm { white-space: normal; }
+.CodeMirror-gutters { margin-right: 4px; }
+.md-fences { font-size: 0.9rem; display: block; break-inside: avoid; text-align: left; overflow: visible; white-space: pre; background: inherit; position: relative !important; }
+.md-diagram-panel { width: 100%; margin-top: 10px; text-align: center; padding-top: 0px; padding-bottom: 8px; overflow-x: auto; }
+#write .md-fences.mock-cm { white-space: pre-wrap; }
+.md-fences.md-fences-with-lineno { padding-left: 0px; }
+#write.fences-no-line-wrapping .md-fences.mock-cm { white-space: pre; overflow-x: auto; }
+.md-fences.mock-cm.md-fences-with-lineno { padding-left: 8px; }
+.CodeMirror-line, twitterwidget { break-inside: avoid; }
+.footnotes { opacity: 0.8; font-size: 0.9rem; margin-top: 1em; margin-bottom: 1em; }
+.footnotes + .footnotes { margin-top: 0px; }
+.md-reset { margin: 0px; padding: 0px; border: 0px; outline: 0px; vertical-align: top; background: 0px 0px; text-decoration: none; text-shadow: none; float: none; position: static; width: auto; height: auto; white-space: nowrap; cursor: inherit; -webkit-tap-highlight-color: transparent; line-height: normal; font-weight: 400; text-align: left; box-sizing: content-box; direction: ltr; }
+li div { padding-top: 0px; }
+blockquote { margin: 1rem 0px; }
+li .mathjax-block, li p { margin: 0.5rem 0px; }
+li { margin: 0px; position: relative; }
+blockquote > :last-child { margin-bottom: 0px; }
+blockquote > :first-child, li > :first-child { margin-top: 0px; }
+.footnotes-area { color: rgb(136, 136, 136); margin-top: 0.714rem; padding-bottom: 0.143rem; white-space: normal; }
+#write .footnote-line { white-space: pre-wrap; }
+@media print {
+  body, html { border: 1px solid transparent; height: 99%; break-after: avoid; break-before: avoid; }
+  #write { margin-top: 0px; padding-top: 0px; border-color: transparent !important; }
+  .typora-export * { -webkit-print-color-adjust: exact; }
+  html.blink-to-pdf { font-size: 13px; }
+  .typora-export #write { padding-left: 32px; padding-right: 32px; padding-bottom: 0px; break-after: avoid; }
+  .typora-export #write::after { height: 0px; }
+}
+.footnote-line { margin-top: 0.714em; font-size: 0.7em; }
+a img, img a { cursor: pointer; }
+pre.md-meta-block { font-size: 0.8rem; min-height: 0.8rem; white-space: pre-wrap; background: rgb(204, 204, 204); display: block; overflow-x: hidden; }
+p > .md-image:only-child:not(.md-img-error) img, p > img:only-child { display: block; margin: auto; }
+p > .md-image:only-child { display: inline-block; width: 100%; }
+#write .MathJax_Display { margin: 0.8em 0px 0px; }
+.md-math-block { width: 100%; }
+.md-math-block:not(:empty)::after { display: none; }
+[contenteditable="true"]:active, [contenteditable="true"]:focus { outline: 0px; box-shadow: none; }
+.md-task-list-item { position: relative; list-style-type: none; }
+.task-list-item.md-task-list-item { padding-left: 0px; }
+.md-task-list-item > input { position: absolute; top: 0px; left: 0px; margin-left: -1.2em; margin-top: calc(1em - 10px); border: none; }
+.math { font-size: 1rem; }
+.md-toc { min-height: 3.58rem; position: relative; font-size: 0.9rem; border-radius: 10px; }
+.md-toc-content { position: relative; margin-left: 0px; }
+.md-toc-content::after, .md-toc::after { display: none; }
+.md-toc-item { display: block; color: rgb(65, 131, 196); }
+.md-toc-item a { text-decoration: none; }
+.md-toc-inner:hover { text-decoration: underline; }
+.md-toc-inner { display: inline-block; cursor: pointer; }
+.md-toc-h1 .md-toc-inner { margin-left: 0px; font-weight: 700; }
+.md-toc-h2 .md-toc-inner { margin-left: 2em; }
+.md-toc-h3 .md-toc-inner { margin-left: 4em; }
+.md-toc-h4 .md-toc-inner { margin-left: 6em; }
+.md-toc-h5 .md-toc-inner { margin-left: 8em; }
+.md-toc-h6 .md-toc-inner { margin-left: 10em; }
+@media screen and (max-width: 48em) {
+  .md-toc-h3 .md-toc-inner { margin-left: 3.5em; }
+  .md-toc-h4 .md-toc-inner { margin-left: 5em; }
+  .md-toc-h5 .md-toc-inner { margin-left: 6.5em; }
+  .md-toc-h6 .md-toc-inner { margin-left: 8em; }
+}
+a.md-toc-inner { font-size: inherit; font-style: inherit; font-weight: inherit; line-height: inherit; }
+.footnote-line a:not(.reversefootnote) { color: inherit; }
+.md-attr { display: none; }
+.md-fn-count::after { content: "."; }
+code, pre, samp, tt { font-family: var(--monospace); }
+kbd { margin: 0px 0.1em; padding: 0.1em 0.6em; font-size: 0.8em; color: rgb(36, 39, 41); background: rgb(255, 255, 255); border: 1px solid rgb(173, 179, 185); border-radius: 3px; box-shadow: rgba(12, 13, 14, 0.2) 0px 1px 0px, rgb(255, 255, 255) 0px 0px 0px 2px inset; white-space: nowrap; vertical-align: middle; }
+.md-comment { color: rgb(162, 127, 3); opacity: 0.8; font-family: var(--monospace); }
+code { text-align: left; vertical-align: initial; }
+a.md-print-anchor { white-space: pre !important; border-width: initial !important; border-style: none !important; border-color: initial !important; display: inline-block !important; position: absolute !important; width: 1px !important; right: 0px !important; outline: 0px !important; background: 0px 0px !important; text-decoration: initial !important; text-shadow: initial !important; }
+.md-inline-math .MathJax_SVG .noError { display: none !important; }
+.html-for-mac .inline-math-svg .MathJax_SVG { vertical-align: 0.2px; }
+.md-math-block .MathJax_SVG_Display { text-align: center; margin: 0px; position: relative; text-indent: 0px; max-width: none; max-height: none; min-height: 0px; min-width: 100%; width: auto; overflow-y: hidden; display: block !important; }
+.MathJax_SVG_Display, .md-inline-math .MathJax_SVG_Display { width: auto; margin: inherit; display: inline-block !important; }
+.MathJax_SVG .MJX-monospace { font-family: var(--monospace); }
+.MathJax_SVG .MJX-sans-serif { font-family: sans-serif; }
+.MathJax_SVG { display: inline; font-style: normal; font-weight: 400; line-height: normal; zoom: 90%; text-indent: 0px; text-align: left; text-transform: none; letter-spacing: normal; word-spacing: normal; overflow-wrap: normal; white-space: nowrap; float: none; direction: ltr; max-width: none; max-height: none; min-width: 0px; min-height: 0px; border: 0px; padding: 0px; margin: 0px; }
+.MathJax_SVG * { transition: none 0s ease 0s; }
+.MathJax_SVG_Display svg { vertical-align: middle !important; margin-bottom: 0px !important; margin-top: 0px !important; }
+.os-windows.monocolor-emoji .md-emoji { font-family: "Segoe UI Symbol", sans-serif; }
+.md-diagram-panel > svg { max-width: 100%; }
+[lang="mermaid"] svg, [lang="flow"] svg { max-width: 100%; height: auto; }
+[lang="mermaid"] .node text { font-size: 1rem; }
+table tr th { border-bottom: 0px; }
+video { max-width: 100%; display: block; margin: 0px auto; }
+iframe { max-width: 100%; width: 100%; border: none; }
+.highlight td, .highlight tr { border: 0px; }
+svg[id^="mermaidChart"] { line-height: 1em; }
+mark { background: rgb(255, 255, 0); color: rgb(0, 0, 0); }
+.md-html-inline .md-plain, .md-html-inline strong, mark .md-inline-math, mark strong { color: inherit; }
+mark .md-meta { color: rgb(0, 0, 0); opacity: 0.3 !important; }
+
+
+html {
+	font-size: 19px;
+}
+
+html, body {
+	margin: auto;
+	background: #fefefe;
+}
+body {
+	font-family: "Vollkorn", Palatino, Times;
+	color: #333;
+	line-height: 1.4;
+	text-align: justify;
+}
+#write {
+	max-width: 960px;
+	margin: 0 auto;
+	margin-bottom: 2em;
+	line-height: 1.53;
+	padding-top: 40px;
+}
+
+/* Typography
+-------------------------------------------------------- */
+
+#write>h1:first-child,
+h1 {
+	margin-top: 1.6em;
+	font-weight: normal;
+}
+
+h1 {
+	font-size:3em;
+}
+
+h2 {
+	margin-top:2em;
+	font-weight: normal;
+}
+
+h3 {
+	font-weight: normal;
+	font-style: italic;
+	margin-top: 3em;
+}
+
+h1, 
+h2, 
+h3{
+	text-align: center;
+}
+
+h2:after{
+	border-bottom: 1px solid #2f2f2f;
+    content: '';
+    width: 100px;
+    display: block;
+    margin: 0 auto;
+    height: 1px;
+}
+
+h1+h2, h2+h3 {
+	margin-top: 0.83em;
+}
+
+p,
+.mathjax-block {
+	margin-top: 0;
+	-webkit-hypens: auto;
+	-moz-hypens: auto;
+	hyphens: auto;
+}
+ul {
+	list-style: square;
+	padding-left: 1.2em;
+}
+ol {
+	padding-left: 1.2em;
+}
+blockquote {
+	margin-left: 1em;
+	padding-left: 1em;
+	border-left: 1px solid #ddd;
+}
+code,
+pre {
+	font-family: "Consolas", "Menlo", "Monaco", monospace, serif;
+	font-size: .9em;
+	background: white;
+}
+.md-fences{
+	margin-left: 1em;
+	padding-left: 1em;
+	border: 1px solid #ddd;
+	padding-bottom: 8px;
+	padding-top: 6px;
+	margin-bottom: 1.5em;
+}
+
+a {
+	color: #2484c1;
+	text-decoration: none;
+}
+a:hover {
+	text-decoration: underline;
+}
+a img {
+	border: none;
+}
+h1 a,
+h1 a:hover {
+	color: #333;
+	text-decoration: none;
+}
+hr {
+	color: #ddd;
+	height: 1px;
+	margin: 2em 0;
+	border-top: solid 1px #ddd;
+	border-bottom: none;
+	border-left: 0;
+	border-right: 0;
+}
+.ty-table-edit {
+	background: #ededed;
+    padding-top: 4px;
+}
+table {
+	margin-bottom: 1.333333rem
+}
+table th,
+table td {
+	padding: 8px;
+	line-height: 1.333333rem;
+	vertical-align: top;
+	border-top: 1px solid #ddd
+}
+table th {
+	font-weight: bold
+}
+table thead th {
+	vertical-align: bottom
+}
+table caption+thead tr:first-child th,
+table caption+thead tr:first-child td,
+table colgroup+thead tr:first-child th,
+table colgroup+thead tr:first-child td,
+table thead:first-child tr:first-child th,
+table thead:first-child tr:first-child td {
+	border-top: 0
+}
+table tbody+tbody {
+	border-top: 2px solid #ddd
+}
+
+.task-list{
+	padding:0;
+}
+
+.md-task-list-item {
+	padding-left: 1.6rem;
+}
+
+.md-task-list-item > input:before {
+	content: '\221A';
+	display: inline-block;
+	width: 1.33333333rem;
+  	height: 1.6rem;
+	vertical-align: middle;
+	text-align: center;
+	color: #ddd;
+	background-color: #fefefe;
+}
+
+.md-task-list-item > input:checked:before,
+.md-task-list-item > input[checked]:before{
+	color: inherit;
+}
+.md-tag {
+	color: inherit;
+	font: inherit;
+}
+#write pre.md-meta-block {
+	min-height: 35px;
+	padding: 0.5em 1em;
+}
+#write pre.md-meta-block {
+	white-space: pre;
+	background: #f8f8f8;
+	border: 0px;
+	color: #999;
+	
+	width: 100vw;
+	max-width: calc(100% + 60px);
+	margin-left: -30px;
+	border-left: 30px #f8f8f8 solid;
+	border-right: 30px #f8f8f8 solid;
+
+	margin-bottom: 2em;
+	margin-top: -1.3333333333333rem;
+	padding-top: 26px;
+	padding-bottom: 10px;
+	line-height: 1.8em;
+	font-size: 0.9em;
+	font-size: 0.76em;
+	padding-left: 0;
+}
+.md-img-error.md-image>.md-meta{
+	vertical-align: bottom;
+}
+#write>h5.md-focus:before {
+	top: 2px;
+}
+
+.md-toc {
+	margin-top: 40px;
+}
+
+.md-toc-content {
+	padding-bottom: 20px;
+}
+
+.outline-expander:before {
+	color: inherit;
+	font-size: 14px;
+	top: auto;
+	content: "\f0da";
+	font-family: FontAwesome;
+}
+
+.outline-expander:hover:before,
+.outline-item-open>.outline-item>.outline-expander:before {
+  	content: "\f0d7";
+}
+
+/** source code mode */
+#typora-source {
+	font-family: Courier, monospace;
+    color: #6A6A6A;
+}
+
+.html-for-mac #typora-sidebar {
+    -webkit-box-shadow: 0 6px 12px rgba(0, 0, 0, .175);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, .175);
+}
+
+.cm-s-typora-default .cm-header, 
+.cm-s-typora-default .cm-property,
+.CodeMirror.cm-s-typora-default div.CodeMirror-cursor {
+	color: #428bca;
+}
+
+.cm-s-typora-default .cm-atom, .cm-s-typora-default .cm-number {
+	color: #777777;
+}
+
+.typora-node .file-list-item-parent-loc, 
+.typora-node .file-list-item-time, 
+.typora-node .file-list-item-summary {
+	font-family: arial, sans-serif;
+}
+
+.md-task-list-item>input {
+    margin-left: -1.3em;
+    margin-top: calc(1rem - 12px);
+}
+
+.md-mathjax-midline {
+	background: #fafafa;
+}
+
+.md-fences .code-tooltip {
+	bottom: -2em !important;
+}
+
+.dropdown-menu .divider {
+	border-color: #e5e5e5;
+}
+
+
+</style>
+</head>
+<body class='typora-export os-windows' >
+<div  id='write'  class = 'is-node'><h2><a name="ruby" class="md-header-anchor"></a><span>Ruby</span></h2><style>
+    p { font-size: 20px;}
+    p ruby { color: #808080; font-size: 0.9em; ruby-position: under; /* 注音放在下方，默认是 over（上方） */}
+    p rt { color: #373737; font-size: 0.9em;}
+</style>
+<p><ruby>Xbox<rt>&lt;xbox&gt;</rt></ruby> <ruby>says<rt>ˈsez</rt></ruby> <ruby>sign-in<rt>&lt;sign-in&gt;</rt></ruby> <ruby>and<rt>ənd</rt></ruby> <ruby>online<rt>ˈɔn.ˌlain</rt></ruby> <ruby>services<rt>ˈsəː.vi.siz</rt></ruby> <ruby>have<rt>həv</rt></ruby> <ruby>been<rt>biːn</rt></ruby> <ruby>recovered<rt>riˈk.ʌ.vəd</rt></ruby> <ruby>following<rt>ˈfɔ.ləuiŋ</rt></ruby> <ruby>major<rt>ˈmei.dʒə</rt></ruby> <ruby>outage.<rt>ˈau.tidʒ</rt></ruby></p><p><ruby>Xbox<rt>&lt;xbox&gt;</rt></ruby> <ruby>said<rt>ˈsed</rt></ruby> <ruby>it<rt>ˈit</rt></ruby> <ruby>has<rt>həz</rt></ruby> <ruby>resolved<rt>ri.ˈzɔlvd</rt></ruby> <ruby>an<rt>ən</rt></ruby> <ruby>outage<rt>ˈau.tidʒ</rt></ruby> <ruby>that<rt>ðət</rt></ruby> <ruby>caused<rt>kɔːzd</rt></ruby> <ruby>Xbox<rt>&lt;xbox&gt;</rt></ruby> <ruby>Live<rt>laiv</rt></ruby> <ruby>disruptions<rt>dis.ˈrʌp.ʃənz</rt></ruby> <ruby>for<rt>fə</rt></ruby> <ruby>thousands<rt>ˈθauz.əndz</rt></ruby> <ruby>of<rt>əv</rt></ruby> <ruby>users<rt>ˈjuːz.əz</rt></ruby> <ruby>on<rt>ɔn</rt></ruby> <ruby>Tuesday.<rt>ˈtjuːz.di</rt></ruby></p><p><ruby>"Sign-in<rt>&lt;sign-in&gt;</rt></ruby> <ruby>and<rt>ənd</rt></ruby> <ruby>other<rt>ˈʌð.ər</rt></ruby> <ruby>online<rt>ˈɔn.ˌlain</rt></ruby> <ruby>services<rt>ˈsəː.vi.siz</rt></ruby> <ruby>have<rt>həv</rt></ruby> <ruby>now<rt>nau</rt></ruby> <ruby>recovered,"<rt>riˈk.ʌ.vəd</rt></ruby> <ruby>Xbox<rt>&lt;xbox&gt;</rt></ruby> <ruby>Support<rt>sə.ˈpɔːt</rt></ruby> <ruby>said<rt>ˈsed</rt></ruby> <ruby>Tuesday<rt>ˈtjuːz.di</rt></ruby> <ruby>afternoon<rt>ˌɑːf.tə.ˈnuːn</rt></ruby> <ruby>on<rt>ɔn</rt></ruby> <ruby>X.<rt>eks</rt></ruby> <ruby>"Thank<rt>θæŋk</rt></ruby> <ruby>you<rt>ju</rt></ruby> <ruby>for<rt>fə</rt></ruby> <ruby>your<rt>jə</rt></ruby> <ruby>patience<rt>ˈpeiʃns</rt></ruby> <ruby>today,<rt>tə.ˈdei</rt></ruby> <ruby>and<rt>ənd</rt></ruby> <ruby>we're<rt>wiə</rt></ruby> <ruby>sorry<rt>ˈsɔ.ri</rt></ruby> <ruby>for<rt>fə</rt></ruby> <ruby>the<rt>ðə</rt></ruby> <ruby>disruption."<rt>dis.ˈrʌp.ʃən</rt></ruby></p><p><ruby>The<rt>ði</rt></ruby> <ruby>issue<rt>ˈi.ʃuː</rt></ruby> <ruby>was<rt>wəz</rt></ruby> <ruby>caused<rt>kɔːzd</rt></ruby> <ruby>by<rt>bai</rt></ruby> <ruby>a<rt>ə</rt></ruby> <ruby>"syncing<rt>&lt;syncing&gt;</rt></ruby> <ruby>error"<rt>ˈe.rər</rt></ruby> <ruby>in<rt>in</rt></ruby> <ruby>the<rt>ðə</rt></ruby> <ruby>company's<rt>ˈkəm.pə.niz</rt></ruby> <ruby>servers,<rt>ˈsəː.vəz</rt></ruby> <ruby>Microsoft's<rt>ˈmaik.rəu.sɔfts</rt></ruby> <ruby>Xbox<rt>&lt;xbox&gt;</rt></ruby> <ruby>said<rt>ˈsed</rt></ruby> <ruby>on<rt>ɔn</rt></ruby> <ruby>social<rt>ˈsəuʃ.əl</rt></ruby> <ruby>media.<rt>ˈmiː.diə</rt></ruby></p><p><ruby>According<rt>əˈk.ɔːd.iŋ</rt></ruby> <ruby>to<rt>tə</rt></ruby> <ruby>the<rt>ðə</rt></ruby> <ruby>Xbox<rt>&lt;xbox&gt;</rt></ruby> <ruby>status<rt>ˈstei.təs</rt></ruby> <ruby>page,<rt>peidʒ</rt></ruby> <ruby>the<rt>ðə</rt></ruby> <ruby>"major<rt>ˈmei.dʒə</rt></ruby> <ruby>outage"<rt>ˈau.tidʒ</rt></ruby> <ruby>started<rt>ˈstɑː.tid</rt></ruby> <ruby>at<rt>ət</rt></ruby> <ruby>5:30<rt>faivˈθəːt.i</rt></ruby> <ruby>a.m.<rt>əm</rt></ruby> <ruby>ET.<rt>ˈet</rt></ruby> <ruby>At<rt>ət</rt></ruby> <ruby>the<rt>ðə</rt></ruby> <ruby>time,<rt>ˈtaim</rt></ruby> <ruby>Xbox<rt>&lt;xbox&gt;</rt></ruby> <ruby>said<rt>ˈsed</rt></ruby> <ruby>people<rt>ˈpiːp.əl</rt></ruby> <ruby>may<rt>mei</rt></ruby> <ruby>not<rt>nɔt</rt></ruby> <ruby>be<rt>bi</rt></ruby> <ruby>able<rt>ˈeib.əl</rt></ruby> <ruby>to<rt>tə</rt></ruby> <ruby>sign<rt>sain</rt></ruby> <ruby>in,<rt>in</rt></ruby> <ruby>may<rt>mei</rt></ruby> <ruby>be<rt>bi</rt></ruby> <ruby>disconnected<rt>ˌdis.kə.ˈnekt.id</rt></ruby> <ruby>while<rt>wail</rt></ruby> <ruby>signed<rt>saind</rt></ruby> <ruby>in<rt>in</rt></ruby> <ruby>or<rt>ɔː</rt></ruby> <ruby>"have<rt>həv</rt></ruby> <ruby>other<rt>ˈʌð.ə</rt></ruby> <ruby>related<rt>ri.ˈlei.tid</rt></ruby> <ruby>problems."<rt>ˈprɔ.bləmz</rt></ruby></p><p><ruby>Thousands<rt>ˈθauz.əndz</rt></ruby> <ruby>of<rt>əv</rt></ruby> <ruby>people<rt>ˈpiːp.əl</rt></ruby> <ruby>reported<rt>ri.ˈpɔː.tid</rt></ruby> <ruby>issues<rt>ˈi.ʃuːz</rt></ruby> <ruby>logging<rt>ˈlɔ.ɡiŋ</rt></ruby> <ruby>in<rt>in</rt></ruby> <ruby>and<rt>ənd</rt></ruby> <ruby>accessing<rt>ˈæk.ses.iŋ</rt></ruby> <ruby>games<rt>ɡeimz</rt></ruby> <ruby>through<rt>θruː</rt></ruby> <ruby>Xbox<rt>&lt;xbox&gt;</rt></ruby> <ruby>Live<rt>laiv</rt></ruby> <ruby>on<rt>ɔn</rt></ruby> <ruby>Downdetector,<rt>&lt;downdetector&gt;</rt></ruby> <ruby>a<rt>ə</rt></ruby> <ruby>website<rt>ˈweb.sait</rt></ruby> <ruby>that<rt>ðət</rt></ruby> <ruby>tracks<rt>træks</rt></ruby> <ruby>outages.<rt>ˈau.ti.dʒiz</rt></ruby></p><p><ruby>The<rt>ðə</rt></ruby> <ruby>company<rt>ˈkʌm.pə.ni</rt></ruby> <ruby>addressed<rt>ə.ˈdrest</rt></ruby> <ruby>the<rt>ðə</rt></ruby> <ruby>dirsuptions<rt>&lt;dirsuptions&gt;</rt></ruby> <ruby>early<rt>ˈəː.li</rt></ruby> <ruby>Tuesday<rt>ˈtjuːz.di</rt></ruby> <ruby>morning,<rt>ˈmɔːn.iŋ</rt></ruby> <ruby>writing<rt>ˈrait.iŋ</rt></ruby> <ruby>on<rt>ɔn</rt></ruby> <ruby>X<rt>eks</rt></ruby> <ruby>that<rt>ðət</rt></ruby> <ruby>it<rt>ˈit</rt></ruby> <ruby>was<rt>wəz</rt></ruby> <ruby>"aware<rt>ə.ˈweə</rt></ruby> <ruby>some<rt>səm</rt></ruby> <ruby>players<rt>ˈplei.əz</rt></ruby> <ruby>may<rt>mei</rt></ruby> <ruby>be<rt>bi</rt></ruby> <ruby>having<rt>ˈhæv.iŋ</rt></ruby> <ruby>trouble<rt>ˈtrʌb.əl</rt></ruby> <ruby>with<rt>wið</rt></ruby> <ruby>signing<rt>ˈsain.iŋ</rt></ruby> <ruby>in<rt>in</rt></ruby> <ruby>to<rt>tə</rt></ruby> <ruby>Xbox<rt>&lt;xbox&gt;</rt></ruby> <ruby>Live."<rt>laiv</rt></ruby></p><p><ruby>"Our<rt>ˈauə</rt></ruby> <ruby>team<rt>tiːm</rt></ruby> <ruby>is<rt>z</rt></ruby> <ruby>investigating<rt>in.ˈve.sti.ɡeit.iŋ</rt></ruby> <ruby>and<rt>ənd</rt></ruby> <ruby>working<rt>ˈwəːk.iŋ</rt></ruby> <ruby>to<rt>tə</rt></ruby> <ruby>get<rt>ˈɡet</rt></ruby> <ruby>things<rt>ˈθiŋz</rt></ruby> <ruby>back<rt>ˈbæk</rt></ruby> <ruby>to<rt>tə</rt></ruby> <ruby>normal<rt>ˈnɔːm.əl</rt></ruby> <ruby>as<rt>əz</rt></ruby> <ruby>soon<rt>suːn</rt></ruby> <ruby>as<rt>əz</rt></ruby> <ruby>possible.<rt>ˈpɔ.səb.əl</rt></ruby> <ruby>Thank<rt>θæŋk</rt></ruby> <ruby>you<rt>ju</rt></ruby> <ruby>for<rt>fə</rt></ruby> <ruby>your<rt>jə</rt></ruby> <ruby>patience,"<rt>ˈpeiʃns</rt></ruby> <ruby>the<rt>ðə</rt></ruby> <ruby>company<rt>ˈkʌm.pə.ni</rt></ruby> <ruby>said.<rt>ˈsed</rt></ruby></p><h2><a name="中文" class="md-header-anchor"></a><span>中文</span></h2><p><span>Xbox 表示，在发生重大中断后，登录和在线服务已经恢复。</span></p><p><span>Xbox 表示，周二已经解决了一起导致数千名用户在 Xbox Live 上中断服务的中断问题。</span></p><p><span>Xbox Support 周二下午在 X 上表示:“登录和其他在线服务现在已经恢复。感谢您今天的耐心等待，对于造成的中断，我们深表歉意。”</span></p><p><span>微软的 Xbox 在社交媒体上表示，问题是由公司服务器的 “同步错误” 引起的。</span></p><p><span>根据 Xbox 状态页面，“主要停机” 始于美国东部时间凌晨 5:30。当时，Xbox 表示人们可能无法登录，可能在登录时断开连接，或者 “出现其他相关问题”。</span></p><p><span>成千上万的人报告说，他们在跟踪游戏中断情况的网站 Downdetector 上的 Xbox Live 上登录和访问游戏时出现了问题。</span></p><p><span>公司在周二清晨发表声明，表示 “意识到一些玩家可能在登录 Xbox Live 时遇到了问题”。</span></p><p><span>公司表示:“我们的团队正在调查并努力使事情尽快恢复正常。感谢您的耐心。”</span></p><h2><a name="original" class="md-header-anchor"></a><span>Original</span></h2><p><span>Xbox says sign-in and online services have been recovered following major outage.</span></p><p><span>Xbox said it has resolved an outage that caused Xbox Live disruptions for thousands of users on Tuesday. </span></p><p><span>&quot;Sign-in and other online services have now recovered,&quot; Xbox Support said Tuesday afternoon on X. &quot;Thank you for your patience today, and we&#39;re sorry for the disruption.&quot;</span></p><p><span>The issue was caused by a &quot;syncing error&quot; in the company&#39;s servers, Microsoft&#39;s Xbox said on social media.</span></p><p><span>According to the Xbox status page, the &quot;major outage&quot; started at 5:30 a.m. ET. At the time, Xbox said people may not be able to sign in, may be disconnected while signed in or &quot;have other related problems.&quot; </span></p><p><span>Thousands of people reported issues logging in and accessing games through Xbox Live on Downdetector, a website that tracks outages.</span></p><p><span>The company addressed the dirsuptions early Tuesday morning, writing on X that it was &quot;aware some players may be having trouble with signing in to Xbox Live.&quot; </span></p><p><span>&quot;Our team is investigating and working to get things back to normal as soon as possible. Thank you for your patience,&quot; the company said.</span></p></div>
+</body>
+</html>
