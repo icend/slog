@@ -1,0 +1,472 @@
+<!doctype html>
+<html>
+<head>
+<meta charset='UTF-8'><meta name='viewport' content='width=device-width initial-scale=1'>
+<title>x_cbs_wd40</title><style type='text/css'>html {overflow-x: initial !important;}:root { --bg-color:#ffffff; --text-color:#333333; --select-text-bg-color:#B5D6FC; --select-text-font-color:auto; --monospace:"Lucida Console",Consolas,"Courier",monospace; --title-bar-height:20px; }
+.mac-os-11 { --title-bar-height:28px; }
+html { font-size: 14px; background-color: var(--bg-color); color: var(--text-color); font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; -webkit-font-smoothing: antialiased; }
+body { margin: 0px; padding: 0px; height: auto; bottom: 0px; top: 0px; left: 0px; right: 0px; font-size: 1rem; line-height: 1.42857; overflow-x: hidden; background: inherit; tab-size: 4; }
+iframe { margin: auto; }
+a.url { word-break: break-all; }
+a:active, a:hover { outline: 0px; }
+.in-text-selection, ::selection { text-shadow: none; background: var(--select-text-bg-color); color: var(--select-text-font-color); }
+#write { margin: 0px auto; height: auto; width: inherit; word-break: normal; overflow-wrap: break-word; position: relative; white-space: normal; overflow-x: visible; padding-top: 36px; }
+#write.first-line-indent p { text-indent: 2em; }
+#write.first-line-indent li p, #write.first-line-indent p * { text-indent: 0px; }
+#write.first-line-indent li { margin-left: 2em; }
+.for-image #write { padding-left: 8px; padding-right: 8px; }
+body.typora-export { padding-left: 30px; padding-right: 30px; }
+.typora-export .footnote-line, .typora-export li, .typora-export p { white-space: pre-wrap; }
+.typora-export .task-list-item input { pointer-events: none; }
+@media screen and (max-width: 500px) {
+  body.typora-export { padding-left: 0px; padding-right: 0px; }
+  #write { padding-left: 20px; padding-right: 20px; }
+  .CodeMirror-sizer { margin-left: 0px !important; }
+  .CodeMirror-gutters { display: none !important; }
+}
+#write li > figure:last-child { margin-bottom: 0.5rem; }
+#write ol, #write ul { position: relative; }
+img { max-width: 100%; vertical-align: middle; image-orientation: from-image; }
+button, input, select, textarea { color: inherit; font: inherit; }
+input[type="checkbox"], input[type="radio"] { line-height: normal; padding: 0px; }
+*, ::after, ::before { box-sizing: border-box; }
+#write h1, #write h2, #write h3, #write h4, #write h5, #write h6, #write p, #write pre { width: inherit; }
+#write h1, #write h2, #write h3, #write h4, #write h5, #write h6, #write p { position: relative; }
+p { line-height: inherit; }
+h1, h2, h3, h4, h5, h6 { break-after: avoid-page; break-inside: avoid; orphans: 4; }
+p { orphans: 4; }
+h1 { font-size: 2rem; }
+h2 { font-size: 1.8rem; }
+h3 { font-size: 1.6rem; }
+h4 { font-size: 1.4rem; }
+h5 { font-size: 1.2rem; }
+h6 { font-size: 1rem; }
+.md-math-block, .md-rawblock, h1, h2, h3, h4, h5, h6, p { margin-top: 1rem; margin-bottom: 1rem; }
+.hidden { display: none; }
+.md-blockmeta { color: rgb(204, 204, 204); font-weight: 700; font-style: italic; }
+a { cursor: pointer; }
+sup.md-footnote { padding: 2px 4px; background-color: rgba(238, 238, 238, 0.7); color: rgb(85, 85, 85); border-radius: 4px; cursor: pointer; }
+sup.md-footnote a, sup.md-footnote a:hover { color: inherit; text-transform: inherit; text-decoration: inherit; }
+#write input[type="checkbox"] { cursor: pointer; width: inherit; height: inherit; }
+figure { overflow-x: auto; margin: 1.2em 0px; max-width: calc(100% + 16px); padding: 0px; }
+figure > table { margin: 0px; }
+tr { break-inside: avoid; break-after: auto; }
+thead { display: table-header-group; }
+table { border-collapse: collapse; border-spacing: 0px; width: 100%; overflow: auto; break-inside: auto; text-align: left; }
+table.md-table td { min-width: 32px; }
+.CodeMirror-gutters { border-right: 0px; background-color: inherit; }
+.CodeMirror-linenumber { user-select: none; }
+.CodeMirror { text-align: left; }
+.CodeMirror-placeholder { opacity: 0.3; }
+.CodeMirror pre { padding: 0px 4px; }
+.CodeMirror-lines { padding: 0px; }
+div.hr:focus { cursor: none; }
+#write pre { white-space: pre-wrap; }
+#write.fences-no-line-wrapping pre { white-space: pre; }
+#write pre.ty-contain-cm { white-space: normal; }
+.CodeMirror-gutters { margin-right: 4px; }
+.md-fences { font-size: 0.9rem; display: block; break-inside: avoid; text-align: left; overflow: visible; white-space: pre; background: inherit; position: relative !important; }
+.md-diagram-panel { width: 100%; margin-top: 10px; text-align: center; padding-top: 0px; padding-bottom: 8px; overflow-x: auto; }
+#write .md-fences.mock-cm { white-space: pre-wrap; }
+.md-fences.md-fences-with-lineno { padding-left: 0px; }
+#write.fences-no-line-wrapping .md-fences.mock-cm { white-space: pre; overflow-x: auto; }
+.md-fences.mock-cm.md-fences-with-lineno { padding-left: 8px; }
+.CodeMirror-line, twitterwidget { break-inside: avoid; }
+.footnotes { opacity: 0.8; font-size: 0.9rem; margin-top: 1em; margin-bottom: 1em; }
+.footnotes + .footnotes { margin-top: 0px; }
+.md-reset { margin: 0px; padding: 0px; border: 0px; outline: 0px; vertical-align: top; background: 0px 0px; text-decoration: none; text-shadow: none; float: none; position: static; width: auto; height: auto; white-space: nowrap; cursor: inherit; -webkit-tap-highlight-color: transparent; line-height: normal; font-weight: 400; text-align: left; box-sizing: content-box; direction: ltr; }
+li div { padding-top: 0px; }
+blockquote { margin: 1rem 0px; }
+li .mathjax-block, li p { margin: 0.5rem 0px; }
+li blockquote { margin: 1rem 0px; }
+li { margin: 0px; position: relative; }
+blockquote > :last-child { margin-bottom: 0px; }
+blockquote > :first-child, li > :first-child { margin-top: 0px; }
+.footnotes-area { color: rgb(136, 136, 136); margin-top: 0.714rem; padding-bottom: 0.143rem; white-space: normal; }
+#write .footnote-line { white-space: pre-wrap; }
+@media print {
+  body, html { border: 1px solid transparent; height: 99%; break-after: avoid; break-before: avoid; font-variant-ligatures: no-common-ligatures; }
+  #write { margin-top: 0px; padding-top: 0px; border-color: transparent !important; }
+  .typora-export * { -webkit-print-color-adjust: exact; }
+  .typora-export #write { break-after: avoid; }
+  .typora-export #write::after { height: 0px; }
+  .is-mac table { break-inside: avoid; }
+}
+.footnote-line { margin-top: 0.714em; font-size: 0.7em; }
+a img, img a { cursor: pointer; }
+pre.md-meta-block { font-size: 0.8rem; min-height: 0.8rem; white-space: pre-wrap; background: rgb(204, 204, 204); display: block; overflow-x: hidden; }
+p > .md-image:only-child:not(.md-img-error) img, p > img:only-child { display: block; margin: auto; }
+#write.first-line-indent p > .md-image:only-child:not(.md-img-error) img { left: -2em; position: relative; }
+p > .md-image:only-child { display: inline-block; width: 100%; }
+#write .MathJax_Display { margin: 0.8em 0px 0px; }
+.md-math-block { width: 100%; }
+.md-math-block:not(:empty)::after { display: none; }
+.MathJax_ref { fill: currentcolor; }
+[contenteditable="true"]:active, [contenteditable="true"]:focus, [contenteditable="false"]:active, [contenteditable="false"]:focus { outline: 0px; box-shadow: none; }
+.md-task-list-item { position: relative; list-style-type: none; }
+.task-list-item.md-task-list-item { padding-left: 0px; }
+.md-task-list-item > input { position: absolute; top: 0px; left: 0px; margin-left: -1.2em; margin-top: calc(1em - 10px); border: none; }
+.math { font-size: 1rem; }
+.md-toc { min-height: 3.58rem; position: relative; font-size: 0.9rem; border-radius: 10px; }
+.md-toc-content { position: relative; margin-left: 0px; }
+.md-toc-content::after, .md-toc::after { display: none; }
+.md-toc-item { display: block; color: rgb(65, 131, 196); }
+.md-toc-item a { text-decoration: none; }
+.md-toc-inner:hover { text-decoration: underline; }
+.md-toc-inner { display: inline-block; cursor: pointer; }
+.md-toc-h1 .md-toc-inner { margin-left: 0px; font-weight: 700; }
+.md-toc-h2 .md-toc-inner { margin-left: 2em; }
+.md-toc-h3 .md-toc-inner { margin-left: 4em; }
+.md-toc-h4 .md-toc-inner { margin-left: 6em; }
+.md-toc-h5 .md-toc-inner { margin-left: 8em; }
+.md-toc-h6 .md-toc-inner { margin-left: 10em; }
+@media screen and (max-width: 48em) {
+  .md-toc-h3 .md-toc-inner { margin-left: 3.5em; }
+  .md-toc-h4 .md-toc-inner { margin-left: 5em; }
+  .md-toc-h5 .md-toc-inner { margin-left: 6.5em; }
+  .md-toc-h6 .md-toc-inner { margin-left: 8em; }
+}
+a.md-toc-inner { font-size: inherit; font-style: inherit; font-weight: inherit; line-height: inherit; }
+.footnote-line a:not(.reversefootnote) { color: inherit; }
+.md-attr { display: none; }
+.md-fn-count::after { content: "."; }
+code, pre, samp, tt { font-family: var(--monospace); }
+kbd { margin: 0px 0.1em; padding: 0.1em 0.6em; font-size: 0.8em; color: rgb(36, 39, 41); background: rgb(255, 255, 255); border: 1px solid rgb(173, 179, 185); border-radius: 3px; box-shadow: rgba(12, 13, 14, 0.2) 0px 1px 0px, rgb(255, 255, 255) 0px 0px 0px 2px inset; white-space: nowrap; vertical-align: middle; }
+.md-comment { color: rgb(162, 127, 3); opacity: 0.8; font-family: var(--monospace); }
+code { text-align: left; vertical-align: initial; }
+a.md-print-anchor { white-space: pre !important; border-width: initial !important; border-style: none !important; border-color: initial !important; display: inline-block !important; position: absolute !important; width: 1px !important; right: 0px !important; outline: 0px !important; background: 0px 0px !important; text-decoration: initial !important; text-shadow: initial !important; }
+.md-inline-math .MathJax_SVG .noError { display: none !important; }
+.html-for-mac .inline-math-svg .MathJax_SVG { vertical-align: 0.2px; }
+.md-math-block .MathJax_SVG_Display { text-align: center; margin: 0px; position: relative; text-indent: 0px; max-width: none; max-height: none; min-height: 0px; min-width: 100%; width: auto; overflow-y: hidden; display: block !important; }
+.MathJax_SVG_Display, .md-inline-math .MathJax_SVG_Display { width: auto; margin: inherit; display: inline-block !important; }
+.MathJax_SVG .MJX-monospace { font-family: var(--monospace); }
+.MathJax_SVG .MJX-sans-serif { font-family: sans-serif; }
+.MathJax_SVG { display: inline; font-style: normal; font-weight: 400; line-height: normal; zoom: 90%; text-indent: 0px; text-align: left; text-transform: none; letter-spacing: normal; word-spacing: normal; overflow-wrap: normal; white-space: nowrap; float: none; direction: ltr; max-width: none; max-height: none; min-width: 0px; min-height: 0px; border: 0px; padding: 0px; margin: 0px; }
+.MathJax_SVG * { transition: none 0s ease 0s; }
+.MathJax_SVG_Display svg { vertical-align: middle !important; margin-bottom: 0px !important; margin-top: 0px !important; }
+.os-windows.monocolor-emoji .md-emoji { font-family: "Segoe UI Symbol", sans-serif; }
+.md-diagram-panel > svg { max-width: 100%; }
+[lang="flow"] svg, [lang="mermaid"] svg { max-width: 100%; height: auto; }
+[lang="mermaid"] .node text { font-size: 1rem; }
+table tr th { border-bottom: 0px; }
+video { max-width: 100%; display: block; margin: 0px auto; }
+iframe { max-width: 100%; width: 100%; border: none; }
+.highlight td, .highlight tr { border: 0px; }
+mark { background: rgb(255, 255, 0); color: rgb(0, 0, 0); }
+.md-html-inline .md-plain, .md-html-inline strong, mark .md-inline-math, mark strong { color: inherit; }
+mark .md-meta { color: rgb(0, 0, 0); opacity: 0.3 !important; }
+@media print {
+  .typora-export h1, .typora-export h2, .typora-export h3, .typora-export h4, .typora-export h5, .typora-export h6 { break-inside: avoid; }
+}
+.md-diagram-panel .messageText { stroke: none !important; }
+.md-diagram-panel .start-state { fill: var(--node-fill); }
+.md-diagram-panel .edgeLabel rect { opacity: 1 !important; }
+.md-require-zoom-fix foreignobject { font-size: var(--mermaid-font-zoom); }
+
+
+html {
+	font-size: 19px;
+}
+
+html, body {
+	margin: auto;
+	background: #fefefe;
+}
+body {
+	font-family: "Vollkorn", Palatino, Times;
+	color: #333;
+	line-height: 1.4;
+	text-align: justify;
+}
+
+#write {
+	max-width: 960px;
+	margin: 0 auto;
+	margin-bottom: 2em;
+	line-height: 1.53;
+	padding-top: 40px;
+}
+
+@media only screen and (min-width: 1400px) {
+	#write {
+		max-width: 1100px;
+	}
+}
+
+@media print {
+	html {
+		font-size: 13px;
+	}
+}
+
+/* Typography
+-------------------------------------------------------- */
+
+#write>h1:first-child,
+h1 {
+	margin-top: 1.6em;
+	font-weight: normal;
+}
+
+h1 {
+	font-size:3em;
+}
+
+h2 {
+	margin-top:2em;
+	font-weight: normal;
+}
+
+h3 {
+	font-weight: normal;
+	font-style: italic;
+	margin-top: 3em;
+}
+
+h1, 
+h2, 
+h3{
+	text-align: center;
+}
+
+h2:after{
+	border-bottom: 1px solid #2f2f2f;
+    content: '';
+    width: 100px;
+    display: block;
+    margin: 0 auto;
+    height: 1px;
+}
+
+h1+h2, h2+h3 {
+	margin-top: 0.83em;
+}
+
+p,
+.mathjax-block {
+	margin-top: 0;
+	-webkit-hypens: auto;
+	-moz-hypens: auto;
+	hyphens: auto;
+}
+ul {
+	list-style: square;
+	padding-left: 1.2em;
+}
+ol {
+	padding-left: 1.2em;
+}
+blockquote {
+	margin-left: 1em;
+	padding-left: 1em;
+	border-left: 1px solid #ddd;
+}
+code,
+pre {
+	font-family: "Consolas", "Menlo", "Monaco", monospace, serif;
+	font-size: .9em;
+	background: white;
+}
+.md-fences{
+	margin-left: 1em;
+	padding-left: 1em;
+	border: 1px solid #ddd;
+	padding-bottom: 8px;
+	padding-top: 6px;
+	margin-bottom: 1.5em;
+}
+
+a {
+	color: #2484c1;
+	text-decoration: none;
+}
+a:hover {
+	text-decoration: underline;
+}
+a img {
+	border: none;
+}
+h1 a,
+h1 a:hover {
+	color: #333;
+	text-decoration: none;
+}
+hr {
+	color: #ddd;
+	height: 1px;
+	margin: 2em 0;
+	border-top: solid 1px #ddd;
+	border-bottom: none;
+	border-left: 0;
+	border-right: 0;
+}
+.ty-table-edit {
+	background: #ededed;
+    padding-top: 4px;
+}
+table {
+	margin-bottom: 1.333333rem
+}
+table th,
+table td {
+	padding: 8px;
+	line-height: 1.333333rem;
+	vertical-align: top;
+	border-top: 1px solid #ddd
+}
+table th {
+	font-weight: bold
+}
+table thead th {
+	vertical-align: bottom
+}
+table caption+thead tr:first-child th,
+table caption+thead tr:first-child td,
+table colgroup+thead tr:first-child th,
+table colgroup+thead tr:first-child td,
+table thead:first-child tr:first-child th,
+table thead:first-child tr:first-child td {
+	border-top: 0
+}
+table tbody+tbody {
+	border-top: 2px solid #ddd
+}
+
+.task-list{
+	padding:0;
+}
+
+.md-task-list-item {
+	padding-left: 1.6rem;
+}
+
+.md-task-list-item > input:before {
+	content: '\221A';
+	display: inline-block;
+	width: 1.33333333rem;
+  	height: 1.6rem;
+	vertical-align: middle;
+	text-align: center;
+	color: #ddd;
+	background-color: #fefefe;
+}
+
+.md-task-list-item > input:checked:before,
+.md-task-list-item > input[checked]:before{
+	color: inherit;
+}
+.md-tag {
+	color: inherit;
+	font: inherit;
+}
+#write pre.md-meta-block {
+	min-height: 35px;
+	padding: 0.5em 1em;
+}
+#write pre.md-meta-block {
+	white-space: pre;
+	background: #f8f8f8;
+	border: 0px;
+	color: #999;
+	
+	width: 100vw;
+	max-width: calc(100% + 60px);
+	margin-left: -30px;
+	border-left: 30px #f8f8f8 solid;
+	border-right: 30px #f8f8f8 solid;
+
+	margin-bottom: 2em;
+	margin-top: -1.3333333333333rem;
+	padding-top: 26px;
+	padding-bottom: 10px;
+	line-height: 1.8em;
+	font-size: 0.9em;
+	font-size: 0.76em;
+	padding-left: 0;
+}
+.md-img-error.md-image>.md-meta{
+	vertical-align: bottom;
+}
+#write>h5.md-focus:before {
+	top: 2px;
+}
+
+.md-toc {
+	margin-top: 40px;
+}
+
+.md-toc-content {
+	padding-bottom: 20px;
+}
+
+.outline-expander:before {
+	color: inherit;
+	font-size: 14px;
+	top: auto;
+	content: "\f0da";
+	font-family: FontAwesome;
+}
+
+.outline-expander:hover:before,
+.outline-item-open>.outline-item>.outline-expander:before {
+  	content: "\f0d7";
+}
+
+/** source code mode */
+#typora-source {
+	font-family: Courier, monospace;
+    color: #6A6A6A;
+}
+
+.html-for-mac #typora-sidebar {
+    -webkit-box-shadow: 0 6px 12px rgba(0, 0, 0, .175);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, .175);
+}
+
+.cm-s-typora-default .cm-header, 
+.cm-s-typora-default .cm-property,
+.CodeMirror.cm-s-typora-default div.CodeMirror-cursor {
+	color: #428bca;
+}
+
+.cm-s-typora-default .cm-atom, .cm-s-typora-default .cm-number {
+	color: #777777;
+}
+
+.typora-node .file-list-item-parent-loc, 
+.typora-node .file-list-item-time, 
+.typora-node .file-list-item-summary {
+	font-family: arial, sans-serif;
+}
+
+.md-task-list-item>input {
+    margin-left: -1.3em;
+    margin-top: calc(1rem - 12px);
+}
+
+.md-mathjax-midline {
+	background: #fafafa;
+}
+
+.md-fences .code-tooltip {
+	bottom: -2em !important;
+}
+
+.dropdown-menu .divider {
+	border-color: #e5e5e5;
+}
+
+
+</style>
+</head>
+<body class='typora-export os-windows'>
+<div id='write'  class=''><h2><a name="ruby" class="md-header-anchor"></a><span>Ruby</span></h2><style>
+    p { font-size: 20px;}
+    p ruby { color: #808080; font-size: 0.9em; ruby-position: under; /* 注音放在下方，默认是 over（上方） */}
+    p rt { color: #373737; font-size: 0.9em;}
+</style>
+<p><ruby>WD-40<rt>&lt;wd-40&gt;</rt></ruby> <ruby>Multi-Use<rt>&lt;multi-use&gt;</rt></ruby> <ruby>Product:<rt>ˈprɔ.dʌkt</rt></ruby> <ruby>More<rt>mɔː</rt></ruby> <ruby>Than<rt>ðən</rt></ruby> <ruby>Just<rt>dʒəst</rt></ruby> <ruby>a<rt>ə</rt></ruby> <ruby>Lubricant.<rt>ˈluː.brikənt</rt></ruby></p><p><ruby>WD-40<rt>&lt;wd-40&gt;</rt></ruby> <ruby>Multi-Use<rt>&lt;multi-use&gt;</rt></ruby> <ruby>Product<rt>ˈprɔ.dʌkt</rt></ruby> <ruby>is<rt>s</rt></ruby> <ruby>a<rt>ə</rt></ruby> <ruby>household<rt>ˈhaus.həuld</rt></ruby> <ruby>name,<rt>ˈneim</rt></ruby> <ruby>recognized<rt>ˈrek.əɡ.naizd</rt></ruby> <ruby>globally<rt>ˈɡləu.bli</rt></ruby> <ruby>for<rt>fər</rt></ruby> <ruby>its<rt>its</rt></ruby> <ruby>versatility<rt>ˌvɜː.sə.ˈti.li.ti</rt></ruby> <ruby>in<rt>in</rt></ruby> <ruby>addressing<rt>ə.ˈdres.iŋ</rt></ruby> <ruby>countless<rt>ˈkaunt.ləs</rt></ruby> <ruby>tasks.<rt>tɑːsks</rt></ruby> <ruby>Originally<rt>ə.ˈridʒ.n̩.əl.i</rt></ruby> <ruby>developed<rt>di.ˈve.ləpt</rt></ruby> <ruby>as<rt>əz</rt></ruby> <ruby>a<rt>ə</rt></ruby> <ruby>corrosion<rt>kə.ˈrəuʒ.n̩</rt></ruby> <ruby>preventative<rt>pri.ˈven.tə.tiv</rt></ruby> <ruby>for<rt>fə</rt></ruby> <ruby>missiles,<rt>ˈmi.sailz</rt></ruby> <ruby>it<rt>ˈit</rt></ruby> <ruby>has<rt>həz</rt></ruby> <ruby>evolved<rt>i.ˈvɔlvd</rt></ruby> <ruby>into<rt>ˈin.tə</rt></ruby> <ruby>a<rt>ə</rt></ruby> <ruby>staple<rt>ˈsteip.l̩</rt></ruby> <ruby>for<rt>fə</rt></ruby> <ruby>homeowners,<rt>ˈhəu.məu.nəz</rt></ruby> <ruby>mechanics,<rt>miˈk.æ.niks</rt></ruby> <ruby>and<rt>ənd</rt></ruby> <ruby>professionals<rt>prə.ˈfe.ʃnəlz</rt></ruby> <ruby>alike.<rt>ə.ˈlaik</rt></ruby> <ruby>Its<rt>its</rt></ruby> <ruby>unique<rt>juː.ˈniːk</rt></ruby> <ruby>blend<rt>blend</rt></ruby> <ruby>of<rt>əv</rt></ruby> <ruby>ingredients<rt>in.ˈɡriː.diənts</rt></ruby> <ruby>allows<rt>ə.ˈlauz</rt></ruby> <ruby>it<rt>ˈit</rt></ruby> <ruby>to<rt>tə</rt></ruby> <ruby>perform<rt>pə.ˈfɔːm</rt></ruby> <ruby>five<rt>faiv</rt></ruby> <ruby>key<rt>kiː</rt></ruby> <ruby>functions:<rt>ˈfʌŋk.ʃn̩z</rt></ruby> <ruby>lubricate,<rt>ˈluː.brik.eit</rt></ruby> <ruby>penetrate,<rt>ˈpe.ni.treit</rt></ruby> <ruby>protect,<rt>prə.ˈtekt</rt></ruby> <ruby>displace<rt>dis.ˈpleis</rt></ruby> <ruby>moisture,<rt>ˈmɔis.tʃə</rt></ruby> <ruby>and<rt>ənd</rt></ruby> <ruby>clean.<rt>kliːn</rt></ruby> <ruby>Understanding<rt>ˌʌn.də.ˈstænd.iŋ</rt></ruby> <ruby>these<rt>ðiːz</rt></ruby> <ruby>core<rt>kɔː</rt></ruby> <ruby>capabilities<rt>ˌkei.pə.ˈbi.li.tiz</rt></ruby> <ruby>reveals<rt>ri.ˈviːlz</rt></ruby> <ruby>why<rt>wai</rt></ruby> <ruby>WD-40<rt>&lt;wd-40&gt;</rt></ruby> <ruby>remains<rt>ri.ˈmeinz</rt></ruby> <ruby>a<rt>ə</rt></ruby> <ruby>go-to<rt>ˈɡoˌtuː</rt></ruby> <ruby>solution<rt>sə.ˈluːʃ.n̩</rt></ruby> <ruby>for<rt>fər</rt></ruby> <ruby>everything<rt>ˈev.ri.θiŋ</rt></ruby> <ruby>from<rt>frəm</rt></ruby> <ruby>silencing<rt>ˈsai.ləns.iŋ</rt></ruby> <ruby>squeaky<rt>ˈskwiːk.i</rt></ruby> <ruby>hinges<rt>ˈhin.dʒiz</rt></ruby> <ruby>to<rt>tə</rt></ruby> <ruby>loosening<rt>ˈluːs.n̩.iŋ</rt></ruby> <ruby>rusted<rt>ˈrʌ.stid</rt></ruby> <ruby>bolts<rt>bəults</rt></ruby> <ruby>and<rt>ənd</rt></ruby> <ruby>cleaning<rt>ˈkliːn.iŋ</rt></ruby> <ruby>tools.<rt>tuːlz</rt></ruby></p><p><ruby>The<rt>ðə</rt></ruby> <ruby>Five<rt>faiv</rt></ruby> <ruby>Core<rt>kɔː</rt></ruby> <ruby>Functions<rt>ˈfʌŋk.ʃn̩z</rt></ruby> <ruby>of<rt>əv</rt></ruby> <ruby>WD-40.<rt>&lt;wd-40&gt;</rt></ruby></p><p><ruby>WD-40<rt>&lt;wd-40&gt;</rt></ruby> <ruby>excels<rt>ik.ˈselz</rt></ruby> <ruby>in<rt>in</rt></ruby> <ruby>lubrication,<rt>ˌluː.briˈk.eiʃ.n̩</rt></ruby> <ruby>reducing<rt>ri.ˈdjuːs.iŋ</rt></ruby> <ruby>friction<rt>ˈfrik.ʃn̩</rt></ruby> <ruby>between<rt>bi.ˈtwiːn</rt></ruby> <ruby>moving<rt>ˈmuːv.iŋ</rt></ruby> <ruby>parts<rt>pɑːts</rt></ruby> <ruby>and<rt>ənd</rt></ruby> <ruby>eliminating<rt>i.ˈli.mi.neit.iŋ</rt></ruby> <ruby>annoying<rt>ə.ˈnɔi.iŋ</rt></ruby> <ruby>squeaks.<rt>skwiːks</rt></ruby> <ruby>Its<rt>its</rt></ruby> <ruby>penetrating<rt>ˈpe.ni.treit.iŋ</rt></ruby> <ruby>ability<rt>ə.ˈbi.lə.ti</rt></ruby> <ruby>allows<rt>ə.ˈlauz</rt></ruby> <ruby>it<rt>ˈit</rt></ruby> <ruby>to<rt>tə</rt></ruby> <ruby>seep<rt>siːp</rt></ruby> <ruby>into<rt>ˈin.tə</rt></ruby> <ruby>tight<rt>tait</rt></ruby> <ruby>spaces,<rt>ˈspei.siz</rt></ruby> <ruby>breaking<rt>ˈbreikiŋ</rt></ruby> <ruby>down<rt>daun</rt></ruby> <ruby>rust<rt>rʌst</rt></ruby> <ruby>and<rt>ənd</rt></ruby> <ruby>corrosion<rt>kə.ˈrəuʒ.n̩</rt></ruby> <ruby>to<rt>tə</rt></ruby> <ruby>free<rt>friː</rt></ruby> <ruby>stuck<rt>stʌk</rt></ruby> <ruby>parts<rt>pɑːts</rt></ruby> <ruby>like<rt>ˈlaik</rt></ruby> <ruby>bolts,<rt>bəults</rt></ruby> <ruby>nuts,<rt>nʌts</rt></ruby> <ruby>and<rt>ənd</rt></ruby> <ruby>locks.<rt>lɔks</rt></ruby> <ruby>The<rt>ðə</rt></ruby> <ruby>product<rt>ˈprɔ.dʌkt</rt></ruby> <ruby>also<rt>ˈɔːls.əu</rt></ruby> <ruby>forms<rt>ˈfɔːmz</rt></ruby> <ruby>a<rt>ə</rt></ruby> <ruby>protective<rt>prə.ˈtek.tiv</rt></ruby> <ruby>layer,<rt>ˈleiə</rt></ruby> <ruby>shielding<rt>ˈʃiːld.iŋ</rt></ruby> <ruby>metal<rt>ˈmet.l̩</rt></ruby> <ruby>surfaces<rt>ˈsɜː.fi.siz</rt></ruby> <ruby>from<rt>frəm</rt></ruby> <ruby>moisture<rt>ˈmɔis.tʃər</rt></ruby> <ruby>and<rt>ənd</rt></ruby> <ruby>preventing<rt>pri.ˈvent.iŋ</rt></ruby> <ruby>future<rt>ˈfjuː.tʃə</rt></ruby> <ruby>rust<rt>rʌst</rt></ruby> <ruby>and<rt>ənd</rt></ruby> <ruby>corrosion,<rt>kə.ˈrəuʒ.n̩</rt></ruby> <ruby>making<rt>ˈmeik.iŋ</rt></ruby> <ruby>it<rt>ˈit</rt></ruby> <ruby>ideal<rt>ai.ˈdiəl</rt></ruby> <ruby>for<rt>fə</rt></ruby> <ruby>tools,<rt>tuːlz</rt></ruby> <ruby>equipment,<rt>i.ˈkwip.mənt</rt></ruby> <ruby>and<rt>ənd</rt></ruby> <ruby>sporting<rt>ˈspɔːt.iŋ</rt></ruby> <ruby>goods.<rt>ɡudz</rt></ruby> <ruby>Additionally,<rt>ə.ˈdiʃ.n̩ə.li</rt></ruby> <ruby>it<rt>ˈit</rt></ruby> <ruby>displaces<rt>dis.ˈplei.siz</rt></ruby> <ruby>moisture,<rt>ˈmɔis.tʃə</rt></ruby> <ruby>helping<rt>ˈhelp.iŋ</rt></ruby> <ruby>to<rt>tə</rt></ruby> <ruby>dry<rt>drai</rt></ruby> <ruby>out<rt>ˈaut</rt></ruby> <ruby>electrical<rt>i.ˈlek.trik.l̩</rt></ruby> <ruby>systems<rt>ˈsi.stəmz</rt></ruby> <ruby>and<rt>ənd</rt></ruby> <ruby>prevent<rt>pri.ˈvent</rt></ruby> <ruby>short<rt>ʃɔːt</rt></ruby> <ruby>circuits.<rt>ˈsɜːkits</rt></ruby></p><p><ruby>Finally,<rt>ˈfai.nə.li</rt></ruby> <ruby>WD-40<rt>&lt;wd-40&gt;</rt></ruby> <ruby>acts<rt>ækts</rt></ruby> <ruby>as<rt>əz</rt></ruby> <ruby>a<rt>ə</rt></ruby> <ruby>cleaner,<rt>ˈkliː.nə</rt></ruby> <ruby>dissolving<rt>di.ˈzɔlv.iŋ</rt></ruby> <ruby>adhesives,<rt>əd.ˈhiː.sivz</rt></ruby> <ruby>grease,<rt>ɡriːs</rt></ruby> <ruby>grime,<rt>ɡraim</rt></ruby> <ruby>and<rt>ənd</rt></ruby> <ruby>other<rt>ˈʌð.ə</rt></ruby> <ruby>residues<rt>ˈre.zi.djuːz</rt></ruby> <ruby>from<rt>frəm</rt></ruby> <ruby>various<rt>ˈveə.riəs</rt></ruby> <ruby>surfaces.<rt>ˈsɜː.fi.siz</rt></ruby> <ruby>This<rt>ðis</rt></ruby> <ruby>multi-functional<rt>ˌmʌlt.i.ˈfʌŋk.ʃn̩əl</rt></ruby> <ruby>nature<rt>ˈnei.tʃə</rt></ruby> <ruby>makes<rt>ˈmeiks</rt></ruby> <ruby>it<rt>ˈit</rt></ruby> <ruby>incredibly<rt>in.ˈkre.də.bli</rt></ruby> <ruby>useful<rt>ˈjuː.sfəl</rt></ruby> <ruby>for<rt>fər</rt></ruby> <ruby>a<rt>ə</rt></ruby> <ruby>wide<rt>waid</rt></ruby> <ruby>array<rt>ə.ˈrei</rt></ruby> <ruby>of<rt>əv</rt></ruby> <ruby>maintenance<rt>ˈmein.tə.nəns</rt></ruby> <ruby>and<rt>ənd</rt></ruby> <ruby>repair<rt>ri.ˈpeə</rt></ruby> <ruby>tasks,<rt>tɑːsks</rt></ruby> <ruby>simplifying<rt>ˈsim.pli.fai.iŋ</rt></ruby> <ruby>the<rt>ðə</rt></ruby> <ruby>toolkit<rt>&lt;toolkit&gt;</rt></ruby> <ruby>needed<rt>ˈniː.did</rt></ruby> <ruby>for<rt>fə</rt></ruby> <ruby>many<rt>ˈmen.i</rt></ruby> <ruby>common<rt>ˈkɔ.mən</rt></ruby> <ruby>problems.<rt>ˈprɔ.bləmz</rt></ruby></p><p><ruby>Common<rt>ˈkɔ.mən</rt></ruby> <ruby>Applications<rt>ˌæ.pliˈk.eiʃ.n̩z</rt></ruby> <ruby>and<rt>ənd</rt></ruby> <ruby>Uses.<rt>ˈjuːs.iz</rt></ruby></p><p><ruby>The<rt>ði</rt></ruby> <ruby>applications<rt>ˌæ.pliˈk.eiʃ.n̩z</rt></ruby> <ruby>for<rt>fə</rt></ruby> <ruby>WD-40<rt>&lt;wd-40&gt;</rt></ruby> <ruby>Multi-Use<rt>&lt;multi-use&gt;</rt></ruby> <ruby>Product<rt>ˈprɔ.dʌkt</rt></ruby> <ruby>are<rt>ər</rt></ruby> <ruby>extensive.<rt>ik.ˈsten.siv</rt></ruby> <ruby>In<rt>in</rt></ruby> <ruby>the<rt>ðə</rt></ruby> <ruby>home,<rt>həum</rt></ruby> <ruby>it<rt>ˈit</rt></ruby> <ruby>can<rt>kən</rt></ruby> <ruby>quiet<rt>ˈkwaiət</rt></ruby> <ruby>squeaky<rt>ˈskwiːk.i</rt></ruby> <ruby>doors,<rt>dɔːz</rt></ruby> <ruby>lubricate<rt>ˈluː.brik.eit</rt></ruby> <ruby>sticking<rt>ˈstikiŋ</rt></ruby> <ruby>drawers,<rt>drɔːz</rt></ruby> <ruby>remove<rt>ri.ˈmuːv</rt></ruby> <ruby>crayon<rt>ˈkreiən</rt></ruby> <ruby>marks<rt>mɑːks</rt></ruby> <ruby>from<rt>frəm</rt></ruby> <ruby>walls,<rt>wɔːlz</rt></ruby> <ruby>and<rt>ənd</rt></ruby> <ruby>clean<rt>kliːn</rt></ruby> <ruby>garden<rt>ˈɡɑːd.n̩</rt></ruby> <ruby>tools.<rt>tuːlz</rt></ruby> <ruby>For<rt>fə</rt></ruby> <ruby>vehicles,<rt>ˈviːik.l̩z</rt></ruby> <ruby>it<rt>ˈit</rt></ruby> <ruby>helps<rt>helps</rt></ruby> <ruby>loosen<rt>ˈluːs.n̩</rt></ruby> <ruby>rusted<rt>ˈrʌ.stid</rt></ruby> <ruby>lug<rt>lʌɡ</rt></ruby> <ruby>nuts,<rt>nʌts</rt></ruby> <ruby>protect<rt>prə.ˈtekt</rt></ruby> <ruby>battery<rt>ˈbæ.tri</rt></ruby> <ruby>terminals<rt>ˈtɜː.min.l̩z</rt></ruby> <ruby>from<rt>frəm</rt></ruby> <ruby>corrosion,<rt>kə.ˈrəuʒ.n̩</rt></ruby> <ruby>and<rt>ənd</rt></ruby> <ruby>displace<rt>dis.ˈpleis</rt></ruby> <ruby>moisture<rt>ˈmɔis.tʃə</rt></ruby> <ruby>from<rt>frəm</rt></ruby> <ruby>electrical<rt>i.ˈlek.trik.l̩</rt></ruby> <ruby>components.<rt>kəm.ˈpəu.nənts</rt></ruby> <ruby>In<rt>in</rt></ruby> <ruby>workshops,<rt>ˈwɜːk.ʃɔps</rt></ruby> <ruby>it's<rt>ˈits</rt></ruby> <ruby>invaluable<rt>in.ˈvæ.ljuəb.l̩</rt></ruby> <ruby>for<rt>fə</rt></ruby> <ruby>freeing<rt>ˈfriːiŋ</rt></ruby> <ruby>seized<rt>siːzd</rt></ruby> <ruby>parts,<rt>pɑːts</rt></ruby> <ruby>cleaning<rt>ˈkliːn.iŋ</rt></ruby> <ruby>tools,<rt>tuːlz</rt></ruby> <ruby>and<rt>ənd</rt></ruby> <ruby>preventing<rt>pri.ˈvent.iŋ</rt></ruby> <ruby>rust<rt>rʌst</rt></ruby> <ruby>on<rt>ɔn</rt></ruby> <ruby>machinery.<rt>mə.ˈʃiː.nə.ri</rt></ruby> <ruby>Its<rt>its</rt></ruby> <ruby>ability<rt>ə.ˈbi.lə.ti</rt></ruby> <ruby>to<rt>tə</rt></ruby> <ruby>clean<rt>kliːn</rt></ruby> <ruby>adhesives<rt>əd.ˈhiː.sivz</rt></ruby> <ruby>makes<rt>ˈmeiks</rt></ruby> <ruby>it<rt>ˈit</rt></ruby> <ruby>useful<rt>ˈjuː.sfəl</rt></ruby> <ruby>for<rt>fə</rt></ruby> <ruby>removing<rt>ri.ˈmuːv.iŋ</rt></ruby> <ruby>stickers<rt>ˈstikəz</rt></ruby> <ruby>and<rt>ənd</rt></ruby> <ruby>tape<rt>teip</rt></ruby> <ruby>residue.<rt>ˈre.zi.djuː</rt></ruby> <ruby>The<rt>ðə</rt></ruby> <ruby>product's<rt>ˈprɑː.dəkts</rt></ruby> <ruby>versatility<rt>ˌvɜː.sə.ˈti.li.ti</rt></ruby> <ruby>makes<rt>ˈmeiks</rt></ruby> <ruby>it<rt>ˈit</rt></ruby> <ruby>a<rt>ə</rt></ruby> <ruby>practical<rt>ˈpræk.tik.l̩</rt></ruby> <ruby>solution<rt>sə.ˈluːʃ.n̩</rt></ruby> <ruby>for<rt>fə</rt></ruby> <ruby>countless<rt>ˈkaunt.ləs</rt></ruby> <ruby>everyday<rt>ˈev.ri.dei</rt></ruby> <ruby>challenges.<rt>ˈtʃæ.lən.dʒiz</rt></ruby></p><p>&nbsp;</p><h2><a name="中文" class="md-header-anchor"></a><span>中文</span></h2><p><span>WD-40多用途产品：不仅仅是一种润滑剂</span></p><p><span>WD-40多用途产品是一个家喻户晓的名字，因其在解决无数任务方面的多功能性而享誉全球。它最初是作为导弹的防腐剂开发的，现已发展成为房主、机械师和专业人士的必备品。其独特的成分组合使其能够执行五个关键功能：润滑、渗透、保护、置换水分和清洁。了解这些核心功能揭示了为什么WD-40仍然是从消音吱吱作响的铰链到松开生锈的螺栓和清洁工具的首选解决方案。</span></p><p><span>WD-40的五大核心功能</span></p><p><span>WD-40在润滑方面表现出色，减少了运动部件之间的摩擦，消除了恼人的吱吱声。它的渗透能力使其能够渗入狭窄的空间，分解铁锈和腐蚀，释放螺栓、螺母和锁等卡住的部件。该产品还形成一层保护层，保护金属表面不受潮，防止未来生锈和腐蚀，使其成为工具、设备和体育用品的理想选择。此外，它还可以置换水分，有助于干燥电气系统并防止短路。</span></p><p><span>最后，WD-40充当清洁剂，溶解各种表面的粘合剂、油脂、污垢和其他残留物。这种多功能特性使其在各种维护和维修任务中非常有用，简化了许多常见问题所需的工具包。</span></p><p><span>常见应用和用途</span></p><p><span>WD-40多用途产品的应用非常广泛。在家里，它可以让吱吱作响的门安静下来，润滑卡住的抽屉，清除墙上的蜡笔痕迹，清洁花园工具。对于车辆，它有助于松开生锈的接线片螺母，保护电池端子免受腐蚀，并从电气部件中排出水分。在车间里，它对于释放被扣押的零件、清洁工具和防止机器生锈具有不可估量的价值。其清洁粘合剂的能力使其可用于去除贴纸和胶带残留物。该产品的多功能性使其成为应对无数日常挑战的实用解决方案。</span></p><p><span>重要注意事项和使用提示</span></p><p><span>虽然WD-40功能多样，但正确使用它很重要。它主要是一种渗透性油水置换器，而不是用于高负载或高速应用的重型润滑剂。对于连续润滑，特别是在精密机械或轴承上，通常建议使用专用润滑剂。由于其气溶胶性质和石油基成分，请务必在通风良好的区域使用WD-40。避免在明火或热源附近喷洒。首先在不显眼的区域进行测试，特别是在塑料或涂漆表面，以确保兼容性。有关具体的安全警告和说明，请参阅产品标签。</span></p><p>&nbsp;</p><h2><a name="original" class="md-header-anchor"></a><span>Original</span></h2><p><span>WD-40 Multi-Use Product: More Than Just a Lubricant.</span></p><p><span>WD-40 Multi-Use Product is a household name, recognized globally for its versatility in addressing countless tasks. Originally developed as a corrosion preventative for missiles, it has evolved into a staple for homeowners, mechanics, and professionals alike. Its unique blend of ingredients allows it to perform five key functions: lubricate, penetrate, protect, displace moisture, and clean. Understanding these core capabilities reveals why WD-40 remains a go-to solution for everything from silencing squeaky hinges to loosening rusted bolts and cleaning tools.</span></p><p><span>The Five Core Functions of WD-40</span>
+<span>WD-40 excels in lubrication, reducing friction between moving parts and eliminating annoying squeaks. Its penetrating ability allows it to seep into tight spaces, breaking down rust and corrosion to free stuck parts like bolts, nuts, and locks. The product also forms a protective layer, shielding metal surfaces from moisture and preventing future rust and corrosion, making it ideal for tools, equipment, and sporting goods. Additionally, it displaces moisture, helping to dry out electrical systems and prevent short circuits.</span></p><p><span>Finally, WD-40 acts as a cleaner, dissolving adhesives, grease, grime, and other residues from various surfaces. This multi-functional nature makes it incredibly useful for a wide array of maintenance and repair tasks, simplifying the toolkit needed for many common problems.</span></p><p><span>Common Applications and Uses</span>
+<span>The applications for WD-40 Multi-Use Product are extensive. In the home, it can quiet squeaky doors, lubricate sticking drawers, remove crayon marks from walls, and clean garden tools. For vehicles, it helps loosen rusted lug nuts, protect battery terminals from corrosion, and displace moisture from electrical components. In workshops, it&#39;s invaluable for freeing seized parts, cleaning tools, and preventing rust on machinery. Its ability to clean adhesives makes it useful for removing stickers and tape residue. The product&#39;s versatility makes it a practical solution for countless everyday challenges.</span></p><p><span>Important Considerations and Usage Tips.</span></p><p><span>While WD-40 is versatile, it&#39;s important to use it appropriately. It is primarily a penetrating oil and water displacer, not a heavy-duty lubricant for high-load or high-speed applications. For continuous lubrication, especially on precision machinery or bearings, a dedicated lubricant is often recommended. Always use WD-40 in a well-ventilated area due to its aerosol nature and petroleum-based components. Avoid spraying near open flames or heat sources. Test on an inconspicuous area first, especially on plastics or painted surfaces, to ensure compatibility. Consult the product label for specific safety warnings and instructions.</span></p><p>&nbsp;</p></div>
+</body>
+</html>
