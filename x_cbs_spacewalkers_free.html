@@ -1,0 +1,470 @@
+<!doctype html>
+<html>
+<head>
+<meta charset='UTF-8'><meta name='viewport' content='width=device-width initial-scale=1'>
+<title>x_cbs_spacewalkers_free</title><style type='text/css'>html {overflow-x: initial !important;}:root { --bg-color:#ffffff; --text-color:#333333; --select-text-bg-color:#B5D6FC; --select-text-font-color:auto; --monospace:"Lucida Console",Consolas,"Courier",monospace; --title-bar-height:20px; }
+.mac-os-11 { --title-bar-height:28px; }
+html { font-size: 14px; background-color: var(--bg-color); color: var(--text-color); font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; -webkit-font-smoothing: antialiased; }
+body { margin: 0px; padding: 0px; height: auto; bottom: 0px; top: 0px; left: 0px; right: 0px; font-size: 1rem; line-height: 1.42857; overflow-x: hidden; background: inherit; tab-size: 4; }
+iframe { margin: auto; }
+a.url { word-break: break-all; }
+a:active, a:hover { outline: 0px; }
+.in-text-selection, ::selection { text-shadow: none; background: var(--select-text-bg-color); color: var(--select-text-font-color); }
+#write { margin: 0px auto; height: auto; width: inherit; word-break: normal; overflow-wrap: break-word; position: relative; white-space: normal; overflow-x: visible; padding-top: 36px; }
+#write.first-line-indent p { text-indent: 2em; }
+#write.first-line-indent li p, #write.first-line-indent p * { text-indent: 0px; }
+#write.first-line-indent li { margin-left: 2em; }
+.for-image #write { padding-left: 8px; padding-right: 8px; }
+body.typora-export { padding-left: 30px; padding-right: 30px; }
+.typora-export .footnote-line, .typora-export li, .typora-export p { white-space: pre-wrap; }
+.typora-export .task-list-item input { pointer-events: none; }
+@media screen and (max-width: 500px) {
+  body.typora-export { padding-left: 0px; padding-right: 0px; }
+  #write { padding-left: 20px; padding-right: 20px; }
+  .CodeMirror-sizer { margin-left: 0px !important; }
+  .CodeMirror-gutters { display: none !important; }
+}
+#write li > figure:last-child { margin-bottom: 0.5rem; }
+#write ol, #write ul { position: relative; }
+img { max-width: 100%; vertical-align: middle; image-orientation: from-image; }
+button, input, select, textarea { color: inherit; font: inherit; }
+input[type="checkbox"], input[type="radio"] { line-height: normal; padding: 0px; }
+*, ::after, ::before { box-sizing: border-box; }
+#write h1, #write h2, #write h3, #write h4, #write h5, #write h6, #write p, #write pre { width: inherit; }
+#write h1, #write h2, #write h3, #write h4, #write h5, #write h6, #write p { position: relative; }
+p { line-height: inherit; }
+h1, h2, h3, h4, h5, h6 { break-after: avoid-page; break-inside: avoid; orphans: 4; }
+p { orphans: 4; }
+h1 { font-size: 2rem; }
+h2 { font-size: 1.8rem; }
+h3 { font-size: 1.6rem; }
+h4 { font-size: 1.4rem; }
+h5 { font-size: 1.2rem; }
+h6 { font-size: 1rem; }
+.md-math-block, .md-rawblock, h1, h2, h3, h4, h5, h6, p { margin-top: 1rem; margin-bottom: 1rem; }
+.hidden { display: none; }
+.md-blockmeta { color: rgb(204, 204, 204); font-weight: 700; font-style: italic; }
+a { cursor: pointer; }
+sup.md-footnote { padding: 2px 4px; background-color: rgba(238, 238, 238, 0.7); color: rgb(85, 85, 85); border-radius: 4px; cursor: pointer; }
+sup.md-footnote a, sup.md-footnote a:hover { color: inherit; text-transform: inherit; text-decoration: inherit; }
+#write input[type="checkbox"] { cursor: pointer; width: inherit; height: inherit; }
+figure { overflow-x: auto; margin: 1.2em 0px; max-width: calc(100% + 16px); padding: 0px; }
+figure > table { margin: 0px; }
+tr { break-inside: avoid; break-after: auto; }
+thead { display: table-header-group; }
+table { border-collapse: collapse; border-spacing: 0px; width: 100%; overflow: auto; break-inside: auto; text-align: left; }
+table.md-table td { min-width: 32px; }
+.CodeMirror-gutters { border-right: 0px; background-color: inherit; }
+.CodeMirror-linenumber { user-select: none; }
+.CodeMirror { text-align: left; }
+.CodeMirror-placeholder { opacity: 0.3; }
+.CodeMirror pre { padding: 0px 4px; }
+.CodeMirror-lines { padding: 0px; }
+div.hr:focus { cursor: none; }
+#write pre { white-space: pre-wrap; }
+#write.fences-no-line-wrapping pre { white-space: pre; }
+#write pre.ty-contain-cm { white-space: normal; }
+.CodeMirror-gutters { margin-right: 4px; }
+.md-fences { font-size: 0.9rem; display: block; break-inside: avoid; text-align: left; overflow: visible; white-space: pre; background: inherit; position: relative !important; }
+.md-diagram-panel { width: 100%; margin-top: 10px; text-align: center; padding-top: 0px; padding-bottom: 8px; overflow-x: auto; }
+#write .md-fences.mock-cm { white-space: pre-wrap; }
+.md-fences.md-fences-with-lineno { padding-left: 0px; }
+#write.fences-no-line-wrapping .md-fences.mock-cm { white-space: pre; overflow-x: auto; }
+.md-fences.mock-cm.md-fences-with-lineno { padding-left: 8px; }
+.CodeMirror-line, twitterwidget { break-inside: avoid; }
+.footnotes { opacity: 0.8; font-size: 0.9rem; margin-top: 1em; margin-bottom: 1em; }
+.footnotes + .footnotes { margin-top: 0px; }
+.md-reset { margin: 0px; padding: 0px; border: 0px; outline: 0px; vertical-align: top; background: 0px 0px; text-decoration: none; text-shadow: none; float: none; position: static; width: auto; height: auto; white-space: nowrap; cursor: inherit; -webkit-tap-highlight-color: transparent; line-height: normal; font-weight: 400; text-align: left; box-sizing: content-box; direction: ltr; }
+li div { padding-top: 0px; }
+blockquote { margin: 1rem 0px; }
+li .mathjax-block, li p { margin: 0.5rem 0px; }
+li blockquote { margin: 1rem 0px; }
+li { margin: 0px; position: relative; }
+blockquote > :last-child { margin-bottom: 0px; }
+blockquote > :first-child, li > :first-child { margin-top: 0px; }
+.footnotes-area { color: rgb(136, 136, 136); margin-top: 0.714rem; padding-bottom: 0.143rem; white-space: normal; }
+#write .footnote-line { white-space: pre-wrap; }
+@media print {
+  body, html { border: 1px solid transparent; height: 99%; break-after: avoid; break-before: avoid; font-variant-ligatures: no-common-ligatures; }
+  #write { margin-top: 0px; padding-top: 0px; border-color: transparent !important; }
+  .typora-export * { -webkit-print-color-adjust: exact; }
+  .typora-export #write { break-after: avoid; }
+  .typora-export #write::after { height: 0px; }
+  .is-mac table { break-inside: avoid; }
+}
+.footnote-line { margin-top: 0.714em; font-size: 0.7em; }
+a img, img a { cursor: pointer; }
+pre.md-meta-block { font-size: 0.8rem; min-height: 0.8rem; white-space: pre-wrap; background: rgb(204, 204, 204); display: block; overflow-x: hidden; }
+p > .md-image:only-child:not(.md-img-error) img, p > img:only-child { display: block; margin: auto; }
+#write.first-line-indent p > .md-image:only-child:not(.md-img-error) img { left: -2em; position: relative; }
+p > .md-image:only-child { display: inline-block; width: 100%; }
+#write .MathJax_Display { margin: 0.8em 0px 0px; }
+.md-math-block { width: 100%; }
+.md-math-block:not(:empty)::after { display: none; }
+.MathJax_ref { fill: currentcolor; }
+[contenteditable="true"]:active, [contenteditable="true"]:focus, [contenteditable="false"]:active, [contenteditable="false"]:focus { outline: 0px; box-shadow: none; }
+.md-task-list-item { position: relative; list-style-type: none; }
+.task-list-item.md-task-list-item { padding-left: 0px; }
+.md-task-list-item > input { position: absolute; top: 0px; left: 0px; margin-left: -1.2em; margin-top: calc(1em - 10px); border: none; }
+.math { font-size: 1rem; }
+.md-toc { min-height: 3.58rem; position: relative; font-size: 0.9rem; border-radius: 10px; }
+.md-toc-content { position: relative; margin-left: 0px; }
+.md-toc-content::after, .md-toc::after { display: none; }
+.md-toc-item { display: block; color: rgb(65, 131, 196); }
+.md-toc-item a { text-decoration: none; }
+.md-toc-inner:hover { text-decoration: underline; }
+.md-toc-inner { display: inline-block; cursor: pointer; }
+.md-toc-h1 .md-toc-inner { margin-left: 0px; font-weight: 700; }
+.md-toc-h2 .md-toc-inner { margin-left: 2em; }
+.md-toc-h3 .md-toc-inner { margin-left: 4em; }
+.md-toc-h4 .md-toc-inner { margin-left: 6em; }
+.md-toc-h5 .md-toc-inner { margin-left: 8em; }
+.md-toc-h6 .md-toc-inner { margin-left: 10em; }
+@media screen and (max-width: 48em) {
+  .md-toc-h3 .md-toc-inner { margin-left: 3.5em; }
+  .md-toc-h4 .md-toc-inner { margin-left: 5em; }
+  .md-toc-h5 .md-toc-inner { margin-left: 6.5em; }
+  .md-toc-h6 .md-toc-inner { margin-left: 8em; }
+}
+a.md-toc-inner { font-size: inherit; font-style: inherit; font-weight: inherit; line-height: inherit; }
+.footnote-line a:not(.reversefootnote) { color: inherit; }
+.md-attr { display: none; }
+.md-fn-count::after { content: "."; }
+code, pre, samp, tt { font-family: var(--monospace); }
+kbd { margin: 0px 0.1em; padding: 0.1em 0.6em; font-size: 0.8em; color: rgb(36, 39, 41); background: rgb(255, 255, 255); border: 1px solid rgb(173, 179, 185); border-radius: 3px; box-shadow: rgba(12, 13, 14, 0.2) 0px 1px 0px, rgb(255, 255, 255) 0px 0px 0px 2px inset; white-space: nowrap; vertical-align: middle; }
+.md-comment { color: rgb(162, 127, 3); opacity: 0.8; font-family: var(--monospace); }
+code { text-align: left; vertical-align: initial; }
+a.md-print-anchor { white-space: pre !important; border-width: initial !important; border-style: none !important; border-color: initial !important; display: inline-block !important; position: absolute !important; width: 1px !important; right: 0px !important; outline: 0px !important; background: 0px 0px !important; text-decoration: initial !important; text-shadow: initial !important; }
+.md-inline-math .MathJax_SVG .noError { display: none !important; }
+.html-for-mac .inline-math-svg .MathJax_SVG { vertical-align: 0.2px; }
+.md-math-block .MathJax_SVG_Display { text-align: center; margin: 0px; position: relative; text-indent: 0px; max-width: none; max-height: none; min-height: 0px; min-width: 100%; width: auto; overflow-y: hidden; display: block !important; }
+.MathJax_SVG_Display, .md-inline-math .MathJax_SVG_Display { width: auto; margin: inherit; display: inline-block !important; }
+.MathJax_SVG .MJX-monospace { font-family: var(--monospace); }
+.MathJax_SVG .MJX-sans-serif { font-family: sans-serif; }
+.MathJax_SVG { display: inline; font-style: normal; font-weight: 400; line-height: normal; zoom: 90%; text-indent: 0px; text-align: left; text-transform: none; letter-spacing: normal; word-spacing: normal; overflow-wrap: normal; white-space: nowrap; float: none; direction: ltr; max-width: none; max-height: none; min-width: 0px; min-height: 0px; border: 0px; padding: 0px; margin: 0px; }
+.MathJax_SVG * { transition: none 0s ease 0s; }
+.MathJax_SVG_Display svg { vertical-align: middle !important; margin-bottom: 0px !important; margin-top: 0px !important; }
+.os-windows.monocolor-emoji .md-emoji { font-family: "Segoe UI Symbol", sans-serif; }
+.md-diagram-panel > svg { max-width: 100%; }
+[lang="flow"] svg, [lang="mermaid"] svg { max-width: 100%; height: auto; }
+[lang="mermaid"] .node text { font-size: 1rem; }
+table tr th { border-bottom: 0px; }
+video { max-width: 100%; display: block; margin: 0px auto; }
+iframe { max-width: 100%; width: 100%; border: none; }
+.highlight td, .highlight tr { border: 0px; }
+mark { background: rgb(255, 255, 0); color: rgb(0, 0, 0); }
+.md-html-inline .md-plain, .md-html-inline strong, mark .md-inline-math, mark strong { color: inherit; }
+mark .md-meta { color: rgb(0, 0, 0); opacity: 0.3 !important; }
+@media print {
+  .typora-export h1, .typora-export h2, .typora-export h3, .typora-export h4, .typora-export h5, .typora-export h6 { break-inside: avoid; }
+}
+.md-diagram-panel .messageText { stroke: none !important; }
+.md-diagram-panel .start-state { fill: var(--node-fill); }
+.md-diagram-panel .edgeLabel rect { opacity: 1 !important; }
+.md-require-zoom-fix foreignobject { font-size: var(--mermaid-font-zoom); }
+
+
+html {
+	font-size: 19px;
+}
+
+html, body {
+	margin: auto;
+	background: #fefefe;
+}
+body {
+	font-family: "Vollkorn", Palatino, Times;
+	color: #333;
+	line-height: 1.4;
+	text-align: justify;
+}
+
+#write {
+	max-width: 960px;
+	margin: 0 auto;
+	margin-bottom: 2em;
+	line-height: 1.53;
+	padding-top: 40px;
+}
+
+@media only screen and (min-width: 1400px) {
+	#write {
+		max-width: 1100px;
+	}
+}
+
+@media print {
+	html {
+		font-size: 13px;
+	}
+}
+
+/* Typography
+-------------------------------------------------------- */
+
+#write>h1:first-child,
+h1 {
+	margin-top: 1.6em;
+	font-weight: normal;
+}
+
+h1 {
+	font-size:3em;
+}
+
+h2 {
+	margin-top:2em;
+	font-weight: normal;
+}
+
+h3 {
+	font-weight: normal;
+	font-style: italic;
+	margin-top: 3em;
+}
+
+h1, 
+h2, 
+h3{
+	text-align: center;
+}
+
+h2:after{
+	border-bottom: 1px solid #2f2f2f;
+    content: '';
+    width: 100px;
+    display: block;
+    margin: 0 auto;
+    height: 1px;
+}
+
+h1+h2, h2+h3 {
+	margin-top: 0.83em;
+}
+
+p,
+.mathjax-block {
+	margin-top: 0;
+	-webkit-hypens: auto;
+	-moz-hypens: auto;
+	hyphens: auto;
+}
+ul {
+	list-style: square;
+	padding-left: 1.2em;
+}
+ol {
+	padding-left: 1.2em;
+}
+blockquote {
+	margin-left: 1em;
+	padding-left: 1em;
+	border-left: 1px solid #ddd;
+}
+code,
+pre {
+	font-family: "Consolas", "Menlo", "Monaco", monospace, serif;
+	font-size: .9em;
+	background: white;
+}
+.md-fences{
+	margin-left: 1em;
+	padding-left: 1em;
+	border: 1px solid #ddd;
+	padding-bottom: 8px;
+	padding-top: 6px;
+	margin-bottom: 1.5em;
+}
+
+a {
+	color: #2484c1;
+	text-decoration: none;
+}
+a:hover {
+	text-decoration: underline;
+}
+a img {
+	border: none;
+}
+h1 a,
+h1 a:hover {
+	color: #333;
+	text-decoration: none;
+}
+hr {
+	color: #ddd;
+	height: 1px;
+	margin: 2em 0;
+	border-top: solid 1px #ddd;
+	border-bottom: none;
+	border-left: 0;
+	border-right: 0;
+}
+.ty-table-edit {
+	background: #ededed;
+    padding-top: 4px;
+}
+table {
+	margin-bottom: 1.333333rem
+}
+table th,
+table td {
+	padding: 8px;
+	line-height: 1.333333rem;
+	vertical-align: top;
+	border-top: 1px solid #ddd
+}
+table th {
+	font-weight: bold
+}
+table thead th {
+	vertical-align: bottom
+}
+table caption+thead tr:first-child th,
+table caption+thead tr:first-child td,
+table colgroup+thead tr:first-child th,
+table colgroup+thead tr:first-child td,
+table thead:first-child tr:first-child th,
+table thead:first-child tr:first-child td {
+	border-top: 0
+}
+table tbody+tbody {
+	border-top: 2px solid #ddd
+}
+
+.task-list{
+	padding:0;
+}
+
+.md-task-list-item {
+	padding-left: 1.6rem;
+}
+
+.md-task-list-item > input:before {
+	content: '\221A';
+	display: inline-block;
+	width: 1.33333333rem;
+  	height: 1.6rem;
+	vertical-align: middle;
+	text-align: center;
+	color: #ddd;
+	background-color: #fefefe;
+}
+
+.md-task-list-item > input:checked:before,
+.md-task-list-item > input[checked]:before{
+	color: inherit;
+}
+.md-tag {
+	color: inherit;
+	font: inherit;
+}
+#write pre.md-meta-block {
+	min-height: 35px;
+	padding: 0.5em 1em;
+}
+#write pre.md-meta-block {
+	white-space: pre;
+	background: #f8f8f8;
+	border: 0px;
+	color: #999;
+	
+	width: 100vw;
+	max-width: calc(100% + 60px);
+	margin-left: -30px;
+	border-left: 30px #f8f8f8 solid;
+	border-right: 30px #f8f8f8 solid;
+
+	margin-bottom: 2em;
+	margin-top: -1.3333333333333rem;
+	padding-top: 26px;
+	padding-bottom: 10px;
+	line-height: 1.8em;
+	font-size: 0.9em;
+	font-size: 0.76em;
+	padding-left: 0;
+}
+.md-img-error.md-image>.md-meta{
+	vertical-align: bottom;
+}
+#write>h5.md-focus:before {
+	top: 2px;
+}
+
+.md-toc {
+	margin-top: 40px;
+}
+
+.md-toc-content {
+	padding-bottom: 20px;
+}
+
+.outline-expander:before {
+	color: inherit;
+	font-size: 14px;
+	top: auto;
+	content: "\f0da";
+	font-family: FontAwesome;
+}
+
+.outline-expander:hover:before,
+.outline-item-open>.outline-item>.outline-expander:before {
+  	content: "\f0d7";
+}
+
+/** source code mode */
+#typora-source {
+	font-family: Courier, monospace;
+    color: #6A6A6A;
+}
+
+.html-for-mac #typora-sidebar {
+    -webkit-box-shadow: 0 6px 12px rgba(0, 0, 0, .175);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, .175);
+}
+
+.cm-s-typora-default .cm-header, 
+.cm-s-typora-default .cm-property,
+.CodeMirror.cm-s-typora-default div.CodeMirror-cursor {
+	color: #428bca;
+}
+
+.cm-s-typora-default .cm-atom, .cm-s-typora-default .cm-number {
+	color: #777777;
+}
+
+.typora-node .file-list-item-parent-loc, 
+.typora-node .file-list-item-time, 
+.typora-node .file-list-item-summary {
+	font-family: arial, sans-serif;
+}
+
+.md-task-list-item>input {
+    margin-left: -1.3em;
+    margin-top: calc(1rem - 12px);
+}
+
+.md-mathjax-midline {
+	background: #fafafa;
+}
+
+.md-fences .code-tooltip {
+	bottom: -2em !important;
+}
+
+.dropdown-menu .divider {
+	border-color: #e5e5e5;
+}
+
+
+</style>
+</head>
+<body class='typora-export os-windows'>
+<div id='write'  class=''><h2><a name="ruby" class="md-header-anchor"></a><span>Ruby</span></h2><style>
+    p { font-size: 20px;}
+    p ruby { color: #808080; font-size: 0.9em; ruby-position: under; /* 注音放在下方，默认是 over（上方） */}
+    p rt { color: #373737; font-size: 0.9em;}
+</style>
+<p><ruby>Two<rt>ˈtuː</rt></ruby> <ruby>spacewalkers<rt>&lt;spacewalkers&gt;</rt></ruby> <ruby>stepped<rt>stept</rt></ruby> <ruby>outside<rt>ˌaut.ˈsaid</rt></ruby> <ruby>the<rt>ði</rt></ruby> <ruby>International<rt>ˌint.ə.ˈnæʃ.n̩.əl</rt></ruby> <ruby>Space<rt>speis</rt></ruby> <ruby>Station<rt>ˈsteiʃ.n̩</rt></ruby> <ruby>early<rt>ˈɜː.li</rt></ruby> <ruby>Sunday<rt>ˈsʌn.dei</rt></ruby> <ruby>and<rt>ənd</rt></ruby> <ruby>to<rt>tə</rt></ruby> <ruby>the<rt>ðə</rt></ruby> <ruby>relief<rt>ri.ˈliːf</rt></ruby> <ruby>of<rt>əv</rt></ruby> <ruby>NASA<rt>ˈnɑː.sə</rt></ruby> <ruby>managers,<rt>ˈmæ.ni.dʒəz</rt></ruby> <ruby>flight<rt>flait</rt></ruby> <ruby>controllers<rt>kən.ˈtrəu.ləz</rt></ruby> <ruby>and<rt>ənd</rt></ruby> <ruby>the<rt>ði</rt></ruby> <ruby>astronauts<rt>ˈæ.strə.nɔːts</rt></ruby> <ruby>aboard<rt>ə.ˈbɔːd</rt></ruby> <ruby>the<rt>ðə</rt></ruby> <ruby>lab,<rt>læb</rt></ruby> <ruby>finally<rt>ˈfai.nə.li</rt></ruby> <ruby>were<rt>wər</rt></ruby> <ruby>able<rt>ˈeib.l̩</rt></ruby> <ruby>to<rt>tə</rt></ruby> <ruby>disconnect<rt>ˌdis.kə.ˈnekt</rt></ruby> <ruby>a<rt>ə</rt></ruby> <ruby>stuck<rt>stʌk</rt></ruby> <ruby>ammonia<rt>ə.ˈməu.niə</rt></ruby> <ruby>line<rt>lain</rt></ruby> <ruby>from<rt>frəm</rt></ruby> <ruby>a<rt>ə</rt></ruby> <ruby>broken<rt>ˈbrəukən</rt></ruby> <ruby>coolant<rt>ˈkuː.lənt</rt></ruby> <ruby>pump<rt>pʌmp</rt></ruby> <ruby>so<rt>ˈsəu</rt></ruby> <ruby>an<rt>ən</rt></ruby> <ruby>urgently<rt>ˈɜː.dʒənt.li</rt></ruby> <ruby>needed<rt>ˈniː.did</rt></ruby> <ruby>replacement<rt>ri.ˈplei.smənt</rt></ruby> <ruby>pump<rt>pʌmp</rt></ruby> <ruby>could<rt>kəd</rt></ruby> <ruby>be<rt>bi</rt></ruby> <ruby>installed.<rt>in.ˈstɔːld</rt></ruby></p><p><ruby>It<rt>ˈit</rt></ruby> <ruby>took<rt>ˈtuk</rt></ruby> <ruby>a<rt>ə</rt></ruby> <ruby>jury-rigged<rt>&lt;jury-rigged&gt;</rt></ruby> <ruby>MacGyver-like<rt>&lt;macgyver-like&gt;</rt></ruby> <ruby>effort<rt>ˈe.fət</rt></ruby> <ruby>using<rt>ˈjuːz.iŋ</rt></ruby> <ruby>vice<rt>vais</rt></ruby> <ruby>grips<rt>ɡrips</rt></ruby> <ruby>and<rt>ənd</rt></ruby> <ruby>a<rt>ə</rt></ruby> <ruby>small<rt>smɔːl</rt></ruby> <ruby>wrench<rt>rentʃ</rt></ruby> <ruby>to<rt>tə</rt></ruby> <ruby>carry<rt>ˈkæ.ri</rt></ruby> <ruby>out<rt>ˈaut</rt></ruby> <ruby>the<rt>ði</rt></ruby> <ruby>impromptu<rt>im.ˈprɔmp.tjuː</rt></ruby> <ruby>space<rt>speis</rt></ruby> <ruby>station<rt>ˈsteiʃ.n̩</rt></ruby> <ruby>surgery,<rt>ˈsɜː.dʒə.ri</rt></ruby> <ruby>but<rt>bət</rt></ruby> <ruby>it<rt>ˈit</rt></ruby> <ruby>all<rt>ɔːl</rt></ruby> <ruby>worked<rt>ˈwɜːkt</rt></ruby> <ruby>as<rt>əz</rt></ruby> <ruby>planned<rt>plænd</rt></ruby> <ruby>to<rt>tə</rt></ruby> <ruby>resolve<rt>ri.ˈzɔlv</rt></ruby> <ruby>a<rt>ə</rt></ruby> <ruby>potentially<rt>pə.ˈten.ʃə.li</rt></ruby> <ruby>major<rt>ˈmei.dʒə</rt></ruby> <ruby>problem,<rt>ˈprɔ.bləm</rt></ruby> <ruby>clearing<rt>ˈkliər.iŋ</rt></ruby> <ruby>the<rt>ðə</rt></ruby> <ruby>way<rt>ˈwei</rt></ruby> <ruby>for<rt>fə</rt></ruby> <ruby>the<rt>ðə</rt></ruby> <ruby>spare<rt>speə</rt></ruby> <ruby>pump<rt>pʌmp</rt></ruby> <ruby>to<rt>tə</rt></ruby> <ruby>take<rt>ˈteik</rt></ruby> <ruby>over<rt>ˈəuv.ər</rt></ruby> <ruby>and<rt>ənd</rt></ruby> <ruby>restore<rt>ri.ˈstɔː</rt></ruby> <ruby>normal<rt>ˈnɔːm.l̩</rt></ruby> <ruby>cooling<rt>ˈkuːl.iŋ</rt></ruby> <ruby>to<rt>tə</rt></ruby> <ruby>carry<rt>ˈkæ.ri</rt></ruby> <ruby>away<rt>ə.ˈwei</rt></ruby> <ruby>the<rt>ðə</rt></ruby> <ruby>heat<rt>hiːt</rt></ruby> <ruby>generated<rt>ˈdʒen.ə.reit.id</rt></ruby> <ruby>by<rt>bai</rt></ruby> <ruby>the<rt>ðə</rt></ruby> <ruby>space<rt>speis</rt></ruby> <ruby>station's<rt>ˈstei.ʃənz</rt></ruby> <ruby>myriad<rt>ˈmir.i.əd</rt></ruby> <ruby>electronics.<rt>ˌi.lek.ˈtrɔ.niks</rt></ruby></p><p><ruby>Ammonia<rt>ə.ˈməu.niə</rt></ruby> <ruby>circulating<rt>ˈsɜː.kju.leit.iŋ</rt></ruby> <ruby>through<rt>θruː</rt></ruby> <ruby>two<rt>ˈtuː</rt></ruby> <ruby>sets<rt>sets</rt></ruby> <ruby>of<rt>əv</rt></ruby> <ruby>large,<rt>lɑːdʒ</rt></ruby> <ruby>white<rt>wait</rt></ruby> <ruby>radiator<rt>ˈrei.diei.tər</rt></ruby> <ruby>arrays<rt>ə.ˈreiz</rt></ruby> <ruby>just<rt>dʒəst</rt></ruby> <ruby>inboard<rt>ˈin.bɔːd</rt></ruby> <ruby>of<rt>əv</rt></ruby> <ruby>the<rt>ði</rt></ruby> <ruby>International<rt>ˌint.ə.ˈnæʃ.n̩.əl</rt></ruby> <ruby>Space<rt>speis</rt></ruby> <ruby>Station's<rt>ˈstei.ʃənz</rt></ruby> <ruby>rotating<rt>rəu.ˈteit.iŋ</rt></ruby> <ruby>solar<rt>ˈsəu.lə</rt></ruby> <ruby>wings<rt>wiŋz</rt></ruby> <ruby>dissipates<rt>ˈdi.si.peits</rt></ruby> <ruby>the<rt>ðə</rt></ruby> <ruby>heat<rt>hiːt</rt></ruby> <ruby>generated<rt>ˈdʒen.ə.reit.id</rt></ruby> <ruby>by<rt>bai</rt></ruby> <ruby>the<rt>ðə</rt></ruby> <ruby>lab's<rt>ˈlæbz</rt></ruby> <ruby>electronics.<rt>ˌi.lek.ˈtrɔ.niks</rt></ruby> <ruby>A<rt>ə</rt></ruby> <ruby>pump<rt>pʌmp</rt></ruby> <ruby>on<rt>ɔn</rt></ruby> <ruby>the<rt>ðə</rt></ruby> <ruby>left<rt>left</rt></ruby> <ruby>side<rt>said</rt></ruby> <ruby>of<rt>əv</rt></ruby> <ruby>the<rt>ðə</rt></ruby> <ruby>solar<rt>ˈsəu.lə</rt></ruby> <ruby>power<rt>ˈpauə</rt></ruby> <ruby>truss<rt>trʌs</rt></ruby> <ruby>failed<rt>feild</rt></ruby> <ruby>Monday,<rt>ˈmʌnd.ei</rt></ruby> <ruby>leaving<rt>ˈliːv.iŋ</rt></ruby> <ruby>the<rt>ðə</rt></ruby> <ruby>station<rt>ˈsteiʃ.n̩</rt></ruby> <ruby>with<rt>wið</rt></ruby> <ruby>just<rt>dʒəst</rt></ruby> <ruby>one<rt>wʌn</rt></ruby> <ruby>operational<rt>ˌɔ.pə.ˈrei.ʃnəl</rt></ruby> <ruby>coolant<rt>ˈkuː.lənt</rt></ruby> <ruby>loop.<rt>luːp</rt></ruby> <ruby>Spacewalkers<rt>&lt;spacewalkers&gt;</rt></ruby> <ruby>are<rt>ə</rt></ruby> <ruby>making<rt>ˈmeik.iŋ</rt></ruby> <ruby>a<rt>ə</rt></ruby> <ruby>second<rt>ˈsek.ənd</rt></ruby> <ruby>attempt<rt>ə.ˈtempt</rt></ruby> <ruby>to<rt>tə</rt></ruby> <ruby>free<rt>friː</rt></ruby> <ruby>a<rt>ə</rt></ruby> <ruby>stuck<rt>stʌk</rt></ruby> <ruby>coolant<rt>ˈkuː.lənt</rt></ruby> <ruby>line<rt>lain</rt></ruby> <ruby>to<rt>tə</rt></ruby> <ruby>clear<rt>kliə</rt></ruby> <ruby>the<rt>ðə</rt></ruby> <ruby>way<rt>ˈwei</rt></ruby> <ruby>for<rt>fə</rt></ruby> <ruby>the<rt>ðə</rt></ruby> <ruby>pump's<rt>pʌmpiz</rt></ruby> <ruby>replacement.<rt>ri.ˈplei.smənt</rt></ruby> <ruby>NASA<rt>ˈnɑː.sə</rt></ruby></p><p><ruby>Floating<rt>ˈfləut.iŋ</rt></ruby> <ruby>in<rt>in</rt></ruby> <ruby>the<rt>ðə</rt></ruby> <ruby>station's<rt>ˈstei.ʃənz</rt></ruby> <ruby>Quest<rt>kwest</rt></ruby> <ruby>airlock,<rt>ˈeə.lɔk</rt></ruby> <ruby>NASA<rt>ˈnɑː.sə</rt></ruby> <ruby>astronaut<rt>ˈæ.strə.nɔːt</rt></ruby> <ruby>Anil<rt>ˈæ.nil</rt></ruby> <ruby>Menon<rt>me.ˈnɔn</rt></ruby> <ruby>and<rt>ənd</rt></ruby> <ruby>Canadian<rt>kə.ˈnei.diən</rt></ruby> <ruby>crewmate<rt>&lt;crewmate&gt;</rt></ruby> <ruby>Joshua<rt>ˈdʒɔ.ʃuə</rt></ruby> <ruby>Kutryk<rt>&lt;kutryk&gt;</rt></ruby> <ruby>switched<rt>switʃt</rt></ruby> <ruby>their<rt>ðeə</rt></ruby> <ruby>spacesuits<rt>ˈspeissuːts</rt></ruby> <ruby>to<rt>tə</rt></ruby> <ruby>battery<rt>ˈbæ.tri</rt></ruby> <ruby>power<rt>ˈpauər</rt></ruby> <ruby>at<rt>ət</rt></ruby> <ruby>7:14<rt>ˈsev.n̩ˌfɔː.ˈtiːn</rt></ruby> <ruby>a.m.<rt>əm</rt></ruby> <ruby>EST,<rt>ˌiːesˈtiː</rt></ruby> <ruby>officially<rt>ə.ˈfi.ʃə.li</rt></ruby> <ruby>kicking<rt>ˈkik.iŋ</rt></ruby> <ruby>off<rt>ɔf</rt></ruby> <ruby>their<rt>ðeə</rt></ruby> <ruby>second<rt>ˈsek.ənd</rt></ruby> <ruby>spacewalk<rt>ˈspei.ˌswɑːk</rt></ruby> <ruby>in<rt>in</rt></ruby> <ruby>three<rt>θriː</rt></ruby> <ruby>days.<rt>ˈdeiz</rt></ruby> <ruby>For<rt>fə</rt></ruby> <ruby>identification,<rt>ai.ˌden.ti.fiˈk.eiʃ.n̩</rt></ruby> <ruby>Menon,<rt>me.ˈnɔn</rt></ruby> <ruby>the<rt>ðə</rt></ruby> <ruby>lead<rt>liːd</rt></ruby> <ruby>spacewalker,<rt>&lt;spacewalker&gt;</rt></ruby> <ruby>is<rt>iz</rt></ruby> <ruby>wearing<rt>ˈweər.iŋ</rt></ruby> <ruby>a<rt>ə</rt></ruby> <ruby>suit<rt>suːt</rt></ruby> <ruby>with<rt>wið</rt></ruby> <ruby>red<rt>red</rt></ruby> <ruby>stripes<rt>straips</rt></ruby> <ruby>while<rt>wail</rt></ruby> <ruby>Kutryk<rt>&lt;kutryk&gt;</rt></ruby> <ruby>is<rt>z</rt></ruby> <ruby>using<rt>ˈjuːz.iŋ</rt></ruby> <ruby>an<rt>ən</rt></ruby> <ruby>unmarked<rt>ʌn.ˈmɑːkt</rt></ruby> <ruby>suit.<rt>suːt</rt></ruby></p><p><ruby>The<rt>ðə</rt></ruby> <ruby>780-pound<rt>&lt;780-pound&gt;</rt></ruby> <ruby>pump<rt>pʌmp</rt></ruby> <ruby>module<rt>ˈmɔ.djuːl</rt></ruby> <ruby>on<rt>ɔn</rt></ruby> <ruby>the<rt>ðə</rt></ruby> <ruby>left<rt>left</rt></ruby> <ruby>side<rt>said</rt></ruby> <ruby>of<rt>əv</rt></ruby> <ruby>the<rt>ðə</rt></ruby> <ruby>station's<rt>ˈstei.ʃənz</rt></ruby> <ruby>solar<rt>ˈsəu.lə</rt></ruby> <ruby>power<rt>ˈpauə</rt></ruby> <ruby>truss<rt>trʌs</rt></ruby> <ruby>is<rt>iz</rt></ruby> <ruby>one<rt>wʌn</rt></ruby> <ruby>of<rt>əv</rt></ruby> <ruby>two<rt>ˈtuː</rt></ruby> <ruby>that<rt>ðət</rt></ruby> <ruby>route<rt>ruːt</rt></ruby> <ruby>ammonia<rt>ə.ˈməu.niə</rt></ruby> <ruby>coolant<rt>ˈkuː.lənt</rt></ruby> <ruby>to<rt>tu</rt></ruby> <ruby>external<rt>ik.ˈstɜːn.l̩</rt></ruby> <ruby>radiators<rt>ˈrei.diei.təz</rt></ruby> <ruby>to<rt>tə</rt></ruby> <ruby>dissipate<rt>ˈdi.si.peit</rt></ruby> <ruby>the<rt>ðə</rt></ruby> <ruby>heat<rt>hiːt</rt></ruby> <ruby>generated<rt>ˈdʒen.ə.reit.id</rt></ruby> <ruby>by<rt>bai</rt></ruby> <ruby>the<rt>ðə</rt></ruby> <ruby>lab's<rt>ˈlæbz</rt></ruby> <ruby>electronics.<rt>ˌi.lek.ˈtrɔ.niks</rt></ruby> <ruby>Installed<rt>in.ˈstɔːld</rt></ruby> <ruby>in<rt>in</rt></ruby> <ruby>2006,<rt>ˈtuːˈθauz.n̩dsiks</rt></ruby> <ruby>the<rt>ðə</rt></ruby> <ruby>module<rt>ˈmɔ.djuːl</rt></ruby> <ruby>failed<rt>feild</rt></ruby> <ruby>on<rt>ɔn</rt></ruby> <ruby>Monday,<rt>ˈmʌnd.ei</rt></ruby> <ruby>forcing<rt>ˈfɔːs.iŋ</rt></ruby> <ruby>flight<rt>flait</rt></ruby> <ruby>controllers<rt>kən.ˈtrəu.ləz</rt></ruby> <ruby>to<rt>tə</rt></ruby> <ruby>shut<rt>ʃʌt</rt></ruby> <ruby>down<rt>daun</rt></ruby> <ruby>a<rt>ə</rt></ruby> <ruby>variety<rt>və.ˈraiə.ti</rt></ruby> <ruby>of<rt>əv</rt></ruby> <ruby>onboard<rt>ˈɑːn.ˌbɔːd</rt></ruby> <ruby>systems<rt>ˈsi.stəmz</rt></ruby> <ruby>to<rt>tə</rt></ruby> <ruby>prevent<rt>pri.ˈvent</rt></ruby> <ruby>overheating.<rt>ˌəuv.ə.ˈhiːt.iŋ</rt></ruby></p><p><ruby>Three<rt>θriː</rt></ruby> <ruby>spare<rt>speə</rt></ruby> <ruby>pump<rt>pʌmp</rt></ruby> <ruby>modules<rt>ˈmɔ.djuːlz</rt></ruby> <ruby>are<rt>ər</rt></ruby> <ruby>available,<rt>ə.ˈvei.ləb.l̩</rt></ruby> <ruby>but<rt>bət</rt></ruby> <ruby>during<rt>ˈdjuər.iŋ</rt></ruby> <ruby>a<rt>ə</rt></ruby> <ruby>hurriedly-planned<rt>&lt;hurriedly-planned&gt;</rt></ruby> <ruby>Christmas<rt>ˈkris.məs</rt></ruby> <ruby>Eve<rt>iːv</rt></ruby> <ruby>spacewalk,<rt>ˈspei.ˌswɑːk</rt></ruby> <ruby>Menon<rt>me.ˈnɔn</rt></ruby> <ruby>and<rt>ənd</rt></ruby> <ruby>Kutryk<rt>&lt;kutryk&gt;</rt></ruby> <ruby>were<rt>wər</rt></ruby> <ruby>unable<rt>ʌn.ˈeib.l̩</rt></ruby> <ruby>to<rt>tə</rt></ruby> <ruby>disconnect<rt>ˌdis.kə.ˈnekt</rt></ruby> <ruby>one<rt>wʌn</rt></ruby> <ruby>of<rt>əv</rt></ruby> <ruby>four<rt>fɔːr</rt></ruby> <ruby>ammonia<rt>ə.ˈməu.niə</rt></ruby> <ruby>lines<rt>lainz</rt></ruby> <ruby>going<rt>ˈɡəu.iŋ</rt></ruby> <ruby>into<rt>ˈin.tə</rt></ruby> <ruby>the<rt>ðə</rt></ruby> <ruby>failed<rt>feild</rt></ruby> <ruby>pump,<rt>pʌmp</rt></ruby> <ruby>preventing<rt>pri.ˈvent.iŋ</rt></ruby> <ruby>the<rt>ðə</rt></ruby> <ruby>module's<rt>ˈmɔ.djuːliz</rt></ruby> <ruby>removal<rt>ri.ˈmuː.vəl</rt></ruby> <ruby>and<rt>ənd</rt></ruby> <ruby>the<rt>ði</rt></ruby> <ruby>installation<rt>ˌin.stə.ˈleiʃ.n̩</rt></ruby> <ruby>of<rt>əv</rt></ruby> <ruby>a<rt>ə</rt></ruby> <ruby>replacement.<rt>ri.ˈplei.smənt</rt></ruby></p><p><ruby>Menon<rt>me.ˈnɔn</rt></ruby> <ruby>and<rt>ənd</rt></ruby> <ruby>Kutryk<rt>&lt;kutryk&gt;</rt></ruby> <ruby>work<rt>ˈwɜːk</rt></ruby> <ruby>inside<rt>in.ˈsaid</rt></ruby> <ruby>the<rt>ðə</rt></ruby> <ruby>space<rt>speis</rt></ruby> <ruby>station's<rt>ˈstei.ʃənz</rt></ruby> <ruby>solar<rt>ˈsəu.lə</rt></ruby> <ruby>power<rt>ˈpauə</rt></ruby> <ruby>truss<rt>trʌs</rt></ruby> <ruby>to<rt>tə</rt></ruby> <ruby>disconnect<rt>ˌdis.kə.ˈnekt</rt></ruby> <ruby>a<rt>ə</rt></ruby> <ruby>balky<rt>ˈbɔːk.i</rt></ruby> <ruby>ammonia<rt>ə.ˈməu.niə</rt></ruby> <ruby>line<rt>lain</rt></ruby> <ruby>from<rt>frəm</rt></ruby> <ruby>a<rt>ə</rt></ruby> <ruby>failed<rt>feild</rt></ruby> <ruby>coolant<rt>ˈkuː.lənt</rt></ruby> <ruby>pump.<rt>pʌmp</rt></ruby> <ruby>NASA<rt>ˈnɑː.sə</rt></ruby></p><p><ruby>Engineers<rt>ˌen.dʒi.ˈniəz</rt></ruby> <ruby>at<rt>ət</rt></ruby> <ruby>the<rt>ðə</rt></ruby> <ruby>Johnson<rt>ˈdʒɑːn.sən</rt></ruby> <ruby>Space<rt>speis</rt></ruby> <ruby>Center<rt>ˈsen.tə</rt></ruby> <ruby>worked<rt>ˈwɜːkt</rt></ruby> <ruby>over<rt>ˈəuv.ə</rt></ruby> <ruby>the<rt>ðə</rt></ruby> <ruby>Christmas<rt>ˈkris.məs</rt></ruby> <ruby>holiday<rt>ˈhɔl.ə.dei</rt></ruby> <ruby>to<rt>tə</rt></ruby> <ruby>develop<rt>di.ˈve.ləp</rt></ruby> <ruby>an<rt>ən</rt></ruby> <ruby>impromptu<rt>im.ˈprɔmp.tjuː</rt></ruby> <ruby>"plan<rt>plæn</rt></ruby> <ruby>B"<rt>biː</rt></ruby> <ruby>to<rt>tu</rt></ruby> <ruby>unbolt<rt>ʌn.ˈbəult</rt></ruby> <ruby>and<rt>ənd</rt></ruby> <ruby>remove<rt>ri.ˈmuːv</rt></ruby> <ruby>a<rt>ə</rt></ruby> <ruby>clamp<rt>klæmp</rt></ruby> <ruby>handle<rt>ˈhæn.dl̩</rt></ruby> <ruby>on<rt>ɔn</rt></ruby> <ruby>the<rt>ðə</rt></ruby> <ruby>stuck<rt>stʌk</rt></ruby> <ruby>half-inch<rt>&lt;half-inch&gt;</rt></ruby> <ruby>fluid<rt>ˈfluːid</rt></ruby> <ruby>line<rt>lain</rt></ruby> <ruby>that<rt>ðət</rt></ruby> <ruby>was<rt>wəz</rt></ruby> <ruby>designed<rt>di.ˈzaind</rt></ruby> <ruby>to<rt>tə</rt></ruby> <ruby>properly<rt>ˈprɔ.pə.li</rt></ruby> <ruby>align<rt>ə.ˈlain</rt></ruby> <ruby>the<rt>ðə</rt></ruby> <ruby>connector<rt>kə.ˈnek.tər</rt></ruby> <ruby>on<rt>ɔn</rt></ruby> <ruby>the<rt>ði</rt></ruby> <ruby>end<rt>end</rt></ruby> <ruby>of<rt>əv</rt></ruby> <ruby>the<rt>ðə</rt></ruby> <ruby>line<rt>lain</rt></ruby> <ruby>with<rt>wið</rt></ruby> <ruby>a<rt>ə</rt></ruby> <ruby>corresponding<rt>ˌkɔ.ri.ˈspɔnd.iŋ</rt></ruby> <ruby>fitting<rt>ˈfit.iŋ</rt></ruby> <ruby>on<rt>ɔn</rt></ruby> <ruby>the<rt>ðə</rt></ruby> <ruby>pump<rt>pʌmp</rt></ruby> <ruby>so<rt>ˈsəu</rt></ruby> <ruby>it<rt>ˈit</rt></ruby> <ruby>could<rt>kəd</rt></ruby> <ruby>be<rt>bi</rt></ruby> <ruby>locked<rt>lɔkt</rt></ruby> <ruby>in<rt>in</rt></ruby> <ruby>place.<rt>ˈpleis</rt></ruby> <ruby>That<rt>ðət</rt></ruby> <ruby>handle<rt>ˈhæn.dl̩</rt></ruby> <ruby>could<rt>kəd</rt></ruby> <ruby>not<rt>nɔt</rt></ruby> <ruby>be<rt>bi</rt></ruby> <ruby>rotated<rt>rəu.ˈtei.tid</rt></ruby> <ruby>open<rt>ˈəu.pən</rt></ruby> <ruby>as<rt>əz</rt></ruby> <ruby>needed<rt>ˈniː.did</rt></ruby> <ruby>during<rt>ˈdjuər.iŋ</rt></ruby> <ruby>the<rt>ðə</rt></ruby> <ruby>first<rt>ˈfɜːst</rt></ruby> <ruby>spacewalk<rt>ˈspei.ˌswɑːk</rt></ruby> <ruby>Thursday.<rt>ˈθɜːz.dei</rt></ruby></p><p><ruby>Using<rt>ˈjuːz.iŋ</rt></ruby> <ruby>a<rt>ə</rt></ruby> <ruby>wrench<rt>rentʃ</rt></ruby> <ruby>and<rt>ənd</rt></ruby> <ruby>vice<rt>vais</rt></ruby> <ruby>grips,<rt>ɡrips</rt></ruby> <ruby>Menon<rt>me.ˈnɔn</rt></ruby> <ruby>removed<rt>ri.ˈmuːvd</rt></ruby> <ruby>two<rt>ˈtuː</rt></ruby> <ruby>small<rt>smɔːl</rt></ruby> <ruby>nuts<rt>nʌts</rt></ruby> <ruby>from<rt>frəm</rt></ruby> <ruby>a<rt>ə</rt></ruby> <ruby>bolt<rt>bəult</rt></ruby> <ruby>holding<rt>ˈhəuld.iŋ</rt></ruby> <ruby>the<rt>ðə</rt></ruby> <ruby>handle<rt>ˈhæn.dl̩</rt></ruby> <ruby>in<rt>in</rt></ruby> <ruby>place.<rt>ˈpleis</rt></ruby> <ruby>Flight<rt>flait</rt></ruby> <ruby>controllers<rt>kən.ˈtrəu.ləz</rt></ruby> <ruby>cheered<rt>tʃiəd</rt></ruby> <ruby>when<rt>wen</rt></ruby> <ruby>the<rt>ðə</rt></ruby> <ruby>first<rt>ˈfɜːst</rt></ruby> <ruby>nut<rt>nʌt</rt></ruby> <ruby>was<rt>wəz</rt></ruby> <ruby>removed.<rt>ri.ˈmuːvd</rt></ruby></p><p><ruby>"Patience,<rt>ˈpeiʃns</rt></ruby> <ruby>patience,"<rt>ˈpeiʃns</rt></ruby> <ruby>astronaut<rt>ˈæ.strə.nɔːt</rt></ruby> <ruby>Steve<rt>stiːv</rt></ruby> <ruby>Bowen<rt>ˈboən</rt></ruby> <ruby>radioed<rt>ˈrei.diəud</rt></ruby> <ruby>from<rt>frəm</rt></ruby> <ruby>mission<rt>ˈmiʃ.n̩</rt></ruby> <ruby>control<rt>kən.ˈtrəul</rt></ruby> <ruby>as<rt>əz</rt></ruby> <ruby>Menon<rt>me.ˈnɔn</rt></ruby> <ruby>started<rt>ˈstɑː.tid</rt></ruby> <ruby>on<rt>ɔn</rt></ruby> <ruby>the<rt>ðə</rt></ruby> <ruby>second.<rt>ˈsek.ənd</rt></ruby></p><p><ruby>Anil<rt>ˈæ.nil</rt></ruby> <ruby>Menon's<rt>me.ˈnɔniz</rt></ruby> <ruby>helmet<rt>ˈhel.mit</rt></ruby> <ruby>camera<rt>ˈkæ.mə.rə</rt></ruby> <ruby>shows<rt>ʃəuz</rt></ruby> <ruby>him<rt>im</rt></ruby> <ruby>using<rt>ˈjuːz.iŋ</rt></ruby> <ruby>a<rt>ə</rt></ruby> <ruby>small<rt>smɔːl</rt></ruby> <ruby>wrench<rt>rentʃ</rt></ruby> <ruby>and<rt>ənd</rt></ruby> <ruby>vice<rt>vais</rt></ruby> <ruby>grips<rt>ɡrips</rt></ruby> <ruby>to<rt>tə</rt></ruby> <ruby>remove<rt>ri.ˈmuːv</rt></ruby> <ruby>a<rt>ə</rt></ruby> <ruby>component<rt>kəm.ˈpəu.nənt</rt></ruby> <ruby>from<rt>frəm</rt></ruby> <ruby>a<rt>ə</rt></ruby> <ruby>jammed<rt>dʒæmd</rt></ruby> <ruby>coolant<rt>ˈkuː.lənt</rt></ruby> <ruby>link<rt>liŋk</rt></ruby> <ruby>quick-disconnect<rt>&lt;quick-disconnect&gt;</rt></ruby> <ruby>fitting<rt>ˈfit.iŋ</rt></ruby> <ruby>in<rt>in</rt></ruby> <ruby>a<rt>ə</rt></ruby> <ruby>bit<rt>bit</rt></ruby> <ruby>of<rt>əv</rt></ruby> <ruby>space<rt>speis</rt></ruby> <ruby>station<rt>ˈsteiʃ.n̩</rt></ruby> <ruby>surgery.<rt>ˈsɜː.dʒə.ri</rt></ruby> <ruby>Crewmate<rt>&lt;crewmate&gt;</rt></ruby> <ruby>Joshua<rt>ˈdʒɔ.ʃuə</rt></ruby> <ruby>Kutryk's<rt>&lt;kutryk&gt;iz</rt></ruby> <ruby>left<rt>left</rt></ruby> <ruby>hand<rt>hænd</rt></ruby> <ruby>is<rt>z</rt></ruby> <ruby>visible<rt>ˈvi.zəb.l̩</rt></ruby> <ruby>at<rt>ət</rt></ruby> <ruby>right<rt>rait</rt></ruby> <ruby>as<rt>əz</rt></ruby> <ruby>the<rt>ðə</rt></ruby> <ruby>Canadian<rt>kə.ˈnei.diən</rt></ruby> <ruby>astronaut<rt>ˈæ.strə.nɔːt</rt></ruby> <ruby>stands<rt>stændz</rt></ruby> <ruby>by<rt>bai</rt></ruby> <ruby>to<rt>tə</rt></ruby> <ruby>help<rt>help</rt></ruby> <ruby>capture<rt>ˈkæp.tʃə</rt></ruby> <ruby>loose<rt>luːs</rt></ruby> <ruby>nuts<rt>nʌts</rt></ruby> <ruby>and<rt>ənd</rt></ruby> <ruby>washers.<rt>ˈwɔ.ʃəz</rt></ruby> <ruby>NASA<rt>ˈnɑː.sə</rt></ruby></p><p><ruby>As<rt>əz</rt></ruby> <ruby>it<rt>ˈit</rt></ruby> <ruby>turned<rt>tɜːnd</rt></ruby> <ruby>out,<rt>ˈaut</rt></ruby> <ruby>Menon<rt>me.ˈnɔn</rt></ruby> <ruby>had<rt>həd</rt></ruby> <ruby>no<rt>nəu</rt></ruby> <ruby>trouble<rt>ˈtrʌb.l̩</rt></ruby> <ruby>getting<rt>ˈɡet.iŋ</rt></ruby> <ruby>the<rt>ðə</rt></ruby> <ruby>bolts<rt>bəults</rt></ruby> <ruby>off<rt>ɔf</rt></ruby> <ruby>and<rt>ənd</rt></ruby> <ruby>removing<rt>ri.ˈmuːv.iŋ</rt></ruby> <ruby>the<rt>ðə</rt></ruby> <ruby>clamp<rt>klæmp</rt></ruby> <ruby>handle,<rt>ˈhæn.dl̩</rt></ruby> <ruby>or<rt>ɔː</rt></ruby> <ruby>bail,<rt>beil</rt></ruby> <ruby>from<rt>frəm</rt></ruby> <ruby>the<rt>ðə</rt></ruby> <ruby>mechanism.<rt>ˈmek.ə.ni.zəm</rt></ruby> <ruby>Menon<rt>me.ˈnɔn</rt></ruby> <ruby>then<rt>ðen</rt></ruby> <ruby>inserted<rt>in.ˈsɜː.tid</rt></ruby> <ruby>an<rt>ən</rt></ruby> <ruby>L-shaped<rt>&lt;l-shaped&gt;</rt></ruby> <ruby>Allen<rt>ˈæ.lən</rt></ruby> <ruby>wrench<rt>rentʃ</rt></ruby> <ruby>into<rt>ˈin.tə</rt></ruby> <ruby>the<rt>ðə</rt></ruby> <ruby>mechanism<rt>ˈmek.ə.ni.zəm</rt></ruby> <ruby>to<rt>tə</rt></ruby> <ruby>serve<rt>sɜːv</rt></ruby> <ruby>as<rt>əz</rt></ruby> <ruby>an<rt>ən</rt></ruby> <ruby>impromptu<rt>im.ˈprɔmp.tjuː</rt></ruby> <ruby>handle.<rt>ˈhæn.dl̩</rt></ruby> <ruby>When<rt>wen</rt></ruby> <ruby>he<rt>hi</rt></ruby> <ruby>was<rt>wəz</rt></ruby> <ruby>in<rt>in</rt></ruby> <ruby>position,<rt>pə.ˈziʃ.n̩</rt></ruby> <ruby>he<rt>hi</rt></ruby> <ruby>pulled<rt>puld</rt></ruby> <ruby>the<rt>ðə</rt></ruby> <ruby>makeshift<rt>ˈmeik.ʃift</rt></ruby> <ruby>handle<rt>ˈhæn.dl̩</rt></ruby> <ruby>up,<rt>ʌp</rt></ruby> <ruby>depressed<rt>di.ˈprest</rt></ruby> <ruby>a<rt>ə</rt></ruby> <ruby>"detent"<rt>di.ˈtent</rt></ruby> <ruby>button<rt>ˈbʌt.n̩</rt></ruby> <ruby>and<rt>ənd</rt></ruby> <ruby>successfully<rt>sək.ˈse.sfə.li</rt></ruby> <ruby>unlocked<rt>ʌn.ˈlɔkt</rt></ruby> <ruby>the<rt>ðə</rt></ruby> <ruby>quick-disconnect<rt>&lt;quick-disconnect&gt;</rt></ruby> <ruby>fitting.<rt>ˈfit.iŋ</rt></ruby></p><p><ruby>As<rt>əz</rt></ruby> <ruby>flight<rt>flait</rt></ruby> <ruby>controllers<rt>kən.ˈtrəu.ləz</rt></ruby> <ruby>depressurized<rt>də.ˈpre.ʃə.ˌraizd</rt></ruby> <ruby>the<rt>ðə</rt></ruby> <ruby>still-connected<rt>&lt;still-connected&gt;</rt></ruby> <ruby>line,<rt>lain</rt></ruby> <ruby>Menon<rt>me.ˈnɔn</rt></ruby> <ruby>reported<rt>ri.ˈpɔː.tid</rt></ruby> <ruby>a<rt>ə</rt></ruby> <ruby>small<rt>smɔːl</rt></ruby> <ruby>stream<rt>striːm</rt></ruby> <ruby>of<rt>əv</rt></ruby> <ruby>ammonia<rt>ə.ˈməu.niə</rt></ruby> <ruby>"snowflakes"<rt>ˈsnəu.fleiks</rt></ruby> <ruby>spewing<rt>ˈspjuːiŋ</rt></ruby> <ruby>away<rt>ə.ˈwei</rt></ruby> <ruby>as<rt>əz</rt></ruby> <ruby>flight<rt>flait</rt></ruby> <ruby>controllers<rt>kən.ˈtrəu.ləz</rt></ruby> <ruby>expected.<rt>ik.ˈspek.tid</rt></ruby> <ruby>When<rt>wen</rt></ruby> <ruby>the<rt>ðə</rt></ruby> <ruby>process<rt>ˈprəu.ses</rt></ruby> <ruby>was<rt>wəz</rt></ruby> <ruby>complete,<rt>kəm.ˈpliːt</rt></ruby> <ruby>he<rt>hi</rt></ruby> <ruby>was<rt>wəz</rt></ruby> <ruby>finally<rt>ˈfai.nə.li</rt></ruby> <ruby>able<rt>ˈeib.l̩</rt></ruby> <ruby>to<rt>tə</rt></ruby> <ruby>disconnect<rt>ˌdis.kə.ˈnekt</rt></ruby> <ruby>the<rt>ðə</rt></ruby> <ruby>fluid<rt>ˈfluːid</rt></ruby> <ruby>line.<rt>lain</rt></ruby></p><p><ruby>The<rt>ðə</rt></ruby> <ruby>spacewalkers<rt>&lt;spacewalkers&gt;</rt></ruby> <ruby>then<rt>ðen</rt></ruby> <ruby>quickly<rt>ˈkwi.kli</rt></ruby> <ruby>plugged<rt>plʌɡd</rt></ruby> <ruby>it<rt>ˈit</rt></ruby> <ruby>into<rt>ˈin.tə</rt></ruby> <ruby>a<rt>ə</rt></ruby> <ruby>"jumper<rt>ˈdʒʌm.pə</rt></ruby> <ruby>box,"<rt>bɔks</rt></ruby> <ruby>along<rt>ə.ˈlɔŋ</rt></ruby> <ruby>with<rt>wið</rt></ruby> <ruby>another<rt>ə.ˈnʌð.ə</rt></ruby> <ruby>coolant<rt>ˈkuː.lənt</rt></ruby> <ruby>line<rt>lain</rt></ruby> <ruby>that<rt>ðət</rt></ruby> <ruby>was<rt>wəz</rt></ruby> <ruby>disconnected<rt>ˌdis.kə.ˈnekt.id</rt></ruby> <ruby>during<rt>ˈdjuər.iŋ</rt></ruby> <ruby>the<rt>ðə</rt></ruby> <ruby>Christmas<rt>ˈkris.məs</rt></ruby> <ruby>Eve<rt>iːv</rt></ruby> <ruby>spacewalk,<rt>ˈspei.ˌswɑːk</rt></ruby> <ruby>allowing<rt>ə.ˈlau.iŋ</rt></ruby> <ruby>the<rt>ði</rt></ruby> <ruby>ammonia<rt>ə.ˈməu.niə</rt></ruby> <ruby>in<rt>in</rt></ruby> <ruby>the<rt>ðə</rt></ruby> <ruby>coolant<rt>ˈkuː.lənt</rt></ruby> <ruby>system<rt>ˈsis.təm</rt></ruby> <ruby>to<rt>tu</rt></ruby> <ruby>expand<rt>ik.ˈspænd</rt></ruby> <ruby>and<rt>ənd</rt></ruby> <ruby>contract<rt>kən.ˈtrækt</rt></ruby> <ruby>freely<rt>ˈfriː.li</rt></ruby> <ruby>as<rt>əz</rt></ruby> <ruby>the<rt>ðə</rt></ruby> <ruby>station<rt>ˈsteiʃ.n̩</rt></ruby> <ruby>moves<rt>muːvz</rt></ruby> <ruby>into<rt>ˈin.tə</rt></ruby> <ruby>and<rt>ənd</rt></ruby> <ruby>out<rt>ˈaut</rt></ruby> <ruby>of<rt>əv</rt></ruby> <ruby>sunlight.<rt>ˈsʌn.lait</rt></ruby> <ruby>That<rt>ðət</rt></ruby> <ruby>will<rt>wl̩</rt></ruby> <ruby>allow<rt>ə.ˈlau</rt></ruby> <ruby>time<rt>ˈtaim</rt></ruby> <ruby>to<rt>tə</rt></ruby> <ruby>safely<rt>ˈsei.fli</rt></ruby> <ruby>remove<rt>ri.ˈmuːv</rt></ruby> <ruby>the<rt>ði</rt></ruby> <ruby>old<rt>əuld</rt></ruby> <ruby>pump<rt>pʌmp</rt></ruby> <ruby>and<rt>ənd</rt></ruby> <ruby>install<rt>in.ˈstɔːl</rt></ruby> <ruby>its<rt>its</rt></ruby> <ruby>replacement.<rt>ri.ˈplei.smənt</rt></ruby></p><p><ruby>Looking<rt>ˈluk.iŋ</rt></ruby> <ruby>up<rt>ʌp</rt></ruby> <ruby>from<rt>frəm</rt></ruby> <ruby>below,<rt>bi.ˈləu</rt></ruby> <ruby>a<rt>ə</rt></ruby> <ruby>camera<rt>ˈkæ.mə.rə</rt></ruby> <ruby>captures<rt>ˈkæp.tʃəz</rt></ruby> <ruby>a<rt>ə</rt></ruby> <ruby>view<rt>vjuː</rt></ruby> <ruby>of<rt>əv</rt></ruby> <ruby>Anil<rt>ˈæ.nil</rt></ruby> <ruby>Menon,<rt>me.ˈnɔn</rt></ruby> <ruby>anchored<rt>ˈæŋkəd</rt></ruby> <ruby>to<rt>tə</rt></ruby> <ruby>the<rt>ði</rt></ruby> <ruby>end<rt>end</rt></ruby> <ruby>of<rt>əv</rt></ruby> <ruby>the<rt>ði</rt></ruby> <ruby>International<rt>ˌint.ə.ˈnæʃ.n̩.əl</rt></ruby> <ruby>Space<rt>speis</rt></ruby> <ruby>Station's<rt>ˈstei.ʃənz</rt></ruby> <ruby>robot<rt>ˈrəu.bɔt</rt></ruby> <ruby>arm,<rt>ɑːm</rt></ruby> <ruby>hand<rt>hænd</rt></ruby> <ruby>carrying<rt>ˈkæ.ri.iŋ</rt></ruby> <ruby>the<rt>ðə</rt></ruby> <ruby>failed<rt>feild</rt></ruby> <ruby>780-pound<rt>&lt;780-pound&gt;</rt></ruby> <ruby>coolant<rt>ˈkuː.lənt</rt></ruby> <ruby>pump<rt>pʌmp</rt></ruby> <ruby>module<rt>ˈmɔ.djuːl</rt></ruby> <ruby>to<rt>tu</rt></ruby> <ruby>a<rt>ə</rt></ruby> <ruby>stowage<rt>ˈstəuidʒ</rt></ruby> <ruby>location,<rt>ləuˈk.eiʃ.n̩</rt></ruby> <ruby>clearing<rt>ˈkliər.iŋ</rt></ruby> <ruby>the<rt>ðə</rt></ruby> <ruby>way<rt>ˈwei</rt></ruby> <ruby>for<rt>fər</rt></ruby> <ruby>installation<rt>ˌin.stə.ˈleiʃ.n̩</rt></ruby> <ruby>of<rt>əv</rt></ruby> <ruby>a<rt>ə</rt></ruby> <ruby>replacement<rt>ri.ˈplei.smənt</rt></ruby> <ruby>pump.<rt>pʌmp</rt></ruby> <ruby>NASA<rt>ˈnɑː.sə</rt></ruby></p><p><ruby>With<rt>wið</rt></ruby> <ruby>the<rt>ðə</rt></ruby> <ruby>jumper<rt>ˈdʒʌm.pə</rt></ruby> <ruby>box<rt>bɔks</rt></ruby> <ruby>wrapped<rt>ræpt</rt></ruby> <ruby>in<rt>in</rt></ruby> <ruby>insulation<rt>ˌin.sju.ˈleiʃ.n̩</rt></ruby> <ruby>and<rt>ənd</rt></ruby> <ruby>out<rt>ˈaut</rt></ruby> <ruby>of<rt>əv</rt></ruby> <ruby>the<rt>ðə</rt></ruby> <ruby>way<rt>ˈwei</rt></ruby> <ruby>—<rt>-</rt></ruby> <ruby>and<rt>ənd</rt></ruby> <ruby>making<rt>ˈmeik.iŋ</rt></ruby> <ruby>sure<rt>ʃuə</rt></ruby> <ruby>the<rt>ðə</rt></ruby> <ruby>jumper<rt>ˈdʒʌm.pə</rt></ruby> <ruby>box<rt>bɔks</rt></ruby> <ruby>was<rt>wəz</rt></ruby> <ruby>properly<rt>ˈprɔ.pə.li</rt></ruby> <ruby>regulating<rt>ˈre.ɡju.leit.iŋ</rt></ruby> <ruby>pressure<rt>ˈpre.ʃər</rt></ruby> <ruby>in<rt>in</rt></ruby> <ruby>the<rt>ðə</rt></ruby> <ruby>coolant<rt>ˈkuː.lənt</rt></ruby> <ruby>system<rt>ˈsis.təm</rt></ruby> <ruby>—<rt>-</rt></ruby> <ruby>the<rt>ðə</rt></ruby> <ruby>spacewalkers<rt>&lt;spacewalkers&gt;</rt></ruby> <ruby>disconnected<rt>ˌdis.kə.ˈnekt.id</rt></ruby> <ruby>a<rt>ə</rt></ruby> <ruby>final<rt>ˈfain.l̩</rt></ruby> <ruby>two<rt>ˈtuː</rt></ruby> <ruby>electrical<rt>i.ˈlek.trik.l̩</rt></ruby> <ruby>lines.<rt>lainz</rt></ruby> <ruby>Then<rt>ðen</rt></ruby> <ruby>they<rt>ˈðei</rt></ruby> <ruby>turned<rt>tɜːnd</rt></ruby> <ruby>their<rt>ðeər</rt></ruby> <ruby>attention<rt>ə.ˈten.ʃn̩</rt></ruby> <ruby>to<rt>tə</rt></ruby> <ruby>removing<rt>ri.ˈmuːv.iŋ</rt></ruby> <ruby>the<rt>ðə</rt></ruby> <ruby>broken<rt>ˈbrəukən</rt></ruby> <ruby>pump<rt>pʌmp</rt></ruby> <ruby>to<rt>tə</rt></ruby> <ruby>make<rt>ˈmeik</rt></ruby> <ruby>way<rt>ˈwei</rt></ruby> <ruby>for<rt>fər</rt></ruby> <ruby>installation<rt>ˌin.stə.ˈleiʃ.n̩</rt></ruby> <ruby>of<rt>əv</rt></ruby> <ruby>the<rt>ðə</rt></ruby> <ruby>replacement,<rt>ri.ˈplei.smənt</rt></ruby> <ruby>mounted<rt>ˈmaun.tid</rt></ruby> <ruby>on<rt>ɔn</rt></ruby> <ruby>a<rt>ə</rt></ruby> <ruby>nearby<rt>ˈniə.bai</rt></ruby> <ruby>storage<rt>ˈstɔː.ridʒ</rt></ruby> <ruby>platform.<rt>ˈplæt.fɔːm</rt></ruby></p><p><ruby>The<rt>ðə</rt></ruby> <ruby>pumps<rt>pʌmps</rt></ruby> <ruby>push<rt>puʃ</rt></ruby> <ruby>ammonia<rt>ə.ˈməu.niə</rt></ruby> <ruby>through<rt>θruː</rt></ruby> <ruby>a<rt>ə</rt></ruby> <ruby>complex<rt>ˈkɔm.pleks</rt></ruby> <ruby>maze<rt>meiz</rt></ruby> <ruby>of<rt>əv</rt></ruby> <ruby>interconnected<rt>ˌin.tək.ə.ˈnek.tid</rt></ruby> <ruby>fluid<rt>ˈfluːid</rt></ruby> <ruby>lines<rt>lainz</rt></ruby> <ruby>to<rt>tə</rt></ruby> <ruby>large<rt>lɑːdʒ</rt></ruby> <ruby>external<rt>ik.ˈstɜːn.l̩</rt></ruby> <ruby>radiators<rt>ˈrei.diei.təz</rt></ruby> <ruby>mounted<rt>ˈmaun.tid</rt></ruby> <ruby>on<rt>ɔn</rt></ruby> <ruby>the<rt>ðə</rt></ruby> <ruby>left<rt>left</rt></ruby> <ruby>and<rt>ənd</rt></ruby> <ruby>right<rt>rait</rt></ruby> <ruby>sides<rt>saidz</rt></ruby> <ruby>of<rt>əv</rt></ruby> <ruby>the<rt>ðə</rt></ruby> <ruby>lab's<rt>ˈlæbz</rt></ruby> <ruby>solar<rt>ˈsəu.lə</rt></ruby> <ruby>power<rt>ˈpauə</rt></ruby> <ruby>truss.<rt>trʌs</rt></ruby></p><p><ruby>Because<rt>biˈkɔz</rt></ruby> <ruby>ammonia<rt>ə.ˈməu.niə</rt></ruby> <ruby>is<rt>z</rt></ruby> <ruby>toxic,<rt>ˈtɔk.sik</rt></ruby> <ruby>it<rt>ˈit</rt></ruby> <ruby>is<rt>s</rt></ruby> <ruby>not<rt>nɔt</rt></ruby> <ruby>routed<rt>ˈruː.tid</rt></ruby> <ruby>into<rt>ˈin.tə</rt></ruby> <ruby>the<rt>ðə</rt></ruby> <ruby>station's<rt>ˈstei.ʃənz</rt></ruby> <ruby>pressurized<rt>ˈpre.ʃə.raizd</rt></ruby> <ruby>modules.<rt>ˈmɔ.djuːlz</rt></ruby> <ruby>Instead,<rt>in.ˈsted</rt></ruby> <ruby>computers<rt>kəm.ˈpjuː.təz</rt></ruby> <ruby>and<rt>ənd</rt></ruby> <ruby>other<rt>ˈʌð.ər</rt></ruby> <ruby>electrical<rt>i.ˈlek.trik.l̩</rt></ruby> <ruby>components<rt>kəm.ˈpəu.nənts</rt></ruby> <ruby>inside<rt>in.ˈsaid</rt></ruby> <ruby>the<rt>ðə</rt></ruby> <ruby>lab<rt>læb</rt></ruby> <ruby>are<rt>ə</rt></ruby> <ruby>mounted<rt>ˈmaun.tid</rt></ruby> <ruby>on<rt>ɔn</rt></ruby> <ruby>water-cooled<rt>ˈwɔː.tək.uːld</rt></ruby> <ruby>"cold<rt>kəuld</rt></ruby> <ruby>plates."<rt>pleits</rt></ruby> <ruby>Water<rt>ˈwɔː.tə</rt></ruby> <ruby>pumped<rt>pʌmpt</rt></ruby> <ruby>through<rt>θruː</rt></ruby> <ruby>tubes<rt>tjuːbz</rt></ruby> <ruby>in<rt>in</rt></ruby> <ruby>the<rt>ðə</rt></ruby> <ruby>plates<rt>pleits</rt></ruby> <ruby>is<rt>iz</rt></ruby> <ruby>warmed<rt>wɔːmd</rt></ruby> <ruby>by<rt>bai</rt></ruby> <ruby>the<rt>ði</rt></ruby> <ruby>electronic<rt>ˌi.lek.ˈtrɔ.nik</rt></ruby> <ruby>gear<rt>ɡiər</rt></ruby> <ruby>and<rt>ənd</rt></ruby> <ruby>then<rt>ðen</rt></ruby> <ruby>routed<rt>ˈruː.tid</rt></ruby> <ruby>to<rt>tə</rt></ruby> <ruby>heat<rt>hiːt</rt></ruby> <ruby>exchangers<rt>ikˈs.tʃein.dʒəz</rt></ruby> <ruby>where<rt>weə</rt></ruby> <ruby>water<rt>ˈwɔː.tər</rt></ruby> <ruby>and<rt>ənd</rt></ruby> <ruby>external<rt>ik.ˈstɜːn.l̩</rt></ruby> <ruby>ammonia<rt>ə.ˈməu.niə</rt></ruby> <ruby>lines<rt>lainz</rt></ruby> <ruby>are<rt>ə</rt></ruby> <ruby>close<rt>ˈkləus</rt></ruby> <ruby>enough<rt>i.ˈnʌf</rt></ruby> <ruby>for<rt>fə</rt></ruby> <ruby>heat<rt>hiːt</rt></ruby> <ruby>to<rt>tə</rt></ruby> <ruby>move<rt>muːv</rt></ruby> <ruby>from<rt>frəm</rt></ruby> <ruby>one<rt>wʌn</rt></ruby> <ruby>to<rt>tə</rt></ruby> <ruby>the<rt>ði</rt></ruby> <ruby>other<rt>ˈʌð.ə</rt></ruby> <ruby>by<rt>bai</rt></ruby> <ruby>conduction.<rt>kən.ˈdʌk.ʃn̩</rt></ruby></p><p><ruby>The<rt>ðə</rt></ruby> <ruby>warmed<rt>wɔːmd</rt></ruby> <ruby>ammonia,<rt>ə.ˈməu.niə</rt></ruby> <ruby>in<rt>in</rt></ruby> <ruby>turn,<rt>tɜːn</rt></ruby> <ruby>is<rt>iz</rt></ruby> <ruby>pumped<rt>pʌmpt</rt></ruby> <ruby>outside<rt>ˌaut.ˈsaid</rt></ruby> <ruby>through<rt>θruː</rt></ruby> <ruby>large<rt>lɑːdʒ</rt></ruby> <ruby>external<rt>ik.ˈstɜːn.l̩</rt></ruby> <ruby>radiators<rt>ˈrei.diei.təz</rt></ruby> <ruby>where<rt>weə</rt></ruby> <ruby>the<rt>ðə</rt></ruby> <ruby>heat<rt>hiːt</rt></ruby> <ruby>is<rt>s</rt></ruby> <ruby>dissipated<rt>ˈdi.si.pei.tid</rt></ruby> <ruby>to<rt>tə</rt></ruby> <ruby>space<rt>speis</rt></ruby> <ruby>as<rt>əz</rt></ruby> <ruby>infrared<rt>ˌin.frə.ˈred</rt></ruby> <ruby>radiation.<rt>ˌrei.di.ˈeiʃ.n̩</rt></ruby> <ruby>The<rt>ðə</rt></ruby> <ruby>then-cooled<rt>&lt;then-cooled&gt;</rt></ruby> <ruby>ammonia<rt>ə.ˈməu.niə</rt></ruby> <ruby>is<rt>z</rt></ruby> <ruby>pumped<rt>pʌmpt</rt></ruby> <ruby>back<rt>ˈbæk</rt></ruby> <ruby>through<rt>θruː</rt></ruby> <ruby>the<rt>ðə</rt></ruby> <ruby>heat<rt>hiːt</rt></ruby> <ruby>exchangers<rt>ikˈs.tʃein.dʒəz</rt></ruby> <ruby>where<rt>weə</rt></ruby> <ruby>the<rt>ðə</rt></ruby> <ruby>process<rt>ˈprəu.ses</rt></ruby> <ruby>begins<rt>bi.ˈɡinz</rt></ruby> <ruby>anew.<rt>ə.ˈnjuː</rt></ruby></p><p><ruby>Both<rt>bəuθ</rt></ruby> <ruby>loops<rt>luːps</rt></ruby> <ruby>are<rt>ə</rt></ruby> <ruby>needed<rt>ˈniː.did</rt></ruby> <ruby>for<rt>fə</rt></ruby> <ruby>normal<rt>ˈnɔːm.l̩</rt></ruby> <ruby>operations<rt>ˌɔ.pə.ˈreiʃ.n̩z</rt></ruby> <ruby>aboard<rt>ə.ˈbɔːd</rt></ruby> <ruby>the<rt>ðə</rt></ruby> <ruby>lab<rt>læb</rt></ruby> <ruby>complex.<rt>ˈkɔm.pleks</rt></ruby> <ruby>While<rt>wail</rt></ruby> <ruby>one<rt>wʌn</rt></ruby> <ruby>loop<rt>luːp</rt></ruby> <ruby>can<rt>kən</rt></ruby> <ruby>keep<rt>kiːp</rt></ruby> <ruby>the<rt>ðə</rt></ruby> <ruby>station<rt>ˈsteiʃ.n̩</rt></ruby> <ruby>in<rt>in</rt></ruby> <ruby>operation,<rt>ˌɔ.pə.ˈreiʃ.n̩</rt></ruby> <ruby>it<rt>ˈit</rt></ruby> <ruby>cannot<rt>ˈkæn.ɔt</rt></ruby> <ruby>provide<rt>prə.ˈvaid</rt></ruby> <ruby>the<rt>ðə</rt></ruby> <ruby>cooling<rt>ˈkuːl.iŋ</rt></ruby> <ruby>needed<rt>ˈniː.did</rt></ruby> <ruby>for<rt>fər</rt></ruby> <ruby>all<rt>ɔːl</rt></ruby> <ruby>of<rt>əv</rt></ruby> <ruby>the<rt>ði</rt></ruby> <ruby>onboard<rt>ˈɑːn.ˌbɔːd</rt></ruby> <ruby>equipment.<rt>i.ˈkwip.mənt</rt></ruby></p><p>&nbsp;</p><h2><a name="中文" class="md-header-anchor"></a><span>中文</span></h2><p><span>周日早些时候，两名宇航员走出国际空间站，成功拆除了连接在故障冷却泵上的一根卡住的氨管。这一进展让美国国家航空航天局（NASA）的管理人员、飞行控制团队以及空间站上的宇航员们都松了一口气，也为安装急需的备用泵扫清了障碍。</span></p><p><span>为了完成这次临时的“空间站手术”，宇航员们不得不发挥“马盖先”（MacGyver）式的创造力，利用台虎钳和一把小扳手，以一种“应急改装”的方式解决了难题。整个过程按计划顺利进行，成功化解了一个潜在的重大故障，并为备用泵的启用铺平了道路，从而恢复了正常的冷却功能，以便及时散发空间站内各类电子设备所产生的热量。</span></p><p><span>氨在国际空间站太阳能电池翼内侧的两组大型白色散热器阵列中循环，负责散发空间站电子设备产生的热量。周一，太阳能电池阵列桁架左侧的一个泵发生故障，导致空间站仅剩下一套冷却回路仍在运行。宇航员们正在进行第二次尝试，旨在拆除那根卡住的冷却管，从而为更换泵腾出空间。——NASA</span></p><p><span>在美国东部时间上午7:14，身处空间站“探索号”（Quest）气闸舱内的NASA宇航员阿尼尔·梅农（Anil Menon）和加拿大宇航员约书亚·库特里克（Joshua Kutryk）将各自的航天服切换至电池供电模式，正式开启了他们三天内的第二次太空行走。为了便于区分，担任主导任务的梅农身穿带有红色条纹的航天服，而库特里克则穿着没有标记的航天服。</span></p><p><span>位于空间站太阳能电池阵列桁架左侧的泵模块重达780磅（约354公斤），它是负责将氨冷却剂输送至外部散热器以散发电子设备热量的两个泵模块之一。该模块于2006年安装，于周一发生故障，迫使飞行控制团队关闭了空间站上的多项系统，以防止设备过热。</span></p><p><span>空间站上备有三个替换用的泵模块。然而，在平安夜进行的一次临时安排的太空行走中，梅农和库特里克未能拆除连接在故障泵上的四根氨管中的其中一根，导致无法拆下旧模块并安装新的备用泵。梅农（Menon）和库特里克（Kutryk）在空间站的太阳能电池阵列桁架结构内作业，试图将一根卡住的氨管从故障的冷却泵上拆除。——NASA</span></p><p><span>约翰逊航天中心的工程师们在圣诞假期期间加班加点，制定了一套临时的“B计划”：拆除并取下一个卡住的半英寸流体管路上的夹具手柄。该手柄原本的作用是确保管路末端的连接器能与冷却泵上的对应接口精准对齐，从而将其锁定到位。在周四进行的首次太空行走中，这个手柄无法按预期转动打开。</span></p><p><span>梅农利用扳手和大力钳，拆下了固定手柄的螺栓上的两颗小螺母。当第一颗螺母被取下时，任务控制中心的飞行控制人员欢呼起来。</span></p><p><span>当梅农开始处理第二颗螺母时，正在任务控制中心担任联络员的宇航员史蒂夫·鲍文（Steve Bowen）通过无线电提醒道：“耐心点，耐心点。”</span></p><p><span>阿尼尔·梅农（Anil Menon）头盔上的摄像头记录下他使用小型扳手和大力钳，从一个卡住的冷却管路快速断开接头上拆卸部件的过程——这就像是在空间站上进行了一场“外科手术”。画面右侧可见其同伴、加拿大宇航员约书亚·库特里克（Joshua Kutryk）的左手，他正随时准备协助接住松脱的螺母和垫圈。——NASA</span></p><p><span>事实证明，梅农拆除螺栓并取下该夹具手柄（即“卡箍柄”）的过程十分顺利。随后，梅农将一把L型内六角扳手插入机构中，将其当作临时的操作手柄。在调整好位置后，他向上拉动这个临时手柄，同时按下了一个“定位锁扣”按钮，成功解开了这个快速断开接头。</span></p><p><span>当飞行控制人员对管路进行泄压处理时，梅农报告称看到了一股细小的氨“雪花”喷涌而出——这与飞行控制人员此前的预期一致。随着泄压过程完成，他终于成功断开了这根流体管路。</span></p><p><span>随后，太空行走人员迅速将该管路（以及在平安夜太空行走中拆下的另一根冷却管路）连接到了一个“跨接盒”（jumper box）上。这样，当空间站进入或离开阳光照射区域时，冷却系统内的氨就能自由地膨胀和收缩。此举为后续安全拆除旧冷却泵并安装新泵争取了时间。从下方仰拍的画面显示，阿尼尔·梅农（Anil Menon）固定在国际空间站机械臂末端，手中托着那个重达780磅（约354公斤）且已发生故障的冷却泵模块，将其移至存放位置，从而为安装新的冷却泵腾出了空间。——美国国家航空航天局（NASA）</span></p><p><span>在将包裹着隔热层的“跳线盒”（jumper box）移至不妨碍作业的位置——并确认该装置已妥善调节好冷却系统内的压力——之后，执行太空行走的宇航员断开了最后两根电缆。随后，他们着手拆除故障泵，为安装存放在附近存储平台上的备用泵做准备。</span></p><p><span>这些泵负责将氨输送至一套错综复杂的管路系统中，最终抵达安装在空间站太阳能电池阵列桁架左右两侧的大型外部散热器。</span></p><p><span>由于氨具有毒性，因此它不会被引入空间站的加压舱段内，实验室里的计算机及其他电气组件被安装在水冷式“冷板”上。水在冷板内部的管道中循环流动，吸收电子设备产生的热量；随后，这些水被输送至热交换器。在热交换器内，水管与外部的氨回路管路紧密接触，热量便通过传导方式从水回路传递至氨回路。</span></p><p><span>随后，被加热的氨通过泵输送至空间站外部的大型散热器，热量在此以红外辐射的形式散发到太空中。冷却后的氨再被泵回热交换器，整个循环过程随之重新开始。</span></p><p><span>实验室综合体若要维持正常运行，两个回路缺一不可。虽然仅靠一个回路也能维持空间站的基本运作，但它无法为站内所有设备提供所需的冷却能力。</span></p><h2><a name="original" class="md-header-anchor"></a><span>Original</span></h2><p><span>Two spacewalkers stepped outside the International Space Station early Sunday and to the relief of NASA managers, flight controllers and the astronauts aboard the lab, finally were able to disconnect a stuck ammonia line from a broken coolant pump so an urgently needed replacement pump could be installed.</span></p><p><span>It took a jury-rigged MacGyver-like effort using vice grips and a small wrench to carry out the impromptu space station surgery, but it all worked as planned to resolve a potentially major problem, clearing the way for the spare pump to take over and restore normal cooling to carry away the heat generated by the space station&#39;s myriad electronics.</span></p><p><span>Ammonia circulating through two sets of large, white radiator arrays just inboard of the International Space Station&#39;s rotating solar wings dissipates the heat generated by the lab&#39;s electronics. A pump on the left side of the solar power truss failed Monday, leaving the station with just one operational coolant loop. Spacewalkers are making a second attempt to free a stuck coolant line to clear the way for the pump&#39;s replacement. NASA</span></p><p><span>Floating in the station&#39;s Quest airlock, NASA astronaut Anil Menon and Canadian crewmate Joshua Kutryk switched their spacesuits to battery power at 7:14 a.m. EST, officially kicking off their second spacewalk in three days. For identification, Menon, the lead spacewalker, is wearing a suit with red stripes while Kutryk is using an unmarked suit.</span></p><p><span>The 780-pound pump module on the left side of the station&#39;s solar power truss is one of two that route ammonia coolant to external radiators to dissipate the heat generated by the lab&#39;s electronics. Installed in 2006, the module failed on Monday, forcing flight controllers to shut down a variety of onboard systems to prevent overheating.</span></p><p><span>Three spare pump modules are available, but during a hurriedly-planned Christmas Eve spacewalk, Menon and Kutryk were unable to disconnect one of four ammonia lines going into the failed pump, preventing the module&#39;s removal and the installation of a replacement.</span></p><p><span>Menon and Kutryk work inside the space station&#39;s solar power truss to disconnect a balky ammonia line from a failed coolant pump. NASA</span></p><p><span>Engineers at the Johnson Space Center worked over the Christmas holiday to develop an impromptu &quot;plan B&quot; to unbolt and remove a clamp handle on the stuck half-inch fluid line that was designed to properly align the connector on the end of the line with a corresponding fitting on the pump so it could be locked in place. That handle could not be rotated open as needed during the first spacewalk Thursday.</span></p><p><span>Using a wrench and vice grips, Menon removed two small nuts from a bolt holding the handle in place. Flight controllers cheered when the first nut was removed.</span></p><p><span>&quot;Patience, patience,&quot; astronaut Steve Bowen radioed from mission control as Menon started on the second.</span></p><p><span>Anil Menon&#39;s helmet camera shows him using a small wrench and vice grips to remove a component from a jammed coolant link quick-disconnect fitting in a bit of space station surgery. Crewmate Joshua Kutryk&#39;s left hand is visible at right as the Canadian astronaut stands by to help capture loose nuts and washers. NASA</span></p><p><span>As it turned out, Menon had no trouble getting the bolts off and removing the clamp handle, or bail, from the mechanism. Menon then inserted an L-shaped Allen wrench into the mechanism to serve as an impromptu handle. When he was in position, he pulled the makeshift handle up, depressed a &quot;detent&quot; button and successfully unlocked the quick-disconnect fitting.</span></p><p><span>As flight controllers depressurized the still-connected line, Menon reported a small stream of ammonia &quot;snowflakes&quot; spewing away as flight controllers expected. When the process was complete, he was finally able to disconnect the fluid line.</span></p><p><span>The spacewalkers then quickly plugged it into a &quot;jumper box,&quot; along with another coolant line that was disconnected during the Christmas Eve spacewalk, allowing the ammonia in the coolant system to expand and contract freely as the station moves into and out of sunlight. That will allow time to safely remove the old pump and install its replacement.</span></p><p><span>Looking up from below, a camera captures a view of Anil Menon, anchored to the end of the International Space Station&#39;s robot arm, hand carrying the failed 780-pound coolant pump module to a stowage location, clearing the way for installation of a replacement pump. NASA</span></p><p><span>With the jumper box wrapped in insulation and out of the way — and making sure the jumper box was properly regulating pressure in the coolant system — the spacewalkers disconnected a final two electrical lines. Then they turned their attention to removing the broken pump to make way for installation of the replacement, mounted on a nearby storage platform.</span></p><p><span>The pumps push ammonia through a complex maze of interconnected fluid lines to large external radiators mounted on the left and right sides of the lab&#39;s solar power truss.</span></p><p><span>Because ammonia is toxic, it is not routed into the station&#39;s pressurized modules. Instead, computers and other electrical components inside the lab are mounted on water-cooled &quot;cold plates.&quot; Water pumped through tubes in the plates is warmed by the electronic gear and then routed to heat exchangers where water and external ammonia lines are close enough for heat to move from one to the other by conduction.</span></p><p><span>The warmed ammonia, in turn, is pumped outside through large external radiators where the heat is dissipated to space as infrared radiation. The then-cooled ammonia is pumped back through the heat exchangers where the process begins anew.</span></p><p><span>Both loops are needed for normal operations aboard the lab complex. While one loop can keep the station in operation, it cannot provide the cooling needed for all of the onboard equipment.</span></p></div>
+</body>
+</html>
