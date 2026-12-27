@@ -20,6 +20,7 @@
 - [DANKOE_Howtofixyourentirelifein1day_03](DANKOE_Howtofixyourentirelifein1day_03.html)
 
 ## cbs news
+- [x_cbs_actionagainstcuba](x_cbs_actionagainstcuba.html)
 - [x_cbs_xbox](x_cbs_xbox.html)
 - [x_cbs_wd40](x_cbs_wd40.html)
 - [Winterstormthreatens](Winterstormthreatens.html)

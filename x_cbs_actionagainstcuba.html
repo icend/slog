@@ -1,0 +1,446 @@
+<!doctype html>
+<html>
+<head>
+<meta charset='UTF-8'><meta name='viewport' content='width=device-width initial-scale=1'>
+<title>x_cbs_actionagainstcuba</title><style type='text/css'>html {overflow-x: initial !important;}:root { --bg-color:#ffffff; --text-color:#333333; --select-text-bg-color:#B5D6FC; --select-text-font-color:auto; --monospace:"Lucida Console",Consolas,"Courier",monospace; }
+html { font-size: 14px; background-color: var(--bg-color); color: var(--text-color); font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; -webkit-font-smoothing: antialiased; }
+body { margin: 0px; padding: 0px; height: auto; bottom: 0px; top: 0px; left: 0px; right: 0px; font-size: 1rem; line-height: 1.42857; overflow-x: hidden; background: inherit; tab-size: 4; }
+iframe { margin: auto; }
+a.url { word-break: break-all; }
+a:active, a:hover { outline: 0px; }
+.in-text-selection, ::selection { text-shadow: none; background: var(--select-text-bg-color); color: var(--select-text-font-color); }
+#write { margin: 0px auto; height: auto; width: inherit; word-break: normal; overflow-wrap: break-word; position: relative; white-space: normal; overflow-x: visible; padding-top: 40px; }
+#write.first-line-indent p { text-indent: 2em; }
+#write.first-line-indent li p, #write.first-line-indent p * { text-indent: 0px; }
+#write.first-line-indent li { margin-left: 2em; }
+.for-image #write { padding-left: 8px; padding-right: 8px; }
+body.typora-export { padding-left: 30px; padding-right: 30px; }
+.typora-export .footnote-line, .typora-export li, .typora-export p { white-space: pre-wrap; }
+@media screen and (max-width: 500px) {
+  body.typora-export { padding-left: 0px; padding-right: 0px; }
+  #write { padding-left: 20px; padding-right: 20px; }
+  .CodeMirror-sizer { margin-left: 0px !important; }
+  .CodeMirror-gutters { display: none !important; }
+}
+#write li > figure:last-child { margin-bottom: 0.5rem; }
+#write ol, #write ul { position: relative; }
+img { max-width: 100%; vertical-align: middle; }
+button, input, select, textarea { color: inherit; font: inherit; }
+input[type="checkbox"], input[type="radio"] { line-height: normal; padding: 0px; }
+*, ::after, ::before { box-sizing: border-box; }
+#write h1, #write h2, #write h3, #write h4, #write h5, #write h6, #write p, #write pre { width: inherit; }
+#write h1, #write h2, #write h3, #write h4, #write h5, #write h6, #write p { position: relative; }
+p { line-height: inherit; }
+h1, h2, h3, h4, h5, h6 { break-after: avoid-page; break-inside: avoid; orphans: 2; }
+p { orphans: 4; }
+h1 { font-size: 2rem; }
+h2 { font-size: 1.8rem; }
+h3 { font-size: 1.6rem; }
+h4 { font-size: 1.4rem; }
+h5 { font-size: 1.2rem; }
+h6 { font-size: 1rem; }
+.md-math-block, .md-rawblock, h1, h2, h3, h4, h5, h6, p { margin-top: 1rem; margin-bottom: 1rem; }
+.hidden { display: none; }
+.md-blockmeta { color: rgb(204, 204, 204); font-weight: 700; font-style: italic; }
+a { cursor: pointer; }
+sup.md-footnote { padding: 2px 4px; background-color: rgba(238, 238, 238, 0.7); color: rgb(85, 85, 85); border-radius: 4px; cursor: pointer; }
+sup.md-footnote a, sup.md-footnote a:hover { color: inherit; text-transform: inherit; text-decoration: inherit; }
+#write input[type="checkbox"] { cursor: pointer; width: inherit; height: inherit; }
+figure { overflow-x: auto; margin: 1.2em 0px; max-width: calc(100% + 16px); padding: 0px; }
+figure > table { margin: 0px !important; }
+tr { break-inside: avoid; break-after: auto; }
+thead { display: table-header-group; }
+table { border-collapse: collapse; border-spacing: 0px; width: 100%; overflow: auto; break-inside: auto; text-align: left; }
+table.md-table td { min-width: 32px; }
+.CodeMirror-gutters { border-right: 0px; background-color: inherit; }
+.CodeMirror-linenumber { user-select: none; }
+.CodeMirror { text-align: left; }
+.CodeMirror-placeholder { opacity: 0.3; }
+.CodeMirror pre { padding: 0px 4px; }
+.CodeMirror-lines { padding: 0px; }
+div.hr:focus { cursor: none; }
+#write pre { white-space: pre-wrap; }
+#write.fences-no-line-wrapping pre { white-space: pre; }
+#write pre.ty-contain-cm { white-space: normal; }
+.CodeMirror-gutters { margin-right: 4px; }
+.md-fences { font-size: 0.9rem; display: block; break-inside: avoid; text-align: left; overflow: visible; white-space: pre; background: inherit; position: relative !important; }
+.md-diagram-panel { width: 100%; margin-top: 10px; text-align: center; padding-top: 0px; padding-bottom: 8px; overflow-x: auto; }
+#write .md-fences.mock-cm { white-space: pre-wrap; }
+.md-fences.md-fences-with-lineno { padding-left: 0px; }
+#write.fences-no-line-wrapping .md-fences.mock-cm { white-space: pre; overflow-x: auto; }
+.md-fences.mock-cm.md-fences-with-lineno { padding-left: 8px; }
+.CodeMirror-line, twitterwidget { break-inside: avoid; }
+.footnotes { opacity: 0.8; font-size: 0.9rem; margin-top: 1em; margin-bottom: 1em; }
+.footnotes + .footnotes { margin-top: 0px; }
+.md-reset { margin: 0px; padding: 0px; border: 0px; outline: 0px; vertical-align: top; background: 0px 0px; text-decoration: none; text-shadow: none; float: none; position: static; width: auto; height: auto; white-space: nowrap; cursor: inherit; -webkit-tap-highlight-color: transparent; line-height: normal; font-weight: 400; text-align: left; box-sizing: content-box; direction: ltr; }
+li div { padding-top: 0px; }
+blockquote { margin: 1rem 0px; }
+li .mathjax-block, li p { margin: 0.5rem 0px; }
+li { margin: 0px; position: relative; }
+blockquote > :last-child { margin-bottom: 0px; }
+blockquote > :first-child, li > :first-child { margin-top: 0px; }
+.footnotes-area { color: rgb(136, 136, 136); margin-top: 0.714rem; padding-bottom: 0.143rem; white-space: normal; }
+#write .footnote-line { white-space: pre-wrap; }
+@media print {
+  body, html { border: 1px solid transparent; height: 99%; break-after: avoid; break-before: avoid; }
+  #write { margin-top: 0px; padding-top: 0px; border-color: transparent !important; }
+  .typora-export * { -webkit-print-color-adjust: exact; }
+  html.blink-to-pdf { font-size: 13px; }
+  .typora-export #write { padding-left: 32px; padding-right: 32px; padding-bottom: 0px; break-after: avoid; }
+  .typora-export #write::after { height: 0px; }
+}
+.footnote-line { margin-top: 0.714em; font-size: 0.7em; }
+a img, img a { cursor: pointer; }
+pre.md-meta-block { font-size: 0.8rem; min-height: 0.8rem; white-space: pre-wrap; background: rgb(204, 204, 204); display: block; overflow-x: hidden; }
+p > .md-image:only-child:not(.md-img-error) img, p > img:only-child { display: block; margin: auto; }
+p > .md-image:only-child { display: inline-block; width: 100%; }
+#write .MathJax_Display { margin: 0.8em 0px 0px; }
+.md-math-block { width: 100%; }
+.md-math-block:not(:empty)::after { display: none; }
+[contenteditable="true"]:active, [contenteditable="true"]:focus { outline: 0px; box-shadow: none; }
+.md-task-list-item { position: relative; list-style-type: none; }
+.task-list-item.md-task-list-item { padding-left: 0px; }
+.md-task-list-item > input { position: absolute; top: 0px; left: 0px; margin-left: -1.2em; margin-top: calc(1em - 10px); border: none; }
+.math { font-size: 1rem; }
+.md-toc { min-height: 3.58rem; position: relative; font-size: 0.9rem; border-radius: 10px; }
+.md-toc-content { position: relative; margin-left: 0px; }
+.md-toc-content::after, .md-toc::after { display: none; }
+.md-toc-item { display: block; color: rgb(65, 131, 196); }
+.md-toc-item a { text-decoration: none; }
+.md-toc-inner:hover { text-decoration: underline; }
+.md-toc-inner { display: inline-block; cursor: pointer; }
+.md-toc-h1 .md-toc-inner { margin-left: 0px; font-weight: 700; }
+.md-toc-h2 .md-toc-inner { margin-left: 2em; }
+.md-toc-h3 .md-toc-inner { margin-left: 4em; }
+.md-toc-h4 .md-toc-inner { margin-left: 6em; }
+.md-toc-h5 .md-toc-inner { margin-left: 8em; }
+.md-toc-h6 .md-toc-inner { margin-left: 10em; }
+@media screen and (max-width: 48em) {
+  .md-toc-h3 .md-toc-inner { margin-left: 3.5em; }
+  .md-toc-h4 .md-toc-inner { margin-left: 5em; }
+  .md-toc-h5 .md-toc-inner { margin-left: 6.5em; }
+  .md-toc-h6 .md-toc-inner { margin-left: 8em; }
+}
+a.md-toc-inner { font-size: inherit; font-style: inherit; font-weight: inherit; line-height: inherit; }
+.footnote-line a:not(.reversefootnote) { color: inherit; }
+.md-attr { display: none; }
+.md-fn-count::after { content: "."; }
+code, pre, samp, tt { font-family: var(--monospace); }
+kbd { margin: 0px 0.1em; padding: 0.1em 0.6em; font-size: 0.8em; color: rgb(36, 39, 41); background: rgb(255, 255, 255); border: 1px solid rgb(173, 179, 185); border-radius: 3px; box-shadow: rgba(12, 13, 14, 0.2) 0px 1px 0px, rgb(255, 255, 255) 0px 0px 0px 2px inset; white-space: nowrap; vertical-align: middle; }
+.md-comment { color: rgb(162, 127, 3); opacity: 0.8; font-family: var(--monospace); }
+code { text-align: left; vertical-align: initial; }
+a.md-print-anchor { white-space: pre !important; border-width: initial !important; border-style: none !important; border-color: initial !important; display: inline-block !important; position: absolute !important; width: 1px !important; right: 0px !important; outline: 0px !important; background: 0px 0px !important; text-decoration: initial !important; text-shadow: initial !important; }
+.md-inline-math .MathJax_SVG .noError { display: none !important; }
+.html-for-mac .inline-math-svg .MathJax_SVG { vertical-align: 0.2px; }
+.md-math-block .MathJax_SVG_Display { text-align: center; margin: 0px; position: relative; text-indent: 0px; max-width: none; max-height: none; min-height: 0px; min-width: 100%; width: auto; overflow-y: hidden; display: block !important; }
+.MathJax_SVG_Display, .md-inline-math .MathJax_SVG_Display { width: auto; margin: inherit; display: inline-block !important; }
+.MathJax_SVG .MJX-monospace { font-family: var(--monospace); }
+.MathJax_SVG .MJX-sans-serif { font-family: sans-serif; }
+.MathJax_SVG { display: inline; font-style: normal; font-weight: 400; line-height: normal; zoom: 90%; text-indent: 0px; text-align: left; text-transform: none; letter-spacing: normal; word-spacing: normal; overflow-wrap: normal; white-space: nowrap; float: none; direction: ltr; max-width: none; max-height: none; min-width: 0px; min-height: 0px; border: 0px; padding: 0px; margin: 0px; }
+.MathJax_SVG * { transition: none 0s ease 0s; }
+.MathJax_SVG_Display svg { vertical-align: middle !important; margin-bottom: 0px !important; margin-top: 0px !important; }
+.os-windows.monocolor-emoji .md-emoji { font-family: "Segoe UI Symbol", sans-serif; }
+.md-diagram-panel > svg { max-width: 100%; }
+[lang="mermaid"] svg, [lang="flow"] svg { max-width: 100%; height: auto; }
+[lang="mermaid"] .node text { font-size: 1rem; }
+table tr th { border-bottom: 0px; }
+video { max-width: 100%; display: block; margin: 0px auto; }
+iframe { max-width: 100%; width: 100%; border: none; }
+.highlight td, .highlight tr { border: 0px; }
+svg[id^="mermaidChart"] { line-height: 1em; }
+mark { background: rgb(255, 255, 0); color: rgb(0, 0, 0); }
+.md-html-inline .md-plain, .md-html-inline strong, mark .md-inline-math, mark strong { color: inherit; }
+mark .md-meta { color: rgb(0, 0, 0); opacity: 0.3 !important; }
+
+
+html {
+	font-size: 19px;
+}
+
+html, body {
+	margin: auto;
+	background: #fefefe;
+}
+body {
+	font-family: "Vollkorn", Palatino, Times;
+	color: #333;
+	line-height: 1.4;
+	text-align: justify;
+}
+#write {
+	max-width: 960px;
+	margin: 0 auto;
+	margin-bottom: 2em;
+	line-height: 1.53;
+	padding-top: 40px;
+}
+
+/* Typography
+-------------------------------------------------------- */
+
+#write>h1:first-child,
+h1 {
+	margin-top: 1.6em;
+	font-weight: normal;
+}
+
+h1 {
+	font-size:3em;
+}
+
+h2 {
+	margin-top:2em;
+	font-weight: normal;
+}
+
+h3 {
+	font-weight: normal;
+	font-style: italic;
+	margin-top: 3em;
+}
+
+h1, 
+h2, 
+h3{
+	text-align: center;
+}
+
+h2:after{
+	border-bottom: 1px solid #2f2f2f;
+    content: '';
+    width: 100px;
+    display: block;
+    margin: 0 auto;
+    height: 1px;
+}
+
+h1+h2, h2+h3 {
+	margin-top: 0.83em;
+}
+
+p,
+.mathjax-block {
+	margin-top: 0;
+	-webkit-hypens: auto;
+	-moz-hypens: auto;
+	hyphens: auto;
+}
+ul {
+	list-style: square;
+	padding-left: 1.2em;
+}
+ol {
+	padding-left: 1.2em;
+}
+blockquote {
+	margin-left: 1em;
+	padding-left: 1em;
+	border-left: 1px solid #ddd;
+}
+code,
+pre {
+	font-family: "Consolas", "Menlo", "Monaco", monospace, serif;
+	font-size: .9em;
+	background: white;
+}
+.md-fences{
+	margin-left: 1em;
+	padding-left: 1em;
+	border: 1px solid #ddd;
+	padding-bottom: 8px;
+	padding-top: 6px;
+	margin-bottom: 1.5em;
+}
+
+a {
+	color: #2484c1;
+	text-decoration: none;
+}
+a:hover {
+	text-decoration: underline;
+}
+a img {
+	border: none;
+}
+h1 a,
+h1 a:hover {
+	color: #333;
+	text-decoration: none;
+}
+hr {
+	color: #ddd;
+	height: 1px;
+	margin: 2em 0;
+	border-top: solid 1px #ddd;
+	border-bottom: none;
+	border-left: 0;
+	border-right: 0;
+}
+.ty-table-edit {
+	background: #ededed;
+    padding-top: 4px;
+}
+table {
+	margin-bottom: 1.333333rem
+}
+table th,
+table td {
+	padding: 8px;
+	line-height: 1.333333rem;
+	vertical-align: top;
+	border-top: 1px solid #ddd
+}
+table th {
+	font-weight: bold
+}
+table thead th {
+	vertical-align: bottom
+}
+table caption+thead tr:first-child th,
+table caption+thead tr:first-child td,
+table colgroup+thead tr:first-child th,
+table colgroup+thead tr:first-child td,
+table thead:first-child tr:first-child th,
+table thead:first-child tr:first-child td {
+	border-top: 0
+}
+table tbody+tbody {
+	border-top: 2px solid #ddd
+}
+
+.task-list{
+	padding:0;
+}
+
+.md-task-list-item {
+	padding-left: 1.6rem;
+}
+
+.md-task-list-item > input:before {
+	content: '\221A';
+	display: inline-block;
+	width: 1.33333333rem;
+  	height: 1.6rem;
+	vertical-align: middle;
+	text-align: center;
+	color: #ddd;
+	background-color: #fefefe;
+}
+
+.md-task-list-item > input:checked:before,
+.md-task-list-item > input[checked]:before{
+	color: inherit;
+}
+.md-tag {
+	color: inherit;
+	font: inherit;
+}
+#write pre.md-meta-block {
+	min-height: 35px;
+	padding: 0.5em 1em;
+}
+#write pre.md-meta-block {
+	white-space: pre;
+	background: #f8f8f8;
+	border: 0px;
+	color: #999;
+	
+	width: 100vw;
+	max-width: calc(100% + 60px);
+	margin-left: -30px;
+	border-left: 30px #f8f8f8 solid;
+	border-right: 30px #f8f8f8 solid;
+
+	margin-bottom: 2em;
+	margin-top: -1.3333333333333rem;
+	padding-top: 26px;
+	padding-bottom: 10px;
+	line-height: 1.8em;
+	font-size: 0.9em;
+	font-size: 0.76em;
+	padding-left: 0;
+}
+.md-img-error.md-image>.md-meta{
+	vertical-align: bottom;
+}
+#write>h5.md-focus:before {
+	top: 2px;
+}
+
+.md-toc {
+	margin-top: 40px;
+}
+
+.md-toc-content {
+	padding-bottom: 20px;
+}
+
+.outline-expander:before {
+	color: inherit;
+	font-size: 14px;
+	top: auto;
+	content: "\f0da";
+	font-family: FontAwesome;
+}
+
+.outline-expander:hover:before,
+.outline-item-open>.outline-item>.outline-expander:before {
+  	content: "\f0d7";
+}
+
+/** source code mode */
+#typora-source {
+	font-family: Courier, monospace;
+    color: #6A6A6A;
+}
+
+.html-for-mac #typora-sidebar {
+    -webkit-box-shadow: 0 6px 12px rgba(0, 0, 0, .175);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, .175);
+}
+
+.cm-s-typora-default .cm-header, 
+.cm-s-typora-default .cm-property,
+.CodeMirror.cm-s-typora-default div.CodeMirror-cursor {
+	color: #428bca;
+}
+
+.cm-s-typora-default .cm-atom, .cm-s-typora-default .cm-number {
+	color: #777777;
+}
+
+.typora-node .file-list-item-parent-loc, 
+.typora-node .file-list-item-time, 
+.typora-node .file-list-item-summary {
+	font-family: arial, sans-serif;
+}
+
+.md-task-list-item>input {
+    margin-left: -1.3em;
+    margin-top: calc(1rem - 12px);
+}
+
+.md-mathjax-midline {
+	background: #fafafa;
+}
+
+.md-fences .code-tooltip {
+	bottom: -2em !important;
+}
+
+.dropdown-menu .divider {
+	border-color: #e5e5e5;
+}
+
+
+</style>
+</head>
+<body class='typora-export os-windows' >
+<div  id='write'  class = 'is-node'><h2><a name="ruby" class="md-header-anchor"></a><span>Ruby</span></h2><style>
+    p { font-size: 20px;}
+    p ruby { color: #808080; font-size: 0.9em; ruby-position: under; /* 注音放在下方，默认是 over（上方） */}
+    p rt { color: #373737; font-size: 0.9em;}
+</style>
+<p><ruby>U.S.<rt>juːˈes</rt></ruby> <ruby>lawmakers<rt>ˈlɔː.meikəz</rt></ruby> <ruby>warn<rt>wɔːn</rt></ruby> <ruby>Trump<rt>trʌmp</rt></ruby> <ruby>administration<rt>əd.ˌmi.ni.ˈstreiʃ.ən</rt></ruby> <ruby>not<rt>nɔt</rt></ruby> <ruby>to<rt>tə</rt></ruby> <ruby>conduct<rt>kən.ˈdʌkt</rt></ruby> <ruby>military<rt>ˈmi.li.tri</rt></ruby> <ruby>operation<rt>ˌɔ.pə.ˈreiʃ.ən</rt></ruby> <ruby>against<rt>ə.ˈɡenst</rt></ruby> <ruby>Cuba.<rt>ˈkjuː.bə</rt></ruby></p><p><ruby>Washington<rt>ˈwɔ.ʃiŋ.tən</rt></ruby> <ruby>lawmakers<rt>ˈlɔː.meikəz</rt></ruby> <ruby>from<rt>frəm</rt></ruby> <ruby>both<rt>bəuθ</rt></ruby> <ruby>parties<rt>ˈpɑː.tiz</rt></ruby> <ruby>are<rt>ə</rt></ruby> <ruby>cautioning<rt>ˈkɔːʃ.ən.iŋ</rt></ruby> <ruby>the<rt>ðə</rt></ruby> <ruby>Trump<rt>trʌmp</rt></ruby> <ruby>administration<rt>əd.ˌmi.ni.ˈstreiʃ.ən</rt></ruby> <ruby>against<rt>ə.ˈɡenst</rt></ruby> <ruby>conducting<rt>kən.ˈdʌkt.iŋ</rt></ruby> <ruby>a<rt>ə</rt></ruby> <ruby>potential<rt>pə.ˈten.ʃəl</rt></ruby> <ruby>military<rt>ˈmi.li.tri</rt></ruby> <ruby>operation<rt>ˌɔ.pə.ˈreiʃ.ən</rt></ruby> <ruby>targeting<rt>ˈtɑː.ɡit.iŋ</rt></ruby> <ruby>Cuba,<rt>ˈkjuː.bə</rt></ruby> <ruby>arguing<rt>ˈɑː.ɡjuːiŋ</rt></ruby> <ruby>that<rt>ðət</rt></ruby> <ruby>doing<rt>ˈduːiŋ</rt></ruby> <ruby>so<rt>ˈsəu</rt></ruby> <ruby>without<rt>wið.ˈaut</rt></ruby> <ruby>approval<rt>ə.ˈpruːv.əl</rt></ruby> <ruby>from<rt>frəm</rt></ruby> <ruby>Congress<rt>ˈkɔŋ.ɡres</rt></ruby> <ruby>could<rt>kəd</rt></ruby> <ruby>be<rt>bi</rt></ruby> <ruby>unconstitutional.<rt>ˌʌnk.ɔn.sti.ˈtjuːʃ.ənəl</rt></ruby></p><p><ruby>"A<rt>ə</rt></ruby> <ruby>war<rt>wɔːr</rt></ruby> <ruby>of<rt>əv</rt></ruby> <ruby>aggression<rt>ə.ˈɡreʃ.ən</rt></ruby> <ruby>is<rt>z</rt></ruby> <ruby>not<rt>nɔt</rt></ruby> <ruby>the<rt>ði</rt></ruby> <ruby>answer,"<rt>ˈɑːn.sə</rt></ruby> <ruby>House<rt>ˈhaus</rt></ruby> <ruby>Minority<rt>mai.ˈnɔ.ri.ti</rt></ruby> <ruby>Leader<rt>ˈliː.də</rt></ruby> <ruby>Hakeem<rt>hɑːˈk.iːm</rt></ruby> <ruby>Jeffries,<rt>ˈdʒe.friz</rt></ruby> <ruby>who<rt>ˈhuː</rt></ruby> <ruby>is<rt>z</rt></ruby> <ruby>set<rt>set</rt></ruby> <ruby>to<rt>tə</rt></ruby> <ruby>become<rt>biˈkʌm</rt></ruby> <ruby>House<rt>ˈhaus</rt></ruby> <ruby>speaker<rt>ˈspiːkər</rt></ruby> <ruby>in<rt>in</rt></ruby> <ruby>the<rt>ðə</rt></ruby> <ruby>new<rt>njuː</rt></ruby> <ruby>year<rt>ˈjiə</rt></ruby> <ruby>when<rt>wen</rt></ruby> <ruby>the<rt>ðə</rt></ruby> <ruby>Democrats<rt>ˈde.mə.kræts</rt></ruby> <ruby>take<rt>ˈteik</rt></ruby> <ruby>the<rt>ðə</rt></ruby> <ruby>majority,<rt>mə.ˈdʒɔ.ri.ti</rt></ruby> <ruby>said<rt>ˈsed</rt></ruby> <ruby>in<rt>in</rt></ruby> <ruby>a<rt>ə</rt></ruby> <ruby>social<rt>ˈsəuʃ.əl</rt></ruby> <ruby>media<rt>ˈmiː.diə</rt></ruby> <ruby>post<rt>pəust</rt></ruby> <ruby>Saturday<rt>ˌsæt.ə.di</rt></ruby> <ruby>night.<rt>nait</rt></ruby> <ruby>"The<rt>ðə</rt></ruby> <ruby>United<rt>ju.ˈnait.id</rt></ruby> <ruby>States<rt>steits</rt></ruby> <ruby>must<rt>məst</rt></ruby> <ruby>NOT<rt>nɔt</rt></ruby> <ruby>launch<rt>lɔːntʃ</rt></ruby> <ruby>military<rt>ˈmi.li.tri</rt></ruby> <ruby>action<rt>ˈæk.ʃən</rt></ruby> <ruby>against<rt>ə.ˈɡenst</rt></ruby> <ruby>Cuba."<rt>ˈkjuː.bə</rt></ruby></p><p><ruby>Republican<rt>ri.ˈpʌ.blikən</rt></ruby> <ruby>Sen.<rt>ˈse.nə.tə</rt></ruby> <ruby>Rand<rt>rænd</rt></ruby> <ruby>Paul<rt>pɔːl</rt></ruby> <ruby>of<rt>əv</rt></ruby> <ruby>Kentucky<rt>ken.ˈtʌk.i</rt></ruby> <ruby>posted<rt>ˈpəu.stid</rt></ruby> <ruby>on<rt>ɔn</rt></ruby> <ruby>X,<rt>eks</rt></ruby> <ruby>"Can<rt>kən</rt></ruby> <ruby>we<rt>wi</rt></ruby> <ruby>not<rt>nɔt</rt></ruby> <ruby>start<rt>stɑːt</rt></ruby> <ruby>a<rt>ə</rt></ruby> <ruby>new<rt>njuː</rt></ruby> <ruby>war<rt>wɔː</rt></ruby> <ruby>please,<rt>pliːz</rt></ruby> <ruby>some<rt>səm</rt></ruby> <ruby>of<rt>əv</rt></ruby> <ruby>us<rt>əz</rt></ruby> <ruby>are<rt>ə</rt></ruby> <ruby>still<rt>stil</rt></ruby> <ruby>trying<rt>ˈtrai.iŋ</rt></ruby> <ruby>to<rt>tə</rt></ruby> <ruby>stop<rt>stɔp</rt></ruby> <ruby>the<rt>ðə</rt></ruby> <ruby>last<rt>lɑːst</rt></ruby> <ruby>one."<rt>wʌn</rt></ruby></p><p><ruby>Democratic<rt>ˌde.mə.ˈkræ.tik</rt></ruby> <ruby>Sen.-elect<rt>ˈse.nə.tə-i.ˈlekt</rt></ruby> <ruby>Abdul<rt>æb.ˈduːl</rt></ruby> <ruby>El-Sayed<rt>&lt;el-sayed&gt;</rt></ruby> <ruby>wrote<rt>rəut</rt></ruby> <ruby>that<rt>ðət</rt></ruby> <ruby>"military<rt>ˈmi.li.tri</rt></ruby> <ruby>action<rt>ˈæk.ʃən</rt></ruby> <ruby>is<rt>z</rt></ruby> <ruby>unwarranted<rt>ʌn.ˈwɔ.rən.tid</rt></ruby> <ruby>and<rt>ənd</rt></ruby> <ruby>unjustified<rt>ʌn.ˈdʒʌ.sti.faid</rt></ruby> <ruby>and<rt>ənd</rt></ruby> <ruby>would<rt>wud</rt></ruby> <ruby>be<rt>bi</rt></ruby> <ruby>illegal."<rt>i.ˈliːɡ.əl</rt></ruby></p><p><ruby>He<rt>hi</rt></ruby> <ruby>added:<rt>ˈæ.did</rt></ruby> <ruby>"Like<rt>ˈlaik</rt></ruby> <ruby>Iran,<rt>i.ˈrɑːn</rt></ruby> <ruby>the<rt>ði</rt></ruby> <ruby>administration<rt>əd.ˌmi.ni.ˈstreiʃ.ən</rt></ruby> <ruby>has<rt>həz</rt></ruby> <ruby>made<rt>ˈmeid</rt></ruby> <ruby>zero<rt>ˈziə.rəu</rt></ruby> <ruby>logical<rt>ˈlɔ.dʒik.əl</rt></ruby> <ruby>case<rt>keis</rt></ruby> <ruby>for<rt>fə</rt></ruby> <ruby>war<rt>wɔː</rt></ruby> <ruby>to<rt>tə</rt></ruby> <ruby>the<rt>ðə</rt></ruby> <ruby>public.<rt>ˈpʌ.blik</rt></ruby> <ruby>Congress<rt>ˈkɔŋ.ɡres</rt></ruby> <ruby>has<rt>həz</rt></ruby> <ruby>the<rt>ðə</rt></ruby> <ruby>prerogative<rt>pri.ˈrɔ.ɡə.tiv</rt></ruby> <ruby>to<rt>tə</rt></ruby> <ruby>declare<rt>di.ˈkleə</rt></ruby> <ruby>war,<rt>wɔː</rt></ruby> <ruby>not<rt>nɔt</rt></ruby> <ruby>the<rt>ði</rt></ruby> <ruby>administration."<rt>əd.ˌmi.ni.ˈstreiʃ.ən</rt></ruby></p><p><ruby>The<rt>ðə</rt></ruby> <ruby>Trump<rt>trʌmp</rt></ruby> <ruby>administration<rt>əd.ˌmi.ni.ˈstreiʃ.ən</rt></ruby> <ruby>launched<rt>lɔːntʃt</rt></ruby> <ruby>its<rt>its</rt></ruby> <ruby>war<rt>wɔːr</rt></ruby> <ruby>against<rt>ə.ˈɡenst</rt></ruby> <ruby>Iran<rt>i.ˈrɑːn</rt></ruby> <ruby>in<rt>in</rt></ruby> <ruby>February<rt>ˈfe.bjuə.ri</rt></ruby> <ruby>without<rt>wið.ˈaut</rt></ruby> <ruby>approval<rt>ə.ˈpruːv.əl</rt></ruby> <ruby>from<rt>frəm</rt></ruby> <ruby>Congress.<rt>ˈkɔŋ.ɡres</rt></ruby> <ruby>Since<rt>sins</rt></ruby> <ruby>then,<rt>ðen</rt></ruby> <ruby>the<rt>ðə</rt></ruby> <ruby>House<rt>ˈhaus</rt></ruby> <ruby>and<rt>ənd</rt></ruby> <ruby>Senate<rt>ˈse.nit</rt></ruby> <ruby>have<rt>həv</rt></ruby> <ruby>passed<rt>pɑːst</rt></ruby> <ruby>resolutions,<rt>ˌre.zə.ˈluːʃ.ənz</rt></ruby> <ruby>independently<rt>ˌin.di.ˈpen.dənt.li</rt></ruby> <ruby>and<rt>ənd</rt></ruby> <ruby>on<rt>ɔn</rt></ruby> <ruby>one<rt>wʌn</rt></ruby> <ruby>occasion<rt>əˈk.eiʒ.ən</rt></ruby> <ruby>jointly,<rt>ˈdʒɔint.li</rt></ruby> <ruby>calling<rt>ˈkɔːl.iŋ</rt></ruby> <ruby>for<rt>fə</rt></ruby> <ruby>President<rt>ˈpre.zi.dənt</rt></ruby> <ruby>Trump<rt>trʌmp</rt></ruby> <ruby>to<rt>tu</rt></ruby> <ruby>end<rt>end</rt></ruby> <ruby>the<rt>ðə</rt></ruby> <ruby>war<rt>wɔːr</rt></ruby> <ruby>under<rt>ˈʌnd.ə</rt></ruby> <ruby>the<rt>ðə</rt></ruby> <ruby>War<rt>wɔː</rt></ruby> <ruby>Powers<rt>ˈpauəz</rt></ruby> <ruby>Resolution<rt>ˌre.zə.ˈluːʃ.ən</rt></ruby> <ruby>of<rt>əv</rt></ruby> <ruby>1973,<rt>wʌnˈθauz.əndnainˈhʌn.drədəndˈsevn.tiθriː</rt></ruby> <ruby>which<rt>witʃ</rt></ruby> <ruby>says<rt>ˈsez</rt></ruby> <ruby>that<rt>ðət</rt></ruby> <ruby>the<rt>ðə</rt></ruby> <ruby>president<rt>ˈpre.zi.dənt</rt></ruby> <ruby>must<rt>məst</rt></ruby> <ruby>withdraw<rt>wið.ˈdrɔː</rt></ruby> <ruby>forces<rt>ˈfɔː.siz</rt></ruby> <ruby>from<rt>frəm</rt></ruby> <ruby>hostilities<rt>hɔ.ˈsti.li.tiz</rt></ruby> <ruby>"if<rt>if</rt></ruby> <ruby>the<rt>ðə</rt></ruby> <ruby>Congress<rt>ˈkɔŋ.ɡres</rt></ruby> <ruby>so<rt>ˈsəu</rt></ruby> <ruby>directs<rt>di.ˈrekts</rt></ruby> <ruby>by<rt>bai</rt></ruby> <ruby>concurrent<rt>kənˈk.ʌ.rənt</rt></ruby> <ruby>resolution."<rt>ˌre.zə.ˈluːʃ.ən</rt></ruby></p><p><ruby>However,<rt>hau.ˈe.və</rt></ruby> <ruby>the<rt>ði</rt></ruby> <ruby>administration<rt>əd.ˌmi.ni.ˈstreiʃ.ən</rt></ruby> <ruby>has<rt>həz</rt></ruby> <ruby>argued<rt>ˈɑː.ɡjuːd</rt></ruby> <ruby>that<rt>ðət</rt></ruby> <ruby>the<rt>ðə</rt></ruby> <ruby>War<rt>wɔː</rt></ruby> <ruby>Powers<rt>ˈpauəz</rt></ruby> <ruby>Resolution<rt>ˌre.zə.ˈluːʃ.ən</rt></ruby> <ruby>of<rt>əv</rt></ruby> <ruby>1973<rt>wʌnˈθauz.əndnainˈhʌn.drədəndˈsevn.tiθriː</rt></ruby> <ruby>is<rt>z</rt></ruby> <ruby>unconstitutional.<rt>ˌʌnk.ɔn.sti.ˈtjuːʃ.ənəl</rt></ruby></p><h2><a name="中文" class="md-header-anchor"></a><span>中文</span></h2><p><span>美国议员警告特朗普政府不要对古巴采取军事行动。</span></p><p><span>华盛顿两党议员纷纷警告特朗普政府，切勿针对古巴采取任何军事行动；他们指出，若未经国会批准便擅自行动，恐有违宪之嫌。</span></p><p><span>众议院少数党领袖哈基姆·杰弗里斯（Hakeem Jeffries）——随着民主党在新一届国会中占据多数席位，他即将出任众议院议长——周六晚间在社交媒体上发文称：“发动侵略战争绝非解决之道。美国绝不能对古巴采取军事行动。”</span></p><p><span>来自肯塔基州的共和党参议员兰德·保罗（Rand Paul）在社交平台X上写道：“我们能不能别再挑起一场新战争了？我们当中有些人还在努力结束上一场战争呢。”</span></p><p><span>民主党当选参议员阿卜杜勒·埃尔-赛义德（Abdul El-Sayed）则表示：“采取军事行动既无必要，也缺乏正当理由，且属于违法行为。”</span></p><p><span>他补充道：“就像对待伊朗问题一样，本届政府在发动战争的必要性上，并未向公众给出任何合乎逻辑的解释。宣战权属于国会，而非行政当局。”</span></p><p><span>特朗普政府曾在未经国会批准的情况下，于2月份对伊朗发动了战争。此后，众议院和参议院分别（甚至曾有一次联合）通过决议，援引1973年颁布的《战争权力决议案》（War Powers Resolution），要求特朗普总统结束这场战争。该法案规定，若国会通过“共同决议”要求撤军，总统必须将美军从敌对行动中撤出。</span></p><p><span>然而，特朗普政府辩称，1973年的《战争权力决议案》本身就是违宪的。</span></p><h2><a name="original" class="md-header-anchor"></a><span>Original</span></h2><p><span>U.S. lawmakers warn Trump administration not to conduct military operation against Cuba.</span></p><p><span>Washington lawmakers from both parties are cautioning the Trump administration against conducting a potential military operation targeting Cuba, arguing that doing so without approval from Congress could be unconstitutional.</span></p><p><span>&quot;A war of aggression is not the answer,&quot; House Minority Leader Hakeem Jeffries, who is set to become House speaker in the new year when the Democrats take the majority, said in a social media post Saturday night. &quot;The United States must NOT launch military action against Cuba.&quot;</span></p><p><span>Republican Sen. Rand Paul of Kentucky posted on X, &quot;Can we not start a new war please, some of us are still trying to stop the last one.&quot;</span></p><p><span>Democratic Sen.-elect Abdul El-Sayed wrote that &quot;military action is unwarranted and unjustified and would be illegal.&quot;  </span></p><p><span>He added: &quot;Like Iran, the administration has made zero logical case for war to the public. Congress has the prerogative to declare war, not the administration.&quot;</span></p><p><span>The Trump administration launched its war against Iran in February without approval from Congress. Since then, the House and Senate have passed resolutions, independently and on one occasion jointly, calling for President Trump to end the war under the War Powers Resolution of 1973, which says that the president must withdraw forces from hostilities &quot;if the Congress so directs by concurrent resolution.&quot;  </span></p><p><span>However, the administration has argued that the War Powers Resolution of 1973 is unconstitutional.</span></p></div>
+</body>
+</html>
