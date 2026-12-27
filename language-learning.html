@@ -1,0 +1,509 @@
+<!doctype html>
+<html>
+<head>
+<meta charset='UTF-8'><meta name='viewport' content='width=device-width initial-scale=1'>
+<title>language-learning</title><style type='text/css'>html {overflow-x: initial !important;}:root { --bg-color:#ffffff; --text-color:#333333; --select-text-bg-color:#B5D6FC; --select-text-font-color:auto; --monospace:"Lucida Console",Consolas,"Courier",monospace; --title-bar-height:20px; }
+.mac-os-11 { --title-bar-height:28px; }
+html { font-size: 14px; background-color: var(--bg-color); color: var(--text-color); font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; -webkit-font-smoothing: antialiased; }
+body { margin: 0px; padding: 0px; height: auto; bottom: 0px; top: 0px; left: 0px; right: 0px; font-size: 1rem; line-height: 1.42857; overflow-x: hidden; background: inherit; tab-size: 4; }
+iframe { margin: auto; }
+a.url { word-break: break-all; }
+a:active, a:hover { outline: 0px; }
+.in-text-selection, ::selection { text-shadow: none; background: var(--select-text-bg-color); color: var(--select-text-font-color); }
+#write { margin: 0px auto; height: auto; width: inherit; word-break: normal; overflow-wrap: break-word; position: relative; white-space: normal; overflow-x: visible; padding-top: 36px; }
+#write.first-line-indent p { text-indent: 2em; }
+#write.first-line-indent li p, #write.first-line-indent p * { text-indent: 0px; }
+#write.first-line-indent li { margin-left: 2em; }
+.for-image #write { padding-left: 8px; padding-right: 8px; }
+body.typora-export { padding-left: 30px; padding-right: 30px; }
+.typora-export .footnote-line, .typora-export li, .typora-export p { white-space: pre-wrap; }
+.typora-export .task-list-item input { pointer-events: none; }
+@media screen and (max-width: 500px) {
+  body.typora-export { padding-left: 0px; padding-right: 0px; }
+  #write { padding-left: 20px; padding-right: 20px; }
+  .CodeMirror-sizer { margin-left: 0px !important; }
+  .CodeMirror-gutters { display: none !important; }
+}
+#write li > figure:last-child { margin-bottom: 0.5rem; }
+#write ol, #write ul { position: relative; }
+img { max-width: 100%; vertical-align: middle; image-orientation: from-image; }
+button, input, select, textarea { color: inherit; font: inherit; }
+input[type="checkbox"], input[type="radio"] { line-height: normal; padding: 0px; }
+*, ::after, ::before { box-sizing: border-box; }
+#write h1, #write h2, #write h3, #write h4, #write h5, #write h6, #write p, #write pre { width: inherit; }
+#write h1, #write h2, #write h3, #write h4, #write h5, #write h6, #write p { position: relative; }
+p { line-height: inherit; }
+h1, h2, h3, h4, h5, h6 { break-after: avoid-page; break-inside: avoid; orphans: 4; }
+p { orphans: 4; }
+h1 { font-size: 2rem; }
+h2 { font-size: 1.8rem; }
+h3 { font-size: 1.6rem; }
+h4 { font-size: 1.4rem; }
+h5 { font-size: 1.2rem; }
+h6 { font-size: 1rem; }
+.md-math-block, .md-rawblock, h1, h2, h3, h4, h5, h6, p { margin-top: 1rem; margin-bottom: 1rem; }
+.hidden { display: none; }
+.md-blockmeta { color: rgb(204, 204, 204); font-weight: 700; font-style: italic; }
+a { cursor: pointer; }
+sup.md-footnote { padding: 2px 4px; background-color: rgba(238, 238, 238, 0.7); color: rgb(85, 85, 85); border-radius: 4px; cursor: pointer; }
+sup.md-footnote a, sup.md-footnote a:hover { color: inherit; text-transform: inherit; text-decoration: inherit; }
+#write input[type="checkbox"] { cursor: pointer; width: inherit; height: inherit; }
+figure { overflow-x: auto; margin: 1.2em 0px; max-width: calc(100% + 16px); padding: 0px; }
+figure > table { margin: 0px; }
+tr { break-inside: avoid; break-after: auto; }
+thead { display: table-header-group; }
+table { border-collapse: collapse; border-spacing: 0px; width: 100%; overflow: auto; break-inside: auto; text-align: left; }
+table.md-table td { min-width: 32px; }
+.CodeMirror-gutters { border-right: 0px; background-color: inherit; }
+.CodeMirror-linenumber { user-select: none; }
+.CodeMirror { text-align: left; }
+.CodeMirror-placeholder { opacity: 0.3; }
+.CodeMirror pre { padding: 0px 4px; }
+.CodeMirror-lines { padding: 0px; }
+div.hr:focus { cursor: none; }
+#write pre { white-space: pre-wrap; }
+#write.fences-no-line-wrapping pre { white-space: pre; }
+#write pre.ty-contain-cm { white-space: normal; }
+.CodeMirror-gutters { margin-right: 4px; }
+.md-fences { font-size: 0.9rem; display: block; break-inside: avoid; text-align: left; overflow: visible; white-space: pre; background: inherit; position: relative !important; }
+.md-diagram-panel { width: 100%; margin-top: 10px; text-align: center; padding-top: 0px; padding-bottom: 8px; overflow-x: auto; }
+#write .md-fences.mock-cm { white-space: pre-wrap; }
+.md-fences.md-fences-with-lineno { padding-left: 0px; }
+#write.fences-no-line-wrapping .md-fences.mock-cm { white-space: pre; overflow-x: auto; }
+.md-fences.mock-cm.md-fences-with-lineno { padding-left: 8px; }
+.CodeMirror-line, twitterwidget { break-inside: avoid; }
+.footnotes { opacity: 0.8; font-size: 0.9rem; margin-top: 1em; margin-bottom: 1em; }
+.footnotes + .footnotes { margin-top: 0px; }
+.md-reset { margin: 0px; padding: 0px; border: 0px; outline: 0px; vertical-align: top; background: 0px 0px; text-decoration: none; text-shadow: none; float: none; position: static; width: auto; height: auto; white-space: nowrap; cursor: inherit; -webkit-tap-highlight-color: transparent; line-height: normal; font-weight: 400; text-align: left; box-sizing: content-box; direction: ltr; }
+li div { padding-top: 0px; }
+blockquote { margin: 1rem 0px; }
+li .mathjax-block, li p { margin: 0.5rem 0px; }
+li blockquote { margin: 1rem 0px; }
+li { margin: 0px; position: relative; }
+blockquote > :last-child { margin-bottom: 0px; }
+blockquote > :first-child, li > :first-child { margin-top: 0px; }
+.footnotes-area { color: rgb(136, 136, 136); margin-top: 0.714rem; padding-bottom: 0.143rem; white-space: normal; }
+#write .footnote-line { white-space: pre-wrap; }
+@media print {
+  body, html { border: 1px solid transparent; height: 99%; break-after: avoid; break-before: avoid; font-variant-ligatures: no-common-ligatures; }
+  #write { margin-top: 0px; padding-top: 0px; border-color: transparent !important; }
+  .typora-export * { -webkit-print-color-adjust: exact; }
+  .typora-export #write { break-after: avoid; }
+  .typora-export #write::after { height: 0px; }
+  .is-mac table { break-inside: avoid; }
+}
+.footnote-line { margin-top: 0.714em; font-size: 0.7em; }
+a img, img a { cursor: pointer; }
+pre.md-meta-block { font-size: 0.8rem; min-height: 0.8rem; white-space: pre-wrap; background: rgb(204, 204, 204); display: block; overflow-x: hidden; }
+p > .md-image:only-child:not(.md-img-error) img, p > img:only-child { display: block; margin: auto; }
+#write.first-line-indent p > .md-image:only-child:not(.md-img-error) img { left: -2em; position: relative; }
+p > .md-image:only-child { display: inline-block; width: 100%; }
+#write .MathJax_Display { margin: 0.8em 0px 0px; }
+.md-math-block { width: 100%; }
+.md-math-block:not(:empty)::after { display: none; }
+.MathJax_ref { fill: currentcolor; }
+[contenteditable="true"]:active, [contenteditable="true"]:focus, [contenteditable="false"]:active, [contenteditable="false"]:focus { outline: 0px; box-shadow: none; }
+.md-task-list-item { position: relative; list-style-type: none; }
+.task-list-item.md-task-list-item { padding-left: 0px; }
+.md-task-list-item > input { position: absolute; top: 0px; left: 0px; margin-left: -1.2em; margin-top: calc(1em - 10px); border: none; }
+.math { font-size: 1rem; }
+.md-toc { min-height: 3.58rem; position: relative; font-size: 0.9rem; border-radius: 10px; }
+.md-toc-content { position: relative; margin-left: 0px; }
+.md-toc-content::after, .md-toc::after { display: none; }
+.md-toc-item { display: block; color: rgb(65, 131, 196); }
+.md-toc-item a { text-decoration: none; }
+.md-toc-inner:hover { text-decoration: underline; }
+.md-toc-inner { display: inline-block; cursor: pointer; }
+.md-toc-h1 .md-toc-inner { margin-left: 0px; font-weight: 700; }
+.md-toc-h2 .md-toc-inner { margin-left: 2em; }
+.md-toc-h3 .md-toc-inner { margin-left: 4em; }
+.md-toc-h4 .md-toc-inner { margin-left: 6em; }
+.md-toc-h5 .md-toc-inner { margin-left: 8em; }
+.md-toc-h6 .md-toc-inner { margin-left: 10em; }
+@media screen and (max-width: 48em) {
+  .md-toc-h3 .md-toc-inner { margin-left: 3.5em; }
+  .md-toc-h4 .md-toc-inner { margin-left: 5em; }
+  .md-toc-h5 .md-toc-inner { margin-left: 6.5em; }
+  .md-toc-h6 .md-toc-inner { margin-left: 8em; }
+}
+a.md-toc-inner { font-size: inherit; font-style: inherit; font-weight: inherit; line-height: inherit; }
+.footnote-line a:not(.reversefootnote) { color: inherit; }
+.md-attr { display: none; }
+.md-fn-count::after { content: "."; }
+code, pre, samp, tt { font-family: var(--monospace); }
+kbd { margin: 0px 0.1em; padding: 0.1em 0.6em; font-size: 0.8em; color: rgb(36, 39, 41); background: rgb(255, 255, 255); border: 1px solid rgb(173, 179, 185); border-radius: 3px; box-shadow: rgba(12, 13, 14, 0.2) 0px 1px 0px, rgb(255, 255, 255) 0px 0px 0px 2px inset; white-space: nowrap; vertical-align: middle; }
+.md-comment { color: rgb(162, 127, 3); opacity: 0.8; font-family: var(--monospace); }
+code { text-align: left; vertical-align: initial; }
+a.md-print-anchor { white-space: pre !important; border-width: initial !important; border-style: none !important; border-color: initial !important; display: inline-block !important; position: absolute !important; width: 1px !important; right: 0px !important; outline: 0px !important; background: 0px 0px !important; text-decoration: initial !important; text-shadow: initial !important; }
+.md-inline-math .MathJax_SVG .noError { display: none !important; }
+.html-for-mac .inline-math-svg .MathJax_SVG { vertical-align: 0.2px; }
+.md-math-block .MathJax_SVG_Display { text-align: center; margin: 0px; position: relative; text-indent: 0px; max-width: none; max-height: none; min-height: 0px; min-width: 100%; width: auto; overflow-y: hidden; display: block !important; }
+.MathJax_SVG_Display, .md-inline-math .MathJax_SVG_Display { width: auto; margin: inherit; display: inline-block !important; }
+.MathJax_SVG .MJX-monospace { font-family: var(--monospace); }
+.MathJax_SVG .MJX-sans-serif { font-family: sans-serif; }
+.MathJax_SVG { display: inline; font-style: normal; font-weight: 400; line-height: normal; zoom: 90%; text-indent: 0px; text-align: left; text-transform: none; letter-spacing: normal; word-spacing: normal; overflow-wrap: normal; white-space: nowrap; float: none; direction: ltr; max-width: none; max-height: none; min-width: 0px; min-height: 0px; border: 0px; padding: 0px; margin: 0px; }
+.MathJax_SVG * { transition: none 0s ease 0s; }
+.MathJax_SVG_Display svg { vertical-align: middle !important; margin-bottom: 0px !important; margin-top: 0px !important; }
+.os-windows.monocolor-emoji .md-emoji { font-family: "Segoe UI Symbol", sans-serif; }
+.md-diagram-panel > svg { max-width: 100%; }
+[lang="flow"] svg, [lang="mermaid"] svg { max-width: 100%; height: auto; }
+[lang="mermaid"] .node text { font-size: 1rem; }
+table tr th { border-bottom: 0px; }
+video { max-width: 100%; display: block; margin: 0px auto; }
+iframe { max-width: 100%; width: 100%; border: none; }
+.highlight td, .highlight tr { border: 0px; }
+mark { background: rgb(255, 255, 0); color: rgb(0, 0, 0); }
+.md-html-inline .md-plain, .md-html-inline strong, mark .md-inline-math, mark strong { color: inherit; }
+mark .md-meta { color: rgb(0, 0, 0); opacity: 0.3 !important; }
+@media print {
+  .typora-export h1, .typora-export h2, .typora-export h3, .typora-export h4, .typora-export h5, .typora-export h6 { break-inside: avoid; }
+}
+.md-diagram-panel .messageText { stroke: none !important; }
+.md-diagram-panel .start-state { fill: var(--node-fill); }
+.md-diagram-panel .edgeLabel rect { opacity: 1 !important; }
+.md-require-zoom-fix foreignobject { font-size: var(--mermaid-font-zoom); }
+
+
+html {
+	font-size: 19px;
+}
+
+html, body {
+	margin: auto;
+	background: #fefefe;
+}
+body {
+	font-family: "Vollkorn", Palatino, Times;
+	color: #333;
+	line-height: 1.4;
+	text-align: justify;
+}
+
+#write {
+	max-width: 960px;
+	margin: 0 auto;
+	margin-bottom: 2em;
+	line-height: 1.53;
+	padding-top: 40px;
+}
+
+@media only screen and (min-width: 1400px) {
+	#write {
+		max-width: 1100px;
+	}
+}
+
+@media print {
+	html {
+		font-size: 13px;
+	}
+}
+
+/* Typography
+-------------------------------------------------------- */
+
+#write>h1:first-child,
+h1 {
+	margin-top: 1.6em;
+	font-weight: normal;
+}
+
+h1 {
+	font-size:3em;
+}
+
+h2 {
+	margin-top:2em;
+	font-weight: normal;
+}
+
+h3 {
+	font-weight: normal;
+	font-style: italic;
+	margin-top: 3em;
+}
+
+h1, 
+h2, 
+h3{
+	text-align: center;
+}
+
+h2:after{
+	border-bottom: 1px solid #2f2f2f;
+    content: '';
+    width: 100px;
+    display: block;
+    margin: 0 auto;
+    height: 1px;
+}
+
+h1+h2, h2+h3 {
+	margin-top: 0.83em;
+}
+
+p,
+.mathjax-block {
+	margin-top: 0;
+	-webkit-hypens: auto;
+	-moz-hypens: auto;
+	hyphens: auto;
+}
+ul {
+	list-style: square;
+	padding-left: 1.2em;
+}
+ol {
+	padding-left: 1.2em;
+}
+blockquote {
+	margin-left: 1em;
+	padding-left: 1em;
+	border-left: 1px solid #ddd;
+}
+code,
+pre {
+	font-family: "Consolas", "Menlo", "Monaco", monospace, serif;
+	font-size: .9em;
+	background: white;
+}
+.md-fences{
+	margin-left: 1em;
+	padding-left: 1em;
+	border: 1px solid #ddd;
+	padding-bottom: 8px;
+	padding-top: 6px;
+	margin-bottom: 1.5em;
+}
+
+a {
+	color: #2484c1;
+	text-decoration: none;
+}
+a:hover {
+	text-decoration: underline;
+}
+a img {
+	border: none;
+}
+h1 a,
+h1 a:hover {
+	color: #333;
+	text-decoration: none;
+}
+hr {
+	color: #ddd;
+	height: 1px;
+	margin: 2em 0;
+	border-top: solid 1px #ddd;
+	border-bottom: none;
+	border-left: 0;
+	border-right: 0;
+}
+.ty-table-edit {
+	background: #ededed;
+    padding-top: 4px;
+}
+table {
+	margin-bottom: 1.333333rem
+}
+table th,
+table td {
+	padding: 8px;
+	line-height: 1.333333rem;
+	vertical-align: top;
+	border-top: 1px solid #ddd
+}
+table th {
+	font-weight: bold
+}
+table thead th {
+	vertical-align: bottom
+}
+table caption+thead tr:first-child th,
+table caption+thead tr:first-child td,
+table colgroup+thead tr:first-child th,
+table colgroup+thead tr:first-child td,
+table thead:first-child tr:first-child th,
+table thead:first-child tr:first-child td {
+	border-top: 0
+}
+table tbody+tbody {
+	border-top: 2px solid #ddd
+}
+
+.task-list{
+	padding:0;
+}
+
+.md-task-list-item {
+	padding-left: 1.6rem;
+}
+
+.md-task-list-item > input:before {
+	content: '\221A';
+	display: inline-block;
+	width: 1.33333333rem;
+  	height: 1.6rem;
+	vertical-align: middle;
+	text-align: center;
+	color: #ddd;
+	background-color: #fefefe;
+}
+
+.md-task-list-item > input:checked:before,
+.md-task-list-item > input[checked]:before{
+	color: inherit;
+}
+.md-tag {
+	color: inherit;
+	font: inherit;
+}
+#write pre.md-meta-block {
+	min-height: 35px;
+	padding: 0.5em 1em;
+}
+#write pre.md-meta-block {
+	white-space: pre;
+	background: #f8f8f8;
+	border: 0px;
+	color: #999;
+	
+	width: 100vw;
+	max-width: calc(100% + 60px);
+	margin-left: -30px;
+	border-left: 30px #f8f8f8 solid;
+	border-right: 30px #f8f8f8 solid;
+
+	margin-bottom: 2em;
+	margin-top: -1.3333333333333rem;
+	padding-top: 26px;
+	padding-bottom: 10px;
+	line-height: 1.8em;
+	font-size: 0.9em;
+	font-size: 0.76em;
+	padding-left: 0;
+}
+.md-img-error.md-image>.md-meta{
+	vertical-align: bottom;
+}
+#write>h5.md-focus:before {
+	top: 2px;
+}
+
+.md-toc {
+	margin-top: 40px;
+}
+
+.md-toc-content {
+	padding-bottom: 20px;
+}
+
+.outline-expander:before {
+	color: inherit;
+	font-size: 14px;
+	top: auto;
+	content: "\f0da";
+	font-family: FontAwesome;
+}
+
+.outline-expander:hover:before,
+.outline-item-open>.outline-item>.outline-expander:before {
+  	content: "\f0d7";
+}
+
+/** source code mode */
+#typora-source {
+	font-family: Courier, monospace;
+    color: #6A6A6A;
+}
+
+.html-for-mac #typora-sidebar {
+    -webkit-box-shadow: 0 6px 12px rgba(0, 0, 0, .175);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, .175);
+}
+
+.cm-s-typora-default .cm-header, 
+.cm-s-typora-default .cm-property,
+.CodeMirror.cm-s-typora-default div.CodeMirror-cursor {
+	color: #428bca;
+}
+
+.cm-s-typora-default .cm-atom, .cm-s-typora-default .cm-number {
+	color: #777777;
+}
+
+.typora-node .file-list-item-parent-loc, 
+.typora-node .file-list-item-time, 
+.typora-node .file-list-item-summary {
+	font-family: arial, sans-serif;
+}
+
+.md-task-list-item>input {
+    margin-left: -1.3em;
+    margin-top: calc(1rem - 12px);
+}
+
+.md-mathjax-midline {
+	background: #fafafa;
+}
+
+.md-fences .code-tooltip {
+	bottom: -2em !important;
+}
+
+.dropdown-menu .divider {
+	border-color: #e5e5e5;
+}
+
+
+</style>
+</head>
+<body class='typora-export os-windows'>
+<div id='write'  class=''><h1><a name="语言学习资源汇总英语--日语）" class="md-header-anchor"></a><span>语言学习资源汇总（英语 + 日语）</span></h1><h2><a name="1-适合语言学习者的免费在线资源" class="md-header-anchor"></a><span>1. 适合语言学习者的免费在线资源</span></h2><p><span>按用途分类整理，大部分核心功能永久免费，少数是免费基础版、付费进阶：</span></p><h3><a name="一综合入门课程零基础起步）" class="md-header-anchor"></a><span>一、综合入门课程（零基础起步）</span></h3><ol start='' ><li><strong><span>Duolingo</span></strong><span>：多语言 gamified 课程，免费主线可用，适合建立基础语感、单词和短句，网页+App 都支持。</span></li><li><strong><span>Live Lingua Project</span></strong><span>：汇集 FSI 等公开语言课程，130+ 语言，电子书、音频、课件免费下载，适合自学路线规划。</span></li><li><strong><span>50Languages（Book2）</span></strong><span>：50 种语言基础短句+原声音频，适合旅行和日常入门，完全免费。</span></li><li><strong><span>Coursera / edX 旁听</span></strong><span>：大学公开课，旁听免费（证书收费），有英语、日语、西语、中文等课程。</span></li><li><strong><span>JF Minato（日本国际交流基金）</span></strong><span>：日语官方免费平台，分级课程、社区交流；Irodori、Marugoto 配套教材+音频可免费获取。</span></li></ol><h3><a name="二听力播客视频输入" class="md-header-anchor"></a><span>二、听力、播客、视频输入</span></h3><ol start='' ><li><strong><span>British Council LearnEnglish</span></strong><span>：英式英语官方站点，发音、听力、语法、写作练习全套免费，适合雅思/英式英语学习者。</span></li><li><strong><span>NHK Easy News / NHK Easy Japanese</span></strong><span>：简易日语新闻，慢速、标注读音，分级阅读+听力。</span></li><li><strong><span>ELLLO</span></strong><span>：大量母语者短对话配文稿，适合泛听、口音适应。</span></li><li><strong><span>TED</span></strong><span>：演讲带字幕，可切换双语，练习长听力、观点表达。</span></li><li><strong><span>YouTube</span></strong><span>：大量免费频道（English with Lucy、Japanese Ammo with Misa 等）；YouGlish 可检索单词在真实视频里的发音实例。</span></li><li><strong><span>LibriVox</span></strong><span>：公版有声书，多语种免费音频。</span></li><li><strong><span>可可英语</span></strong><span>：国内免费听力站，VOA、BBC、TED、外刊听写、精听工具齐全。</span></li></ol><h3><a name="三阅读与分级读物" class="md-header-anchor"></a><span>三、阅读与分级读物</span></h3><ol start='' ><li><strong><span>Project Gutenberg</span></strong><span>：公版外文电子书，适合中高阶原版阅读。</span></li><li><strong><span>Readlang</span></strong><span>：浏览器扩展，网页点词翻译、自动生成闪卡（免费额度），沉浸式读外文网页、文章。</span></li><li><strong><span>LingQ</span></strong><span>：带文稿听力+分级阅读，免费版可导入素材做生词学习。</span></li><li><strong><span>ReadTheory</span></strong><span>：英语分级阅读理解，自动匹配难度、带习题。</span></li></ol><h3><a name="四词典例句发音工具" class="md-header-anchor"></a><span>四、词典、例句、发音工具</span></h3><ol start='' ><li><strong><span>Wiktionary</span></strong><span>：多语言维基词典，IPA、变形、词源免费。</span></li><li><strong><span>Tatoeba</span></strong><span>：海量母语例句库，适合句挖、辨析搭配。</span></li><li><strong><span>Forvo</span></strong><span>：真人母语发音，查单词读音。</span></li><li><strong><span>Linguee</span></strong><span>：双语对照例句，适合书面翻译、固定搭配。</span></li><li><strong><span>Jisho</span></strong><span>：日语词典，适合日语学习者。</span></li></ol><h3><a name="五词汇闪卡练习" class="md-header-anchor"></a><span>五、词汇、闪卡、练习</span></h3><ol start='' ><li><strong><span>Anki</span></strong><span>：间隔重复记忆，软件本体免费，社区有大量语言词卡。</span></li><li><strong><span>Quizlet</span></strong><span>：自制/使用他人词表，听写、配对练习免费基础版。</span></li><li><strong><span>Clozemaster</span></strong><span>：填空游戏，按词频练习语境词汇，免费游玩基础内容。</span></li></ol><h3><a name="六写作口语互评交流" class="md-header-anchor"></a><span>六、写作、口语互评、交流</span></h3><ol start='' ><li><strong><span>LangCorrect</span></strong><span>：短文提交，母语者免费批改、反馈。</span></li><li><strong><span>Tandem / HelloTalk</span></strong><span>：语言交换社区，和母语者互练（基础免费，注意甄别内容）。</span></li><li><strong><span>Language Reactor（免费层）</span></strong><span>：双字幕看视频，逐句跟读、保存生词。</span></li></ol><h3><a name="七国内慕课与补充" class="md-header-anchor"></a><span>七、国内慕课与补充</span></h3><ul><li><span>中国大学 MOOC：高校外语公开课免费看。</span></li><li><span>国家图书馆、省市公共图书馆数字资源：很多可免费访问外文电子书、语言库。</span></li></ul><h3><a name="快速选型建议" class="md-header-anchor"></a><span>快速选型建议</span></h3><ul><li><span>零基础：Duolingo + 对应语种官方平台（如 Minato / British Council）</span></li><li><span>听力精听：可可英语、ELLLO、NHK Easy</span></li><li><span>精读+查搭配：Readlang + Tatoeba / Linguee</span></li><li><span>单词巩固：Anki / Quizlet / Clozemaster</span></li><li><span>写作输出：LangCorrect + 语言交换</span></li></ul><hr /><h2><a name="2-适合语言学习者的语言学习-app" class="md-header-anchor"></a><span>2. 适合语言学习者的语言学习 APP</span></h2><h3><a name="一综合课程建立整体语感零基础入门）" class="md-header-anchor"></a><span>一、综合课程（建立整体语感、零基础入门）</span></h3><ol start='' ><li><strong><span>Duolingo 多邻国</span></strong>
+<span>适合：零基础、养成每日学习习惯；免费主线可用（带广告），支持几十种语言，游戏化闯关，附带基础跟读。缺点：高阶深度有限。</span></li><li><strong><span>Busuu</span></strong>
+<span>适合想跟着 CEFR 分级系统学习；免费版有部分课程，还能提交句子让母语者帮忙批改。</span></li><li><strong><span>Memrise</span></strong>
+<span>特色是大量母语者实拍短句视频，学地道口语表达；免费额度有限。</span></li></ol><h3><a name="二词汇间隔重复背词" class="md-header-anchor"></a><span>二、词汇、间隔重复背词</span></h3><ol start='' ><li><strong><span>Anki</span></strong>
+<span>间隔重复闪卡神器；安卓、网页免费（iOS 付费），可以自己导入词卡、下载别人分享的词库，适合自主规划单词复习。</span></li><li><strong><span>Clozemaster</span></strong>
+<span>句子填空背词，在语境里记高频词，适合中阶，免费基础游玩。</span></li><li><strong><span>国内：欧路词典、不背单词、扇贝单词</span></strong>
+<span>欧路词典扩展性很强，可以导入多本词典、生词本；另外两个界面友好，自带词书和原声。</span></li></ol><h3><a name="三听力--沉浸式输入看视频听故事）" class="md-header-anchor"></a><span>三、听力 + 沉浸式输入（看视频、听故事）</span></h3><ol start='' ><li><strong><span>LingQ</span></strong>
+<span>阅读+听力一体，可以导入文章、播客，点词查词、收藏生词；免费版有保存上限，适合中高阶沉浸式学习。</span></li><li><strong><span>Beelinguapp</span></strong>
+<span>双语对照有声读物，一边看译文一边听朗读，适合入门阅读。</span></li><li><strong><span>每日英语听力</span></strong><span>（国内）</span>
+<span>海量听力素材：VOA、BBC、TED、外刊、教材音频，精听、听写功能很方便。</span></li><li><strong><span>Language Reactor</span></strong>
+<span>双字幕看视频，逐句跟读、存生词，免费层够用。</span></li></ol><h3><a name="四语言交换口语输出" class="md-header-anchor"></a><span>四、语言交换、口语输出</span></h3><ol start='' ><li><strong><span>HelloTalk</span></strong></li></ol><p><span>语言交换社区，和母语者互学，自带翻译、纠错、语音消息；免费基础聊天，注意甄别陌生人。</span></p><ol start='2' ><li><strong><span>Tandem</span></strong>
+<span>同样语言交换，更偏向预约稳定的对话搭档，内置纠错工具。</span></li><li><strong><span>italki</span></strong>
+<span>找真人外教一对一（浏览老师免费，上课付费），适合想要专业指导。</span></li></ol><h3><a name="五专项日语汉字发音）" class="md-header-anchor"></a><span>五、专项（日语、汉字、发音）</span></h3><ol start='' ><li><strong><span>Skritter</span></strong><span>：手写练习汉字、日文汉字，适合中文/日语学习者。</span></li><li><strong><span>WaniKani</span></strong><span>：日语汉字+词汇记忆（偏付费）。</span></li><li><strong><span>Speechling</span></strong><span>：提交录音，获取发音反馈，有免费额度。</span></li></ol><h3><a name="六词典与工具类" class="md-header-anchor"></a><span>六、词典与工具类</span></h3><ul><li><strong><span>Wiktionary</span></strong><span>：维基词典，免费多语言词源、变形、音标</span></li><li><strong><span>Jisho</span></strong><span>（App）：日语词典，适合日语学习者</span></li><li><strong><span>Linguee</span></strong><span>：双语例句，查固定搭配</span></li></ul><h3><a name="快速搭配方案参考" class="md-header-anchor"></a><span>快速搭配方案参考</span></h3><ul><li><span>零基础：Duolingo + 听力 App + 语言交换</span></li><li><span>备考/积累词汇：Anki / 扇贝单词 + 外刊听力</span></li><li><span>中阶沉浸式：LingQ + Language Reactor + Tandem</span></li></ul><hr /><h2><a name="3-英语--日语-两条免费自学路线每周安排--站点顺序）-日语-app--考级搭配" class="md-header-anchor"></a><span>3. 英语 + 日语 两条免费自学路线（每周安排 + 站点顺序）+ 日语 App + 考级搭配</span></h2><h1><a name="一英语--日语-双线免费自学路线每周计划站点顺序）" class="md-header-anchor"></a><span>一、英语 + 日语 双线免费自学路线（每周计划+站点顺序）</span></h1><blockquote><p><span>前提：两条线并行，每天总学习时间控制在 60–90 分钟；可按精力增减；全部使用免费资源。</span>
+<span>分级说明：</span></p><ul><li><span>英语：A1→A2→B1→B2</span></li><li><span>日语：N5→N4→N3（覆盖标日初级～中级范围）</span></li></ul></blockquote><h2><a name="通用时间分配参考" class="md-header-anchor"></a><span>通用时间分配参考</span></h2><ul><li><span>周一～周五：英语 30 min + 日语 30 min</span></li><li><span>周末：复盘+拓展输入，各 40 min</span></li></ul><h2><a name="🇬🇧-英语路线免费站点顺序--每周任务）" class="md-header-anchor"></a><span>🇬🇧 英语路线（免费站点顺序 + 每周任务）</span></h2><h3><a name="阶段1｜a1-零基础约-4-周）" class="md-header-anchor"></a><span>阶段1｜A1 零基础（约 4 周）</span></h3><p><span>目标：基础句型、常用词、基础发音</span>
+<span>资源顺序：</span></p><ol start='' ><li><span>Duolingo（主线）</span></li><li><span>British Council LearnEnglish 「Beginner」板块</span></li><li><span>Forvo（遇到生词查发音）</span>
+<span>每周安排</span></li></ol><ul><li><span>周一～五：Duolingo 10–15 min → BC 短文+发音练习 → 跟读</span></li><li><span>周六：复习本周生词，Tatoeba 找简单例句</span></li><li><span>周日：泛听 ELLLO 入门短对话，不纠结听懂全部</span></li></ul><h3><a name="阶段2｜a2-基础约-6-周）" class="md-header-anchor"></a><span>阶段2｜A2 基础（约 6 周）</span></h3><p><span>目标：简单描述、日常对话、一般时态</span>
+<span>资源顺序：</span></p><ol start='' ><li><span>British Council A2 课程</span></li><li><span>ELLLO 短对话（A2）</span></li><li><span>ReadTheory 分级阅读</span></li><li><span>Anki（自建词卡）</span>
+<span>每周安排</span></li></ol><ul><li><span>周一～五：BC 语法/阅读 → ELLLO 精听 1 篇 → ReadTheory 1 篇阅读</span></li><li><span>周六：Anki 复习 + Tatoeba 摘抄实用搭配</span></li><li><span>周日：TED-Ed（简单科普视频，双字幕泛听）</span></li></ul><h3><a name="阶段3｜b1-中级约-8-周）" class="md-header-anchor"></a><span>阶段3｜B1 中级（约 8 周）</span></h3><p><span>目标：看懂慢速新闻、表达观点、长句</span>
+<span>资源顺序：</span></p><ol start='' ><li><span>British Council B1</span></li><li><span>可可英语（VOA慢速、BBC Learning English）</span></li><li><span>Readlang（网页阅读，划词查词）</span></li><li><span>Language Reactor</span>
+<span>每周安排</span></li></ol><ul><li><span>周一～五：语法/阅读 → 精听 1 段新闻 → 生词入库</span></li><li><span>周六：LangCorrect 写一小段短文提交改错</span></li><li><span>周日：Language Reactor 看一段短片跟读</span></li></ul><h3><a name="阶段4｜b2-中高阶长期）" class="md-header-anchor"></a><span>阶段4｜B2 中高阶（长期）</span></h3><p><span>目标：外刊、演讲、自然交流</span>
+<span>资源顺序：</span></p><ol start='' ><li><span>BBC Learning English</span></li><li><span>Project Gutenberg 简易原版读物</span></li><li><span>LingQ（免费额度导入文章/播客）</span></li><li><span>YouGlish（查单词真实语境发音）</span>
+<span>每周安排</span></li></ol><ul><li><span>周一～五：外刊片段精读 + 播客精听</span></li><li><span>周六：写作练习 + 母语者纠错</span></li><li><span>周日：TED 演讲泛听，模仿语气</span></li></ul><h2><a name="🇯🇵-日语路线免费站点顺序--每周任务）" class="md-header-anchor"></a><span>🇯🇵 日语路线（免费站点顺序 + 每周任务）</span></h2><h3><a name="阶段1｜n5约-5-周）" class="md-header-anchor"></a><span>阶段1｜N5（约 5 周）</span></h3><p><span>目标：五十音、基础助词、简单判断句</span>
+<span>资源顺序：</span></p><ol start='' ><li><span>Minato（JF 日本国际交流基金 Irodori）</span></li><li><span>Tatoeba</span></li><li><span>NHK Easy Japanese（入门）</span>
+<span>每周安排</span></li></ol><ul><li><span>周一～五：Minato 课程 → 抄写+记忆句型</span></li><li><span>周六：五十音复盘，在 Tatoeba 看例句</span></li><li><span>周日：NHK Easy 最简单短文，看振假名</span></li></ul><h3><a name="阶段2｜n4约-7-周）" class="md-header-anchor"></a><span>阶段2｜N4（约 7 周）</span></h3><p><span>目标：动词变形、授受、持续体、基础敬体</span>
+<span>资源顺序：</span></p><ol start='' ><li><span>Minato Marugoto / Irodori 进阶</span></li><li><span>NHK Easy News</span></li><li><span>Jisho</span>
+<span>每周安排</span></li></ol><ul><li><span>周一～五：课程语法 → 课文跟读 → Jisho 查单词变形</span></li><li><span>周六：句型整理，Anki 做变形卡片</span></li><li><span>周日：NHK Easy 泛读+听配套音频</span></li></ul><h3><a name="阶段3｜n3长期）" class="md-header-anchor"></a><span>阶段3｜N3（长期）</span></h3><p><span>目标：复合句、中级语法、大量汉字</span>
+<span>资源顺序：</span></p><ol start='' ><li><span>Minato 中级材料</span></li><li><span>NHK Easy News（常规）</span></li><li><span>Readlang（日语网页阅读）</span></li><li><span>Tatoeba 查长例句</span>
+<span>每周安排</span></li></ol><ul><li><span>周一～五：语法学习 + 新闻精读</span></li><li><span>周六：整理汉字+搭配</span></li><li><span>周日：播客/简单动画片段用 Language Reactor 跟读</span></li></ul><hr /><h1><a name="二日语学习-app-清单区分免费免费基础版标注用途）" class="md-header-anchor"></a><span>二、日语学习 App 清单（区分免费/免费基础版，标注用途）</span></h1><figure><table><thead><tr><th><span>App</span></th><th><span>适合</span></th><th><span>免费情况</span></th><th><span>用途</span></th></tr></thead><tbody><tr><td><span>AnkiDroid（安卓）</span></td><td><span>全阶段</span></td><td><span>免费</span></td><td><span>五十音、单词、语法、汉字间隔重复复习</span></td></tr><tr><td><span>不背单词（日语词书）</span></td><td><span>N5-N3</span></td><td><span>免费基础词书</span></td><td><span>带原声，适合轻松背词</span></td></tr><tr><td><span>HelloTalk</span></td><td><span>全阶段</span></td><td><span>基础免费</span></td><td><span>和日本人语言交换、纠错、语音</span></td></tr><tr><td><span>Tandem</span></td><td><span>中高阶</span></td><td><span>基础免费</span></td><td><span>找稳定语伴练习口语</span></td></tr><tr><td><span>Beelinguapp</span></td><td><span>N5~N4</span></td><td><span>免费层</span></td><td><span>日汉对照有声读物，输入入门</span></td></tr><tr><td><span>Jisho</span></td><td><span>全阶段</span></td><td><span>免费</span></td><td><span>日语词典，词形、例句、汉字信息</span></td></tr><tr><td><span>Language Reactor</span></td><td><span>N3+</span></td><td><span>免费层</span></td><td><span>动漫/视频双字幕、逐句跟读</span></td></tr><tr><td><span>Memrise</span></td><td><span>N5-N4</span></td><td><span>免费额度</span></td><td><span>母语实拍短句，地道口语</span></td></tr><tr><td><span>Clozemaster</span></td><td><span>N4+</span></td><td><span>免费游玩</span></td><td><span>句子填空，语境记词</span></td></tr><tr><td><span>每日日语听力（国内同类）</span></td><td><span>N5~N3</span></td><td><span>免费素材</span></td><td><span>听力刷题、NHK 素材</span></td></tr><tr><td><span>Skritter</span></td><td><span>汉字</span></td><td><span>有免费额度</span></td><td><span>手写汉字记忆</span></td></tr></tbody></table></figure><blockquote><p><span>避坑提示：WaniKani 以付费为主，不放进免费路线。</span></p></blockquote><h1><a name="三英语考级路线搭配国内主流四级--六级--雅思）" class="md-header-anchor"></a><span>三、英语考级路线搭配（国内主流：四级 / 六级 / 雅思）</span></h1><h2><a name="①-大学四级b1-目标）" class="md-header-anchor"></a><span>① 大学四级（B1 目标）</span></h2><p><span>搭配：</span></p><ul><li><span>基础：British Council A2+B1 + ReadTheory</span></li><li><span>听力：可可英语（四级真题听力、VOA 慢速）</span></li><li><span>词汇：Anki / 不背单词</span></li><li><span>输出：LangCorrect 写段落</span>
+<span>节奏：每天 30–40 min，考前 4 周加入真题套卷。</span></li></ul><h2><a name="②-大学六级b1～b2）" class="md-header-anchor"></a><span>② 大学六级（B1+～B2）</span></h2><p><span>搭配：</span></p><ul><li><span>精读：Readlang + BBC Learning English</span></li><li><span>听力：可可英语、TED-Ed</span></li><li><span>词汇：Clozemaster + 外刊生词收集</span></li><li><span>写作：LangCorrect 修改作文</span></li></ul><h2><a name="③-雅思目标-60--70b2）" class="md-header-anchor"></a><span>③ 雅思（目标 6.0–7.0，B2+）</span></h2><p><span>搭配：</span></p><ul><li><span>听力：BBC 6 Minute English、TED</span></li><li><span>阅读：Project Gutenberg、BBC 文章</span></li><li><span>口语：Tandem / HelloTalk + Language Reactor 模仿</span></li><li><span>写作：LangCorrect 提交大小作文改错</span></li></ul><hr /><h2><a name="4-英语日语双线自学周计划表" class="md-header-anchor"></a><span>4. 英语+日语双线自学周计划表</span></h2><p><span>前提：每日合计 60–90 分钟；资源全部免费；周一至周五为日常学习，周末复盘拓展</span></p><blockquote><p><span>英语分级：A1→A2→B1→B2｜日语分级：N5→N4→N3</span></p></blockquote><figure><table><thead><tr><th><span>周期</span></th><th><span>时间</span></th><th><span>英语任务（资源顺序）</span></th><th><span>日语任务（资源顺序）</span></th></tr></thead><tbody><tr><td><span>【英语A1｜日语N5】</span><br><span>英语约4周｜日语约5周</span></td><td><span>周一～周五</span></td><td><span>1. Duolingo 主线</span><br><span>2. British Council Beginner</span><br><span>3. Forvo 查词跟读</span></td><td><span>1. Minato Irodori 入门课</span><br><span>2. 句型抄写记忆</span><br><span>3. Jisho 查词</span></td></tr><tr><td>&nbsp;</td><td><span>周六</span></td><td><span>Anki复习生词 + Tatoeba 摘抄简单例句</span></td><td><span>五十音复盘 + Tatoeba 看基础例句</span></td></tr><tr><td>&nbsp;</td><td><span>周日</span></td><td><span>ELLLO 入门对话泛听，不求全懂</span></td><td><span>NHK Easy 最简短文，看振假名泛读</span></td></tr><tr><td><span>【英语A2｜日语N4】</span><br><span>英语约6周｜日语约7周</span></td><td><span>周一～周五</span></td><td><span>1. British Council A2</span><br><span>2. ELLLO A2 精听一篇</span><br><span>3. ReadTheory 阅读一篇</span></td><td><span>1. Minato Marugoto/Irodori 进阶</span><br><span>2. 课文跟读</span><br><span>3. Jisho 确认动词变形</span></td></tr><tr><td>&nbsp;</td><td><span>周六</span></td><td><span>Anki复习 + Tatoeba 积累搭配</span></td><td><span>整理语法句型，Anki制作动词变形卡</span></td></tr><tr><td>&nbsp;</td><td><span>周日</span></td><td><span>TED‑Ed 双字幕泛听模仿</span></td><td><span>NHK Easy News 泛读+听音频</span></td></tr><tr><td><span>【英语B1｜日语N3】</span><br><span>英语约8周｜日语长期持续</span></td><td><span>周一～周五</span></td><td><span>1. British Council B1</span><br><span>2. 可可英语新闻精听</span><br><span>3. Readlang 网页精读，收集生词</span></td><td><span>1. Minato 中级材料</span><br><span>2. NHK Easy News 精读</span><br><span>3. Tatoeba 查阅长例句</span></td></tr><tr><td>&nbsp;</td><td><span>周六</span></td><td><span>写短文提交 LangCorrect 纠错</span></td><td><span>整理汉字、固定搭配，录入Anki</span></td></tr><tr><td>&nbsp;</td><td><span>周日</span></td><td><span>Language Reactor 短片跟读模仿</span></td><td><span>Language Reactor，动画/短片跟读练习</span></td></tr><tr><td><span>【英语B2 中高阶】长期</span></td><td><span>周一～周五</span></td><td><span>1. BBC Learning English</span><br><span>2. 外刊/播客片段精读精听</span><br><span>3. YouGlish 核查单词真实发音</span></td><td><span>（N3之后持续）日语播客、原版短文精读</span></td></tr><tr><td>&nbsp;</td><td><span>周六</span></td><td><span>写作练习，母语者纠错复盘</span></td><td><span>长难句型复盘，积累书面表达</span></td></tr><tr><td>&nbsp;</td><td><span>周日</span></td><td><span>TED 演讲泛听，模仿语气节奏</span></td><td><span>自由输入：轻小说、动画片段泛听</span></td></tr></tbody></table></figure><h3><a name="配套说明" class="md-header-anchor"></a><span>配套说明</span></h3><ol start='' ><li><p><span>时间参考：工作日英语≈30min、日语≈30min；周末各 40min，精力不足可减半</span></p></li><li><p><span>App 速查（配合表格使用）</span></p><ul><li><span>英语：Anki、不背单词、Language Reactor</span></li><li><span>日语：AnkiDroid、Jisho、HelloTalk、Tandem、Language Reactor</span></li></ul></li><li><p><span>考级适配提示</span></p><ul><li><span>英语 B1：适配四级；B1+~B2：适配六级；B2+：雅思 6.5–7.0</span></li><li><span>日语 N5→N4→N3：对应 JLPT 考级路径</span></li></ul></li></ol><hr /><h2><a name="5-适合英语学习的-app" class="md-header-anchor"></a><span>5. 适合英语学习的 App</span></h2><p><span>按用途分类，标注免费范围和适合人群，贴合前面双线自学计划：</span></p><h3><a name="一综合课程打基础养成习惯）" class="md-header-anchor"></a><span>一、综合课程（打基础、养成习惯）</span></h3><ol start='' ><li><strong><span>Duolingo 多邻国</span></strong>
+<span>免费主线完整（带广告），游戏化学习，适合零基础建立每日习惯；短板是高阶深度不足。</span></li><li><strong><span>Busuu</span></strong>
+<span>CEFR 分级课程，免费版可学一部分，支持提交句子让母语者批改；适合想要结构化路线的人。</span></li><li><strong><span>Memrise</span></strong>
+<span>主打母语者实拍短句，地道口语；免费额度有限，适合积累生活化表达。</span></li><li><strong><span>British Council LearnEnglish（配套 App）</span></strong>
+<span>官方权威，语法、听力、词汇按级别划分，免费资源可靠，适合英式英语学习者。</span></li></ol><h3><a name="二词汇闪卡背词" class="md-header-anchor"></a><span>二、词汇、闪卡、背词</span></h3><ol start='' ><li><strong><span>Anki</span></strong>
+<span>间隔重复神器，安卓、网页免费，iOS 一次性付费；可自建词卡、导入现成词库，适合自主规划复习。</span></li><li><strong><span>Quizlet</span></strong>
+<span>大量社区词表，听写、配对练习，免费基础版够用，适合备考快速复习。</span></li><li><strong><span>欧路词典</span></strong>
+<span>国内很推荐，扩展性强，多词典导入、生词本、原声发音，四六级/雅思都适配。</span></li><li><strong><span>不背单词 / 扇贝单词</span></strong>
+<span>界面友好，自带正版原声词书，免费基础功能充足，适合轻松背词。</span></li></ol><h3><a name="三听力--视频沉浸式输入" class="md-header-anchor"></a><span>三、听力 + 视频沉浸式输入</span></h3><ol start='' ><li><strong><span>每日英语听力</span></strong><span>（国内）</span>
+<span>VOA、BBC、TED、真题、外刊素材齐全，精听、变速、听写都方便，适配四六级。</span></li><li><strong><span>Language Reactor</span></strong>
+<span>双字幕看视频，逐句跟读、收藏生词，免费层足够日常跟读模仿。</span></li><li><strong><span>Cake</span></strong>
+<span>短视频切片，一句一句学地道短句，免费看片段，适合碎片化磨耳朵。</span></li><li><strong><span>LearnEnglish Podcasts（British Council）</span></strong>
+<span>带文稿、可调速的播客，免费，适合中阶听力训练。</span></li></ol><h3><a name="四发音口语专项" class="md-header-anchor"></a><span>四、发音、口语专项</span></h3><ol start='' ><li><strong><span>ELSA Speak</span></strong>
+<span>AI 精细打分，定位发音错误，免费版可做发音测评；适合纠音。</span></li><li><strong><span>HelloTalk</span></strong>
+<span>语言交换，和母语者聊天、语音、互相纠错，基础免费；注意甄别陌生人。</span></li><li><strong><span>Tandem</span></strong>
+<span>语言交换，更适合找稳定语伴，自带纠错工具。</span></li><li><strong><span>英语趣配音</span></strong>
+<span>影视片段配音，趣味跟读，适合提升语调、流利度。</span></li></ol><h3><a name="五词典--阅读工具" class="md-header-anchor"></a><span>五、词典 &amp; 阅读工具</span></h3><ol start='' ><li><strong><span>欧路词典</span></strong><span>：查词、例句、发音一站式。</span></li><li><strong><span>Linguee</span></strong><span>：双语对照海量例句，查固定搭配。</span></li><li><strong><span>Wiktionary</span></strong><span>：免费维基词典，音标、变形、词源。</span></li><li><strong><span>LingQ</span></strong><span>：阅读+听力一体，点词存生词，免费版有额度限制，适合中高阶精读。</span></li></ol><h3><a name="六备考辅助四六级雅思）" class="md-header-anchor"></a><span>六、备考辅助（四六级、雅思）</span></h3><ul><li><span>不背单词 / 欧路词典：词汇</span></li><li><span>每日英语听力：真题听力</span></li><li><span>LangCorrect（网页+App）：短文提交母语者改错</span></li><li><span>Quizlet：真题短语、作文句型背诵</span></li></ul><h3><a name="快速搭配参考对应前面路线）" class="md-header-anchor"></a><span>快速搭配参考（对应前面路线）</span></h3><ul><li><span>A1–A2 入门：Duolingo + British Council + 每日英语听力</span></li><li><span>B1–B2 中级：每日英语听力 + Language Reactor + Anki + HelloTalk</span></li><li><span>考级冲刺：欧路词典 + 真题听力 + LangCorrect 写作修改</span></li></ul></div>
+</body>
+</html>
