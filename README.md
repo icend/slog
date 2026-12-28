@@ -21,6 +21,9 @@
 - [DANKOE_Howtofixyourentirelifein1day_02](DANKOE_Howtofixyourentirelifein1day_02.html)
 - [DANKOE_Howtofixyourentirelifein1day_03](DANKOE_Howtofixyourentirelifein1day_03.html)
 
+## x news
+- [x_starlink](x_starlink.html)
+- [x_cineculture](x_cineculture.html)
 ## cbs news
 - [x_cbs_spacewalkers_free](x_cbs_spacewalkers_free.html)
 - [x_cbs_actionagainstcuba](x_cbs_actionagainstcuba.html)

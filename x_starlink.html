@@ -1,0 +1,446 @@
+<!doctype html>
+<html>
+<head>
+<meta charset='UTF-8'><meta name='viewport' content='width=device-width initial-scale=1'>
+<title>x_starlink</title><style type='text/css'>html {overflow-x: initial !important;}:root { --bg-color:#ffffff; --text-color:#333333; --select-text-bg-color:#B5D6FC; --select-text-font-color:auto; --monospace:"Lucida Console",Consolas,"Courier",monospace; }
+html { font-size: 14px; background-color: var(--bg-color); color: var(--text-color); font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; -webkit-font-smoothing: antialiased; }
+body { margin: 0px; padding: 0px; height: auto; bottom: 0px; top: 0px; left: 0px; right: 0px; font-size: 1rem; line-height: 1.42857; overflow-x: hidden; background: inherit; tab-size: 4; }
+iframe { margin: auto; }
+a.url { word-break: break-all; }
+a:active, a:hover { outline: 0px; }
+.in-text-selection, ::selection { text-shadow: none; background: var(--select-text-bg-color); color: var(--select-text-font-color); }
+#write { margin: 0px auto; height: auto; width: inherit; word-break: normal; overflow-wrap: break-word; position: relative; white-space: normal; overflow-x: visible; padding-top: 40px; }
+#write.first-line-indent p { text-indent: 2em; }
+#write.first-line-indent li p, #write.first-line-indent p * { text-indent: 0px; }
+#write.first-line-indent li { margin-left: 2em; }
+.for-image #write { padding-left: 8px; padding-right: 8px; }
+body.typora-export { padding-left: 30px; padding-right: 30px; }
+.typora-export .footnote-line, .typora-export li, .typora-export p { white-space: pre-wrap; }
+@media screen and (max-width: 500px) {
+  body.typora-export { padding-left: 0px; padding-right: 0px; }
+  #write { padding-left: 20px; padding-right: 20px; }
+  .CodeMirror-sizer { margin-left: 0px !important; }
+  .CodeMirror-gutters { display: none !important; }
+}
+#write li > figure:last-child { margin-bottom: 0.5rem; }
+#write ol, #write ul { position: relative; }
+img { max-width: 100%; vertical-align: middle; }
+button, input, select, textarea { color: inherit; font: inherit; }
+input[type="checkbox"], input[type="radio"] { line-height: normal; padding: 0px; }
+*, ::after, ::before { box-sizing: border-box; }
+#write h1, #write h2, #write h3, #write h4, #write h5, #write h6, #write p, #write pre { width: inherit; }
+#write h1, #write h2, #write h3, #write h4, #write h5, #write h6, #write p { position: relative; }
+p { line-height: inherit; }
+h1, h2, h3, h4, h5, h6 { break-after: avoid-page; break-inside: avoid; orphans: 2; }
+p { orphans: 4; }
+h1 { font-size: 2rem; }
+h2 { font-size: 1.8rem; }
+h3 { font-size: 1.6rem; }
+h4 { font-size: 1.4rem; }
+h5 { font-size: 1.2rem; }
+h6 { font-size: 1rem; }
+.md-math-block, .md-rawblock, h1, h2, h3, h4, h5, h6, p { margin-top: 1rem; margin-bottom: 1rem; }
+.hidden { display: none; }
+.md-blockmeta { color: rgb(204, 204, 204); font-weight: 700; font-style: italic; }
+a { cursor: pointer; }
+sup.md-footnote { padding: 2px 4px; background-color: rgba(238, 238, 238, 0.7); color: rgb(85, 85, 85); border-radius: 4px; cursor: pointer; }
+sup.md-footnote a, sup.md-footnote a:hover { color: inherit; text-transform: inherit; text-decoration: inherit; }
+#write input[type="checkbox"] { cursor: pointer; width: inherit; height: inherit; }
+figure { overflow-x: auto; margin: 1.2em 0px; max-width: calc(100% + 16px); padding: 0px; }
+figure > table { margin: 0px !important; }
+tr { break-inside: avoid; break-after: auto; }
+thead { display: table-header-group; }
+table { border-collapse: collapse; border-spacing: 0px; width: 100%; overflow: auto; break-inside: auto; text-align: left; }
+table.md-table td { min-width: 32px; }
+.CodeMirror-gutters { border-right: 0px; background-color: inherit; }
+.CodeMirror-linenumber { user-select: none; }
+.CodeMirror { text-align: left; }
+.CodeMirror-placeholder { opacity: 0.3; }
+.CodeMirror pre { padding: 0px 4px; }
+.CodeMirror-lines { padding: 0px; }
+div.hr:focus { cursor: none; }
+#write pre { white-space: pre-wrap; }
+#write.fences-no-line-wrapping pre { white-space: pre; }
+#write pre.ty-contain-cm { white-space: normal; }
+.CodeMirror-gutters { margin-right: 4px; }
+.md-fences { font-size: 0.9rem; display: block; break-inside: avoid; text-align: left; overflow: visible; white-space: pre; background: inherit; position: relative !important; }
+.md-diagram-panel { width: 100%; margin-top: 10px; text-align: center; padding-top: 0px; padding-bottom: 8px; overflow-x: auto; }
+#write .md-fences.mock-cm { white-space: pre-wrap; }
+.md-fences.md-fences-with-lineno { padding-left: 0px; }
+#write.fences-no-line-wrapping .md-fences.mock-cm { white-space: pre; overflow-x: auto; }
+.md-fences.mock-cm.md-fences-with-lineno { padding-left: 8px; }
+.CodeMirror-line, twitterwidget { break-inside: avoid; }
+.footnotes { opacity: 0.8; font-size: 0.9rem; margin-top: 1em; margin-bottom: 1em; }
+.footnotes + .footnotes { margin-top: 0px; }
+.md-reset { margin: 0px; padding: 0px; border: 0px; outline: 0px; vertical-align: top; background: 0px 0px; text-decoration: none; text-shadow: none; float: none; position: static; width: auto; height: auto; white-space: nowrap; cursor: inherit; -webkit-tap-highlight-color: transparent; line-height: normal; font-weight: 400; text-align: left; box-sizing: content-box; direction: ltr; }
+li div { padding-top: 0px; }
+blockquote { margin: 1rem 0px; }
+li .mathjax-block, li p { margin: 0.5rem 0px; }
+li { margin: 0px; position: relative; }
+blockquote > :last-child { margin-bottom: 0px; }
+blockquote > :first-child, li > :first-child { margin-top: 0px; }
+.footnotes-area { color: rgb(136, 136, 136); margin-top: 0.714rem; padding-bottom: 0.143rem; white-space: normal; }
+#write .footnote-line { white-space: pre-wrap; }
+@media print {
+  body, html { border: 1px solid transparent; height: 99%; break-after: avoid; break-before: avoid; }
+  #write { margin-top: 0px; padding-top: 0px; border-color: transparent !important; }
+  .typora-export * { -webkit-print-color-adjust: exact; }
+  html.blink-to-pdf { font-size: 13px; }
+  .typora-export #write { padding-left: 32px; padding-right: 32px; padding-bottom: 0px; break-after: avoid; }
+  .typora-export #write::after { height: 0px; }
+}
+.footnote-line { margin-top: 0.714em; font-size: 0.7em; }
+a img, img a { cursor: pointer; }
+pre.md-meta-block { font-size: 0.8rem; min-height: 0.8rem; white-space: pre-wrap; background: rgb(204, 204, 204); display: block; overflow-x: hidden; }
+p > .md-image:only-child:not(.md-img-error) img, p > img:only-child { display: block; margin: auto; }
+p > .md-image:only-child { display: inline-block; width: 100%; }
+#write .MathJax_Display { margin: 0.8em 0px 0px; }
+.md-math-block { width: 100%; }
+.md-math-block:not(:empty)::after { display: none; }
+[contenteditable="true"]:active, [contenteditable="true"]:focus { outline: 0px; box-shadow: none; }
+.md-task-list-item { position: relative; list-style-type: none; }
+.task-list-item.md-task-list-item { padding-left: 0px; }
+.md-task-list-item > input { position: absolute; top: 0px; left: 0px; margin-left: -1.2em; margin-top: calc(1em - 10px); border: none; }
+.math { font-size: 1rem; }
+.md-toc { min-height: 3.58rem; position: relative; font-size: 0.9rem; border-radius: 10px; }
+.md-toc-content { position: relative; margin-left: 0px; }
+.md-toc-content::after, .md-toc::after { display: none; }
+.md-toc-item { display: block; color: rgb(65, 131, 196); }
+.md-toc-item a { text-decoration: none; }
+.md-toc-inner:hover { text-decoration: underline; }
+.md-toc-inner { display: inline-block; cursor: pointer; }
+.md-toc-h1 .md-toc-inner { margin-left: 0px; font-weight: 700; }
+.md-toc-h2 .md-toc-inner { margin-left: 2em; }
+.md-toc-h3 .md-toc-inner { margin-left: 4em; }
+.md-toc-h4 .md-toc-inner { margin-left: 6em; }
+.md-toc-h5 .md-toc-inner { margin-left: 8em; }
+.md-toc-h6 .md-toc-inner { margin-left: 10em; }
+@media screen and (max-width: 48em) {
+  .md-toc-h3 .md-toc-inner { margin-left: 3.5em; }
+  .md-toc-h4 .md-toc-inner { margin-left: 5em; }
+  .md-toc-h5 .md-toc-inner { margin-left: 6.5em; }
+  .md-toc-h6 .md-toc-inner { margin-left: 8em; }
+}
+a.md-toc-inner { font-size: inherit; font-style: inherit; font-weight: inherit; line-height: inherit; }
+.footnote-line a:not(.reversefootnote) { color: inherit; }
+.md-attr { display: none; }
+.md-fn-count::after { content: "."; }
+code, pre, samp, tt { font-family: var(--monospace); }
+kbd { margin: 0px 0.1em; padding: 0.1em 0.6em; font-size: 0.8em; color: rgb(36, 39, 41); background: rgb(255, 255, 255); border: 1px solid rgb(173, 179, 185); border-radius: 3px; box-shadow: rgba(12, 13, 14, 0.2) 0px 1px 0px, rgb(255, 255, 255) 0px 0px 0px 2px inset; white-space: nowrap; vertical-align: middle; }
+.md-comment { color: rgb(162, 127, 3); opacity: 0.8; font-family: var(--monospace); }
+code { text-align: left; vertical-align: initial; }
+a.md-print-anchor { white-space: pre !important; border-width: initial !important; border-style: none !important; border-color: initial !important; display: inline-block !important; position: absolute !important; width: 1px !important; right: 0px !important; outline: 0px !important; background: 0px 0px !important; text-decoration: initial !important; text-shadow: initial !important; }
+.md-inline-math .MathJax_SVG .noError { display: none !important; }
+.html-for-mac .inline-math-svg .MathJax_SVG { vertical-align: 0.2px; }
+.md-math-block .MathJax_SVG_Display { text-align: center; margin: 0px; position: relative; text-indent: 0px; max-width: none; max-height: none; min-height: 0px; min-width: 100%; width: auto; overflow-y: hidden; display: block !important; }
+.MathJax_SVG_Display, .md-inline-math .MathJax_SVG_Display { width: auto; margin: inherit; display: inline-block !important; }
+.MathJax_SVG .MJX-monospace { font-family: var(--monospace); }
+.MathJax_SVG .MJX-sans-serif { font-family: sans-serif; }
+.MathJax_SVG { display: inline; font-style: normal; font-weight: 400; line-height: normal; zoom: 90%; text-indent: 0px; text-align: left; text-transform: none; letter-spacing: normal; word-spacing: normal; overflow-wrap: normal; white-space: nowrap; float: none; direction: ltr; max-width: none; max-height: none; min-width: 0px; min-height: 0px; border: 0px; padding: 0px; margin: 0px; }
+.MathJax_SVG * { transition: none 0s ease 0s; }
+.MathJax_SVG_Display svg { vertical-align: middle !important; margin-bottom: 0px !important; margin-top: 0px !important; }
+.os-windows.monocolor-emoji .md-emoji { font-family: "Segoe UI Symbol", sans-serif; }
+.md-diagram-panel > svg { max-width: 100%; }
+[lang="mermaid"] svg, [lang="flow"] svg { max-width: 100%; height: auto; }
+[lang="mermaid"] .node text { font-size: 1rem; }
+table tr th { border-bottom: 0px; }
+video { max-width: 100%; display: block; margin: 0px auto; }
+iframe { max-width: 100%; width: 100%; border: none; }
+.highlight td, .highlight tr { border: 0px; }
+svg[id^="mermaidChart"] { line-height: 1em; }
+mark { background: rgb(255, 255, 0); color: rgb(0, 0, 0); }
+.md-html-inline .md-plain, .md-html-inline strong, mark .md-inline-math, mark strong { color: inherit; }
+mark .md-meta { color: rgb(0, 0, 0); opacity: 0.3 !important; }
+
+
+html {
+	font-size: 19px;
+}
+
+html, body {
+	margin: auto;
+	background: #fefefe;
+}
+body {
+	font-family: "Vollkorn", Palatino, Times;
+	color: #333;
+	line-height: 1.4;
+	text-align: justify;
+}
+#write {
+	max-width: 960px;
+	margin: 0 auto;
+	margin-bottom: 2em;
+	line-height: 1.53;
+	padding-top: 40px;
+}
+
+/* Typography
+-------------------------------------------------------- */
+
+#write>h1:first-child,
+h1 {
+	margin-top: 1.6em;
+	font-weight: normal;
+}
+
+h1 {
+	font-size:3em;
+}
+
+h2 {
+	margin-top:2em;
+	font-weight: normal;
+}
+
+h3 {
+	font-weight: normal;
+	font-style: italic;
+	margin-top: 3em;
+}
+
+h1, 
+h2, 
+h3{
+	text-align: center;
+}
+
+h2:after{
+	border-bottom: 1px solid #2f2f2f;
+    content: '';
+    width: 100px;
+    display: block;
+    margin: 0 auto;
+    height: 1px;
+}
+
+h1+h2, h2+h3 {
+	margin-top: 0.83em;
+}
+
+p,
+.mathjax-block {
+	margin-top: 0;
+	-webkit-hypens: auto;
+	-moz-hypens: auto;
+	hyphens: auto;
+}
+ul {
+	list-style: square;
+	padding-left: 1.2em;
+}
+ol {
+	padding-left: 1.2em;
+}
+blockquote {
+	margin-left: 1em;
+	padding-left: 1em;
+	border-left: 1px solid #ddd;
+}
+code,
+pre {
+	font-family: "Consolas", "Menlo", "Monaco", monospace, serif;
+	font-size: .9em;
+	background: white;
+}
+.md-fences{
+	margin-left: 1em;
+	padding-left: 1em;
+	border: 1px solid #ddd;
+	padding-bottom: 8px;
+	padding-top: 6px;
+	margin-bottom: 1.5em;
+}
+
+a {
+	color: #2484c1;
+	text-decoration: none;
+}
+a:hover {
+	text-decoration: underline;
+}
+a img {
+	border: none;
+}
+h1 a,
+h1 a:hover {
+	color: #333;
+	text-decoration: none;
+}
+hr {
+	color: #ddd;
+	height: 1px;
+	margin: 2em 0;
+	border-top: solid 1px #ddd;
+	border-bottom: none;
+	border-left: 0;
+	border-right: 0;
+}
+.ty-table-edit {
+	background: #ededed;
+    padding-top: 4px;
+}
+table {
+	margin-bottom: 1.333333rem
+}
+table th,
+table td {
+	padding: 8px;
+	line-height: 1.333333rem;
+	vertical-align: top;
+	border-top: 1px solid #ddd
+}
+table th {
+	font-weight: bold
+}
+table thead th {
+	vertical-align: bottom
+}
+table caption+thead tr:first-child th,
+table caption+thead tr:first-child td,
+table colgroup+thead tr:first-child th,
+table colgroup+thead tr:first-child td,
+table thead:first-child tr:first-child th,
+table thead:first-child tr:first-child td {
+	border-top: 0
+}
+table tbody+tbody {
+	border-top: 2px solid #ddd
+}
+
+.task-list{
+	padding:0;
+}
+
+.md-task-list-item {
+	padding-left: 1.6rem;
+}
+
+.md-task-list-item > input:before {
+	content: '\221A';
+	display: inline-block;
+	width: 1.33333333rem;
+  	height: 1.6rem;
+	vertical-align: middle;
+	text-align: center;
+	color: #ddd;
+	background-color: #fefefe;
+}
+
+.md-task-list-item > input:checked:before,
+.md-task-list-item > input[checked]:before{
+	color: inherit;
+}
+.md-tag {
+	color: inherit;
+	font: inherit;
+}
+#write pre.md-meta-block {
+	min-height: 35px;
+	padding: 0.5em 1em;
+}
+#write pre.md-meta-block {
+	white-space: pre;
+	background: #f8f8f8;
+	border: 0px;
+	color: #999;
+	
+	width: 100vw;
+	max-width: calc(100% + 60px);
+	margin-left: -30px;
+	border-left: 30px #f8f8f8 solid;
+	border-right: 30px #f8f8f8 solid;
+
+	margin-bottom: 2em;
+	margin-top: -1.3333333333333rem;
+	padding-top: 26px;
+	padding-bottom: 10px;
+	line-height: 1.8em;
+	font-size: 0.9em;
+	font-size: 0.76em;
+	padding-left: 0;
+}
+.md-img-error.md-image>.md-meta{
+	vertical-align: bottom;
+}
+#write>h5.md-focus:before {
+	top: 2px;
+}
+
+.md-toc {
+	margin-top: 40px;
+}
+
+.md-toc-content {
+	padding-bottom: 20px;
+}
+
+.outline-expander:before {
+	color: inherit;
+	font-size: 14px;
+	top: auto;
+	content: "\f0da";
+	font-family: FontAwesome;
+}
+
+.outline-expander:hover:before,
+.outline-item-open>.outline-item>.outline-expander:before {
+  	content: "\f0d7";
+}
+
+/** source code mode */
+#typora-source {
+	font-family: Courier, monospace;
+    color: #6A6A6A;
+}
+
+.html-for-mac #typora-sidebar {
+    -webkit-box-shadow: 0 6px 12px rgba(0, 0, 0, .175);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, .175);
+}
+
+.cm-s-typora-default .cm-header, 
+.cm-s-typora-default .cm-property,
+.CodeMirror.cm-s-typora-default div.CodeMirror-cursor {
+	color: #428bca;
+}
+
+.cm-s-typora-default .cm-atom, .cm-s-typora-default .cm-number {
+	color: #777777;
+}
+
+.typora-node .file-list-item-parent-loc, 
+.typora-node .file-list-item-time, 
+.typora-node .file-list-item-summary {
+	font-family: arial, sans-serif;
+}
+
+.md-task-list-item>input {
+    margin-left: -1.3em;
+    margin-top: calc(1rem - 12px);
+}
+
+.md-mathjax-midline {
+	background: #fafafa;
+}
+
+.md-fences .code-tooltip {
+	bottom: -2em !important;
+}
+
+.dropdown-menu .divider {
+	border-color: #e5e5e5;
+}
+
+
+</style>
+</head>
+<body class='typora-export os-windows' >
+<div  id='write'  class = 'is-node'><h1><a name="starlink" class="md-header-anchor"></a><span>starlink</span></h1><h2><a name="1-美音音标" class="md-header-anchor"></a><span>1. 美音音标</span></h2><style>
+    p { font-size: 20px;}
+    p ruby { color: #808080; font-size: 0.9em; ruby-position: under; /* 注音放在下方，默认是 over（上方） */}
+    p rt { color: #373737; font-size: 0.9em;}
+</style>
+<p><ruby>Panetta<rt>pə.ˈne.tə</rt></ruby> <ruby>Demands<rt>ˌdi.ˈmændz</rt></ruby> <ruby>Probe<rt>proub</rt></ruby> <ruby>into<rt>ˌin.ˈtuː</rt></ruby> <ruby>SpaceX<rt>&lt;spacex&gt;</rt></ruby> <ruby>Starlink<rt>&lt;starlink&gt;</rt></ruby> <ruby>Limits<rt>ˈli.məts</rt></ruby> <ruby>in<rt>in</rt></ruby> <ruby>Ukraine.<rt>juː.ˈkrein</rt></ruby></p><p><ruby>SpaceX<rt>&lt;spacex&gt;</rt></ruby> <ruby>admitted<rt>əd.ˈmi.təd</rt></ruby> <ruby>on<rt>ɑːn</rt></ruby> <ruby>December<rt>də.ˈsem.bər</rt></ruby> <ruby>23<rt>ˈtwen.tiˈθriː</rt></ruby> <ruby>to<rt>tə</rt></ruby> <ruby>capping<rt>ˈkæp.iŋ</rt></ruby> <ruby>Starlink<rt>&lt;starlink&gt;</rt></ruby> <ruby>speeds<rt>ˈspiːdz</rt></ruby> <ruby>at<rt>ət</rt></ruby> <ruby>80<rt>ˈei.ti</rt></ruby> <ruby>mph<rt>ˈem.ˈpiː.ˈeitʃ</rt></ruby> <ruby>in<rt>in</rt></ruby> <ruby>Ukraine<rt>juː.ˈkrein</rt></ruby> <ruby>from<rt>frəm</rt></ruby> <ruby>mid-October<rt>&lt;mid-october&gt;</rt></ruby> <ruby>after<rt>ˈæf.tər</rt></ruby> <ruby>finding<rt>ˈfaind.iŋ</rt></ruby> <ruby>unauthorized<rt>ʌ.ˈnɔ.θə.ˌraizd</rt></ruby> <ruby>drone<rt>ˈdroun</rt></ruby> <ruby>use<rt>ˈjuːs</rt></ruby> <ruby>violated<rt>ˈvai.ə.leit.id</rt></ruby> <ruby>its<rt>its</rt></ruby> <ruby>terms<rt>ˈtəːrmz</rt></ruby> <ruby>banning<rt>ˈbæn.iŋ</rt></ruby> <ruby>airborne<rt>ˈer.ˌbɔːrn</rt></ruby> <ruby>operations.<rt>ˌɑː.pə.ˈreiʃ.ənz</rt></ruby> <ruby>The<rt>ðə</rt></ruby> <ruby>company<rt>ˈkʌm.pə.ni</rt></ruby> <ruby>lifted<rt>ˈlif.təd</rt></ruby> <ruby>limits<rt>ˈli.məts</rt></ruby> <ruby>on<rt>ɑːn</rt></ruby> <ruby>contracted<rt>ˈkɑːn.træk.təd</rt></ruby> <ruby>lines<rt>ˈlainz</rt></ruby> <ruby>in<rt>in</rt></ruby> <ruby>Ukrainian<rt>juː.ˈkrei.niən</rt></ruby> <ruby>areas<rt>ˈe.riəz</rt></ruby> <ruby>to<rt>tə</rt></ruby> <ruby>aid<rt>ˈeid</rt></ruby> <ruby>civilians<rt>sə.ˈvi.ljənz</rt></ruby> <ruby>but<rt>bət</rt></ruby> <ruby>kept<rt>ˈkept</rt></ruby> <ruby>them<rt>ðəm</rt></ruby> <ruby>in<rt>in</rt></ruby> <ruby>Russian-held<rt>&lt;russian-held&gt;</rt></ruby> <ruby>zones;<rt>ˈzounz</rt></ruby> <ruby>Ukrainian<rt>juː.ˈkrei.niən</rt></ruby> <ruby>reports<rt>rə.ˈpɔːrts</rt></ruby> <ruby>say<rt>ˈsei</rt></ruby> <ruby>this<rt>ðis</rt></ruby> <ruby>hurt<rt>ˈhəːrt</rt></ruby> <ruby>drone<rt>ˈdroun</rt></ruby> <ruby>interceptors,<rt>ˌin.tər.ˈsep.tərz</rt></ruby> <ruby>risking<rt>ˈrisk.iŋ</rt></ruby> <ruby>more<rt>ˈmɔːr</rt></ruby> <ruby>civilian<rt>sə.ˈvi.ljən</rt></ruby> <ruby>harm<rt>ˈhɑːrm</rt></ruby> <ruby>from<rt>frəm</rt></ruby> <ruby>Shahed<rt>&lt;shahed&gt;</rt></ruby> <ruby>attacks.<rt>ə.ˈtæks</rt></ruby> <ruby>Musk<rt>ˈməsk</rt></ruby> <ruby>defended<rt>də.ˈfen.dəd</rt></ruby> <ruby>the<rt>ðə</rt></ruby> <ruby>moves,<rt>ˈmuːvz</rt></ruby> <ruby>stressing<rt>ˈstres.iŋ</rt></ruby> <ruby>civilian<rt>sə.ˈvi.ljən</rt></ruby> <ruby>Starlink<rt>&lt;starlink&gt;</rt></ruby> <ruby>isn't<rt>ˈi.zənt</rt></ruby> <ruby>for<rt>fər</rt></ruby> <ruby>offense<rt>ə.ˈfens</rt></ruby> <ruby>and<rt>ənd</rt></ruby> <ruby>pointing<rt>ˌpɔint.iŋ</rt></ruby> <ruby>to<rt>tə</rt></ruby> <ruby>Pentagon<rt>ˈpen.ti.ˌɡɑːn</rt></ruby> <ruby>control<rt>kənˈtroul</rt></ruby> <ruby>of<rt>əv</rt></ruby> <ruby>military<rt>ˈmi.lə.ˌte.ri</rt></ruby> <ruby>Starshield<rt>&lt;starshield&gt;</rt></ruby> <ruby>amid<rt>ə.ˈmid</rt></ruby> <ruby>funding<rt>ˈfʌnd.iŋ</rt></ruby> <ruby>delays.<rt>də.ˈleiz</rt></ruby> <ruby>Lawmakers<rt>ˈlɔ.ˌmekərz</rt></ruby> <ruby>plan<rt>ˈplæn</rt></ruby> <ruby>hearings<rt>ˈhi.riŋz</rt></ruby> <ruby>as<rt>əz</rt></ruby> <ruby>Democrats<rt>ˈde.mə.ˌkræts</rt></ruby> <ruby>take<rt>ˈteik</rt></ruby> <ruby>House<rt>ˈhaus</rt></ruby> <ruby>control.<rt>kənˈtroul</rt></ruby></p><h2><a name="2-固定搭配固定用法及特殊语法" class="md-header-anchor"></a><span>2. 固定搭配、固定用法及特殊语法</span></h2><ul><li><p><strong><span>demand a probe into sth</span></strong><span> - 要求对某事展开调查</span></p><ul><li><span>解释：probe 作名词，常与 into 搭配，指针对某问题的正式调查；标题中省略冠词 a，属新闻标题的省略写法。</span></li><li><span>原文：“Panetta Demands Probe into SpaceX Starlink Limits in Ukraine.”</span></li></ul></li><li><p><strong><span>admit to doing sth</span></strong><span> - 承认做了某事</span></p><ul><li><span>解释：admit to 后接动名词，比 admit doing 更常见于正式报道；此处 to capping 引出所承认的行为。</span></li><li><span>原文：“SpaceX admitted on December 23 to capping Starlink speeds at 80 mph”</span></li></ul></li><li><p><strong><span>cap sth at + 数量</span></strong><span> - 把某物上限设定为……</span></p><ul><li><span>解释：cap 作动词意为“设上限”，at 引出上限值；名词形式为 a cap on sth。</span></li><li><span>原文：“capping Starlink speeds at 80 mph”</span></li></ul></li><li><p><strong><span>after finding (that) + 从句</span></strong><span> - 在发现……之后</span></p><ul><li><span>解释：after 后接动名词短语作时间状语；finding 后省略了 that，宾语从句为 unauthorized drone use violated its terms。</span></li><li><span>原文：“after finding unauthorized drone use violated its terms banning airborne operations”</span></li></ul></li><li><p><strong><span>violate one&#39;s terms</span></strong><span> - 违反服务条款</span></p><ul><li><span>解释：terms 在此指“条款、条件”，常与 violate、breach、comply with 搭配。</span></li><li><span>原文：“violated its terms banning airborne operations”</span></li></ul></li><li><p><strong><span>ban doing sth / terms banning sth</span></strong><span> - 禁止做某事</span></p><ul><li><span>解释：ban 后接动名词；此处 banning airborne operations 为现在分词短语作后置定语，修饰 terms，相当于 which ban。</span></li><li><span>原文：“its terms banning airborne operations”</span></li></ul></li><li><p><strong><span>lift limits on sth</span></strong><span> - 解除对某事的限制</span></p><ul><li><span>解释：lift 与 limits、ban、restrictions 等搭配，意为“取消、解除”；on 引出受限对象。</span></li><li><span>原文：“The company lifted limits on contracted lines in Ukrainian areas”</span></li></ul></li><li><p><strong><span>aid civilians / civilian harm</span></strong><span> - 援助平民、平民伤亡</span></p><ul><li><span>解释：aid 可作动词（=help）也可作名词（humanitarian aid）；civilian 作定语时表示“民用的、平民的”。</span></li><li><span>原文：“to aid civilians”“risking more civilian harm from Shahed attacks”</span></li></ul></li><li><p><strong><span>Russian-held zones</span></strong><span> - 俄控区</span></p><ul><li><span>解释：名词 + 过去分词构成复合形容词，表示“被……控制的”，如 enemy-held territory。</span></li><li><span>原文：“kept them in Russian-held zones”</span></li></ul></li><li><p><strong><span>risk sth / risk doing sth</span></strong><span> - 使……有风险、冒着……的风险</span></p><ul><li><span>解释：此处 risking more civilian harm 为现在分词短语作结果状语，说明前述做法的连带后果。</span></li><li><span>原文：“risking more civilian harm from Shahed attacks”</span></li></ul></li><li><p><strong><span>defend the moves</span></strong><span> - 为这些举措辩护</span></p><ul><li><span>解释：defend 可接人、观点、决定；the moves 指前面一系列限速与解限操作，复数表“一连串动作”。</span></li><li><span>原文：“Musk defended the moves”</span></li></ul></li><li><p><strong><span>stress (that) + 从句</span></strong><span> - 强调……</span></p><ul><li><span>解释：stress 后接宾语从句时常省略 that；与 emphasizing、insisting 属同类报道动词。</span></li><li><span>原文：“stressing civilian Starlink isn&#39;t for offense”</span></li></ul></li><li><p><strong><span>be for sth</span></strong><span> - 用于、目的在于</span></p><ul><li><span>解释：be for 表示用途或目的，此处 isn&#39;t for offense 意为“不是用于进攻”。</span></li><li><span>原文：“civilian Starlink isn&#39;t for offense”</span></li></ul></li><li><p><strong><span>point to sth</span></strong><span> - 指出、把原因归于</span></p><ul><li><span>解释：point to 在报道中常引出证据或解释性事实，此处与 stressing 并列作伴随状语。</span></li><li><span>原文：“pointing to Pentagon control of military Starshield”</span></li></ul></li><li><p><strong><span>amid + 名词</span></strong><span> - 在……之中、在……背景下</span></p><ul><li><span>解释：amid 为介词，后接名词短语，多用于描述事件发生的外部环境，不接从句。</span></li><li><span>原文：“amid funding delays”</span></li></ul></li><li><p><strong><span>take control (of sth)</span></strong><span> - 取得对……的控制权</span></p><ul><li><span>解释：take 与 control、office、power 等搭配，表示“夺取、赢得”；此处 House control 省略 of the House。</span></li><li><span>原文：“as Democrats take House control”</span></li></ul></li><li><p><strong><span>as + 从句（一般现在时表将来）</span></strong><span> - 随着……、当……时</span></p><ul><li><span>解释：as 引导时间或原因状语从句；新闻英语常用一般现在时表即将发生的事。</span></li><li><span>原文：“Lawmakers plan hearings as Democrats take House control.”</span></li></ul></li><li><p><strong><span>新闻标题省略结构</span></strong><span> - 标题体</span></p><ul><li><span>解释：标题中常省略冠词、be 动词，并用一般现在时表已发生或即将发生的事；本标题即省去 a probe 的冠词。</span></li><li><span>原文：“Panetta Demands Probe into SpaceX Starlink Limits in Ukraine.”</span></li></ul></li></ul><h2><a name="3-中文释义" class="md-header-anchor"></a><span>3. 中文释义</span></h2><p><span>帕内塔要求调查 SpaceX 星链在乌克兰的限速问题。</span></p><p><span>SpaceX 于12月23日承认，自10月中旬起把乌克兰境内星链的网速上限设为每小时80英里（约129公里），原因是该公司发现未经授权的无人机使用违反了其禁止空中运行的条款。公司解除了乌克兰部分地区合同线路的限速以帮助平民，但在俄控区仍保留限制；乌克兰方面的报道称，此举影响了无人机拦截器，使“沙赫德”袭击造成更多平民伤亡的风险上升。马斯克为这些举措辩护，强调民用星链并非用于进攻，并指出军用“星盾”（Starshield）由五角大楼掌控，而后者正面临资金延迟。随着民主党拿下众议院控制权，议员们计划举行听证会。</span></p><h2><a name="4-人名地名缩写词" class="md-header-anchor"></a><span>4. 人名、地名、缩写词</span></h2><ul><li><p><strong><span>Panetta</span></strong><span> [pəˈnetə]</span></p><ul><li><span>释义：帕内塔，意大利裔美国姓氏；最知名者为莱昂·帕内塔（Leon Panetta），曾任美国中央情报局局长与国防部长，此处指要求调查的政界人士。</span></li></ul></li><li><p><strong><span>SpaceX</span></strong><span> [ˈspeɪs eks]</span></p><ul><li><span>释义：美国太空探索技术公司（Space Exploration Technologies Corp.），马斯克创立，运营星链与星盾等业务。</span></li></ul></li><li><p><strong><span>Starlink</span></strong><span> [ˈstɑrlɪŋk]</span></p><ul><li><span>释义：星链，SpaceX 的低轨卫星互联网服务，向个人、企业与政府提供宽带接入；文中被指在乌克兰设置了网速上限。</span></li></ul></li><li><p><strong><span>Starshield</span></strong><span> [ˈstɑrʃiːld]</span></p><ul><li><span>释义：星盾，SpaceX 面向美国国防与情报机构的军用卫星业务线，与民用星链分属不同体系。</span></li></ul></li><li><p><strong><span>Pentagon</span></strong><span> [ˈpentəɡɑn]</span></p><ul><li><span>释义：五角大楼，美国国防部所在地，常用作美国国防部的代称。</span></li></ul></li><li><p><strong><span>Shahed</span></strong><span> [ʃɑˈhed]</span></p><ul><li><span>释义：“沙赫德”，伊朗研制的自杀式无人机系列（如 Shahed-136），俄方在乌克兰战场大量使用。波斯语原意为“见证者”。</span></li></ul></li><li><p><strong><span>Musk</span></strong><span> [mʌsk]</span></p><ul><li><span>释义：马斯克（Elon Musk），SpaceX 首席执行官，文中为其限速决策作公开辩护。</span></li></ul></li><li><p><strong><span>Democrats</span></strong><span> [ˈdeməkræts]</span></p><ul><li><span>释义：美国民主党人（Democratic Party），文中指该党在众议院选举中取得多数。</span></li></ul></li><li><p><strong><span>House</span></strong><span> [haʊs]</span></p><ul><li><span>释义：众议院，即美国国会众议院（House of Representatives）的简称。</span></li></ul></li><li><p><strong><span>Ukraine / Ukrainian</span></strong><span> [juˈkreɪn] / [juˈkreɪniən]</span></p><ul><li><span>释义：乌克兰／乌克兰的、乌克兰人；文中指星链服务所在国及其官方与媒体方面的说法。</span></li></ul></li></ul><h2><a name="5-时间年代及发音" class="md-header-anchor"></a><span>5. 时间、年代及发音</span></h2><ul><li><p><strong><span>December 23</span></strong><span> [dɪˈsembər ˈtwenti ˈθɜrd]</span></p><ul><li><span>释义：12月23日，SpaceX 公开承认限速事实的日期；原文未给出年份，据上下文应为当年年末。</span></li></ul></li><li><p><strong><span>mid-October</span></strong><span> [ˌmɪd ɑkˈtoʊbər]</span></p><ul><li><span>释义：10月中旬，即限速措施开始实施的时间起点（from mid-October 表示“自10月中旬起”）。</span></li></ul></li></ul></div>
+</body>
+</html>

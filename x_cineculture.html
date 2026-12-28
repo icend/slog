@@ -1,0 +1,446 @@
+<!doctype html>
+<html>
+<head>
+<meta charset='UTF-8'><meta name='viewport' content='width=device-width initial-scale=1'>
+<title>x_cineculture</title><style type='text/css'>html {overflow-x: initial !important;}:root { --bg-color:#ffffff; --text-color:#333333; --select-text-bg-color:#B5D6FC; --select-text-font-color:auto; --monospace:"Lucida Console",Consolas,"Courier",monospace; }
+html { font-size: 14px; background-color: var(--bg-color); color: var(--text-color); font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; -webkit-font-smoothing: antialiased; }
+body { margin: 0px; padding: 0px; height: auto; bottom: 0px; top: 0px; left: 0px; right: 0px; font-size: 1rem; line-height: 1.42857; overflow-x: hidden; background: inherit; tab-size: 4; }
+iframe { margin: auto; }
+a.url { word-break: break-all; }
+a:active, a:hover { outline: 0px; }
+.in-text-selection, ::selection { text-shadow: none; background: var(--select-text-bg-color); color: var(--select-text-font-color); }
+#write { margin: 0px auto; height: auto; width: inherit; word-break: normal; overflow-wrap: break-word; position: relative; white-space: normal; overflow-x: visible; padding-top: 40px; }
+#write.first-line-indent p { text-indent: 2em; }
+#write.first-line-indent li p, #write.first-line-indent p * { text-indent: 0px; }
+#write.first-line-indent li { margin-left: 2em; }
+.for-image #write { padding-left: 8px; padding-right: 8px; }
+body.typora-export { padding-left: 30px; padding-right: 30px; }
+.typora-export .footnote-line, .typora-export li, .typora-export p { white-space: pre-wrap; }
+@media screen and (max-width: 500px) {
+  body.typora-export { padding-left: 0px; padding-right: 0px; }
+  #write { padding-left: 20px; padding-right: 20px; }
+  .CodeMirror-sizer { margin-left: 0px !important; }
+  .CodeMirror-gutters { display: none !important; }
+}
+#write li > figure:last-child { margin-bottom: 0.5rem; }
+#write ol, #write ul { position: relative; }
+img { max-width: 100%; vertical-align: middle; }
+button, input, select, textarea { color: inherit; font: inherit; }
+input[type="checkbox"], input[type="radio"] { line-height: normal; padding: 0px; }
+*, ::after, ::before { box-sizing: border-box; }
+#write h1, #write h2, #write h3, #write h4, #write h5, #write h6, #write p, #write pre { width: inherit; }
+#write h1, #write h2, #write h3, #write h4, #write h5, #write h6, #write p { position: relative; }
+p { line-height: inherit; }
+h1, h2, h3, h4, h5, h6 { break-after: avoid-page; break-inside: avoid; orphans: 2; }
+p { orphans: 4; }
+h1 { font-size: 2rem; }
+h2 { font-size: 1.8rem; }
+h3 { font-size: 1.6rem; }
+h4 { font-size: 1.4rem; }
+h5 { font-size: 1.2rem; }
+h6 { font-size: 1rem; }
+.md-math-block, .md-rawblock, h1, h2, h3, h4, h5, h6, p { margin-top: 1rem; margin-bottom: 1rem; }
+.hidden { display: none; }
+.md-blockmeta { color: rgb(204, 204, 204); font-weight: 700; font-style: italic; }
+a { cursor: pointer; }
+sup.md-footnote { padding: 2px 4px; background-color: rgba(238, 238, 238, 0.7); color: rgb(85, 85, 85); border-radius: 4px; cursor: pointer; }
+sup.md-footnote a, sup.md-footnote a:hover { color: inherit; text-transform: inherit; text-decoration: inherit; }
+#write input[type="checkbox"] { cursor: pointer; width: inherit; height: inherit; }
+figure { overflow-x: auto; margin: 1.2em 0px; max-width: calc(100% + 16px); padding: 0px; }
+figure > table { margin: 0px !important; }
+tr { break-inside: avoid; break-after: auto; }
+thead { display: table-header-group; }
+table { border-collapse: collapse; border-spacing: 0px; width: 100%; overflow: auto; break-inside: auto; text-align: left; }
+table.md-table td { min-width: 32px; }
+.CodeMirror-gutters { border-right: 0px; background-color: inherit; }
+.CodeMirror-linenumber { user-select: none; }
+.CodeMirror { text-align: left; }
+.CodeMirror-placeholder { opacity: 0.3; }
+.CodeMirror pre { padding: 0px 4px; }
+.CodeMirror-lines { padding: 0px; }
+div.hr:focus { cursor: none; }
+#write pre { white-space: pre-wrap; }
+#write.fences-no-line-wrapping pre { white-space: pre; }
+#write pre.ty-contain-cm { white-space: normal; }
+.CodeMirror-gutters { margin-right: 4px; }
+.md-fences { font-size: 0.9rem; display: block; break-inside: avoid; text-align: left; overflow: visible; white-space: pre; background: inherit; position: relative !important; }
+.md-diagram-panel { width: 100%; margin-top: 10px; text-align: center; padding-top: 0px; padding-bottom: 8px; overflow-x: auto; }
+#write .md-fences.mock-cm { white-space: pre-wrap; }
+.md-fences.md-fences-with-lineno { padding-left: 0px; }
+#write.fences-no-line-wrapping .md-fences.mock-cm { white-space: pre; overflow-x: auto; }
+.md-fences.mock-cm.md-fences-with-lineno { padding-left: 8px; }
+.CodeMirror-line, twitterwidget { break-inside: avoid; }
+.footnotes { opacity: 0.8; font-size: 0.9rem; margin-top: 1em; margin-bottom: 1em; }
+.footnotes + .footnotes { margin-top: 0px; }
+.md-reset { margin: 0px; padding: 0px; border: 0px; outline: 0px; vertical-align: top; background: 0px 0px; text-decoration: none; text-shadow: none; float: none; position: static; width: auto; height: auto; white-space: nowrap; cursor: inherit; -webkit-tap-highlight-color: transparent; line-height: normal; font-weight: 400; text-align: left; box-sizing: content-box; direction: ltr; }
+li div { padding-top: 0px; }
+blockquote { margin: 1rem 0px; }
+li .mathjax-block, li p { margin: 0.5rem 0px; }
+li { margin: 0px; position: relative; }
+blockquote > :last-child { margin-bottom: 0px; }
+blockquote > :first-child, li > :first-child { margin-top: 0px; }
+.footnotes-area { color: rgb(136, 136, 136); margin-top: 0.714rem; padding-bottom: 0.143rem; white-space: normal; }
+#write .footnote-line { white-space: pre-wrap; }
+@media print {
+  body, html { border: 1px solid transparent; height: 99%; break-after: avoid; break-before: avoid; }
+  #write { margin-top: 0px; padding-top: 0px; border-color: transparent !important; }
+  .typora-export * { -webkit-print-color-adjust: exact; }
+  html.blink-to-pdf { font-size: 13px; }
+  .typora-export #write { padding-left: 32px; padding-right: 32px; padding-bottom: 0px; break-after: avoid; }
+  .typora-export #write::after { height: 0px; }
+}
+.footnote-line { margin-top: 0.714em; font-size: 0.7em; }
+a img, img a { cursor: pointer; }
+pre.md-meta-block { font-size: 0.8rem; min-height: 0.8rem; white-space: pre-wrap; background: rgb(204, 204, 204); display: block; overflow-x: hidden; }
+p > .md-image:only-child:not(.md-img-error) img, p > img:only-child { display: block; margin: auto; }
+p > .md-image:only-child { display: inline-block; width: 100%; }
+#write .MathJax_Display { margin: 0.8em 0px 0px; }
+.md-math-block { width: 100%; }
+.md-math-block:not(:empty)::after { display: none; }
+[contenteditable="true"]:active, [contenteditable="true"]:focus { outline: 0px; box-shadow: none; }
+.md-task-list-item { position: relative; list-style-type: none; }
+.task-list-item.md-task-list-item { padding-left: 0px; }
+.md-task-list-item > input { position: absolute; top: 0px; left: 0px; margin-left: -1.2em; margin-top: calc(1em - 10px); border: none; }
+.math { font-size: 1rem; }
+.md-toc { min-height: 3.58rem; position: relative; font-size: 0.9rem; border-radius: 10px; }
+.md-toc-content { position: relative; margin-left: 0px; }
+.md-toc-content::after, .md-toc::after { display: none; }
+.md-toc-item { display: block; color: rgb(65, 131, 196); }
+.md-toc-item a { text-decoration: none; }
+.md-toc-inner:hover { text-decoration: underline; }
+.md-toc-inner { display: inline-block; cursor: pointer; }
+.md-toc-h1 .md-toc-inner { margin-left: 0px; font-weight: 700; }
+.md-toc-h2 .md-toc-inner { margin-left: 2em; }
+.md-toc-h3 .md-toc-inner { margin-left: 4em; }
+.md-toc-h4 .md-toc-inner { margin-left: 6em; }
+.md-toc-h5 .md-toc-inner { margin-left: 8em; }
+.md-toc-h6 .md-toc-inner { margin-left: 10em; }
+@media screen and (max-width: 48em) {
+  .md-toc-h3 .md-toc-inner { margin-left: 3.5em; }
+  .md-toc-h4 .md-toc-inner { margin-left: 5em; }
+  .md-toc-h5 .md-toc-inner { margin-left: 6.5em; }
+  .md-toc-h6 .md-toc-inner { margin-left: 8em; }
+}
+a.md-toc-inner { font-size: inherit; font-style: inherit; font-weight: inherit; line-height: inherit; }
+.footnote-line a:not(.reversefootnote) { color: inherit; }
+.md-attr { display: none; }
+.md-fn-count::after { content: "."; }
+code, pre, samp, tt { font-family: var(--monospace); }
+kbd { margin: 0px 0.1em; padding: 0.1em 0.6em; font-size: 0.8em; color: rgb(36, 39, 41); background: rgb(255, 255, 255); border: 1px solid rgb(173, 179, 185); border-radius: 3px; box-shadow: rgba(12, 13, 14, 0.2) 0px 1px 0px, rgb(255, 255, 255) 0px 0px 0px 2px inset; white-space: nowrap; vertical-align: middle; }
+.md-comment { color: rgb(162, 127, 3); opacity: 0.8; font-family: var(--monospace); }
+code { text-align: left; vertical-align: initial; }
+a.md-print-anchor { white-space: pre !important; border-width: initial !important; border-style: none !important; border-color: initial !important; display: inline-block !important; position: absolute !important; width: 1px !important; right: 0px !important; outline: 0px !important; background: 0px 0px !important; text-decoration: initial !important; text-shadow: initial !important; }
+.md-inline-math .MathJax_SVG .noError { display: none !important; }
+.html-for-mac .inline-math-svg .MathJax_SVG { vertical-align: 0.2px; }
+.md-math-block .MathJax_SVG_Display { text-align: center; margin: 0px; position: relative; text-indent: 0px; max-width: none; max-height: none; min-height: 0px; min-width: 100%; width: auto; overflow-y: hidden; display: block !important; }
+.MathJax_SVG_Display, .md-inline-math .MathJax_SVG_Display { width: auto; margin: inherit; display: inline-block !important; }
+.MathJax_SVG .MJX-monospace { font-family: var(--monospace); }
+.MathJax_SVG .MJX-sans-serif { font-family: sans-serif; }
+.MathJax_SVG { display: inline; font-style: normal; font-weight: 400; line-height: normal; zoom: 90%; text-indent: 0px; text-align: left; text-transform: none; letter-spacing: normal; word-spacing: normal; overflow-wrap: normal; white-space: nowrap; float: none; direction: ltr; max-width: none; max-height: none; min-width: 0px; min-height: 0px; border: 0px; padding: 0px; margin: 0px; }
+.MathJax_SVG * { transition: none 0s ease 0s; }
+.MathJax_SVG_Display svg { vertical-align: middle !important; margin-bottom: 0px !important; margin-top: 0px !important; }
+.os-windows.monocolor-emoji .md-emoji { font-family: "Segoe UI Symbol", sans-serif; }
+.md-diagram-panel > svg { max-width: 100%; }
+[lang="mermaid"] svg, [lang="flow"] svg { max-width: 100%; height: auto; }
+[lang="mermaid"] .node text { font-size: 1rem; }
+table tr th { border-bottom: 0px; }
+video { max-width: 100%; display: block; margin: 0px auto; }
+iframe { max-width: 100%; width: 100%; border: none; }
+.highlight td, .highlight tr { border: 0px; }
+svg[id^="mermaidChart"] { line-height: 1em; }
+mark { background: rgb(255, 255, 0); color: rgb(0, 0, 0); }
+.md-html-inline .md-plain, .md-html-inline strong, mark .md-inline-math, mark strong { color: inherit; }
+mark .md-meta { color: rgb(0, 0, 0); opacity: 0.3 !important; }
+
+
+html {
+	font-size: 19px;
+}
+
+html, body {
+	margin: auto;
+	background: #fefefe;
+}
+body {
+	font-family: "Vollkorn", Palatino, Times;
+	color: #333;
+	line-height: 1.4;
+	text-align: justify;
+}
+#write {
+	max-width: 960px;
+	margin: 0 auto;
+	margin-bottom: 2em;
+	line-height: 1.53;
+	padding-top: 40px;
+}
+
+/* Typography
+-------------------------------------------------------- */
+
+#write>h1:first-child,
+h1 {
+	margin-top: 1.6em;
+	font-weight: normal;
+}
+
+h1 {
+	font-size:3em;
+}
+
+h2 {
+	margin-top:2em;
+	font-weight: normal;
+}
+
+h3 {
+	font-weight: normal;
+	font-style: italic;
+	margin-top: 3em;
+}
+
+h1, 
+h2, 
+h3{
+	text-align: center;
+}
+
+h2:after{
+	border-bottom: 1px solid #2f2f2f;
+    content: '';
+    width: 100px;
+    display: block;
+    margin: 0 auto;
+    height: 1px;
+}
+
+h1+h2, h2+h3 {
+	margin-top: 0.83em;
+}
+
+p,
+.mathjax-block {
+	margin-top: 0;
+	-webkit-hypens: auto;
+	-moz-hypens: auto;
+	hyphens: auto;
+}
+ul {
+	list-style: square;
+	padding-left: 1.2em;
+}
+ol {
+	padding-left: 1.2em;
+}
+blockquote {
+	margin-left: 1em;
+	padding-left: 1em;
+	border-left: 1px solid #ddd;
+}
+code,
+pre {
+	font-family: "Consolas", "Menlo", "Monaco", monospace, serif;
+	font-size: .9em;
+	background: white;
+}
+.md-fences{
+	margin-left: 1em;
+	padding-left: 1em;
+	border: 1px solid #ddd;
+	padding-bottom: 8px;
+	padding-top: 6px;
+	margin-bottom: 1.5em;
+}
+
+a {
+	color: #2484c1;
+	text-decoration: none;
+}
+a:hover {
+	text-decoration: underline;
+}
+a img {
+	border: none;
+}
+h1 a,
+h1 a:hover {
+	color: #333;
+	text-decoration: none;
+}
+hr {
+	color: #ddd;
+	height: 1px;
+	margin: 2em 0;
+	border-top: solid 1px #ddd;
+	border-bottom: none;
+	border-left: 0;
+	border-right: 0;
+}
+.ty-table-edit {
+	background: #ededed;
+    padding-top: 4px;
+}
+table {
+	margin-bottom: 1.333333rem
+}
+table th,
+table td {
+	padding: 8px;
+	line-height: 1.333333rem;
+	vertical-align: top;
+	border-top: 1px solid #ddd
+}
+table th {
+	font-weight: bold
+}
+table thead th {
+	vertical-align: bottom
+}
+table caption+thead tr:first-child th,
+table caption+thead tr:first-child td,
+table colgroup+thead tr:first-child th,
+table colgroup+thead tr:first-child td,
+table thead:first-child tr:first-child th,
+table thead:first-child tr:first-child td {
+	border-top: 0
+}
+table tbody+tbody {
+	border-top: 2px solid #ddd
+}
+
+.task-list{
+	padding:0;
+}
+
+.md-task-list-item {
+	padding-left: 1.6rem;
+}
+
+.md-task-list-item > input:before {
+	content: '\221A';
+	display: inline-block;
+	width: 1.33333333rem;
+  	height: 1.6rem;
+	vertical-align: middle;
+	text-align: center;
+	color: #ddd;
+	background-color: #fefefe;
+}
+
+.md-task-list-item > input:checked:before,
+.md-task-list-item > input[checked]:before{
+	color: inherit;
+}
+.md-tag {
+	color: inherit;
+	font: inherit;
+}
+#write pre.md-meta-block {
+	min-height: 35px;
+	padding: 0.5em 1em;
+}
+#write pre.md-meta-block {
+	white-space: pre;
+	background: #f8f8f8;
+	border: 0px;
+	color: #999;
+	
+	width: 100vw;
+	max-width: calc(100% + 60px);
+	margin-left: -30px;
+	border-left: 30px #f8f8f8 solid;
+	border-right: 30px #f8f8f8 solid;
+
+	margin-bottom: 2em;
+	margin-top: -1.3333333333333rem;
+	padding-top: 26px;
+	padding-bottom: 10px;
+	line-height: 1.8em;
+	font-size: 0.9em;
+	font-size: 0.76em;
+	padding-left: 0;
+}
+.md-img-error.md-image>.md-meta{
+	vertical-align: bottom;
+}
+#write>h5.md-focus:before {
+	top: 2px;
+}
+
+.md-toc {
+	margin-top: 40px;
+}
+
+.md-toc-content {
+	padding-bottom: 20px;
+}
+
+.outline-expander:before {
+	color: inherit;
+	font-size: 14px;
+	top: auto;
+	content: "\f0da";
+	font-family: FontAwesome;
+}
+
+.outline-expander:hover:before,
+.outline-item-open>.outline-item>.outline-expander:before {
+  	content: "\f0d7";
+}
+
+/** source code mode */
+#typora-source {
+	font-family: Courier, monospace;
+    color: #6A6A6A;
+}
+
+.html-for-mac #typora-sidebar {
+    -webkit-box-shadow: 0 6px 12px rgba(0, 0, 0, .175);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, .175);
+}
+
+.cm-s-typora-default .cm-header, 
+.cm-s-typora-default .cm-property,
+.CodeMirror.cm-s-typora-default div.CodeMirror-cursor {
+	color: #428bca;
+}
+
+.cm-s-typora-default .cm-atom, .cm-s-typora-default .cm-number {
+	color: #777777;
+}
+
+.typora-node .file-list-item-parent-loc, 
+.typora-node .file-list-item-time, 
+.typora-node .file-list-item-summary {
+	font-family: arial, sans-serif;
+}
+
+.md-task-list-item>input {
+    margin-left: -1.3em;
+    margin-top: calc(1rem - 12px);
+}
+
+.md-mathjax-midline {
+	background: #fafafa;
+}
+
+.md-fences .code-tooltip {
+	bottom: -2em !important;
+}
+
+.dropdown-menu .divider {
+	border-color: #e5e5e5;
+}
+
+
+</style>
+</head>
+<body class='typora-export os-windows' >
+<div  id='write'  class = 'is-node'><h1><a name="xcineculture" class="md-header-anchor"></a><span>x_cineculture</span></h1><h2><a name="1-音标" class="md-header-anchor"></a><span>1. 音标</span></h2><style>
+    p { font-size: 20px;}
+    p ruby { color: #808080; font-size: 0.9em; ruby-position: under; /* 注音放在下方，默认是 over（上方） */}
+    p rt { color: #373737; font-size: 0.9em;}
+</style>
+<p><ruby>When<rt>wen</rt></ruby> <ruby>this<rt>ðis</rt></ruby> <ruby>still<rt>ˈstil</rt></ruby> <ruby>of<rt>əv</rt></ruby> <ruby>Marjorie<rt>ˈmɑːr.dʒə.ri</rt></ruby> <ruby>Estiano<rt>&lt;estiano&gt;</rt></ruby> <ruby>as<rt>əz</rt></ruby> <ruby>law<rt>ˈlɑː</rt></ruby> <ruby>professor<rt>prə.ˈfe.sər</rt></ruby> <ruby>Inez<rt>ˌi.ˈnez</rt></ruby> <ruby>Franco<rt>ˈfræŋko.u</rt></ruby> <ruby>in<rt>in</rt></ruby> <ruby>Netflix's<rt>&lt;netflix&gt;iz</rt></ruby> <ruby>'HABEAS<rt>ˈhæ.biəs</rt></ruby> <ruby>CORPUS'<rt>ˈkɔːr.pəs</rt></ruby> <ruby>hit<rt>ˈhit</rt></ruby> <ruby>social<rt>ˈsouʃ.əl</rt></ruby> <ruby>media<rt>ˈmiː.diə</rt></ruby> <ruby>in<rt>in</rt></ruby> <ruby>September<rt>sep.ˈtem.bər</rt></ruby> <ruby>2026,<rt>ˈtuːˈθauz.əndˈtwen.tiˈsiks</rt></ruby> <ruby>her<rt>hər</rt></ruby> <ruby>toned<rt>ˈtound</rt></ruby> <ruby>arms<rt>ˈɑːrmz</rt></ruby> <ruby>and<rt>ənd</rt></ruby> <ruby>shoulders<rt>ˈʃoul.dəz</rt></ruby> <ruby>immediately<rt>ˌi.ˈmiː.diət.li</rt></ruby> <ruby>went<rt>ˈwent</rt></ruby> <ruby>viral<rt>ˈvai.rəl</rt></ruby> <ruby>prompting<rt>ˈprɑːmpt.iŋ</rt></ruby> <ruby>Netflix<rt>&lt;netflix&gt;</rt></ruby> <ruby>Brasil<rt>ˈbræ.səl</rt></ruby> <ruby>to<rt>tə</rt></ruby> <ruby>joke<rt>dʒouk</rt></ruby> <ruby>that<rt>ðət</rt></ruby> <ruby>she<rt>ʃi</rt></ruby> <ruby>built<rt>ˈbilt</rt></ruby> <ruby>that<rt>ðət</rt></ruby> <ruby>physique<rt>fə.ˈziːk</rt></ruby> <ruby>"from<rt>frəm</rt></ruby> <ruby>carrying<rt>ˈkæ.ri.iŋ</rt></ruby> <ruby>Inez's<rt>ˌi.ˈneziz</rt></ruby> <ruby>guilt<rt>ˈɡilt</rt></ruby> <ruby>on<rt>ɑːn</rt></ruby> <ruby>her<rt>hər</rt></ruby> <ruby>back."<rt>ˈbæk</rt></ruby></p><p><ruby>As<rt>əz</rt></ruby> <ruby>fitness<rt>ˈfit.nəs</rt></ruby> <ruby>articles<rt>ˈɑːr.tək.əlz</rt></ruby> <ruby>dissected<rt>dai.ˈsek.təd</rt></ruby> <ruby>her<rt>hər</rt></ruby> <ruby>44-year-old<rt>&lt;44-year-old&gt;</rt></ruby> <ruby>transformation<rt>ˌtræn.sfər.ˈmeiʃ.ən</rt></ruby> <ruby>overnight,<rt>ˌouv.ə.ˈnait</rt></ruby> <ruby>Estiano<rt>&lt;estiano&gt;</rt></ruby> <ruby>pushed<rt>ˈpuʃt</rt></ruby> <ruby>back<rt>ˈbæk</rt></ruby> <ruby>against<rt>ə.ˈɡenst</rt></ruby> <ruby>diet-culture<rt>&lt;diet-culture&gt;</rt></ruby> <ruby>obsession<rt>əb.ˈseʃ.ən</rt></ruby> <ruby>revealing<rt>ri.ˈviːl.iŋ</rt></ruby> <ruby>her<rt>hər</rt></ruby> <ruby>look<rt>ˈluk</rt></ruby> <ruby>had<rt>həd</rt></ruby> <ruby>nothing<rt>ˈnʌ.θiŋ</rt></ruby> <ruby>to<rt>tə</rt></ruby> <ruby>do<rt>də</rt></ruby> <ruby>with<rt>wiθ</rt></ruby> <ruby>punishing<rt>ˈpʌ.niʃ.iŋ</rt></ruby> <ruby>workouts<rt>ˈwəːrk.auts</rt></ruby> <ruby>and<rt>ənd</rt></ruby> <ruby>everything<rt>ˈev.ri.θiŋ</rt></ruby> <ruby>to<rt>tə</rt></ruby> <ruby>do<rt>də</rt></ruby> <ruby>with<rt>wiθ</rt></ruby> <ruby>cutting<rt>ˈkʌt.iŋ</rt></ruby> <ruby>90%<rt>ˈnain.tipər.ˈsent</rt></ruby> <ruby>of<rt>əv</rt></ruby> <ruby>meat<rt>ˈmiːt</rt></ruby> <ruby>from<rt>frəm</rt></ruby> <ruby>her<rt>hər</rt></ruby> <ruby>diet<rt>ˈdaiət</rt></ruby> <ruby>and<rt>ənd</rt></ruby> <ruby>ditching<rt>ˈditʃ.iŋ</rt></ruby> <ruby>guilt-driven<rt>&lt;guilt-driven&gt;</rt></ruby> <ruby>exercise:<rt>ˈek.sər.ˌsaiz</rt></ruby></p><p><ruby>"Hate<rt>ˈheit</rt></ruby> <ruby>was<rt>wəz</rt></ruby> <ruby>never<rt>ˈne.vər</rt></ruby> <ruby>a<rt>ə</rt></ruby> <ruby>motivator<rt>ˈmou.ti.veit</rt></ruby> <ruby>on<rt>ɑːn</rt></ruby> <ruby>the<rt>ðə</rt></ruby> <ruby>contrary,<rt>ˈkɑːn.tre.ri</rt></ruby> <ruby>it<rt>ˈit</rt></ruby> <ruby>makes<rt>ˈmeiks</rt></ruby> <ruby>me<rt>miː</rt></ruby> <ruby>want<rt>ˈwɑːnt</rt></ruby> <ruby>to<rt>tə</rt></ruby> <ruby>quit."<rt>ˈkwit</rt></ruby></p><p><ruby>Behind<rt>bə.ˈhaind</rt></ruby> <ruby>the<rt>ðə</rt></ruby> <ruby>scenes<rt>ˈsiːnz</rt></ruby> <ruby>of<rt>əv</rt></ruby> <ruby>Netflix<rt>&lt;netflix&gt;</rt></ruby> <ruby>Brazil's<rt>brə.ˈzilz</rt></ruby> <ruby>first<rt>ˈfəːrst</rt></ruby> <ruby>legal<rt>ˈliːɡ.əl</rt></ruby> <ruby>drama<rt>ˈdrɑː.mə</rt></ruby> <ruby>inspired<rt>ˌin.ˈspaiərd</rt></ruby> <ruby>by<rt>bai</rt></ruby> <ruby>real<rt>riː.əl</rt></ruby> <ruby>wrongful-conviction<rt>&lt;wrongful-conviction&gt;</rt></ruby> <ruby>cases<rt>ˈkei.səz</rt></ruby> <ruby>from<rt>frəm</rt></ruby> <ruby>Innocence<rt>ˈi.nə.səns</rt></ruby> <ruby>Project<rt>prə.ˈdʒekt</rt></ruby> <ruby>Brasil<rt>ˈbræ.səl</rt></ruby> <ruby>Estiano<rt>&lt;estiano&gt;</rt></ruby> <ruby>also<rt>ˈɔls.ou</rt></ruby> <ruby>stood<rt>ˈstud</rt></ruby> <ruby>her<rt>hər</rt></ruby> <ruby>ground<rt>ˈɡraund</rt></ruby> <ruby>on<rt>ɑːn</rt></ruby> <ruby>set<rt>ˈset</rt></ruby> <ruby>alongside<rt>ə.ˌlɔŋ.ˈsaid</rt></ruby> <ruby>co-star<rt>ˌkou-ˈstɑːrr</rt></ruby> <ruby>Any<rt>ˈe.ni</rt></ruby> <ruby>Gabrielly,<rt>&lt;gabrielly&gt;</rt></ruby> <ruby>refusing<rt>rə.ˈfjuːz.iŋ</rt></ruby> <ruby>to<rt>tə</rt></ruby> <ruby>accept<rt>æk.ˈsept</rt></ruby> <ruby>director<rt>də.ˈrek.tər</rt></ruby> <ruby>Luiz<rt>ˈluːz</rt></ruby> <ruby>Villaça's<rt>&lt;villaça&gt;iz</rt></ruby> <ruby>approval<rt>ə.ˈpruːv.əl</rt></ruby> <ruby>on<rt>ɑːn</rt></ruby> <ruby>a<rt>ə</rt></ruby> <ruby>pivotal<rt>ˈpi.və.təl</rt></ruby> <ruby>scene<rt>ˈsiːn</rt></ruby> <ruby>until<rt>ʌn.ˈtil</rt></ruby> <ruby>they<rt>ˈðei</rt></ruby> <ruby>reshot<rt>ri.ˈʃɑːt</rt></ruby> <ruby>it<rt>ˈit</rt></ruby> <ruby>in<rt>in</rt></ruby> <ruby>what<rt>ˈhwʌt</rt></ruby> <ruby>Gabrielly<rt>&lt;gabrielly&gt;</rt></ruby> <ruby>called<rt>ˈkɔld</rt></ruby> <ruby>a<rt>ə</rt></ruby> <ruby>"collective<rt>kə.ˈlek.tiv</rt></ruby> <ruby>breakdown<rt>ˈbreik.ˌdaun</rt></ruby> <ruby>for<rt>fər</rt></ruby> <ruby>the<rt>ðə</rt></ruby> <ruby>good."<rt>ˈɡud</rt></ruby></p><p><ruby>From<rt>frəm</rt></ruby> <ruby>her<rt>hər</rt></ruby> <ruby>early<rt>ˈəːr.li</rt></ruby> <ruby>teen-soap<rt>&lt;teen-soap&gt;</rt></ruby> <ruby>days<rt>ˈdeiz</rt></ruby> <ruby>on<rt>ɑːn</rt></ruby> <ruby>'MALHAÇÃO'<rt>&lt;malhação&gt;</rt></ruby> <ruby>to<rt>tə</rt></ruby> <ruby>commanding<rt>kə.ˈmænd.iŋ</rt></ruby> <ruby>intense<rt>ˌin.ˈtens</rt></ruby> <ruby>courtroom<rt>ˈkɔːr.ˌtruːm</rt></ruby> <ruby>drama<rt>ˈdrɑː.mə</rt></ruby> <ruby>on<rt>ɑːn</rt></ruby> <ruby>her<rt>hər</rt></ruby> <ruby>own<rt>ˈoun</rt></ruby> <ruby>terms,<rt>ˈtəːrmz</rt></ruby> <ruby>Estiano<rt>&lt;estiano&gt;</rt></ruby> <ruby>proved<rt>ˈpruːvd</rt></ruby> <ruby>why<rt>ˈwai</rt></ruby> <ruby>she<rt>ʃi</rt></ruby> <ruby>remains<rt>rə.ˈmeinz</rt></ruby> <ruby>one<rt>wʌn</rt></ruby> <ruby>of<rt>əv</rt></ruby> <ruby>Brazil's<rt>brə.ˈzilz</rt></ruby> <ruby>fiercest<rt>ˈfir.səst</rt></ruby> <ruby>screen<rt>ˈskriːn</rt></ruby> <ruby>talents.<rt>ˈtæ.lənts</rt></ruby></p><h2><a name="2-固定搭配固定用法及特殊语法" class="md-header-anchor"></a><span>2. 固定搭配、固定用法及特殊语法</span></h2><ul><li><p><strong><span>a still of sb as ...</span></strong><span> - 某人饰演……的剧照</span></p><ul><li><span>解释：still 作名词指电影或剧集中的单帧剧照；of sb as 加角色名，说明人物与角色的对应关系。</span></li><li><span>原文：&quot;this still of Marjorie Estiano as law professor Inez Franco&quot;</span></li></ul></li><li><p><strong><span>hit social media</span></strong><span> - 刷屏社交平台、在社交媒体上刷屏传播</span></p><ul><li><span>解释：hit 由“击中”引申为“迅速席卷某处”，为及物用法，主语多为作品、照片、话题。</span></li><li><span>原文：&quot;hit social media in September 2026&quot;</span></li></ul></li><li><p><strong><span>go viral</span></strong><span> - 病毒式传播、大量转发</span></p><ul><li><span>解释：go 加形容词表示状态转变，常与 immediately、within hours 等搭配。</span></li><li><span>原文：&quot;her toned arms and shoulders immediately went viral&quot;</span></li></ul></li><li><p><strong><span>prompt sb to do sth</span></strong><span> - 促使某人做某事</span></p><ul><li><span>解释：现在分词短语作结果状语，逻辑主语是前面整件事，说明“疯传”引发的连带后果。</span></li><li><span>原文：&quot;went viral prompting Netflix Brasil to joke that ...&quot;</span></li></ul></li><li><p><strong><span>build a physique</span></strong><span> - 练出某种体型</span></p><ul><li><span>解释：原句 built that physique from carrying Inez&#39;s guilt on her back 是双关：字面上是“把伊内兹的罪孽背在背上”，暗指背部训练塑造了线条；另外，viral 后应有逗号引出分词短语。</span></li><li><span>原文：&quot;she built that physique &#39;from carrying Inez&#39;s guilt on her back&#39;&quot;</span></li></ul></li><li><p><strong><span>dissect sth</span></strong><span> - 剖析、逐条拆解</span></p><ul><li><span>解释：本义为“解剖”，用于媒体文章时指细致拆解，常接 transformation、performance 等抽象名词。</span></li><li><span>原文：&quot;As fitness articles dissected her 44-year-old transformation overnight&quot;</span></li></ul></li><li><p><strong><span>push back against sth</span></strong><span> - 反驳、抵制（某种潮流或说法）</span></p><ul><li><span>解释：push back 是动词短语，against 引出被抵触的对象，语气比 reject 更口语。</span></li><li><span>原文：&quot;Estiano pushed back against diet-culture obsession&quot;</span></li></ul></li><li><p><strong><span>have nothing to do with ... and everything to do with ...</span></strong><span> - 与……毫无关系，完全源于……</span></p><ul><li><span>解释：两个短语构成对照排比，用 everything 强化“唯一原因”；revealing 后省略了 that。</span></li><li><span>原文：&quot;her look had nothing to do with punishing workouts and everything to do with cutting 90% of meat from her diet&quot;</span></li></ul></li><li><p><strong><span>cut sth from one&#39;s diet</span></strong><span> - 把某物从饮食中减掉</span></p><ul><li><span>解释：cut 后可接百分比或具体食物，from one&#39;s diet 限定范围。</span></li><li><span>原文：&quot;cutting 90% of meat from her diet&quot;</span></li></ul></li><li><p><strong><span>ditch sth</span></strong><span> - 抛弃、扔掉（习惯、做法）</span></p><ul><li><span>解释：口语化，语气比 abandon 更随意，常接 habit、plan 等。</span></li><li><span>原文：&quot;ditching guilt-driven exercise&quot;</span></li></ul></li><li><p><strong><span>guilt-driven</span></strong><span> - 由负罪感驱动的</span></p><ul><li><span>解释：名词加 driven 构成复合形容词，表示“被……驱使的”，如 market-driven、emotion-driven。</span></li><li><span>原文：&quot;ditching guilt-driven exercise&quot;</span></li></ul></li><li><p><strong><span>on the contrary</span></strong><span> - 恰恰相反</span></p><ul><li><span>解释：用于否定前说并提出对立面；原句 Hate was never a motivator on the contrary, it ... 缺少标点，规范写法应为 motivator; on the contrary, it ...（两个独立分句不能只用逗号连接）。</span></li><li><span>原文：&quot;Hate was never a motivator on the contrary, it makes me want to quit.&quot;</span></li></ul></li><li><p><strong><span>make sb do sth</span></strong><span> - 使某人做某事</span></p><ul><li><span>解释：使役结构；此处 want to quit 为“动词加不定式”作宾语，want 本身带有 to。</span></li><li><span>原文：&quot;it makes me want to quit&quot;</span></li></ul></li><li><p><strong><span>behind the scenes of sth</span></strong><span> - 在……的幕后</span></p><ul><li><span>解释：固定介词短语作状语，其后可插入破折号内容补充作品背景，破折号需成对使用。</span></li><li><span>原文：&quot;Behind the scenes of Netflix Brazil&#39;s first legal drama — inspired by real wrongful-conviction cases from Innocence Project Brasil — Estiano also stood her ground&quot;</span></li></ul></li><li><p><strong><span>be inspired by</span></strong><span> - 灵感来自、取材于</span></p><ul><li><span>解释：过去分词短语作后置定语修饰 legal drama；wrongful-conviction cases 即“冤案”。</span></li><li><span>原文：&quot;inspired by real wrongful-conviction cases from Innocence Project Brasil&quot;</span></li></ul></li><li><p><strong><span>stand one&#39;s ground</span></strong><span> - 坚持立场、寸步不让</span></p><ul><li><span>解释：固定习语，one&#39;s 随主语变化；stood her ground 为一般过去时。</span></li><li><span>原文：&quot;Estiano also stood her ground on set&quot;</span></li></ul></li><li><p><strong><span>refuse to do sth until ...</span></strong><span> - 直到……才肯做某事</span></p><ul><li><span>解释：含否定意味的 refuse 与 until 连用，构成“不……就不……”的逻辑；until 从句用一般过去时表过去的时间界限。</span></li><li><span>原文：&quot;refusing to accept director Luiz Villaça&#39;s approval on a pivotal scene until they reshot it&quot;</span></li></ul></li><li><p><strong><span>what sb called sth</span></strong><span> - 某人所谓的或所称的某事</span></p><ul><li><span>解释：what 引导名词性从句，作 in 的宾语，属于“引语内嵌”，把当事人自己的说法嵌入句子。</span></li><li><span>原文：&quot;in what Gabrielly called a &#39;collective breakdown for the good&#39;&quot;</span></li></ul></li><li><p><strong><span>on one&#39;s own terms</span></strong><span> - 按自己的条件、以自己的方式</span></p><ul><li><span>解释：固定短语，强调主动权以及不妥协的立场。</span></li><li><span>原文：&quot;commanding intense courtroom drama on her own terms&quot;</span></li></ul></li><li><p><strong><span>From A to B</span></strong><span> - 从……到……</span></p><ul><li><span>解释：介词短语并列，A 为名词短语 her early teen-soap days，B 为动名词 commanding ...，用跨度对比概括职业生涯。</span></li><li><span>原文：&quot;From her early teen-soap days on &#39;MALHAÇÃO&#39; to commanding intense courtroom drama&quot;</span></li></ul></li><li><p><strong><span>one of the + 最高级 + 复数名词</span></strong><span> - 最……之一</span></p><ul><li><span>解释：remain 后接表语，prove why 引出原因从句；one of 后必须用复数名词 talents。</span></li><li><span>原文：&quot;proved why she remains one of Brazil&#39;s fiercest screen talents&quot;</span></li></ul></li></ul><h2><a name="3-中文释义" class="md-header-anchor"></a><span>3. 中文释义</span></h2><p><span>2026年9月，玛乔丽·埃斯蒂亚诺（Marjorie Estiano）在 Netflix 剧集《人身保护令》（HABEAS CORPUS）中饰演法学教授伊内兹·弗兰科（Inez Franco）的这张剧照一出现在社交媒体上，她那线条紧实的手臂与肩膀立刻引爆网络，Netflix 巴西随即打趣说，她这身身材是“靠把伊内兹的罪孽背在背上练出来的”。</span></p><p><span>就在健身类文章连夜拆解这位44岁演员的“蜕变”时，埃斯蒂亚诺对饮食文化的这种执念予以回击，坦言她的外形与“惩罚式训练”毫无关系，一切只在于她把饮食中90%的肉类去掉，并抛弃了那种由负罪感驱动的运动：</span></p><p><span>“仇恨从来都不是动力，恰恰相反，它只会让我想要放弃。”</span></p><p><span>在 Netflix 巴西首部法律题材剧集的拍摄幕后——该剧取材于“巴西洗冤项目”（Innocence Project Brasil）中真实的冤案——埃斯蒂亚诺同样在片场坚持了自己的立场：她与搭档 Any Gabrielly 一起，拒绝接受导演 Luiz Villaça 对一场关键戏份的认可，直到这场戏重拍为止；Gabrielly 把这次重拍称作“一次为了更好结果的集体解构”。</span></p><p><span>从早年在青少年肥皂剧《MALHAÇÃO》里的日子，到如今按自己的方式驾驭高强度的法庭戏，埃斯蒂亚诺证明了她为何至今仍是巴西最锋芒毕露的荧幕演员之一。</span></p><h2><a name="4-人名地名缩写词" class="md-header-anchor"></a><span>4. 人名、地名、缩写词</span></h2><ul><li><p><strong><span>Marjorie Estiano</span></strong><span> [ˈmɑrdʒəri eˈstjɑnoʊ]</span></p><ul><li><span>释义：巴西女演员、歌手，1982年生，凭《MALHAÇÃO》出道，后主演多部环球电视台剧集；此处饰演法学教授伊内兹·弗兰科。</span></li></ul></li><li><p><strong><span>Inez Franco</span></strong><span> [iˈnez ˈfræŋkoʊ]</span></p><ul><li><span>释义：剧中角色名，HABEAS CORPUS 中的法学教授，引发热议的剧照即其形象。</span></li></ul></li><li><p><strong><span>HABEAS CORPUS</span></strong><span> [ˈheɪbiəs ˈkɔrpəs]</span></p><ul><li><span>释义：拉丁语法律术语“人身保护令”，指被拘押者可要求法院审查拘押合法性；此处为剧集名（原文全大写标示）。</span></li></ul></li><li><p><strong><span>Netflix / Netflix Brasil (Netflix Brazil)</span></strong><span> [ˈnetflɪks] / [ˈnetflɪks brɑˈziːl]</span></p><ul><li><span>释义：美国流媒体平台 Netflix；Netflix Brasil 为其巴西分部，负责本地原创内容的制作与宣传。Brasil 为葡萄牙语拼法，Brazil 为英语拼法。</span></li></ul></li><li><p><strong><span>Innocence Project Brasil</span></strong><span> [ˈɪnəsns ˈprɑdʒekt brɑˈziːl]</span></p><ul><li><span>释义：以美国 Innocence Project（“洗冤项目”）为模板设立的巴西分支组织，借助 DNA 等技术为蒙冤入狱者翻案；本剧取材于其经手的真实案件。</span></li></ul></li><li><p><strong><span>Any Gabrielly</span></strong><span> [ˈæni ˌɡæbriˈeli]</span></p><ul><li><span>释义：巴西新生代演员、歌手，剧中与埃斯蒂亚诺搭档。</span></li></ul></li><li><p><strong><span>Luiz Villaça</span></strong><span> [luˈiːz viˈlɑːsə]</span></p><ul><li><span>释义：巴西影视导演，本剧导演；两位演员要求重拍关键戏份后，他才获得认可。</span></li></ul></li><li><p><strong><span>MALHAÇÃO</span></strong><span> [ˌmɑːljɑːˈsɐ̃ʊ̃]</span></p><ul><li><span>释义：巴西环球电视台（TV Globo）的长寿青少年肥皂剧（1995年开播），葡语原意为“锻炼、苦练”；埃斯蒂亚诺的出道作品。此为葡语读音，英语语境中常读作 [ˌmæləˈsɑːoʊ]。</span></li></ul></li></ul><h2><a name="5-时间年代及发音" class="md-header-anchor"></a><span>5. 时间、年代及发音</span></h2><ul><li><p><strong><span>September 2026</span></strong><span> [sepˈtembər ˌtuː ˈθaʊzənd ˌtwenti ˈsɪks]</span></p><ul><li><span>释义：2026年9月，该剧照在社交媒体上流传并引发热议的时间点。</span></li></ul></li><li><p><strong><span>44-year-old</span></strong><span> [ˌfɔrti fɔr ˈjɪr oʊld]</span></p><ul><li><span>释义：44岁，指埃斯蒂亚诺当时的年龄；复合形容词作定语修饰 transformation，强调“蜕变”话题的年龄语境。</span></li></ul></li><li><p><strong><span>overnight</span></strong><span> [ˌoʊvərˈnaɪt]</span></p><ul><li><span>释义：字面为“一夜之间”，此处是夸张用法，指健身类文章在极短时间内大量跟进。</span></li></ul></li></ul></div>
+</body>
+</html>
