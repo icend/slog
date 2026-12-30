@@ -150,8 +150,8 @@
         for(const para of paragraphs){
             const paraTrim = para.trim();
             if(!paraTrim) continue;
-            // 正则：支持带连字符复合单词 state-of-the-art[xxx]
-            const converted = paraTrim.replace(/([\w-]+)\[([^\]]+)\]/g, '<ruby>$1<rt>$2</rt></ruby>');
+            // 正则：支持连字符、点号、撇号等单词字符，如 state-of-the-art[xxx]、U.S.[xxx]、Mr.[xxx]、Trump's[xxx]
+            const converted = paraTrim.replace(/([^\s\[\]]+)[ \t]*\[([^\]]+)\]/g, '<ruby>$1<rt>$2</rt></ruby>');
             const pLine = `<p>${converted}</p>`;
             sourceHtml += pLine + '\n';
             previewHtml += pLine;
