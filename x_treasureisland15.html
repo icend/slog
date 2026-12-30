@@ -1,0 +1,505 @@
+<!doctype html>
+<html>
+<head>
+<meta charset='UTF-8'><meta name='viewport' content='width=device-width initial-scale=1'>
+<title>x_treasureisland15</title><style type='text/css'>html {overflow-x: initial !important;}:root { --bg-color:#ffffff; --text-color:#333333; --select-text-bg-color:#B5D6FC; --select-text-font-color:auto; --monospace:"Lucida Console",Consolas,"Courier",monospace; }
+html { font-size: 14px; background-color: var(--bg-color); color: var(--text-color); font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; -webkit-font-smoothing: antialiased; }
+body { margin: 0px; padding: 0px; height: auto; bottom: 0px; top: 0px; left: 0px; right: 0px; font-size: 1rem; line-height: 1.42857; overflow-x: hidden; background: inherit; tab-size: 4; }
+iframe { margin: auto; }
+a.url { word-break: break-all; }
+a:active, a:hover { outline: 0px; }
+.in-text-selection, ::selection { text-shadow: none; background: var(--select-text-bg-color); color: var(--select-text-font-color); }
+#write { margin: 0px auto; height: auto; width: inherit; word-break: normal; overflow-wrap: break-word; position: relative; white-space: normal; overflow-x: visible; padding-top: 40px; }
+#write.first-line-indent p { text-indent: 2em; }
+#write.first-line-indent li p, #write.first-line-indent p * { text-indent: 0px; }
+#write.first-line-indent li { margin-left: 2em; }
+.for-image #write { padding-left: 8px; padding-right: 8px; }
+body.typora-export { padding-left: 30px; padding-right: 30px; }
+.typora-export .footnote-line, .typora-export li, .typora-export p { white-space: pre-wrap; }
+@media screen and (max-width: 500px) {
+  body.typora-export { padding-left: 0px; padding-right: 0px; }
+  #write { padding-left: 20px; padding-right: 20px; }
+  .CodeMirror-sizer { margin-left: 0px !important; }
+  .CodeMirror-gutters { display: none !important; }
+}
+#write li > figure:last-child { margin-bottom: 0.5rem; }
+#write ol, #write ul { position: relative; }
+img { max-width: 100%; vertical-align: middle; }
+button, input, select, textarea { color: inherit; font: inherit; }
+input[type="checkbox"], input[type="radio"] { line-height: normal; padding: 0px; }
+*, ::after, ::before { box-sizing: border-box; }
+#write h1, #write h2, #write h3, #write h4, #write h5, #write h6, #write p, #write pre { width: inherit; }
+#write h1, #write h2, #write h3, #write h4, #write h5, #write h6, #write p { position: relative; }
+p { line-height: inherit; }
+h1, h2, h3, h4, h5, h6 { break-after: avoid-page; break-inside: avoid; orphans: 2; }
+p { orphans: 4; }
+h1 { font-size: 2rem; }
+h2 { font-size: 1.8rem; }
+h3 { font-size: 1.6rem; }
+h4 { font-size: 1.4rem; }
+h5 { font-size: 1.2rem; }
+h6 { font-size: 1rem; }
+.md-math-block, .md-rawblock, h1, h2, h3, h4, h5, h6, p { margin-top: 1rem; margin-bottom: 1rem; }
+.hidden { display: none; }
+.md-blockmeta { color: rgb(204, 204, 204); font-weight: 700; font-style: italic; }
+a { cursor: pointer; }
+sup.md-footnote { padding: 2px 4px; background-color: rgba(238, 238, 238, 0.7); color: rgb(85, 85, 85); border-radius: 4px; cursor: pointer; }
+sup.md-footnote a, sup.md-footnote a:hover { color: inherit; text-transform: inherit; text-decoration: inherit; }
+#write input[type="checkbox"] { cursor: pointer; width: inherit; height: inherit; }
+figure { overflow-x: auto; margin: 1.2em 0px; max-width: calc(100% + 16px); padding: 0px; }
+figure > table { margin: 0px !important; }
+tr { break-inside: avoid; break-after: auto; }
+thead { display: table-header-group; }
+table { border-collapse: collapse; border-spacing: 0px; width: 100%; overflow: auto; break-inside: auto; text-align: left; }
+table.md-table td { min-width: 32px; }
+.CodeMirror-gutters { border-right: 0px; background-color: inherit; }
+.CodeMirror-linenumber { user-select: none; }
+.CodeMirror { text-align: left; }
+.CodeMirror-placeholder { opacity: 0.3; }
+.CodeMirror pre { padding: 0px 4px; }
+.CodeMirror-lines { padding: 0px; }
+div.hr:focus { cursor: none; }
+#write pre { white-space: pre-wrap; }
+#write.fences-no-line-wrapping pre { white-space: pre; }
+#write pre.ty-contain-cm { white-space: normal; }
+.CodeMirror-gutters { margin-right: 4px; }
+.md-fences { font-size: 0.9rem; display: block; break-inside: avoid; text-align: left; overflow: visible; white-space: pre; background: inherit; position: relative !important; }
+.md-diagram-panel { width: 100%; margin-top: 10px; text-align: center; padding-top: 0px; padding-bottom: 8px; overflow-x: auto; }
+#write .md-fences.mock-cm { white-space: pre-wrap; }
+.md-fences.md-fences-with-lineno { padding-left: 0px; }
+#write.fences-no-line-wrapping .md-fences.mock-cm { white-space: pre; overflow-x: auto; }
+.md-fences.mock-cm.md-fences-with-lineno { padding-left: 8px; }
+.CodeMirror-line, twitterwidget { break-inside: avoid; }
+.footnotes { opacity: 0.8; font-size: 0.9rem; margin-top: 1em; margin-bottom: 1em; }
+.footnotes + .footnotes { margin-top: 0px; }
+.md-reset { margin: 0px; padding: 0px; border: 0px; outline: 0px; vertical-align: top; background: 0px 0px; text-decoration: none; text-shadow: none; float: none; position: static; width: auto; height: auto; white-space: nowrap; cursor: inherit; -webkit-tap-highlight-color: transparent; line-height: normal; font-weight: 400; text-align: left; box-sizing: content-box; direction: ltr; }
+li div { padding-top: 0px; }
+blockquote { margin: 1rem 0px; }
+li .mathjax-block, li p { margin: 0.5rem 0px; }
+li { margin: 0px; position: relative; }
+blockquote > :last-child { margin-bottom: 0px; }
+blockquote > :first-child, li > :first-child { margin-top: 0px; }
+.footnotes-area { color: rgb(136, 136, 136); margin-top: 0.714rem; padding-bottom: 0.143rem; white-space: normal; }
+#write .footnote-line { white-space: pre-wrap; }
+@media print {
+  body, html { border: 1px solid transparent; height: 99%; break-after: avoid; break-before: avoid; }
+  #write { margin-top: 0px; padding-top: 0px; border-color: transparent !important; }
+  .typora-export * { -webkit-print-color-adjust: exact; }
+  html.blink-to-pdf { font-size: 13px; }
+  .typora-export #write { padding-left: 32px; padding-right: 32px; padding-bottom: 0px; break-after: avoid; }
+  .typora-export #write::after { height: 0px; }
+}
+.footnote-line { margin-top: 0.714em; font-size: 0.7em; }
+a img, img a { cursor: pointer; }
+pre.md-meta-block { font-size: 0.8rem; min-height: 0.8rem; white-space: pre-wrap; background: rgb(204, 204, 204); display: block; overflow-x: hidden; }
+p > .md-image:only-child:not(.md-img-error) img, p > img:only-child { display: block; margin: auto; }
+p > .md-image:only-child { display: inline-block; width: 100%; }
+#write .MathJax_Display { margin: 0.8em 0px 0px; }
+.md-math-block { width: 100%; }
+.md-math-block:not(:empty)::after { display: none; }
+[contenteditable="true"]:active, [contenteditable="true"]:focus { outline: 0px; box-shadow: none; }
+.md-task-list-item { position: relative; list-style-type: none; }
+.task-list-item.md-task-list-item { padding-left: 0px; }
+.md-task-list-item > input { position: absolute; top: 0px; left: 0px; margin-left: -1.2em; margin-top: calc(1em - 10px); border: none; }
+.math { font-size: 1rem; }
+.md-toc { min-height: 3.58rem; position: relative; font-size: 0.9rem; border-radius: 10px; }
+.md-toc-content { position: relative; margin-left: 0px; }
+.md-toc-content::after, .md-toc::after { display: none; }
+.md-toc-item { display: block; color: rgb(65, 131, 196); }
+.md-toc-item a { text-decoration: none; }
+.md-toc-inner:hover { text-decoration: underline; }
+.md-toc-inner { display: inline-block; cursor: pointer; }
+.md-toc-h1 .md-toc-inner { margin-left: 0px; font-weight: 700; }
+.md-toc-h2 .md-toc-inner { margin-left: 2em; }
+.md-toc-h3 .md-toc-inner { margin-left: 4em; }
+.md-toc-h4 .md-toc-inner { margin-left: 6em; }
+.md-toc-h5 .md-toc-inner { margin-left: 8em; }
+.md-toc-h6 .md-toc-inner { margin-left: 10em; }
+@media screen and (max-width: 48em) {
+  .md-toc-h3 .md-toc-inner { margin-left: 3.5em; }
+  .md-toc-h4 .md-toc-inner { margin-left: 5em; }
+  .md-toc-h5 .md-toc-inner { margin-left: 6.5em; }
+  .md-toc-h6 .md-toc-inner { margin-left: 8em; }
+}
+a.md-toc-inner { font-size: inherit; font-style: inherit; font-weight: inherit; line-height: inherit; }
+.footnote-line a:not(.reversefootnote) { color: inherit; }
+.md-attr { display: none; }
+.md-fn-count::after { content: "."; }
+code, pre, samp, tt { font-family: var(--monospace); }
+kbd { margin: 0px 0.1em; padding: 0.1em 0.6em; font-size: 0.8em; color: rgb(36, 39, 41); background: rgb(255, 255, 255); border: 1px solid rgb(173, 179, 185); border-radius: 3px; box-shadow: rgba(12, 13, 14, 0.2) 0px 1px 0px, rgb(255, 255, 255) 0px 0px 0px 2px inset; white-space: nowrap; vertical-align: middle; }
+.md-comment { color: rgb(162, 127, 3); opacity: 0.8; font-family: var(--monospace); }
+code { text-align: left; vertical-align: initial; }
+a.md-print-anchor { white-space: pre !important; border-width: initial !important; border-style: none !important; border-color: initial !important; display: inline-block !important; position: absolute !important; width: 1px !important; right: 0px !important; outline: 0px !important; background: 0px 0px !important; text-decoration: initial !important; text-shadow: initial !important; }
+.md-inline-math .MathJax_SVG .noError { display: none !important; }
+.html-for-mac .inline-math-svg .MathJax_SVG { vertical-align: 0.2px; }
+.md-math-block .MathJax_SVG_Display { text-align: center; margin: 0px; position: relative; text-indent: 0px; max-width: none; max-height: none; min-height: 0px; min-width: 100%; width: auto; overflow-y: hidden; display: block !important; }
+.MathJax_SVG_Display, .md-inline-math .MathJax_SVG_Display { width: auto; margin: inherit; display: inline-block !important; }
+.MathJax_SVG .MJX-monospace { font-family: var(--monospace); }
+.MathJax_SVG .MJX-sans-serif { font-family: sans-serif; }
+.MathJax_SVG { display: inline; font-style: normal; font-weight: 400; line-height: normal; zoom: 90%; text-indent: 0px; text-align: left; text-transform: none; letter-spacing: normal; word-spacing: normal; overflow-wrap: normal; white-space: nowrap; float: none; direction: ltr; max-width: none; max-height: none; min-width: 0px; min-height: 0px; border: 0px; padding: 0px; margin: 0px; }
+.MathJax_SVG * { transition: none 0s ease 0s; }
+.MathJax_SVG_Display svg { vertical-align: middle !important; margin-bottom: 0px !important; margin-top: 0px !important; }
+.os-windows.monocolor-emoji .md-emoji { font-family: "Segoe UI Symbol", sans-serif; }
+.md-diagram-panel > svg { max-width: 100%; }
+[lang="mermaid"] svg, [lang="flow"] svg { max-width: 100%; height: auto; }
+[lang="mermaid"] .node text { font-size: 1rem; }
+table tr th { border-bottom: 0px; }
+video { max-width: 100%; display: block; margin: 0px auto; }
+iframe { max-width: 100%; width: 100%; border: none; }
+.highlight td, .highlight tr { border: 0px; }
+svg[id^="mermaidChart"] { line-height: 1em; }
+mark { background: rgb(255, 255, 0); color: rgb(0, 0, 0); }
+.md-html-inline .md-plain, .md-html-inline strong, mark .md-inline-math, mark strong { color: inherit; }
+mark .md-meta { color: rgb(0, 0, 0); opacity: 0.3 !important; }
+
+
+html {
+	font-size: 19px;
+}
+
+html, body {
+	margin: auto;
+	background: #fefefe;
+}
+body {
+	font-family: "Vollkorn", Palatino, Times;
+	color: #333;
+	line-height: 1.4;
+	text-align: justify;
+}
+#write {
+	max-width: 960px;
+	margin: 0 auto;
+	margin-bottom: 2em;
+	line-height: 1.53;
+	padding-top: 40px;
+}
+
+/* Typography
+-------------------------------------------------------- */
+
+#write>h1:first-child,
+h1 {
+	margin-top: 1.6em;
+	font-weight: normal;
+}
+
+h1 {
+	font-size:3em;
+}
+
+h2 {
+	margin-top:2em;
+	font-weight: normal;
+}
+
+h3 {
+	font-weight: normal;
+	font-style: italic;
+	margin-top: 3em;
+}
+
+h1, 
+h2, 
+h3{
+	text-align: center;
+}
+
+h2:after{
+	border-bottom: 1px solid #2f2f2f;
+    content: '';
+    width: 100px;
+    display: block;
+    margin: 0 auto;
+    height: 1px;
+}
+
+h1+h2, h2+h3 {
+	margin-top: 0.83em;
+}
+
+p,
+.mathjax-block {
+	margin-top: 0;
+	-webkit-hypens: auto;
+	-moz-hypens: auto;
+	hyphens: auto;
+}
+ul {
+	list-style: square;
+	padding-left: 1.2em;
+}
+ol {
+	padding-left: 1.2em;
+}
+blockquote {
+	margin-left: 1em;
+	padding-left: 1em;
+	border-left: 1px solid #ddd;
+}
+code,
+pre {
+	font-family: "Consolas", "Menlo", "Monaco", monospace, serif;
+	font-size: .9em;
+	background: white;
+}
+.md-fences{
+	margin-left: 1em;
+	padding-left: 1em;
+	border: 1px solid #ddd;
+	padding-bottom: 8px;
+	padding-top: 6px;
+	margin-bottom: 1.5em;
+}
+
+a {
+	color: #2484c1;
+	text-decoration: none;
+}
+a:hover {
+	text-decoration: underline;
+}
+a img {
+	border: none;
+}
+h1 a,
+h1 a:hover {
+	color: #333;
+	text-decoration: none;
+}
+hr {
+	color: #ddd;
+	height: 1px;
+	margin: 2em 0;
+	border-top: solid 1px #ddd;
+	border-bottom: none;
+	border-left: 0;
+	border-right: 0;
+}
+.ty-table-edit {
+	background: #ededed;
+    padding-top: 4px;
+}
+table {
+	margin-bottom: 1.333333rem
+}
+table th,
+table td {
+	padding: 8px;
+	line-height: 1.333333rem;
+	vertical-align: top;
+	border-top: 1px solid #ddd
+}
+table th {
+	font-weight: bold
+}
+table thead th {
+	vertical-align: bottom
+}
+table caption+thead tr:first-child th,
+table caption+thead tr:first-child td,
+table colgroup+thead tr:first-child th,
+table colgroup+thead tr:first-child td,
+table thead:first-child tr:first-child th,
+table thead:first-child tr:first-child td {
+	border-top: 0
+}
+table tbody+tbody {
+	border-top: 2px solid #ddd
+}
+
+.task-list{
+	padding:0;
+}
+
+.md-task-list-item {
+	padding-left: 1.6rem;
+}
+
+.md-task-list-item > input:before {
+	content: '\221A';
+	display: inline-block;
+	width: 1.33333333rem;
+  	height: 1.6rem;
+	vertical-align: middle;
+	text-align: center;
+	color: #ddd;
+	background-color: #fefefe;
+}
+
+.md-task-list-item > input:checked:before,
+.md-task-list-item > input[checked]:before{
+	color: inherit;
+}
+.md-tag {
+	color: inherit;
+	font: inherit;
+}
+#write pre.md-meta-block {
+	min-height: 35px;
+	padding: 0.5em 1em;
+}
+#write pre.md-meta-block {
+	white-space: pre;
+	background: #f8f8f8;
+	border: 0px;
+	color: #999;
+	
+	width: 100vw;
+	max-width: calc(100% + 60px);
+	margin-left: -30px;
+	border-left: 30px #f8f8f8 solid;
+	border-right: 30px #f8f8f8 solid;
+
+	margin-bottom: 2em;
+	margin-top: -1.3333333333333rem;
+	padding-top: 26px;
+	padding-bottom: 10px;
+	line-height: 1.8em;
+	font-size: 0.9em;
+	font-size: 0.76em;
+	padding-left: 0;
+}
+.md-img-error.md-image>.md-meta{
+	vertical-align: bottom;
+}
+#write>h5.md-focus:before {
+	top: 2px;
+}
+
+.md-toc {
+	margin-top: 40px;
+}
+
+.md-toc-content {
+	padding-bottom: 20px;
+}
+
+.outline-expander:before {
+	color: inherit;
+	font-size: 14px;
+	top: auto;
+	content: "\f0da";
+	font-family: FontAwesome;
+}
+
+.outline-expander:hover:before,
+.outline-item-open>.outline-item>.outline-expander:before {
+  	content: "\f0d7";
+}
+
+/** source code mode */
+#typora-source {
+	font-family: Courier, monospace;
+    color: #6A6A6A;
+}
+
+.html-for-mac #typora-sidebar {
+    -webkit-box-shadow: 0 6px 12px rgba(0, 0, 0, .175);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, .175);
+}
+
+.cm-s-typora-default .cm-header, 
+.cm-s-typora-default .cm-property,
+.CodeMirror.cm-s-typora-default div.CodeMirror-cursor {
+	color: #428bca;
+}
+
+.cm-s-typora-default .cm-atom, .cm-s-typora-default .cm-number {
+	color: #777777;
+}
+
+.typora-node .file-list-item-parent-loc, 
+.typora-node .file-list-item-time, 
+.typora-node .file-list-item-summary {
+	font-family: arial, sans-serif;
+}
+
+.md-task-list-item>input {
+    margin-left: -1.3em;
+    margin-top: calc(1rem - 12px);
+}
+
+.md-mathjax-midline {
+	background: #fafafa;
+}
+
+.md-fences .code-tooltip {
+	bottom: -2em !important;
+}
+
+.dropdown-menu .divider {
+	border-color: #e5e5e5;
+}
+
+
+</style>
+</head>
+<body class='typora-export os-windows' >
+<div  id='write'  class = 'is-node'><h1><a name="treasure-island-15-the-man-of-the-island" class="md-header-anchor"></a><span>Treasure Island 15 The man of the island</span></h1><h2><a name="ruby" class="md-header-anchor"></a><span>Ruby</span></h2><style>
+  p { font-size: 20px;}
+  p rt { color: #b45309; font-size: 0.8em;}
+</style>
+<p>From the <ruby>side<rt>saɪd</rt></ruby> of the <ruby>hill<rt>hɪl</rt></ruby>, which was <ruby>here<rt>hiə</rt></ruby> <ruby>steep<rt>stiːp</rt></ruby> and <ruby>stony<rt>ˈstəʊni</rt></ruby>, a <ruby>spout<rt>spaʊt</rt></ruby> of <ruby>gravel<rt>ˈɡrævl</rt></ruby> was <ruby>dislodged<rt>dɪsˈlɒdʒd</rt></ruby>, and <ruby>fell<rt>fel</rt></ruby> <ruby>rattling<rt>ˈrætlɪŋ</rt></ruby> and <ruby>bounding<rt>ˈbaʊndɪŋ</rt></ruby> through the <ruby>trees<rt>triːz</rt></ruby>. My <ruby>eyes<rt>aɪz</rt></ruby> <ruby>turned<rt>tɜːnd</rt></ruby> <ruby>instinctively<rt>ɪnˈstɪŋktɪvli</rt></ruby> in that <ruby>direction<rt>dəˈrekʃn</rt></ruby>, and I <ruby>saw<rt>sɔː</rt></ruby> a <ruby>figure<rt>ˈfɪɡə</rt></ruby> <ruby>leap<rt>liːp</rt></ruby> with <ruby>great<rt>ɡreɪt</rt></ruby> <ruby>rapidity<rt>rəˈpɪdəti</rt></ruby> behind the <ruby>trunk<rt>trʌŋk</rt></ruby> of a <ruby>pine<rt>paɪn</rt></ruby>. What it was, whether <ruby>bear<rt>beə</rt></ruby>, or <ruby>man<rt>mæn</rt></ruby>, or <ruby>monkey<rt>ˈmʌŋki</rt></ruby>, I could in <ruby>nowise<rt>ˈnəʊwaɪz</rt></ruby> <ruby>tell<rt>tel</rt></ruby>. It <ruby>seemed<rt>siːmd</rt></ruby> <ruby>dark<rt>dɑːk</rt></ruby> and <ruby>shaggy<rt>ˈʃæɡi</rt></ruby>; more I <ruby>knew<rt>njuː</rt></ruby> not. But the <ruby>terror<rt>ˈterə</rt></ruby> of this <ruby>new<rt>njuː</rt></ruby> <ruby>apparition<rt>ˌæpəˈrɪʃn</rt></ruby> <ruby>brought<rt>brɔːt</rt></ruby> me to a <ruby>stand<rt>stænd</rt></ruby>.</p>
+<p>I was now, it seemed, <ruby>cut<rt>kʌt</rt></ruby> off upon both <ruby>sides<rt>saɪdz</rt></ruby>: behind me the <ruby>murderers<rt>ˈmɜːdərəz</rt></ruby>, before me this <ruby>lurking<rt>ˈlɜːkɪŋ</rt></ruby> <ruby>nondescript<rt>ˈnɒndɪskrɪpt</rt></ruby>. And <ruby>immediately<rt>ɪˈmiːdiətli</rt></ruby> I <ruby>began<rt>bɪˈɡæn</rt></ruby> to <ruby>prefer<rt>prɪˈfɜː</rt></ruby> the <ruby>dangers<rt>ˈdeɪndʒəz</rt></ruby> that I knew to those I knew not. <ruby>Silver<rt>ˈsɪlvə</rt></ruby> himself <ruby>appeared<rt>əˈpɪəd</rt></ruby> <ruby>less<rt>les</rt></ruby> <ruby>terrible<rt>ˈterəbl</rt></ruby> in <ruby>contrast<rt>ˈkɒntrɑːst</rt></ruby> with this <ruby>creature<rt>ˈkriːtʃə</rt></ruby> of the <ruby>woods<rt>wʊdz</rt></ruby>, and I turned on my <ruby>heel<rt>hiːl</rt></ruby>, and, <ruby>looking<rt>ˈlʊkɪŋ</rt></ruby> <ruby>sharply<rt>ˈʃɑːpli</rt></ruby> behind me over my <ruby>shoulder<rt>ˈʃəʊldə</rt></ruby>, began to <ruby>retrace<rt>rɪˈtreɪs</rt></ruby> my <ruby>steps<rt>steps</rt></ruby> in the direction of the <ruby>boats<rt>bəʊts</rt></ruby>.</p>
+<p><ruby>Instantly<rt>ˈɪnstəntli</rt></ruby> the figure <ruby>reappeared<rt>ˌriːəˈpɪəd</rt></ruby>, and, <ruby>making<rt>ˈmeɪkɪŋ</rt></ruby> a <ruby>wide<rt>waɪd</rt></ruby> <ruby>circuit<rt>ˈsɜːkɪt</rt></ruby>, began to <ruby>head<rt>hed</rt></ruby> me off. I was <ruby>tired<rt>ˈtaɪəd</rt></ruby>, at any <ruby>rate<rt>reɪt</rt></ruby>, but had I been as <ruby>fresh<rt>freʃ</rt></ruby> as when I <ruby>rose<rt>rəʊz</rt></ruby>, I could <ruby>see<rt>siː</rt></ruby> it was in <ruby>vain<rt>veɪn</rt></ruby> for me to <ruby>contend<rt>kənˈtend</rt></ruby> in <ruby>speed<rt>spiːd</rt></ruby> with such an <ruby>adversary<rt>ˈædvəsəri</rt></ruby>. From trunk to trunk the creature <ruby>flitted<rt>ˈflɪtɪd</rt></ruby> like a <ruby>deer<rt>dɪə</rt></ruby>, <ruby>running<rt>ˈrʌnɪŋ</rt></ruby> <ruby>man-like<rt>ˈmænlaɪk</rt></ruby> on two <ruby>legs<rt>leɡz</rt></ruby>, but <ruby>unlike<rt>ˌʌnˈlaɪk</rt></ruby> any man that I had <ruby>ever<rt>ˈevə</rt></ruby> <ruby>seen<rt>siːn</rt></ruby>, <ruby>stooping<rt>ˈstuːpɪŋ</rt></ruby> <ruby>almost<rt>ˈɔːlməʊst</rt></ruby> <ruby>double<rt>ˈdʌbl</rt></ruby> as it <ruby>ran<rt>ræn</rt></ruby>. Yet a man it was! I could no <ruby>longer<rt>ˈlɒŋɡə</rt></ruby> be in <ruby>doubt<rt>daʊt</rt></ruby> about that.</p>
+<p>I began to <ruby>recall<rt>rɪˈkɔːl</rt></ruby> what I had <ruby>heard<rt>hɜːd</rt></ruby> of <ruby>cannibals<rt>ˈkænɪblz</rt></ruby>. I was within an <ruby>ace<rt>eɪs</rt></ruby> of <ruby>calling<rt>ˈkɔːlɪŋ</rt></ruby> for <ruby>help<rt>help</rt></ruby>. But the <ruby>mere<rt>mɪə</rt></ruby> <ruby>fact<rt>fækt</rt></ruby> that he was a man, however <ruby>wild<rt>waɪld</rt></ruby>, had <ruby>somewhat<rt>ˈsʌmwɒt</rt></ruby> <ruby>reassured<rt>ˌriːəˈʃʊəd</rt></ruby> me, and my <ruby>fear<rt>fɪə</rt></ruby> of Silver began to <ruby>revive<rt>rɪˈvaɪv</rt></ruby> in <ruby>proportion<rt>prəˈpɔːʃn</rt></ruby>. I <ruby>stood<rt>stʊd</rt></ruby> <ruby>still<rt>stɪl</rt></ruby>, <ruby>therefore<rt>ˈðeəfɔː</rt></ruby>, and <ruby>cast<rt>kɑːst</rt></ruby> about for some <ruby>method<rt>ˈmeθəd</rt></ruby> of <ruby>escape<rt>ɪˈskeɪp</rt></ruby>, and as I was so <ruby>thinking<rt>ˈθɪŋkɪŋ</rt></ruby>, the <ruby>recollection<rt>ˌrekəˈlekʃn</rt></ruby> of my <ruby>pistol<rt>ˈpɪstl</rt></ruby> <ruby>flashed<rt>flæʃt</rt></ruby> into my <ruby>mind<rt>maɪnd</rt></ruby>. As soon as I <ruby>remembered<rt>rɪˈmembəd</rt></ruby> I was not <ruby>defenseless<rt>dɪˈfensləs</rt></ruby>, <ruby>courage<rt>ˈkʌrɪdʒ</rt></ruby> <ruby>glowed<rt>ɡləʊd</rt></ruby> <ruby>again<rt>əˈɡen</rt></ruby> in my <ruby>heart<rt>hɑːt</rt></ruby>, and I <ruby>set<rt>set</rt></ruby> my <ruby>face<rt>feɪs</rt></ruby> <ruby>resolutely<rt>ˈrezəluːtli</rt></ruby> for this man of the <ruby>island<rt>ˈaɪlənd</rt></ruby>, and <ruby>walked<rt>wɔːkt</rt></ruby> <ruby>briskly<rt>ˈbrɪskli</rt></ruby> <ruby>toward<rt>təˈwɔːd</rt></ruby> him.</p>
+<p>He was <ruby>concealed<rt>kənˈsiːld</rt></ruby> by this <ruby>time<rt>taɪm</rt></ruby>, behind another <ruby>tree-trunk<rt>ˈtriːtrʌŋk</rt></ruby>, but he must have been <ruby>watching<rt>ˈwɒtʃɪŋ</rt></ruby> me <ruby>closely<rt>ˈkləʊsli</rt></ruby>, for as soon as I began to <ruby>move<rt>muːv</rt></ruby> in his direction he reappeared and <ruby>took<rt>tʊk</rt></ruby> a <ruby>step<rt>step</rt></ruby> to <ruby>meet<rt>miːt</rt></ruby> me. <ruby>Then<rt>ðen</rt></ruby> he <ruby>hesitated<rt>ˈhezɪteɪtɪd</rt></ruby>, <ruby>drew<rt>druː</rt></ruby> <ruby>back<rt>bæk</rt></ruby>, <ruby>came<rt>keɪm</rt></ruby> <ruby>forward<rt>ˈfɔːwəd</rt></ruby> again, and, at last, to my <ruby>wonder<rt>ˈwʌndə</rt></ruby> and <ruby>confusion<rt>kənˈfjuːʒn</rt></ruby>, <ruby>threw<rt>θruː</rt></ruby> himself on his <ruby>knees<rt>niːz</rt></ruby> and <ruby>held<rt>held</rt></ruby> out his <ruby>clasped<rt>klɑːpt</rt></ruby> <ruby>hands<rt>hændz</rt></ruby> in <ruby>supplication<rt>ˌsʌplɪˈkeɪʃn</rt></ruby>.</p>
+<p>At that I <ruby>once<rt>wʌns</rt></ruby> more <ruby>stopped<rt>stɒpt</rt></ruby>.</p>
+<p>"Who are you?" I <ruby>asked<rt>ɑːskt</rt></ruby>.</p>
+<p><ruby>"Ben<rt>ben</rt></ruby> <ruby>Gunn<rt>ɡʌn</rt></ruby>," he <ruby>answered<rt>ˈɑːnsəd</rt></ruby>, and his <ruby>voice<rt>vɔɪs</rt></ruby> <ruby>sounded<rt>ˈsaʊndɪd</rt></ruby> <ruby>hoarse<rt>hɔːs</rt></ruby> and <ruby>awkward<rt>ˈɔːkwəd</rt></ruby>, like a <ruby>rusty<rt>ˈrʌsti</rt></ruby> <ruby>lock<rt>lɒk</rt></ruby>. "I'm <ruby>poor<rt>pɔː</rt></ruby> Ben Gunn, I am; and I haven't <ruby>spoke<rt>spəʊk</rt></ruby> with a <ruby>Christian<rt>ˈkrɪstʃən</rt></ruby> these three <ruby>years<rt>jɪəz</rt></ruby>."</p>
+<p>I could now see that he was a <ruby>white<rt>waɪt</rt></ruby> man like myself, and that his <ruby>features<rt>ˈfiːtʃəz</rt></ruby> were <ruby>even<rt>ˈiːvn</rt></ruby> <ruby>pleasing<rt>ˈpliːzɪŋ</rt></ruby>. His <ruby>skin<rt>skɪn</rt></ruby>, <ruby>wherever<rt>weərˈevə</rt></ruby> it was <ruby>exposed<rt>ɪkˈspəʊzd</rt></ruby>, was <ruby>burned<rt>bɜːnd</rt></ruby> by the <ruby>sun<rt>sʌn</rt></ruby>; even his <ruby>lips<rt>lɪps</rt></ruby> were <ruby>black<rt>blæk</rt></ruby>, and his <ruby>fair<rt>feə</rt></ruby> <ruby>eyes<rt>aɪz</rt></ruby> <ruby>looked<rt>lʊkt</rt></ruby> <ruby>quite<rt>kwaɪt</rt></ruby> <ruby>startling<rt>ˈstɑːtlɪŋ</rt></ruby> in so <ruby>dark<rt>dɑːk</rt></ruby> a <ruby>face<rt>feɪs</rt></ruby>. Of all the <ruby>beggar-men<rt>ˈbeɡəmen</rt></ruby> that I had <ruby>seen<rt>siːn</rt></ruby> or <ruby>fancied<rt>ˈfænsid</rt></ruby>, he was the <ruby>chief<rt>tʃiːf</rt></ruby> for <ruby>raggedness<rt>ˈræɡɪdnəs</rt></ruby>. He was <ruby>clothed<rt>kləʊðd</rt></ruby> with <ruby>tatters<rt>ˈtætəz</rt></ruby> of <ruby>old<rt>əʊld</rt></ruby> <ruby>ships'<rt>ʃɪps</rt></ruby> <ruby>canvas<rt>ˈkænvəs</rt></ruby> and old <ruby>sea-cloth<rt>ˈsiːklɒθ</rt></ruby>, and this <ruby>extraordinary<rt>ɪkˈstrɔːdnri</rt></ruby> <ruby>patchwork<rt>ˈpætʃwɜːk</rt></ruby> was all <ruby>held<rt>held</rt></ruby> <ruby>together<rt>təˈɡeðə</rt></ruby> by a <ruby>system<rt>ˈsɪstəm</rt></ruby> of the <ruby>most<rt>məʊst</rt></ruby> <ruby>various<rt>ˈveəriəs</rt></ruby> and <ruby>incongruous<rt>ɪnˈkɒŋɡruəs</rt></ruby> <ruby>fastenings<rt>ˈfɑːsnɪŋz</rt></ruby>, <ruby>brass<rt>brɑːs</rt></ruby> <ruby>buttons<rt>ˈbʌtnz</rt></ruby>, <ruby>bits<rt>bɪts</rt></ruby> of <ruby>stick<rt>stɪk</rt></ruby>, and <ruby>loops<rt>luːps</rt></ruby> of <ruby>tarry<rt>ˈtɑːri</rt></ruby> <ruby>gaskin<rt>ˈɡæskɪn</rt></ruby>. About his <ruby>waist<rt>weɪst</rt></ruby> he <ruby>wore<rt>wɔː</rt></ruby> an old <ruby>brass-buckled<rt>ˌbrɑːsˈbʌkld</rt></ruby> <ruby>leather<rt>ˈleðə</rt></ruby> <ruby>belt<rt>belt</rt></ruby>, which was the one <ruby>thing<rt>θɪŋ</rt></ruby> <ruby>solid<rt>ˈsɒlɪd</rt></ruby> in his <ruby>whole<rt>həʊl</rt></ruby> <ruby>accouterment<rt>əˈkuːtəmənt</rt></ruby>.</p>
+<p>"Three years!" I <ruby>cried<rt>kraɪd</rt></ruby>. "Were you <ruby>shipwrecked<rt>ˈʃɪprekt</rt></ruby>?"</p>
+<p><ruby>"Nay<rt>neɪ</rt></ruby>, <ruby>mate<rt>meɪt</rt></ruby>," <ruby>said<rt>sed</rt></ruby> he, <ruby>"marooned<rt>məˈruːnd</rt></ruby>."</p>
+<p>I had <ruby>heard<rt>hɜːd</rt></ruby> the <ruby>word<rt>wɜːd</rt></ruby> and I <ruby>knew<rt>njuː</rt></ruby> it <ruby>stood<rt>stʊd</rt></ruby> for a <ruby>horrible<rt>ˈhɒrəbl</rt></ruby> <ruby>kind<rt>kaɪnd</rt></ruby> of <ruby>punishment<rt>ˈpʌnɪʃmənt</rt></ruby> <ruby>common<rt>ˈkɒmən</rt></ruby> <ruby>enough<rt>ɪˈnʌf</rt></ruby> among the <ruby>buccaneers<rt>ˌbʌkəˈnɪəz</rt></ruby>, in which the <ruby>offender<rt>əˈfendə</rt></ruby> is <ruby>put<rt>pʊt</rt></ruby> <ruby>ashore<rt>əˈʃɔː</rt></ruby> with a <ruby>little<rt>ˈlɪtl</rt></ruby> <ruby>powder<rt>ˈpaʊdə</rt></ruby> and <ruby>shot<rt>ʃɒt</rt></ruby> and <ruby>left<rt>left</rt></ruby> behind on some <ruby>desolate<rt>ˈdesələt</rt></ruby> and <ruby>distant<rt>ˈdɪstənt</rt></ruby> <ruby>island<rt>ˈaɪlənd</rt></ruby>.</p>
+<p>"Marooned three years <ruby>agone<rt>əˈɡɒn</rt></ruby>," he <ruby>continued<rt>kənˈtɪnjuːd</rt></ruby>, "and <ruby>lived<rt>lɪvd</rt></ruby> on <ruby>goats<rt>ɡəʊts</rt></ruby> since <ruby>then<rt>ðen</rt></ruby>, and <ruby>berries<rt>ˈberiz</rt></ruby> and <ruby>oysters<rt>ˈɔɪstəz</rt></ruby>. Wherever a <ruby>man<rt>mæn</rt></ruby> is, <ruby>says<rt>sez</rt></ruby> I, a man can <ruby>do<rt>duː</rt></ruby> for himself. But, mate, my <ruby>heart<rt>hɑːt</rt></ruby> is <ruby>sore<rt>sɔː</rt></ruby> for Christian <ruby>diet<rt>ˈdaɪət</rt></ruby>. You <ruby>mightn't<rt>ˈmaɪtnt</rt></ruby> <ruby>happen<rt>ˈhæpən</rt></ruby> to have a <ruby>piece<rt>piːs</rt></ruby> of <ruby>cheese<rt>tʃiːz</rt></ruby> about you, now? No? <ruby>Well<rt>wel</rt></ruby>, many's the <ruby>long<rt>lɒŋ</rt></ruby> <ruby>night<rt>naɪt</rt></ruby> I've <ruby>dreamed<rt>driːmd</rt></ruby> of <ruby>cheese—toasted<rt>ˈtəʊstɪd</rt></ruby>, <ruby>mostly<rt>ˈməʊstli</rt></ruby>— and <ruby>woke<rt>wəʊk</rt></ruby> up <ruby>again<rt>əˈɡen</rt></ruby>, and <ruby>here<rt>hiə</rt></ruby> I were."</p>
+<p>"If <ruby>ever<rt>ˈevə</rt></ruby> I can <ruby>get<rt>ɡet</rt></ruby> <ruby>aboard<rt>əˈbɔːd</rt></ruby> again," said I, "you shall have cheese by the <ruby>stone<rt>stəʊn</rt></ruby>."</p>
+<p>All this <ruby>time<rt>taɪm</rt></ruby> he had been <ruby>feeling<rt>ˈfiːlɪŋ</rt></ruby> the <ruby>stuff<rt>stʌf</rt></ruby> of my <ruby>jacket<rt>ˈdʒækɪt</rt></ruby>, <ruby>smoothing<rt>ˈsmuːðɪŋ</rt></ruby> my <ruby>hands<rt>hændz</rt></ruby>, <ruby>looking<rt>ˈlʊkɪŋ</rt></ruby> at my <ruby>boots<rt>buːts</rt></ruby>, and <ruby>generally<rt>ˈdʒenərəli</rt></ruby>, in the <ruby>intervals<rt>ˈɪntəvlz</rt></ruby> of his <ruby>speech<rt>spiːtʃ</rt></ruby>, <ruby>showing<rt>ˈʃəʊɪŋ</rt></ruby> a <ruby>childish<rt>ˈtʃaɪldɪʃ</rt></ruby> <ruby>pleasure<rt>ˈpleʒə</rt></ruby> in the <ruby>presence<rt>ˈprezns</rt></ruby> of a <ruby>fellow-creature<rt>ˈfeləʊˌkriːtʃə</rt></ruby>. But at my <ruby>last<rt>lɑːst</rt></ruby> <ruby>words<rt>wɜːdz</rt></ruby> he <ruby>perked<rt>pɜːkt</rt></ruby> up into a kind of <ruby>startled<rt>ˈstɑːtld</rt></ruby> <ruby>slyness<rt>ˈslaɪnəs</rt></ruby>.</p>
+<p>"If ever you get aboard again, says you?" he <ruby>repeated<rt>rɪˈpiːtɪd</rt></ruby>. "Why, now, who's to <ruby>hinder<rt>ˈhɪndə</rt></ruby> you?"</p>
+<p>"Not you, I <ruby>know<rt>nəʊ</rt></ruby>," was my <ruby>reply<rt>rɪˈplaɪ</rt></ruby>.</p>
+<p>"And <ruby>right<rt>raɪt</rt></ruby> you was," he <ruby>cried<rt>kraɪd</rt></ruby>. "Now you—what do you <ruby>call<rt>kɔːl</rt></ruby> yourself, <ruby>mate<rt>meɪt</rt></ruby>?"</p>
+<p>"Jim," I <ruby>told<rt>təʊld</rt></ruby> him.</p>
+<p>"Jim, Jim," <ruby>says<rt>sez</rt></ruby> he, <ruby>quite<rt>kwaɪt</rt></ruby> <ruby>pleased<rt>pliːzd</rt></ruby>, <ruby>apparently<rt>əˈpærəntli</rt></ruby>. "Well, now, Jim, I've <ruby>lived<rt>lɪvd</rt></ruby> that <ruby>rough<rt>rʌf</rt></ruby> as you'd be <ruby>ashamed<rt>əˈʃeɪmd</rt></ruby> to <ruby>hear<rt>hiə</rt></ruby> of. Now, for <ruby>instance<rt>ˈɪnstəns</rt></ruby>, you wouldn't <ruby>think<rt>θɪŋk</rt></ruby> I had had a <ruby>pious<rt>ˈpaɪəs</rt></ruby> <ruby>mother<rt>ˈmʌðə</rt></ruby>—to <ruby>look<rt>lʊk</rt></ruby> at me?" he <ruby>asked<rt>ɑːskt</rt></ruby>.</p>
+<p>"Why, no, not in <ruby>particular<rt>pəˈtɪkjələ</rt></ruby>," I <ruby>answered<rt>ˈɑːnsəd</rt></ruby>.</p>
+<p>"Ah, well," <ruby>said<rt>sed</rt></ruby> he, "but I <ruby>had—remarkable<rt>rɪˈmɑːkəbl</rt></ruby> pious. And I was a <ruby>civil<rt>ˈsɪvl</rt></ruby>, pious <ruby>boy<rt>bɔɪ</rt></ruby>, and could <ruby>rattle<rt>ˈrætl</rt></ruby> off my <ruby>catechism<rt>ˈkætəkɪzəm</rt></ruby> that <ruby>fast<rt>fɑːst</rt></ruby> as you couldn't <ruby>tell<rt>tel</rt></ruby> one <ruby>word<rt>wɜːd</rt></ruby> from another.</p>
+<p>And here's what it <ruby>come<rt>kʌm</rt></ruby> to, Jim, and it <ruby>begun<rt>bɪˈɡʌn</rt></ruby> with <ruby>chuck-farthen<rt>ˈtʃʌkˌfɑːðən</rt></ruby> on the <ruby>blessed<rt>ˈblesɪd</rt></ruby> <ruby>gravestones<rt>ˈɡreɪvstəʊnz</rt></ruby>! That's what it begun with, but it <ruby>went<rt>went</rt></ruby> <ruby>further<rt>ˈfɜːðə</rt></ruby>'n that, and so my mother told me, and <ruby>predicked<rt>prɪˈdɪktɪd</rt></ruby> the <ruby>whole<rt>həʊl</rt></ruby>, she did, the pious <ruby>woman<rt>ˈwʊmən</rt></ruby>. But it were <ruby>Providence<rt>ˈprɒvɪdəns</rt></ruby> that <ruby>put<rt>pʊt</rt></ruby> me here. I've <ruby>thought<rt>θɔːt</rt></ruby> it all out in this here <ruby>lonely<rt>ˈləʊnli</rt></ruby> <ruby>island<rt>ˈaɪlənd</rt></ruby> and I'm <ruby>back<rt>bæk</rt></ruby> on <ruby>piety<rt>ˈpaɪəti</rt></ruby>.</p>
+<p>You can't <ruby>catch<rt>kætʃ</rt></ruby> me <ruby>tasting<rt>ˈteɪstɪŋ</rt></ruby> <ruby>rum<rt>rʌm</rt></ruby> so <ruby>much<rt>mʌtʃ</rt></ruby>, but just a <ruby>thimbleful<rt>ˈθɪmblfʊl</rt></ruby> for <ruby>luck<rt>lʌk</rt></ruby>, of <ruby>course<rt>kɔːs</rt></ruby>, the <ruby>first<rt>fɜːst</rt></ruby> <ruby>chance<rt>tʃɑːns</rt></ruby> I have. I'm <ruby>bound<rt>baʊnd</rt></ruby> I'll be <ruby>good<rt>ɡʊd</rt></ruby>, and I <ruby>see<rt>siː</rt></ruby> the <ruby>way<rt>weɪ</rt></ruby> to. And, <ruby>Jim"—looking<rt>ˈlʊkɪŋ</rt></ruby> all <ruby>round<rt>raʊnd</rt></ruby> him and <ruby>lowering<rt>ˈləʊərɪŋ</rt></ruby> his <ruby>voice<rt>vɔɪs</rt></ruby> to a <ruby>whisper<rt>ˈwɪspə</rt></ruby>—"I'm <ruby>rich<rt>rɪtʃ</rt></ruby>."</p>
+<p>I now <ruby>felt<rt>felt</rt></ruby> <ruby>sure<rt>ʃɔː</rt></ruby> that the <ruby>poor<rt>pɔː</rt></ruby> <ruby>fellow<rt>ˈfeləʊ</rt></ruby> had <ruby>gone<rt>ɡɒn</rt></ruby> <ruby>crazy<rt>ˈkreɪzi</rt></ruby> in his <ruby>solitude<rt>ˈsɒlɪtjuːd</rt></ruby>, and I <ruby>suppose<rt>səˈpəʊz</rt></ruby> I must have <ruby>shown<rt>ʃəʊn</rt></ruby> the <ruby>feeling<rt>ˈfiːlɪŋ</rt></ruby> in my <ruby>face<rt>feɪs</rt></ruby>, for he <ruby>repeated<rt>rɪˈpiːtɪd</rt></ruby> the <ruby>statement<rt>ˈsteɪtmənt</rt></ruby> <ruby>hotly<rt>ˈhɒtli</rt></ruby>: "Rich! rich! I says. And I'll tell you what, I'll <ruby>make<rt>meɪk</rt></ruby> a man of you, Jim. Ah, Jim, you'll <ruby>bless<rt>bles</rt></ruby> your <ruby>stars<rt>stɑːz</rt></ruby>, you will, you was the first that <ruby>found<rt>faʊnd</rt></ruby> me!"</p>
+<p>And at this there <ruby>came<rt>keɪm</rt></ruby> <ruby>suddenly<rt>ˈsʌdənli</rt></ruby> a <ruby>lowering<rt>ˈlaʊərɪŋ</rt></ruby> <ruby>shadow<rt>ˈʃædəʊ</rt></ruby> over his face and he <ruby>tightened<rt>ˈtaɪtnd</rt></ruby> his <ruby>grasp<rt>ɡrɑːsp</rt></ruby> upon my <ruby>hand<rt>hænd</rt></ruby> and <ruby>raised<rt>reɪzd</rt></ruby> a <ruby>forefinger<rt>ˈfɔːfɪŋɡə</rt></ruby> <ruby>threateningly<rt>ˈθretnɪŋli</rt></ruby> before my <ruby>eyes<rt>aɪz</rt></ruby>.</p>
+<p>"Now, Jim, you tell me <ruby>true<rt>truː</rt></ruby>; that ain't <ruby>Flint<rt>flɪnt</rt></ruby>'s <ruby>ship<rt>ʃɪp</rt></ruby>?" he asked.</p>
+<p>At this I had a <ruby>happy<rt>ˈhæpi</rt></ruby> <ruby>inspiration<rt>ˌɪnspəˈreɪʃn</rt></ruby>. I began to <ruby>believe<rt>bɪˈliːv</rt></ruby> that I had found an <ruby>ally<rt>ˈælaɪ</rt></ruby> and I answered him at <ruby>once<rt>wʌns</rt></ruby>.</p>
+<p>"It's not Flint's ship and Flint is <ruby>dead<rt>ded</rt></ruby>, but I'll tell you true, as you <ruby>ask<rt>ɑːsk</rt></ruby> me—there are some of Flint's <ruby>hands<rt>hændz</rt></ruby> <ruby>aboard<rt>əˈbɔːd</rt></ruby>; <ruby>worse<rt>wɜːs</rt></ruby> luck for the <ruby>rest<rt>rest</rt></ruby> of us."</p>
+<p>"Not a man—with <ruby>one—leg<rt>leɡ</rt></ruby>?" he <ruby>gasped<rt>ɡɑːspt</rt></ruby>.</p>
+<p><ruby>"Silver<rt>ˈsɪlvə</rt></ruby>?" I asked.</p>
+<p>"Ah, Silver!" says he, "that were his <ruby>name<rt>neɪm</rt></ruby>."</p>
+<p>"He's the <ruby>cook<rt>kʊk</rt></ruby>, and the <ruby>ringleader<rt>ˈraɪŋliːdə</rt></ruby>, too."</p>
+<p>He was still <ruby>holding<rt>ˈhəʊldɪŋ</rt></ruby> me by the <ruby>wrist<rt>rɪst</rt></ruby>, and at that he <ruby>gave<rt>ɡeɪv</rt></ruby> it <ruby>quite<rt>kwaɪt</rt></ruby> a <ruby>wring<rt>rɪŋ</rt></ruby>. "If you was <ruby>sent<rt>sent</rt></ruby> by <ruby>Long<rt>lɒŋ</rt></ruby> <ruby>John<rt>dʒɒn</rt></ruby>," he said, "I'm as <ruby>good<rt>ɡʊd</rt></ruby> as <ruby>pork<rt>pɔːk</rt></ruby> and I <ruby>know<rt>nəʊ</rt></ruby> it. But where was you, do you <ruby>suppose<rt>səˈpəʊz</rt></ruby>?"</p>
+<p>I had <ruby>made<rt>meɪd</rt></ruby> my <ruby>mind<rt>maɪnd</rt></ruby> up in a <ruby>moment<rt>ˈməʊmənt</rt></ruby>, and by <ruby>way<rt>weɪ</rt></ruby> of <ruby>answer<rt>ˈɑːnsə</rt></ruby> <ruby>told<rt>təʊld</rt></ruby> him the <ruby>whole<rt>həʊl</rt></ruby> <ruby>story<rt>ˈstɔːri</rt></ruby> of our <ruby>voyage<rt>ˈvɔɪɪdʒ</rt></ruby> and the <ruby>predicament<rt>prɪˈdɪkəmənt</rt></ruby> in which we <ruby>found<rt>faʊnd</rt></ruby> ourselves. He <ruby>heard<rt>hɜːd</rt></ruby> me with the <ruby>keenest<rt>ˈkiːnɪst</rt></ruby> <ruby>interest<rt>ˈɪntrəst</rt></ruby>, and when I had <ruby>done<rt>dʌn</rt></ruby> he <ruby>patted<rt>ˈpætɪd</rt></ruby> me on the <ruby>head<rt>hed</rt></ruby>.</p>
+<p>"You're a good <ruby>lad<rt>læd</rt></ruby>, Jim," he said, "and you're all in a <ruby>clove<rt>kləʊv</rt></ruby> <ruby>hitch<rt>hɪtʃ</rt></ruby>, ain't you? Well, you just <ruby>put<rt>pʊt</rt></ruby> your <ruby>trust<rt>trʌst</rt></ruby> in <ruby>Ben<rt>ben</rt></ruby> <ruby>Gunn<rt>ɡʌn</rt></ruby>—Ben Gunn's the <ruby>man<rt>mæn</rt></ruby> to do it. Would you <ruby>think<rt>θɪŋk</rt></ruby> it <ruby>likely<rt>ˈlaɪkli</rt></ruby>, now, that your <ruby>squire<rt>ˈskwaɪə</rt></ruby> would <ruby>prove<rt>pruːv</rt></ruby> a <ruby>liberal-minded<rt>ˈlɪbərəlˌmaɪndɪd</rt></ruby> one in <ruby>case<rt>keɪs</rt></ruby> of <ruby>help<rt>help</rt></ruby>—him being in a clove hitch, as you <ruby>remark<rt>rɪˈmɑːk</rt></ruby>?"</p>
+<p>I told him the squire was the <ruby>most<rt>məʊst</rt></ruby> <ruby>liberal<rt>ˈlɪbərəl</rt></ruby> of <ruby>men<rt>men</rt></ruby>.</p>
+<p><ruby>"Ay<rt>aɪ</rt></ruby>, but you see," <ruby>returned<rt>rɪˈtɜːnd</rt></ruby> Ben Gunn, "I didn't <ruby>mean<rt>miːn</rt></ruby> <ruby>giving<rt>ˈɡɪvɪŋ</rt></ruby> me a <ruby>gate<rt>ɡeɪt</rt></ruby> to <ruby>keep<rt>kiːp</rt></ruby> and a <ruby>suit<rt>suːt</rt></ruby> of <ruby>livery<rt>ˈlɪvəri</rt></ruby> <ruby>clothes<rt>kləʊðz</rt></ruby>, and such; that's not my <ruby>mark<rt>mɑːk</rt></ruby>, Jim. What I mean is, would he be likely to <ruby>come<rt>kʌm</rt></ruby> down to the <ruby>toon<rt>tuːn</rt></ruby> of, <ruby>say<rt>seɪ</rt></ruby>, one <ruby>thousand<rt>ˈθaʊznd</rt></ruby> <ruby>pounds<rt>paʊndz</rt></ruby> out of <ruby>money<rt>ˈmʌni</rt></ruby> that's as good as a man's own <ruby>already<rt>ɔːlˈredi</rt></ruby>?"</p>
+<p>"I am <ruby>sure<rt>ʃɔː</rt></ruby> he would," said I. "As it was, all <ruby>hands<rt>hændz</rt></ruby> were to <ruby>share<rt>ʃeə</rt></ruby>."</p>
+<p>"And a <ruby>passage<rt>ˈpæsɪdʒ</rt></ruby> <ruby>home<rt>həʊm</rt></ruby>?" he <ruby>added<rt>ˈædɪd</rt></ruby>, with a <ruby>look<rt>lʊk</rt></ruby> of <ruby>great<rt>ɡreɪt</rt></ruby> <ruby>shrewdness<rt>ˈʃruːdnəs</rt></ruby>.</p>
+<p>"Why," I <ruby>cried<rt>kraɪd</rt></ruby>, "the squire's a <ruby>gentleman<rt>ˈdʒentlmən</rt></ruby>. And, <ruby>besides<rt>bɪˈsaɪdz</rt></ruby>, if we <ruby>got<rt>ɡɒt</rt></ruby> <ruby>rid<rt>rɪd</rt></ruby> of the <ruby>others<rt>ˈʌðəz</rt></ruby>, we should <ruby>want<rt>wɒnt</rt></ruby> you to help <ruby>work<rt>wɜːk</rt></ruby> the <ruby>vessel<rt>ˈvesl</rt></ruby> home."</p>
+<p>"Ah," said he, "so you would." And he <ruby>seemed<rt>siːmd</rt></ruby> <ruby>very<rt>ˈveri</rt></ruby> <ruby>much<rt>mʌtʃ</rt></ruby> <ruby>relieved<rt>rɪˈliːvd</rt></ruby>.</p>
+<p>"Now, I'll <ruby>tell<rt>tel</rt></ruby> you what," he <ruby>went<rt>went</rt></ruby> on. "So much I'll tell you, and no more. I were in <ruby>Flint<rt>flɪnt</rt></ruby>'s <ruby>ship<rt>ʃɪp</rt></ruby> when he <ruby>buried<rt>ˈberid</rt></ruby> the <ruby>treasure<rt>ˈtreʒə</rt></ruby>; he and six <ruby>along<rt>əˈlɒŋ</rt></ruby>—six <ruby>strong<rt>strɒŋ</rt></ruby> <ruby>seamen<rt>ˈsiːmən</rt></ruby>. They was <ruby>ashore<rt>əˈʃɔː</rt></ruby> <ruby>nigh<rt>naɪ</rt></ruby> on a <ruby>week<rt>wiːk</rt></ruby>, and us <ruby>standing<rt>ˈstændɪŋ</rt></ruby> off and on in the old <ruby>Walrus<rt>ˈwɔːlrəs</rt></ruby>. One <ruby>fine<rt>faɪn</rt></ruby> <ruby>day<rt>deɪ</rt></ruby> up went the <ruby>signal<rt>ˈsɪɡnəl</rt></ruby>, and here come Flint by himself in a <ruby>little<rt>ˈlɪtl</rt></ruby> <ruby>boat<rt>bəʊt</rt></ruby>, and his head done up in a <ruby>blue<rt>bluː</rt></ruby> <ruby>scarf<rt>skɑːf</rt></ruby>. The <ruby>sun<rt>sʌn</rt></ruby> was <ruby>getting<rt>ˈɡetɪŋ</rt></ruby> up, and <ruby>mortal<rt>ˈmɔːtl</rt></ruby> <ruby>white<rt>waɪt</rt></ruby> he <ruby>looked<rt>lʊkt</rt></ruby> about the <ruby>cutwater<rt>ˈkʌtwɔːtə</rt></ruby>.</p>
+<p>But, there he was, you mind, and the six all <ruby>dead<rt>ded</rt></ruby>—dead and buried. How had he done it, not a man <ruby>aboard<rt>əˈbɔːd</rt></ruby> us could <ruby>make<rt>meɪk</rt></ruby> out. It was <ruby>battle<rt>ˈbætl</rt></ruby>, <ruby>murder<rt>ˈmɜːdə</rt></ruby>, and <ruby>sudden<rt>ˈsʌdn</rt></ruby> <ruby>death<rt>deθ</rt></ruby>, <ruby>leastways<rt>ˈliːstweɪz</rt></ruby>—him against six. <ruby>Billy<rt>ˈbɪli</rt></ruby> <ruby>Bones<rt>bəʊnz</rt></ruby> was the <ruby>mate<rt>meɪt</rt></ruby>; Long John, he was <ruby>quartermaster<rt>ˈkwɔːtəmɑːstə</rt></ruby>; and they <ruby>asked<rt>ɑːskt</rt></ruby> him where the treasure was. 'Ah,' <ruby>says<rt>sez</rt></ruby> he, 'you can <ruby>go<rt>ɡəʊ</rt></ruby> ashore, if you <ruby>like<rt>laɪk</rt></ruby>, and <ruby>stay<rt>steɪ</rt></ruby>,' he says; 'but as for the ship, she'll <ruby>beat<rt>biːt</rt></ruby> up for more, by <ruby>thunder<rt>ˈθʌndə</rt></ruby>!' That's what he <ruby>said<rt>sed</rt></ruby>.</p>
+<p>"Well, I was in another <ruby>ship<rt>ʃɪp</rt></ruby> three years back, and we <ruby>sighted<rt>ˈsaɪtɪd</rt></ruby> this <ruby>island<rt>ˈaɪlənd</rt></ruby>. <ruby>'Boys<rt>bɔɪz</rt></ruby>,' said I, 'here's <ruby>Flint<rt>flɪnt</rt></ruby>'s <ruby>treasure<rt>ˈtreʒə</rt></ruby>; let's <ruby>land<rt>lænd</rt></ruby> and <ruby>find<rt>faɪnd</rt></ruby> it.' The <ruby>cap'n<rt>ˈkæpən</rt></ruby> was <ruby>displeased<rt>dɪsˈpliːzd</rt></ruby> at that; but my <ruby>messmates<rt>ˈmesmeɪts</rt></ruby> were all of a <ruby>mind<rt>maɪnd</rt></ruby>, and <ruby>landed<rt>ˈlændɪd</rt></ruby>. Twelve <ruby>days<rt>deɪz</rt></ruby> they <ruby>looked<rt>lʊkt</rt></ruby> for it, and every <ruby>day<rt>deɪ</rt></ruby> they had the <ruby>worse<rt>wɜːs</rt></ruby> <ruby>word<rt>wɜːd</rt></ruby> for me, until one <ruby>fine<rt>faɪn</rt></ruby> <ruby>morning<rt>ˈmɔːnɪŋ</rt></ruby> all <ruby>hands<rt>hændz</rt></ruby> <ruby>went<rt>went</rt></ruby> <ruby>aboard<rt>əˈbɔːd</rt></ruby>. 'As for you, <ruby>Benjamin<rt>ˈbendʒəmɪn</rt></ruby> <ruby>Gunn<rt>ɡʌn</rt></ruby>,' <ruby>says<rt>sez</rt></ruby> they, 'here's a <ruby>musket<rt>ˈmʌskɪt</rt></ruby>,' they says, 'and a <ruby>spade<rt>speɪd</rt></ruby>, and a <ruby>pickax<rt>ˈpɪkæks</rt></ruby>. You can <ruby>stay<rt>steɪ</rt></ruby> here and find Flint's <ruby>money<rt>ˈmʌni</rt></ruby> for yourself,' they says.</p>
+<p>"Well, Jim, three <ruby>years<rt>jɪəz</rt></ruby> have I been here, and not a <ruby>bite<rt>baɪt</rt></ruby> of <ruby>Christian<rt>ˈkrɪstʃən</rt></ruby> <ruby>diet<rt>ˈdaɪət</rt></ruby> from that day to this. But now, you <ruby>look<rt>lʊk</rt></ruby> here; look at me. Do I look like a <ruby>man<rt>mæn</rt></ruby> before the <ruby>mast<rt>mɑːst</rt></ruby>?</p>
+<p>No, says you. Nor I <ruby>weren't<rt>wɜːnt</rt></ruby>, <ruby>neither<rt>ˈnaɪðə</rt></ruby>, I says."</p>
+<p>And with that he <ruby>winked<rt>wɪŋkt</rt></ruby> and <ruby>pinched<rt>pɪntʃt</rt></ruby> me <ruby>hard<rt>hɑːd</rt></ruby>.</p>
+<p>"Just you <ruby>mention<rt>ˈmenʃn</rt></ruby> them words to your <ruby>squire<rt>ˈskwaɪə</rt></ruby>, Jim," he went on. "Nor he weren't neither—that's the words. Three years he were the man of this island, <ruby>light<rt>laɪt</rt></ruby> and <ruby>dark<rt>dɑːk</rt></ruby>, <ruby>fair<rt>feə</rt></ruby> and <ruby>rain<rt>reɪn</rt></ruby>; and <ruby>sometimes<rt>ˈsʌmtaɪmz</rt></ruby> he would, may be, <ruby>think<rt>θɪŋk</rt></ruby> upon a <ruby>prayer<rt>preə</rt></ruby> (says you), and sometimes he would, may be, think of his <ruby>old<rt>əʊld</rt></ruby> <ruby>mother<rt>ˈmʌðə</rt></ruby>, so be as she's <ruby>alive<rt>əˈlaɪv</rt></ruby> (you'll say); but the <ruby>most<rt>məʊst</rt></ruby> <ruby>part<rt>pɑːt</rt></ruby> of Gunn's <ruby>time<rt>taɪm</rt></ruby> (this is what you'll say)—the most part of his time was <ruby>took<rt>tʊk</rt></ruby> up with another <ruby>matter<rt>ˈmætə</rt></ruby>. And then you'll <ruby>give<rt>ɡɪv</rt></ruby> him a <ruby>nip<rt>nɪp</rt></ruby>, like I do."</p>
+<p>And he pinched me <ruby>again<rt>əˈɡen</rt></ruby>, in the most <ruby>confidential<rt>ˌkɒnfɪˈdenʃl</rt></ruby> <ruby>manner<rt>ˈmænə</rt></ruby>.</p>
+<p><ruby>"Then<rt>ðen</rt></ruby>," he <ruby>continued<rt>kənˈtɪnjuːd</rt></ruby>, "then you'll <ruby>up<rt>ʌp</rt></ruby>, and you'll say this: Gunn is a <ruby>good<rt>ɡʊd</rt></ruby> man (you'll say), and he <ruby>puts<rt>pʊts</rt></ruby> a <ruby>precious<rt>ˈpreʃəs</rt></ruby> <ruby>sight<rt>saɪt</rt></ruby> more <ruby>confidence<rt>ˈkɒnfɪdəns</rt></ruby>—a precious sight, mind that—in a <ruby>gen'leman<rt>ˈdʒenlmən</rt></ruby> <ruby>born<rt>bɔːn</rt></ruby> than in these <ruby>gen'lemen<rt>ˈdʒenlmən</rt></ruby> of <ruby>fortune<rt>ˈfɔːtʃuːn</rt></ruby>, <ruby>having<rt>ˈhævɪŋ</rt></ruby> been one hisself."</p>
+<p>"Well," I said, "I don't <ruby>understand<rt>ˌʌndəˈstænd</rt></ruby> one word that you've been <ruby>saying<rt>ˈseɪɪŋ</rt></ruby>. But that's neither <ruby>here<rt>hiə</rt></ruby> nor there; for how am I to get on board?"</p>
+<p>"Ah," said he, "that's the <ruby>hitch<rt>hɪtʃ</rt></ruby>, for <ruby>sure<rt>ʃɔː</rt></ruby>. Well, there's my <ruby>boat<rt>bəʊt</rt></ruby> that I <ruby>made<rt>meɪd</rt></ruby> with my two hands. I <ruby>keep<rt>kiːp</rt></ruby> her under the <ruby>white<rt>waɪt</rt></ruby> <ruby>rock<rt>rɒk</rt></ruby>. If the <ruby>worst<rt>wɜːst</rt></ruby> come to the worst, we might <ruby>try<rt>traɪ</rt></ruby> that after dark. Hi!" he <ruby>broke<rt>brəʊk</rt></ruby> out, "what's that?"</p>
+<p>For just <ruby>then<rt>ðen</rt></ruby>, <ruby>although<rt>ɔːlˈðəʊ</rt></ruby> the <ruby>sun<rt>sʌn</rt></ruby> had still an <ruby>hour<rt>ˈaʊə</rt></ruby> or two to <ruby>run<rt>rʌn</rt></ruby>, all the <ruby>echoes<rt>ˈekəʊz</rt></ruby> of the island <ruby>awoke<rt>əˈwəʊk</rt></ruby> and <ruby>bellowed<rt>ˈbeləʊd</rt></ruby> to the <ruby>thunder<rt>ˈθʌndə</rt></ruby> of a <ruby>cannon<rt>ˈkænən</rt></ruby>.</p>
+<p>"They have <ruby>begun<rt>bɪˈɡʌn</rt></ruby> to <ruby>fight<rt>faɪt</rt></ruby>!" I <ruby>cried<rt>kraɪd</rt></ruby>. <ruby>"Follow<rt>ˈfɒləʊ</rt></ruby> me!"</p>
+<p>And I <ruby>began<rt>bɪˈɡæn</rt></ruby> to <ruby>run<rt>rʌn</rt></ruby> <ruby>toward<rt>təˈwɔːd</rt></ruby> the <ruby>anchorage<rt>ˈæŋkərɪdʒ</rt></ruby>, my <ruby>terrors<rt>ˈterəz</rt></ruby> all <ruby>forgotten<rt>fəˈɡɒtn</rt></ruby>; while, <ruby>close<rt>kləʊs</rt></ruby> at my <ruby>side<rt>saɪd</rt></ruby>, the <ruby>marooned<rt>məˈruːnd</rt></ruby> <ruby>man<rt>mæn</rt></ruby> in his <ruby>goat-skins<rt>ˈɡəʊtskɪnz</rt></ruby> <ruby>trotted<rt>ˈtrɒtɪd</rt></ruby> <ruby>easily<rt>ˈiːzəli</rt></ruby> and <ruby>lightly<rt>ˈlaɪtli</rt></ruby>.</p>
+<p><ruby>"Left<rt>left</rt></ruby>, left," <ruby>says<rt>sez</rt></ruby> he; <ruby>"keep<rt>kiːp</rt></ruby> to your left <ruby>hand<rt>hænd</rt></ruby>, <ruby>mate<rt>meɪt</rt></ruby> Jim! Under the <ruby>trees<rt>triːz</rt></ruby> with you!</p>
+<p>There's where I <ruby>killed<rt>kɪld</rt></ruby> my <ruby>first<rt>fɜːst</rt></ruby> <ruby>goat<rt>ɡəʊt</rt></ruby>. They don't <ruby>come<rt>kʌm</rt></ruby> <ruby>down<rt>daʊn</rt></ruby> here <ruby>now<rt>naʊ</rt></ruby>; they're all <ruby>mastheaded<rt>ˈmæsthedɪd</rt></ruby> on them <ruby>mountings<rt>ˈmaʊntɪŋz</rt></ruby> for the <ruby>fear<rt>fɪə</rt></ruby> of <ruby>Benjamin<rt>ˈbendʒəmɪn</rt></ruby> <ruby>Gunn<rt>ɡʌn</rt></ruby>. Ah! and there's the <ruby>cetemery<rt>ˈsetəməri</rt></ruby><ruby>"—cemetery<rt>ˈsemətri</rt></ruby> he must have <ruby>meant<rt>ment</rt></ruby>. "You <ruby>see<rt>siː</rt></ruby> the <ruby>mounds<rt>maʊndz</rt></ruby>? I come here and <ruby>prayed<rt>preɪd</rt></ruby>, <ruby>nows<rt>naʊz</rt></ruby> and <ruby>thens<rt>ðenz</rt></ruby>, when I <ruby>thought<rt>θɔːt</rt></ruby> maybe a <ruby>Sunday<rt>ˈsʌndeɪ</rt></ruby> would be about <ruby>doo<rt>duː</rt></ruby>. It weren't <ruby>quite<rt>kwaɪt</rt></ruby> a <ruby>chapel<rt>ˈtʃæpl</rt></ruby>, but it <ruby>seemed<rt>siːmd</rt></ruby> more <ruby>solemn<rt>ˈsɒləm</rt></ruby> like; and then, says you, Ben Gunn was <ruby>shorthanded<rt>ˌʃɔːtˈhændɪd</rt></ruby>—no <ruby>chapling<rt>ˈtʃæplɪŋ</rt></ruby>, nor so much as a <ruby>Bible<rt>ˈbaɪbl</rt></ruby> and a <ruby>flag<rt>flæɡ</rt></ruby>, you says."</p>
+<p>So he kept <ruby>talking<rt>ˈtɔːkɪŋ</rt></ruby> as I <ruby>ran<rt>ræn</rt></ruby>, neither <ruby>expecting<rt>ɪkˈspektɪŋ</rt></ruby> nor <ruby>receiving<rt>rɪˈsiːvɪŋ</rt></ruby> any <ruby>answer<rt>ˈɑːnsə</rt></ruby>.</p>
+<p>The <ruby>cannon-shot<rt>ˈkænənʃɒt</rt></ruby> was <ruby>followed<rt>ˈfɒləʊd</rt></ruby>, after a <ruby>considerable<rt>kənˈsɪdərəbl</rt></ruby> <ruby>interval<rt>ˈɪntəvl</rt></ruby>, by a <ruby>volley<rt>ˈvɒli</rt></ruby> of <ruby>small<rt>smɔːl</rt></ruby> <ruby>arms<rt>ɑːmz</rt></ruby>.</p>
+<p>Another <ruby>pause<rt>pɔːz</rt></ruby>, and then, not a <ruby>quarter<rt>ˈkwɔːtə</rt></ruby> of a <ruby>mile<rt>maɪl</rt></ruby> in <ruby>front<rt>frʌnt</rt></ruby> of me, I <ruby>beheld<rt>bɪˈheld</rt></ruby> the <ruby>Union<rt>ˈjuːniən</rt></ruby> <ruby>Jack<rt>dʒæk</rt></ruby> <ruby>flutter<rt>ˈflʌtə</rt></ruby> in the <ruby>air<rt>eə</rt></ruby> <ruby>above<rt>əˈbʌv</rt></ruby> a <ruby>wood<rt>wʊd</rt></ruby>.</p><p>&nbsp;</p></div>
+</body>
+</html>
