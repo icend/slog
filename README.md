@@ -12,6 +12,7 @@
 [硬换行转段落默认水平布局unwrap_hard_wraps_horizontal](unwrap_hard_wraps_horizontal.html)
 [硬换行转段落默认垂直布局unwrap_hard_wraps_vertical](unwrap_hard_wraps_vertical.html)
 [language-learning](language-learning.html)
+[英式音标与美式音标对比](英式音标与美式音标对比.html)
 
 ## Treasure Island
 - [Treasure_Island_01](Treasure_Island_01.html)

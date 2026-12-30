@@ -1,0 +1,552 @@
+<!doctype html>
+<html>
+<head>
+<meta charset='UTF-8'><meta name='viewport' content='width=device-width initial-scale=1'>
+<title>英式音标与美式音标对比</title><style type='text/css'>html {overflow-x: initial !important;}:root { --bg-color:#ffffff; --text-color:#333333; --select-text-bg-color:#B5D6FC; --select-text-font-color:auto; --monospace:"Lucida Console",Consolas,"Courier",monospace; }
+html { font-size: 14px; background-color: var(--bg-color); color: var(--text-color); font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; -webkit-font-smoothing: antialiased; }
+body { margin: 0px; padding: 0px; height: auto; bottom: 0px; top: 0px; left: 0px; right: 0px; font-size: 1rem; line-height: 1.42857; overflow-x: hidden; background: inherit; tab-size: 4; }
+iframe { margin: auto; }
+a.url { word-break: break-all; }
+a:active, a:hover { outline: 0px; }
+.in-text-selection, ::selection { text-shadow: none; background: var(--select-text-bg-color); color: var(--select-text-font-color); }
+#write { margin: 0px auto; height: auto; width: inherit; word-break: normal; overflow-wrap: break-word; position: relative; white-space: normal; overflow-x: visible; padding-top: 40px; }
+#write.first-line-indent p { text-indent: 2em; }
+#write.first-line-indent li p, #write.first-line-indent p * { text-indent: 0px; }
+#write.first-line-indent li { margin-left: 2em; }
+.for-image #write { padding-left: 8px; padding-right: 8px; }
+body.typora-export { padding-left: 30px; padding-right: 30px; }
+.typora-export .footnote-line, .typora-export li, .typora-export p { white-space: pre-wrap; }
+@media screen and (max-width: 500px) {
+  body.typora-export { padding-left: 0px; padding-right: 0px; }
+  #write { padding-left: 20px; padding-right: 20px; }
+  .CodeMirror-sizer { margin-left: 0px !important; }
+  .CodeMirror-gutters { display: none !important; }
+}
+#write li > figure:last-child { margin-bottom: 0.5rem; }
+#write ol, #write ul { position: relative; }
+img { max-width: 100%; vertical-align: middle; }
+button, input, select, textarea { color: inherit; font: inherit; }
+input[type="checkbox"], input[type="radio"] { line-height: normal; padding: 0px; }
+*, ::after, ::before { box-sizing: border-box; }
+#write h1, #write h2, #write h3, #write h4, #write h5, #write h6, #write p, #write pre { width: inherit; }
+#write h1, #write h2, #write h3, #write h4, #write h5, #write h6, #write p { position: relative; }
+p { line-height: inherit; }
+h1, h2, h3, h4, h5, h6 { break-after: avoid-page; break-inside: avoid; orphans: 2; }
+p { orphans: 4; }
+h1 { font-size: 2rem; }
+h2 { font-size: 1.8rem; }
+h3 { font-size: 1.6rem; }
+h4 { font-size: 1.4rem; }
+h5 { font-size: 1.2rem; }
+h6 { font-size: 1rem; }
+.md-math-block, .md-rawblock, h1, h2, h3, h4, h5, h6, p { margin-top: 1rem; margin-bottom: 1rem; }
+.hidden { display: none; }
+.md-blockmeta { color: rgb(204, 204, 204); font-weight: 700; font-style: italic; }
+a { cursor: pointer; }
+sup.md-footnote { padding: 2px 4px; background-color: rgba(238, 238, 238, 0.7); color: rgb(85, 85, 85); border-radius: 4px; cursor: pointer; }
+sup.md-footnote a, sup.md-footnote a:hover { color: inherit; text-transform: inherit; text-decoration: inherit; }
+#write input[type="checkbox"] { cursor: pointer; width: inherit; height: inherit; }
+figure { overflow-x: auto; margin: 1.2em 0px; max-width: calc(100% + 16px); padding: 0px; }
+figure > table { margin: 0px !important; }
+tr { break-inside: avoid; break-after: auto; }
+thead { display: table-header-group; }
+table { border-collapse: collapse; border-spacing: 0px; width: 100%; overflow: auto; break-inside: auto; text-align: left; }
+table.md-table td { min-width: 32px; }
+.CodeMirror-gutters { border-right: 0px; background-color: inherit; }
+.CodeMirror-linenumber { user-select: none; }
+.CodeMirror { text-align: left; }
+.CodeMirror-placeholder { opacity: 0.3; }
+.CodeMirror pre { padding: 0px 4px; }
+.CodeMirror-lines { padding: 0px; }
+div.hr:focus { cursor: none; }
+#write pre { white-space: pre-wrap; }
+#write.fences-no-line-wrapping pre { white-space: pre; }
+#write pre.ty-contain-cm { white-space: normal; }
+.CodeMirror-gutters { margin-right: 4px; }
+.md-fences { font-size: 0.9rem; display: block; break-inside: avoid; text-align: left; overflow: visible; white-space: pre; background: inherit; position: relative !important; }
+.md-diagram-panel { width: 100%; margin-top: 10px; text-align: center; padding-top: 0px; padding-bottom: 8px; overflow-x: auto; }
+#write .md-fences.mock-cm { white-space: pre-wrap; }
+.md-fences.md-fences-with-lineno { padding-left: 0px; }
+#write.fences-no-line-wrapping .md-fences.mock-cm { white-space: pre; overflow-x: auto; }
+.md-fences.mock-cm.md-fences-with-lineno { padding-left: 8px; }
+.CodeMirror-line, twitterwidget { break-inside: avoid; }
+.footnotes { opacity: 0.8; font-size: 0.9rem; margin-top: 1em; margin-bottom: 1em; }
+.footnotes + .footnotes { margin-top: 0px; }
+.md-reset { margin: 0px; padding: 0px; border: 0px; outline: 0px; vertical-align: top; background: 0px 0px; text-decoration: none; text-shadow: none; float: none; position: static; width: auto; height: auto; white-space: nowrap; cursor: inherit; -webkit-tap-highlight-color: transparent; line-height: normal; font-weight: 400; text-align: left; box-sizing: content-box; direction: ltr; }
+li div { padding-top: 0px; }
+blockquote { margin: 1rem 0px; }
+li .mathjax-block, li p { margin: 0.5rem 0px; }
+li { margin: 0px; position: relative; }
+blockquote > :last-child { margin-bottom: 0px; }
+blockquote > :first-child, li > :first-child { margin-top: 0px; }
+.footnotes-area { color: rgb(136, 136, 136); margin-top: 0.714rem; padding-bottom: 0.143rem; white-space: normal; }
+#write .footnote-line { white-space: pre-wrap; }
+@media print {
+  body, html { border: 1px solid transparent; height: 99%; break-after: avoid; break-before: avoid; }
+  #write { margin-top: 0px; padding-top: 0px; border-color: transparent !important; }
+  .typora-export * { -webkit-print-color-adjust: exact; }
+  html.blink-to-pdf { font-size: 13px; }
+  .typora-export #write { padding-left: 32px; padding-right: 32px; padding-bottom: 0px; break-after: avoid; }
+  .typora-export #write::after { height: 0px; }
+}
+.footnote-line { margin-top: 0.714em; font-size: 0.7em; }
+a img, img a { cursor: pointer; }
+pre.md-meta-block { font-size: 0.8rem; min-height: 0.8rem; white-space: pre-wrap; background: rgb(204, 204, 204); display: block; overflow-x: hidden; }
+p > .md-image:only-child:not(.md-img-error) img, p > img:only-child { display: block; margin: auto; }
+p > .md-image:only-child { display: inline-block; width: 100%; }
+#write .MathJax_Display { margin: 0.8em 0px 0px; }
+.md-math-block { width: 100%; }
+.md-math-block:not(:empty)::after { display: none; }
+[contenteditable="true"]:active, [contenteditable="true"]:focus { outline: 0px; box-shadow: none; }
+.md-task-list-item { position: relative; list-style-type: none; }
+.task-list-item.md-task-list-item { padding-left: 0px; }
+.md-task-list-item > input { position: absolute; top: 0px; left: 0px; margin-left: -1.2em; margin-top: calc(1em - 10px); border: none; }
+.math { font-size: 1rem; }
+.md-toc { min-height: 3.58rem; position: relative; font-size: 0.9rem; border-radius: 10px; }
+.md-toc-content { position: relative; margin-left: 0px; }
+.md-toc-content::after, .md-toc::after { display: none; }
+.md-toc-item { display: block; color: rgb(65, 131, 196); }
+.md-toc-item a { text-decoration: none; }
+.md-toc-inner:hover { text-decoration: underline; }
+.md-toc-inner { display: inline-block; cursor: pointer; }
+.md-toc-h1 .md-toc-inner { margin-left: 0px; font-weight: 700; }
+.md-toc-h2 .md-toc-inner { margin-left: 2em; }
+.md-toc-h3 .md-toc-inner { margin-left: 4em; }
+.md-toc-h4 .md-toc-inner { margin-left: 6em; }
+.md-toc-h5 .md-toc-inner { margin-left: 8em; }
+.md-toc-h6 .md-toc-inner { margin-left: 10em; }
+@media screen and (max-width: 48em) {
+  .md-toc-h3 .md-toc-inner { margin-left: 3.5em; }
+  .md-toc-h4 .md-toc-inner { margin-left: 5em; }
+  .md-toc-h5 .md-toc-inner { margin-left: 6.5em; }
+  .md-toc-h6 .md-toc-inner { margin-left: 8em; }
+}
+a.md-toc-inner { font-size: inherit; font-style: inherit; font-weight: inherit; line-height: inherit; }
+.footnote-line a:not(.reversefootnote) { color: inherit; }
+.md-attr { display: none; }
+.md-fn-count::after { content: "."; }
+code, pre, samp, tt { font-family: var(--monospace); }
+kbd { margin: 0px 0.1em; padding: 0.1em 0.6em; font-size: 0.8em; color: rgb(36, 39, 41); background: rgb(255, 255, 255); border: 1px solid rgb(173, 179, 185); border-radius: 3px; box-shadow: rgba(12, 13, 14, 0.2) 0px 1px 0px, rgb(255, 255, 255) 0px 0px 0px 2px inset; white-space: nowrap; vertical-align: middle; }
+.md-comment { color: rgb(162, 127, 3); opacity: 0.8; font-family: var(--monospace); }
+code { text-align: left; vertical-align: initial; }
+a.md-print-anchor { white-space: pre !important; border-width: initial !important; border-style: none !important; border-color: initial !important; display: inline-block !important; position: absolute !important; width: 1px !important; right: 0px !important; outline: 0px !important; background: 0px 0px !important; text-decoration: initial !important; text-shadow: initial !important; }
+.md-inline-math .MathJax_SVG .noError { display: none !important; }
+.html-for-mac .inline-math-svg .MathJax_SVG { vertical-align: 0.2px; }
+.md-math-block .MathJax_SVG_Display { text-align: center; margin: 0px; position: relative; text-indent: 0px; max-width: none; max-height: none; min-height: 0px; min-width: 100%; width: auto; overflow-y: hidden; display: block !important; }
+.MathJax_SVG_Display, .md-inline-math .MathJax_SVG_Display { width: auto; margin: inherit; display: inline-block !important; }
+.MathJax_SVG .MJX-monospace { font-family: var(--monospace); }
+.MathJax_SVG .MJX-sans-serif { font-family: sans-serif; }
+.MathJax_SVG { display: inline; font-style: normal; font-weight: 400; line-height: normal; zoom: 90%; text-indent: 0px; text-align: left; text-transform: none; letter-spacing: normal; word-spacing: normal; overflow-wrap: normal; white-space: nowrap; float: none; direction: ltr; max-width: none; max-height: none; min-width: 0px; min-height: 0px; border: 0px; padding: 0px; margin: 0px; }
+.MathJax_SVG * { transition: none 0s ease 0s; }
+.MathJax_SVG_Display svg { vertical-align: middle !important; margin-bottom: 0px !important; margin-top: 0px !important; }
+.os-windows.monocolor-emoji .md-emoji { font-family: "Segoe UI Symbol", sans-serif; }
+.md-diagram-panel > svg { max-width: 100%; }
+[lang="mermaid"] svg, [lang="flow"] svg { max-width: 100%; height: auto; }
+[lang="mermaid"] .node text { font-size: 1rem; }
+table tr th { border-bottom: 0px; }
+video { max-width: 100%; display: block; margin: 0px auto; }
+iframe { max-width: 100%; width: 100%; border: none; }
+.highlight td, .highlight tr { border: 0px; }
+svg[id^="mermaidChart"] { line-height: 1em; }
+mark { background: rgb(255, 255, 0); color: rgb(0, 0, 0); }
+.md-html-inline .md-plain, .md-html-inline strong, mark .md-inline-math, mark strong { color: inherit; }
+mark .md-meta { color: rgb(0, 0, 0); opacity: 0.3 !important; }
+
+
+html {
+	font-size: 19px;
+}
+
+html, body {
+	margin: auto;
+	background: #fefefe;
+}
+body {
+	font-family: "Vollkorn", Palatino, Times;
+	color: #333;
+	line-height: 1.4;
+	text-align: justify;
+}
+#write {
+	max-width: 960px;
+	margin: 0 auto;
+	margin-bottom: 2em;
+	line-height: 1.53;
+	padding-top: 40px;
+}
+
+/* Typography
+-------------------------------------------------------- */
+
+#write>h1:first-child,
+h1 {
+	margin-top: 1.6em;
+	font-weight: normal;
+}
+
+h1 {
+	font-size:3em;
+}
+
+h2 {
+	margin-top:2em;
+	font-weight: normal;
+}
+
+h3 {
+	font-weight: normal;
+	font-style: italic;
+	margin-top: 3em;
+}
+
+h1, 
+h2, 
+h3{
+	text-align: center;
+}
+
+h2:after{
+	border-bottom: 1px solid #2f2f2f;
+    content: '';
+    width: 100px;
+    display: block;
+    margin: 0 auto;
+    height: 1px;
+}
+
+h1+h2, h2+h3 {
+	margin-top: 0.83em;
+}
+
+p,
+.mathjax-block {
+	margin-top: 0;
+	-webkit-hypens: auto;
+	-moz-hypens: auto;
+	hyphens: auto;
+}
+ul {
+	list-style: square;
+	padding-left: 1.2em;
+}
+ol {
+	padding-left: 1.2em;
+}
+blockquote {
+	margin-left: 1em;
+	padding-left: 1em;
+	border-left: 1px solid #ddd;
+}
+code,
+pre {
+	font-family: "Consolas", "Menlo", "Monaco", monospace, serif;
+	font-size: .9em;
+	background: white;
+}
+.md-fences{
+	margin-left: 1em;
+	padding-left: 1em;
+	border: 1px solid #ddd;
+	padding-bottom: 8px;
+	padding-top: 6px;
+	margin-bottom: 1.5em;
+}
+
+a {
+	color: #2484c1;
+	text-decoration: none;
+}
+a:hover {
+	text-decoration: underline;
+}
+a img {
+	border: none;
+}
+h1 a,
+h1 a:hover {
+	color: #333;
+	text-decoration: none;
+}
+hr {
+	color: #ddd;
+	height: 1px;
+	margin: 2em 0;
+	border-top: solid 1px #ddd;
+	border-bottom: none;
+	border-left: 0;
+	border-right: 0;
+}
+.ty-table-edit {
+	background: #ededed;
+    padding-top: 4px;
+}
+table {
+	margin-bottom: 1.333333rem
+}
+table th,
+table td {
+	padding: 8px;
+	line-height: 1.333333rem;
+	vertical-align: top;
+	border-top: 1px solid #ddd
+}
+table th {
+	font-weight: bold
+}
+table thead th {
+	vertical-align: bottom
+}
+table caption+thead tr:first-child th,
+table caption+thead tr:first-child td,
+table colgroup+thead tr:first-child th,
+table colgroup+thead tr:first-child td,
+table thead:first-child tr:first-child th,
+table thead:first-child tr:first-child td {
+	border-top: 0
+}
+table tbody+tbody {
+	border-top: 2px solid #ddd
+}
+
+.task-list{
+	padding:0;
+}
+
+.md-task-list-item {
+	padding-left: 1.6rem;
+}
+
+.md-task-list-item > input:before {
+	content: '\221A';
+	display: inline-block;
+	width: 1.33333333rem;
+  	height: 1.6rem;
+	vertical-align: middle;
+	text-align: center;
+	color: #ddd;
+	background-color: #fefefe;
+}
+
+.md-task-list-item > input:checked:before,
+.md-task-list-item > input[checked]:before{
+	color: inherit;
+}
+.md-tag {
+	color: inherit;
+	font: inherit;
+}
+#write pre.md-meta-block {
+	min-height: 35px;
+	padding: 0.5em 1em;
+}
+#write pre.md-meta-block {
+	white-space: pre;
+	background: #f8f8f8;
+	border: 0px;
+	color: #999;
+	
+	width: 100vw;
+	max-width: calc(100% + 60px);
+	margin-left: -30px;
+	border-left: 30px #f8f8f8 solid;
+	border-right: 30px #f8f8f8 solid;
+
+	margin-bottom: 2em;
+	margin-top: -1.3333333333333rem;
+	padding-top: 26px;
+	padding-bottom: 10px;
+	line-height: 1.8em;
+	font-size: 0.9em;
+	font-size: 0.76em;
+	padding-left: 0;
+}
+.md-img-error.md-image>.md-meta{
+	vertical-align: bottom;
+}
+#write>h5.md-focus:before {
+	top: 2px;
+}
+
+.md-toc {
+	margin-top: 40px;
+}
+
+.md-toc-content {
+	padding-bottom: 20px;
+}
+
+.outline-expander:before {
+	color: inherit;
+	font-size: 14px;
+	top: auto;
+	content: "\f0da";
+	font-family: FontAwesome;
+}
+
+.outline-expander:hover:before,
+.outline-item-open>.outline-item>.outline-expander:before {
+  	content: "\f0d7";
+}
+
+/** source code mode */
+#typora-source {
+	font-family: Courier, monospace;
+    color: #6A6A6A;
+}
+
+.html-for-mac #typora-sidebar {
+    -webkit-box-shadow: 0 6px 12px rgba(0, 0, 0, .175);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, .175);
+}
+
+.cm-s-typora-default .cm-header, 
+.cm-s-typora-default .cm-property,
+.CodeMirror.cm-s-typora-default div.CodeMirror-cursor {
+	color: #428bca;
+}
+
+.cm-s-typora-default .cm-atom, .cm-s-typora-default .cm-number {
+	color: #777777;
+}
+
+.typora-node .file-list-item-parent-loc, 
+.typora-node .file-list-item-time, 
+.typora-node .file-list-item-summary {
+	font-family: arial, sans-serif;
+}
+
+.md-task-list-item>input {
+    margin-left: -1.3em;
+    margin-top: calc(1rem - 12px);
+}
+
+.md-mathjax-midline {
+	background: #fafafa;
+}
+
+.md-fences .code-tooltip {
+	bottom: -2em !important;
+}
+
+.dropdown-menu .divider {
+	border-color: #e5e5e5;
+}
+
+
+</style>
+</head>
+<body class='typora-export os-windows' >
+<div  id='write'  class = 'is-node'><h2><a name="英美音对比" class="md-header-anchor"></a><span>英美音对比</span></h2><p><span>英式（DJ）与美式（KK）音标的核心差异在‌元音‌：美式无长音符号、多卷舌音、/ɒ/并入/ɑ/，辅音符号基本一致。下表按元音、辅音分组对照，每格附例词。</span></p><p><span>🔤 元音对照（英 DJ / 美 KK）</span>
+<span>表格</span>
+<span>英式</span><span>	</span><span>美式</span><span>	</span><span>例词</span><span>	</span><span>说明</span>
+<span>/iː/</span><span>	</span><span>/i/</span><span>	</span><span>see</span><span>	</span><span>美式不标长音</span>
+<span>/ɪ/</span><span>	</span><span>/ɪ/</span><span>	</span><span>ship</span><span>	</span><span>基本一致</span>
+<span>/e/</span><span>	</span><span>/ɛ/</span><span>	</span><span>bed</span><span>	</span><span>美式开口略大</span>
+<span>/æ/</span><span>	</span><span>/æ/</span><span>	</span><span>cat</span><span>	</span><span>一致</span>
+<span>/ɑː/</span><span>	</span><span>/ɑ/</span><span>	</span><span>car</span><span>	</span><span>美式卷舌 /kɑr/</span>
+<span>/ɒ/</span><span>	</span><span>/ɑ/</span><span>	</span><span>hot</span><span>	</span><span>美式无 /ɒ/</span>
+<span>/ɔː/</span><span>	</span><span>/ɔ/</span><span>	</span><span>law</span><span>	</span><span>美式短而圆</span>
+<span>/ʊ/</span><span>	</span><span>/ʊ/</span><span>	</span><span>book</span><span>	</span><span>一致</span>
+<span>/uː/</span><span>	</span><span>/u/</span><span>	</span><span>food</span><span>	</span><span>美式不标长音</span>
+<span>/ʌ/</span><span>	</span><span>/ʌ/</span><span>	</span><span>cup</span><span>	</span><span>一致</span>
+<span>/ɜː/</span><span>	</span><span>/ɝ/</span><span>	</span><span>bird</span><span>	</span><span>美式卷舌</span>
+<span>/ə/</span><span>	</span><span>/ɚ/</span><span>	</span><span>teacher</span><span>	</span><span>词尾美式卷舌</span>
+<span>/eɪ/</span><span>	</span><span>/eɪ/</span><span>	</span><span>day</span><span>	</span><span>一致</span>
+<span>/aɪ/</span><span>	</span><span>/aɪ/</span><span>	</span><span>my</span><span>	</span><span>一致</span>
+<span>/ɔɪ/</span><span>	</span><span>/ɔɪ/</span><span>	</span><span>boy</span><span>	</span><span>一致</span>
+<span>/əʊ/</span><span>	</span><span>/oʊ/</span><span>	</span><span>go</span><span>	</span><span>起点音不同</span>
+<span>/aʊ/</span><span>	</span><span>/aʊ/</span><span>	</span><span>now</span><span>	</span><span>一致</span>
+<span>/ɪə/</span><span>	</span><span>/ɪr/</span><span>	</span><span>here</span><span>	</span><span>美式卷舌</span>
+<span>/eə/</span><span>	</span><span>/ɛr/</span><span>	</span><span>hair</span><span>	</span><span>美式卷舌</span>
+<span>/ʊə/</span><span>	</span><span>/ʊr/</span><span>	</span><span>tour</span><span>	</span><span>美式卷舌</span>
+<span>🗣️ 辅音对照（两套符号基本相同）</span>
+<span>表格</span>
+<span>音标</span><span>	</span><span>例词</span><span>	</span><span>英美差异</span>
+<span>/p/ /b/</span><span>	</span><span>pen / bed</span><span>	</span><span>无</span>
+<span>/t/ /d/</span><span>	</span><span>ten / dog</span><span>	</span><span>美式词中 /t/ 常浊化</span>
+<span>/k/ /g/</span><span>	</span><span>cat / go</span><span>	</span><span>无</span>
+<span>/f/ /v/</span><span>	</span><span>fan / van</span><span>	</span><span>无</span>
+<span>/s/ /z/</span><span>	</span><span>sun / zoo</span><span>	</span><span>无</span>
+<span>/θ/ /ð/</span><span>	</span><span>think / this</span><span>	</span><span>无</span>
+<span>/ʃ/ /ʒ/</span><span>	</span><span>she / vision</span><span>	</span><span>无</span>
+<span>/tʃ/ /dʒ/</span><span>	</span><span>chair / job</span><span>	</span><span>无</span>
+<span>/m/ /n/ /ŋ/</span><span>	</span><span>man / no / sing</span><span>	</span><span>无</span>
+<span>/h/ /l/ /r/</span><span>	</span><span>hat / leg / red</span><span>	</span><span>美式 /r/ 更卷</span>
+<span>/j/ /w/</span><span>	</span><span>yes / we</span><span>	</span><span>无</span>
+<span>📌 表外补充：拼写层面的英美差异</span>
+<span>Bath 元音‌：英式 /ɑː/，美式 /æ/，如 dance、can&#39;t。</span>
+<span>/juː/ 省略‌：美式 new /nuː/、tune /tuːn/。</span>
+<span>词尾 -ile‌：英式 /aɪl/，美式 /l/，如 missile。</span></p><p><span>表内符号按 DJ（英）与 KK（美）体系标注，部分词典已把 /ɝ/、/ɚ/ 统一写作 /ər/。</span></p><h2><a name="记音技巧" class="md-header-anchor"></a><span>记音技巧</span></h2><p><span>对照上轮那张表，记音可以按「符号形状」和「发音动作」两条线走，每套技巧对应表里一组符号，边念边记最有效。</span></p><p><span>🔤 元音：先看符号形状</span>
+<span>长音冒号‌：DJ 有 ‌ː‌，KK 没有，如 /iː/→/i/、/uː/→/u/。</span>
+<span>长短靠字母‌：KK 用 ‌/i/ 与 /ɪ/‌、‌/u/ 与 /ʊ/‌ 分两档。</span>
+<span>/e/ 换脸‌：同一个 bed，DJ 写 ‌/e/‌，KK 写 ‌/ɛ/‌。</span>
+<span>/ɒ/ 错位‌：hot 英 ‌/hɒt/‌、美 ‌/hɑt/‌，嘴张更大。</span>
+<span>/əʊ/ 起点‌：go 英 ‌/ɡəʊ/‌ 从 /ə/ 滑，美 ‌/ɡoʊ/‌ 起点圆唇。</span>
+<span>bath 类‌：dance、class 英 ‌/ɑː/‌、美 ‌/æ/‌。</span>
+<span>🗣️ 卷舌：一条 r 线串起全部</span>
+<span>词尾 r 才卷‌：car 英 ‌/kɑː/‌、美 ‌/kɑr/‌，英式停在元音。</span>
+<span>专用符号‌：KK 有 ‌/ɝ/‌、‌/ɚ/‌，DJ 没有这套符号。</span>
+<span>三组对应‌：/ɜː/→/ɝ/、/ə/→/ɚ/、/ɪə/→/ɪr/。</span>
+<span>别乱加 r‌：不带 r 字母的词不凭空卷舌。</span>
+<span>🎧 辅音：基本可整体迁移</span>
+<span>九成通用‌：/p b t d k g f v s z/ 两套完全一样。</span>
+<span>闪音不是符号‌：water 美式读闪音，KK 仍写 ‌/t/‌。</span>
+<span>/tr/ /dr/‌：只在 DJ 48 音标里独立，KK 按字母序列写。</span>
+<span>📌 边念边记的练法</span>
+<span>对着表念三组‌：/iː/-/i/、/ɒ/-/ɑ/、/əʊ/-/oʊ/，各配一个例词。</span>
+<span>口型提示‌：/ɒ/ 圆唇短促，/ɑ/ 张大不圆唇。</span>
+<span>最小对立体‌：cot 与 caught 反复听辨，感受 /ɒ/ 与 /ɔː/。</span>
+<span>影子跟读‌：跟英美剧台词，对照音标找差异。</span>
+<span>⚠️ 两个易踩的坑</span>
+<span>/e/ 别混‌：KK 的 ‌/e/‌ 是双元音 day，不是 bed。</span>
+<span>/ɔ/ 不严格‌：DJ 的 /ɒ/ 到美式有的变 /ɔ/、有的变 /ɑ/。</span></p><h2><a name="美式闪音t和yod省音例词对照" class="md-header-anchor"></a><span>美式闪音t和yod省音例词对照</span></h2><p><span>美式闪音 t 与 yod 省音的核心规律：‌闪音 t 只出现在「元音/鼻音 + 元音」之间，yod 省音只发生在 /t d n s z l θ/ 之后‌。下表按这两条规则分组，英式一栏保留清晰 /t/ 与 /j/，美式一栏给出实际读法。</span></p><p><span>🎯 闪音 t：元音之间的 t 变轻 d</span>
+<span>表格</span>
+<span>单词</span><span>	</span><span>英式（清晰 t）</span><span>	</span><span>美式（闪音 ɾ）</span><span>	</span><span>说明</span>
+<span>water</span><span>	</span><span>/ˈwɔːtə/</span><span>	</span><span>/ˈwɔːɾər/</span><span>	</span><span>舌尖轻弹一下</span>
+<span>better</span><span>	</span><span>/ˈbetə/</span><span>	</span><span>/ˈbeɾər/</span><span>	</span><span>比 d 轻很多</span>
+<span>city</span><span>	</span><span>/ˈsɪti/</span><span>	</span><span>/ˈsɪɾi/</span><span>	</span><span>非重读音节</span>
+<span>little</span><span>	</span><span>/ˈlɪtəl/</span><span>	</span><span>/ˈlɪɾəl/</span><span>	</span><span>词尾 -le 前</span>
+<span>butter</span><span>	</span><span>/ˈbʌtə/</span><span>	</span><span>/ˈbʌɾər/</span><span>	</span><span>双写 tt 同样闪</span>
+<span>letter</span><span>	</span><span>/ˈletə/</span><span>	</span><span>/ˈleɾər/</span><span>	</span><span>与 ladder 近音</span>
+<span>meeting</span><span>	</span><span>/ˈmiːtɪŋ/</span><span>	</span><span>/ˈmiːɾɪŋ/</span><span>	</span><span>元音 + 元音</span>
+<span>hated</span><span>	</span><span>/ˈheɪtɪd/</span><span>	</span><span>/ˈheɪɾɪd/</span><span>	</span><span>前为双元音</span>
+<span>🔗 闪音 t：跨词连读也闪</span>
+<span>表格</span>
+<span>词组</span><span>	</span><span>英式</span><span>	</span><span>美式</span><span>	</span><span>说明</span>
+<span>get up</span><span>	</span><span>/ɡet ʌp/</span><span>	</span><span>/ɡeɾ ʌp/</span><span>	</span><span>前词尾 t + 后词元音</span>
+<span>shut up</span><span>	</span><span>/ʃʌt ʌp/</span><span>	</span><span>/ʃʌɾ ʌp/</span><span>	</span><span>接近「shu-dap」</span>
+<span>right away</span><span>	</span><span>/raɪt əˈweɪ/</span><span>	</span><span>/raɪɾ əˈweɪ/</span><span>	</span><span>连成一串</span>
+<span>not at all</span><span>	</span><span>/nɒt ət ɔːl/</span><span>	</span><span>/nɑɾ əɾ ɔl/</span><span>	</span><span>两个 t 都闪</span>
+<span>get it out</span><span>	</span><span>/ɡet ɪt aʊt/</span><span>	</span><span>/ɡeɾ ɪɾ aʊt/</span><span>	</span><span>词尾 t 不闪</span>
+<span>🚫 闪音 t：这些位置不闪</span>
+<span>表格</span>
+<span>情形</span><span>	</span><span>例词</span><span>	</span><span>实际读法</span>
+<span>前有鼻音 /n/</span><span>	</span><span>winter、interview</span><span>	</span><span>常变鼻音或喉塞音</span>
+<span>后有鼻音 /n/</span><span>	</span><span>button、cotton</span><span>	</span><span>喉塞音 /ʔ/</span>
+<span>重读或词首</span><span>	</span><span>top、table</span><span>	</span><span>送气清 /t/</span>
+<span>词尾无后接元音</span><span>	</span><span>cat、get</span><span>	</span><span>不闪，可无声除阻</span>
+<span>🗣️ yod 省音：/j/ 在齿龈辅音后消失</span>
+<span>表格</span>
+<span>单词</span><span>	</span><span>英式（保留 /j/）</span><span>	</span><span>美式（省 /j/）</span><span>	</span><span>说明</span>
+<span>tune</span><span>	</span><span>/tjuːn/</span><span>	</span><span>/tuːn/</span><span>	</span><span>读如 toon</span>
+<span>duty</span><span>	</span><span>/ˈdjuːti/</span><span>	</span><span>/ˈduːti/</span><span>	</span><span>d 后省 j</span>
+<span>news</span><span>	</span><span>/njuːz/</span><span>	</span><span>/nuːz/</span><span>	</span><span>n 后省 j</span>
+<span>student</span><span>	</span><span>/ˈstjuːdənt/</span><span>	</span><span>/ˈstuːdənt/</span><span>	</span><span>s 后省 j</span>
+<span>Tuesday</span><span>	</span><span>/ˈtjuːzdeɪ/</span><span>	</span><span>/ˈtuːzdeɪ/</span><span>	</span><span>英式也可读 /tʃ/</span>
+<span>lute</span><span>	</span><span>/ljuːt/</span><span>	</span><span>/luːt/</span><span>	</span><span>l 后省 j</span>
+<span>enthusiasm</span><span>	</span><span>/ɪnˈθjuːziæzəm/</span><span>	</span><span>/ɪnˈθuːziæzəm/</span><span>	</span><span>θ 后省 j</span>
+<span>✅ yod 省音：这些词美式仍保留 /j/</span>
+<span>表格</span>
+<span>单词</span><span>	</span><span>英美读法</span><span>	</span><span>说明</span>
+<span>cute</span><span>	</span><span>/kjuːt/</span><span>	</span><span>唇音后不省</span>
+<span>music</span><span>	</span><span>/ˈmjuːzɪk/</span><span>	</span><span>m 后保留</span>
+<span>pure</span><span>	</span><span>/pjʊr/</span><span>	</span><span>p 后保留</span>
+<span>few</span><span>	</span><span>/fjuː/</span><span>	</span><span>f 后保留</span>
+<span>view</span><span>	</span><span>/vjuː/</span><span>	</span><span>v 后保留</span>
+<span>📌 两条规则一句话记</span>
+<span>闪音看左右‌：左边元音或鼻音、右边元音，才弹成 ɾ。</span>
+<span>省音看前面‌：/t d n s z l θ/ 之后省 /j/，唇音 /p b m f v k g/ 后保留。</span>
+<span>KK 不标闪音‌：词典仍写 /t/，闪音是发音层面的变化。</span>
+<span>英式也有例外‌：伦敦腔把词中 t 读成喉塞音，不是闪音。</span></p><p><span>想听真人对比，可以查询“闪音 t 发音示范”逐词跟读。</span></p></div>
+</body>
+</html>
