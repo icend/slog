@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>x_news_cbs_ukrainerussiawar</title>
+<style>
+/* ========== 主题CSS变量（亮/暗模式） ========== */
+:root {
+  --bg-light: #ffffff;
+  --text-main-light: #333333;
+  --text-secondary-light: #666666;
+  --accent-light: #3a6b94;
+
+  --bg-dark: #000000;
+  --text-main-dark: #d0d0d0;
+  --text-secondary-dark: #999999;
+  --accent-dark: #8ab8e6;
+}
+
+/* 用户手动class优先级最高 */
+html.light {
+  --bg: var(--bg-light);
+  --text-main: var(--text-main-light);
+  --text-secondary: var(--text-secondary-light);
+  --accent: var(--accent-light);
+}
+html.dark {
+  --bg: var(--bg-dark);
+  --text-main: var(--text-main-dark);
+  --text-secondary: var(--text-secondary-dark);
+  --accent: var(--accent-dark);
+}
+/* 系统偏好，没有手动设置时生效 */
+@media (prefers-color-scheme: dark) {
+  html:not(.light):not(.dark) {
+    --bg: var(--bg-dark);
+    --text-main: var(--text-main-dark);
+    --text-secondary: var(--text-secondary-dark);
+    --accent: var(--accent-dark);
+  }
+}
+@media (prefers-color-scheme: light) {
+  html:not(.light):not(.dark) {
+    --bg: var(--bg-light);
+    --text-main: var(--text-main-light);
+    --text-secondary: var(--text-secondary-light);
+    --accent: var(--accent-light);
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+body {
+  background-color: var(--bg);
+  color: var(--text-main);
+  font-size: 17px;
+  line-height: 1.75;
+  max-width: 920px;
+  margin: 0 auto;
+  padding: 24px 16px 80px 16px;
+  transition: background 0.25s ease, color 0.25s ease;
+}
+h1,h2,h3,h4,h5,h6 {
+  color: var(--text-main);
+  scroll-margin-top: 70px;
+}
+a {
+  color: var(--accent);
+}
+
+/* ========== 悬浮目录 左上角 ========== */
+.toc-float-wrap {
+  position: fixed;
+  top:16px;
+  left:12px;
+  z-index:999;
+  max-width: 260px;
+  font-size:14px;
+}
+.toc-toggle-btn {
+  padding: 6px 10px;
+  border-radius: 6px;
+  border:1px solid #88888860;
+  background: var(--bg);
+  color:var(--text-main);
+  cursor:pointer;
+}
+.toc-panel {
+  display:none;
+  margin-top:8px;
+  max-height: 70vh;
+  overflow-y:auto;
+  background: var(--bg);
+  border:1px solid #88888860;
+  border-radius: 8px;
+  padding:10px;
+}
+.toc-panel.open {
+  display:block;
+}
+.toc-panel ul {
+  padding-left:14px;
+  margin:4px 0;
+}
+.toc-panel li {
+  margin:4px 0;
+}
+.toc-panel a {
+  text-decoration:none;
+}
+
+/* ========== 右上角按钮组：主题切换 + 跳转按钮 ========== */
+.theme-group-wrap {
+  position: fixed;
+  top:16px;
+  right:12px;
+  z-index:999;
+  display: flex;
+  gap: 8px;
+}
+.btn-float {
+  padding: 6px 12px;
+  border-radius:6px;
+  border:1px solid #88888860;
+  background: var(--bg);
+  color:var(--text-main);
+  cursor:pointer;
+  font-size: 14px;
+  text-decoration: none;
+}
+.btn-float:hover {
+  opacity: 0.9;
+}
+
+/* 移动端适配 */
+@media (max-width:640px) {
+  .toc-float-wrap {
+    max-width:180px;
+  }
+  .theme-group-wrap {
+    top: auto;
+    bottom:14px;
+    right:10px;
+  }
+  .toc-float-wrap {
+    top:auto;
+    bottom:14px;
+    left:10px;
+  }
+}
+</style>
+<!-- 保留markdown内部嵌入的style -->
+<style>
+    p { color: #606060; font-size: 20px;}
+    p rt { color: #b45309; font-size: 0.8em;}
+</style>
+</head>
+<body>
+<!-- 悬浮目录组件 -->
+<div class="toc-float-wrap">
+  <button class="toc-toggle-btn" id="tocToggleBtn">📑目录</button>
+  <div class="toc-panel" id="tocPanel">
+    <ul><li><a href="#h-1">1. 英音音标</a></ul></li><ul><li><a href="#h-2">2. 固定搭配、固定用法及特殊语法</a></ul></li><ul><li><a href="#h-3">3. 中文释义</a></ul></li><ul><li><a href="#h-4">4. 人名、地名、缩写词</a></ul></li><ul><li><a href="#h-5">5. 时间、年代及发音</a></ul></li>
+  </div>
+</div>
+
+<!-- 右上角按钮组 -->
+<div class="theme-group-wrap">
+  <button class="btn-float" id="themeBtn">切换明暗</button>
+  <a href="./" class="btn-float" >主页</a>
+</div>
+
+<!-- markdown正文渲染输出 -->
+<div class="md-content">
+<h2>1. 英音音标 <a id="h-1"></a></h2>
+<p><ruby>Ukraine<rt>juːˈkreɪn</rt></ruby> <ruby>accuses<rt>əˈkjuːzɪz</rt></ruby> <ruby>Russia<rt>ˈrʌʃə</rt></ruby> <ruby>of<rt>əv</rt></ruby> <ruby>killing<rt>ˈkɪlɪŋ</rt></ruby> <ruby>6<rt>sɪks</rt></ruby> <ruby>people<rt>ˈpiːpl</rt></ruby> <ruby>during<rt>ˈdjʊərɪŋ</rt></ruby> <ruby>New<rt>njuː</rt></ruby> <ruby>Year<rt>jɪə</rt></ruby> <ruby>truce<rt>truːs</rt></ruby> <ruby>as<rt>əz</rt></ruby> <ruby>both<rt>bəʊθ</rt></ruby> <ruby>sides<rt>saɪdz</rt></ruby> <ruby>claim<rt>kleɪm</rt></ruby> <ruby>violations<rt>ˌvaɪəˈleɪʃnz</rt></ruby>.</p>
+<p><ruby>Kyiv<rt>ˈkiːɪv</rt></ruby>, Ukraine — Russian <ruby>attacks<rt>əˈtæks</rt></ruby> <ruby>across<rt>əˈkrɒs</rt></ruby> Ukraine <ruby>killed<rt>kɪld</rt></ruby> six people <ruby>and<rt>ənd</rt></ruby> <ruby>wounded<rt>ˈwuːndɪd</rt></ruby> <ruby>15<rt>ˌfɪfˈtiːn</rt></ruby> <ruby>after<rt>ˈɑːftə</rt></ruby> <ruby>the<rt>ðə</rt></ruby> <ruby>start<rt>stɑːt</rt></ruby> of <ruby>a<rt>ə</rt></ruby> <ruby>U.S.-brokered<rt>ˌjuːˈes ˈbrəʊkəd</rt></ruby> <ruby>ceasefire<rt>ˈsiːsfaɪə</rt></ruby> <ruby>to<rt>tə</rt></ruby> <ruby>mark<rt>mɑːk</rt></ruby> the New Year <ruby>holiday<rt>ˈhɒlədeɪ</rt></ruby>, Ukraine's <ruby>General<rt>ˈdʒenərəl</rt></ruby> <ruby>Staff<rt>stɑːf</rt></ruby> <ruby>said<rt>sed</rt></ruby> <ruby>Friday<rt>ˈfraɪdeɪ</rt></ruby>.</p>
+<p>Both sides <ruby>have<rt>həv</rt></ruby> <ruby>accused<rt>əˈkjuːzd</rt></ruby> <ruby>each<rt>iːtʃ</rt></ruby> <ruby>other<rt>ˈʌðə</rt></ruby> of <ruby>violating<rt>ˈvaɪəleɪtɪŋ</rt></ruby> the <ruby>latest<rt>ˈleɪtɪst</rt></ruby> truce, <ruby>which<rt>wɪtʃ</rt></ruby> <ruby>runs<rt>rʌnz</rt></ruby> <ruby>from<rt>frɒm</rt></ruby> <ruby>Thursday<rt>ˈθɜːzdeɪ</rt></ruby> <ruby>until<rt>ənˈtɪl</rt></ruby> <ruby>midnight<rt>ˈmɪdnaɪt</rt></ruby> <ruby>Moscow<rt>ˈmɒskəʊ</rt></ruby> <ruby>time<rt>taɪm</rt></ruby> on <ruby>Jan.<rt>ˈdʒænjuəri</rt></ruby> <ruby>2<rt>tuː</rt></ruby> and <ruby>remains<rt>rɪˈmeɪnz</rt></ruby> <ruby>one<rt>wʌn</rt></ruby> of the <ruby>few<rt>fjuː</rt></ruby> <ruby>signs<rt>saɪnz</rt></ruby> of <ruby>progress<rt>ˈprəʊɡres</rt></ruby> <ruby>in<rt>ɪn</rt></ruby> the <ruby>White<rt>waɪt</rt></ruby> <ruby>House-led<rt>ˈhaʊs led</rt></ruby> <ruby>negotiations<rt>nɪˌɡəʊʃiˈeɪʃnz</rt></ruby> <ruby>between<rt>bɪˈtwiːn</rt></ruby> Moscow and Kyiv.</p>
+<p>Ukraine's General Staff accused Russia on Friday of <ruby>breaking<rt>ˈbreɪkɪŋ</rt></ruby> the New Year ceasefire <ruby>more<rt>mɔː</rt></ruby> <ruby>than<rt>ðæn</rt></ruby> <ruby>5,700<rt>ˌfaɪv ˈθaʊznd ˈsevən ˈhʌndrəd</rt></ruby> <ruby>times<rt>taɪmz</rt></ruby>, <ruby>largely<rt>ˈlɑːdʒli</rt></ruby> <ruby>with<rt>wɪð</rt></ruby> <ruby>drones<rt>drəʊnz</rt></ruby> in <ruby>areas<rt>ˈeəriəz</rt></ruby> <ruby>along<rt>əˈlɒŋ</rt></ruby> the <ruby>front<rt>frʌnt</rt></ruby> <ruby>line<rt>laɪn</rt></ruby>. Russia's <ruby>Defense<rt>dɪˈfens</rt></ruby> <ruby>Ministry<rt>ˈmɪnɪstri</rt></ruby> <ruby>made<rt>meɪd</rt></ruby> <ruby>its<rt>ɪts</rt></ruby> <ruby>own<rt>əʊn</rt></ruby> <ruby>accusations<rt>ˌækjuˈzeɪʃnz</rt></ruby>, <ruby>saying<rt>ˈseɪɪŋ</rt></ruby> Friday <ruby>that<rt>ðət</rt></ruby> <ruby>Ukrainian<rt>juːˈkreɪniən</rt></ruby> <ruby>troops<rt>truːps</rt></ruby> <ruby>had<rt>həd</rt></ruby> <ruby>breached<rt>briːtʃt</rt></ruby> the truce more than <ruby>4,000<rt>ˌfɔː ˈθaʊznd</rt></ruby> times.</p>
+<p><ruby>An<rt>ən</rt></ruby> <ruby>earlier<rt>ˈɜːliə</rt></ruby> truce <ruby>took<rt>tʊk</rt></ruby> <ruby>place<rt>pleɪs</rt></ruby> <ruby>around<rt>əˈraʊnd</rt></ruby> <ruby>Christmas<rt>ˈkrɪsməs</rt></ruby>. <ruby>However<rt>haʊˈevə</rt></ruby>, both sides accused each other of violating the ceasefire and <ruby>resumed<rt>rɪˈzjuːmd</rt></ruby> attacks <ruby>once<rt>wʌns</rt></ruby> <ruby>it<rt>ɪt</rt></ruby> <ruby>expired<rt>ɪkˈspaɪəd</rt></ruby>. A <ruby>third<rt>θɜːd</rt></ruby> truce <ruby>is<rt>ɪz</rt></ruby> <ruby>scheduled<rt>ˈʃedjuːld</rt></ruby> from Jan. 6 to Jan. 8 to mark <ruby>Orthodox<rt>ˈɔːθədɒks</rt></ruby> Christmas.</p>
+<p>The <ruby>war<rt>wɔː</rt></ruby> <ruby>will<rt>wɪl</rt></ruby> <ruby>enter<rt>ˈentə</rt></ruby> its <ruby>sixth<rt>sɪksθ</rt></ruby> year in <ruby>February<rt>ˈfebruəri</rt></ruby> with <ruby>no<rt>nəʊ</rt></ruby> <ruby>sign<rt>saɪn</rt></ruby> the <ruby>fighting<rt>ˈfaɪtɪŋ</rt></ruby> is <ruby>coming<rt>ˈkʌmɪŋ</rt></ruby> to an <ruby>end<rt>end</rt></ruby>, <ruby>despite<rt>dɪˈspaɪt</rt></ruby> <ruby>occasional<rt>əˈkeɪʒənl</rt></ruby> <ruby>compromises<rt>ˈkɒmprəmaɪzɪz</rt></ruby>, <ruby>including<rt>ɪnˈkluːdɪŋ</rt></ruby> a <ruby>number<rt>ˈnʌmbə</rt></ruby> of <ruby>major<rt>ˈmeɪdʒə</rt></ruby> <ruby>prisoner<rt>ˈprɪznə</rt></ruby> of war <ruby>exchanges<rt>ɪksˈtʃeɪndʒɪz</rt></ruby>, the <ruby>most<rt>məʊst</rt></ruby> <ruby>recent<rt>ˈriːsnt</rt></ruby> of which <ruby>saw<rt>sɔː</rt></ruby> <ruby>some<rt>sʌm</rt></ruby> <ruby>1,400<rt>ˌwʌn ˈθaʊznd fɔː ˈhʌndrəd</rt></ruby> <ruby>detainees<rt>ˌdiːteɪˈniːz</rt></ruby> <ruby>returned<rt>rɪˈtɜːnd</rt></ruby> to <ruby>their<rt>ðeə</rt></ruby> <ruby>home<rt>həʊm</rt></ruby> <ruby>countries<rt>ˈkʌntriz</rt></ruby> on <ruby>Wednesday<rt>ˈwenzdeɪ</rt></ruby> and Thursday.</p>
+<p>The <ruby>battlefield<rt>ˈbætlfiːld</rt></ruby> is <ruby>"virtually<rt>ˈvɜːtʃuəli</rt></ruby> a <ruby>strategic<rt>strəˈtiːdʒɪk</rt></ruby> <ruby>stalemate<rt>ˈsteɪlmeɪt</rt></ruby>," <ruby>CIA<rt>ˌsiː aɪ ˈeɪ</rt></ruby> <ruby>Director<rt>dəˈrektə</rt></ruby> <ruby>John<rt>dʒɒn</rt></ruby> <ruby>Ratcliffe<rt>ˈrætklɪf</rt></ruby> said <ruby>recently<rt>ˈriːsntli</rt></ruby>, <ruby>while<rt>waɪl</rt></ruby> Moscow's <ruby>relentless<rt>rɪˈlentləs</rt></ruby> <ruby>missile<rt>ˈmɪsaɪl</rt></ruby> and <ruby>drone<rt>drəʊn</rt></ruby> attacks <ruby>seek<rt>siːk</rt></ruby> to <ruby>break<rt>breɪk</rt></ruby> Ukraine's will and Kyiv's <ruby>long-range<rt>ˌlɒŋˈreɪndʒ</rt></ruby> <ruby>strikes<rt>straɪks</rt></ruby> <ruby>batter<rt>ˈbætə</rt></ruby> Russia's <ruby>vital<rt>ˈvaɪtl</rt></ruby> <ruby>oil<rt>ɔɪl</rt></ruby> <ruby>sector<rt>ˈsektə</rt></ruby>.</p>
+<p>In a <ruby>social<rt>ˈsəʊʃl</rt></ruby> <ruby>media<rt>ˈmiːdiə</rt></ruby> <ruby>post<rt>pəʊst</rt></ruby>, Ukraine's Ministry of Defense said <ruby>forces<rt>fɔːsɪz</rt></ruby> had <ruby>"liberated<rt>ˈlɪbəreɪtɪd</rt></ruby> more than <ruby>1,200<rt>ˌwʌn ˈθaʊznd tuː ˈhʌndrəd</rt></ruby> <ruby>square<rt>skweə</rt></ruby> <ruby>kilometers<rt>ˈkɪləmiːtəz</rt></ruby> <ruby>(463<rt>ˌfɔː ˈhʌndrəd ˈsɪksti θriː</rt></ruby> square <ruby>miles<rt>maɪlz</rt></ruby>) of <ruby>territory<rt>ˈterətri</rt></ruby> and <ruby>regained<rt>rɪˈɡeɪnd</rt></ruby> <ruby>control<rt>kənˈtrəʊl</rt></ruby> of <ruby>73<rt>ˌsevənti θriː</rt></ruby> <ruby>settlements<rt>ˈsetlmənts</rt></ruby>" from Russia's <ruby>occupying<rt>ˈɒkjupaɪɪŋ</rt></ruby> troops during <ruby>2026<rt>ˌtwenti twenti ˈsɪks</rt></ruby>.</p>
+<p>While Ukraine <ruby>says<rt>sez</rt></ruby> its forces <ruby>reclaimed<rt>rɪˈkleɪmd</rt></ruby> that <ruby>significant<rt>sɪɡˈnɪfɪkənt</rt></ruby> <ruby>amount<rt>əˈmaʊnt</rt></ruby> of <ruby>ground<rt>ɡraʊnd</rt></ruby>, Russia's <ruby>overall<rt>ˌəʊvərˈɔːl</rt></ruby> <ruby>advance<rt>ədˈvɑːns</rt></ruby> into the <ruby>neighboring<rt>ˈneɪbərɪŋ</rt></ruby> <ruby>country<rt>ˈkʌntri</rt></ruby> <ruby>continued<rt>kənˈtɪnjuːd</rt></ruby> during 2026. <ruby>According<rt>əˈkɔːdɪŋ</rt></ruby> to one <ruby>military<rt>ˈmɪlətəri</rt></ruby> <ruby>blog<rt>blɒɡ</rt></ruby> <ruby>cited<rt>ˈsaɪtɪd</rt></ruby> <ruby>widely<rt>ˈwaɪdli</rt></ruby> by the Ukrainian media, however, it was at a <ruby>much<rt>mʌtʃ</rt></ruby> <ruby>slower<rt>ˈsləʊə</rt></ruby> <ruby>pace<rt>peɪs</rt></ruby>.</p>
+
+<h2>2. 固定搭配、固定用法及特殊语法 <a id="h-2"></a></h2>
+<ul>
+<li><p><strong>accuse sb of doing sth</strong> - 指责／指控某人做了某事</p>
+<ul>
+<li>解释：accuse 的介词固定为 of，后接动名词；与 charge sb with 同义但介词不同。文中标题与正文两次使用。</li>
+<li>原文：&quot;Ukraine accuses Russia of killing 6 people&quot;</li>
+</ul>
+</li>
+<li><p><strong>claim violations</strong> - 声称（对方）存在违约</p>
+<ul>
+<li>解释：claim 后直接接名词，表&quot;声称某事属实&quot;，不接 that 时也可用作及物；此处指双方都宣称对方破坏了停火。</li>
+<li>原文：&quot;as both sides claim violations&quot;</li>
+</ul>
+</li>
+<li><p><strong>a U.S.-brokered ceasefire</strong> - 由美国斡旋达成的停火</p>
+<ul>
+<li>解释：broker 作动词&quot;斡旋促成&quot;，其过去分词加连字符前置作定语；同类还有 state-brokered、UN-brokered。</li>
+<li>原文：&quot;after the start of a U.S.-brokered ceasefire&quot;</li>
+</ul>
+</li>
+<li><p><strong>to mark the New Year holiday</strong> - 为迎接／纪念新年假期</p>
+<ul>
+<li>解释：mark 作动词表&quot;纪念、标志（某个日子）&quot;，新闻中常见 to mark the anniversary/holiday。</li>
+<li>原文：&quot;to mark the New Year holiday&quot;</li>
+</ul>
+</li>
+<li><p><strong>run from ... until ...</strong> - 有效期自……至……</p>
+<ul>
+<li>解释：run 用于时间或合同，表&quot;持续、有效&quot;；from...until/till 为时段起讫的固定搭配。</li>
+<li>原文：&quot;which runs from Thursday until midnight Moscow time on Jan. 2&quot;</li>
+</ul>
+</li>
+<li><p><strong>one of the few signs of progress</strong> - 为数不多的进展迹象之一</p>
+<ul>
+<li>解释：one of the + 形容词最高级 + 复数名词，是&quot;最……之一&quot;的标准结构，谓语随 one 用单数。</li>
+<li>原文：&quot;one of the few signs of progress&quot;</li>
+</ul>
+</li>
+<li><p><strong>White House-led negotiations</strong> - 白宫主导的谈判</p>
+<ul>
+<li>解释：名词 + led 构成复合定语，表&quot;由……牵头的&quot;，此处与 U.S.-brokered 呼应。</li>
+<li>原文：&quot;the latest White House-led negotiations&quot;</li>
+</ul>
+</li>
+<li><p><strong>largely with drones</strong> - 主要靠无人机</p>
+<ul>
+<li>解释：with 引出手段、工具，largely 修饰比例，说明违约方式以无人机为主。</li>
+<li>原文：&quot;largely with drones in areas along the front line&quot;</li>
+</ul>
+</li>
+<li><p><strong>along the front line</strong> - 沿前线一带</p>
+<ul>
+<li>解释：along 表&quot;沿着（线状物）&quot;，front line 为军事术语&quot;前线&quot;，常与 along、near 连用。</li>
+<li>原文：&quot;in areas along the front line&quot;</li>
+</ul>
+</li>
+<li><p><strong>make its own accusations</strong> - 自己也提出指控</p>
+<ul>
+<li>解释：make + 名词（accusations/claims）表&quot;作出（指责、声明）&quot;，own 强调&quot;针锋相对的另一方&quot;。</li>
+<li>原文：&quot;Russia's Defense Ministry made its own accusations&quot;</li>
+</ul>
+</li>
+<li><p><strong>breach the truce</strong> - 违反停火</p>
+<ul>
+<li>解释：breach 为正式用语&quot;违背（协议、法律）&quot;，比 break 更书面；文中两词并用，可作同义替换练习。</li>
+<li>原文：&quot;Ukrainian troops had breached the truce more than 4,000 times&quot;</li>
+</ul>
+</li>
+<li><p><strong>take place</strong> - 发生、举行</p>
+<ul>
+<li>解释：不及物固定短语，主语为事件；注意不可用被动，亦不接宾语。</li>
+<li>原文：&quot;An earlier truce took place around Christmas&quot;</li>
+</ul>
+</li>
+<li><p><strong>once it expired</strong> - 一旦它失效</p>
+<ul>
+<li>解释：once 作连词引导时间状语从句，表&quot;一旦……（就）&quot;，从句用一般过去时，主句随之表承接。</li>
+<li>原文：&quot;resumed attacks once it expired&quot;</li>
+</ul>
+</li>
+<li><p><strong>be scheduled from ... to ...</strong> - 定于……至……举行</p>
+<ul>
+<li>解释：schedule 常用被动表&quot;排定日程&quot;，from...to 标出起止；此处主语为 a third truce。</li>
+<li>原文：&quot;A third truce is scheduled from Jan. 6 to Jan. 8&quot;</li>
+</ul>
+</li>
+<li><p><strong>enter its sixth year</strong> - 进入第六个年头</p>
+<ul>
+<li>解释：enter 后直接接时间段，表&quot;进入某一时期&quot;；序数词 + year 为纪年叙述的惯用说法。</li>
+<li>原文：&quot;The war will enter its sixth year in February&quot;</li>
+</ul>
+</li>
+<li><p><strong>with no sign (that)...</strong> - 没有任何迹象表明……</p>
+<ul>
+<li>解释：with + 名词短语作伴随状语，sign 后常接同位语从句（此处省略 that），说明迹象内容。</li>
+<li>原文：&quot;with no sign the fighting is coming to an end&quot;</li>
+</ul>
+</li>
+<li><p><strong>come to an end</strong> - 结束、告终</p>
+<ul>
+<li>解释：固定短语，an end 不可省冠词；同义表达 draw to a close、come to a halt。</li>
+<li>原文：&quot;the fighting is coming to an end&quot;</li>
+</ul>
+</li>
+<li><p><strong>despite occasional compromises</strong> - 尽管偶有妥协</p>
+<ul>
+<li>解释：despite 为介词，后接名词短语（不用从句）；若接从句须改用 although。</li>
+<li>原文：&quot;despite occasional compromises&quot;</li>
+</ul>
+</li>
+<li><p><strong>the most recent of which</strong> - 其中最近的一次</p>
+<ul>
+<li>解释：非限制性定语从句用 of which 指代前文的复数名词（exchanges），使句子在逗号后继续补充细节。</li>
+<li>原文：&quot;the most recent of which saw some 1,400 detainees returned&quot;</li>
+</ul>
+</li>
+<li><p><strong>prisoner of war exchanges</strong> - 战俘交换</p>
+<ul>
+<li>解释：prisoner of war（POW，战俘）作前置定语修饰 exchanges；此类交换常被称为交换俘虏行动。</li>
+<li>原文：&quot;a number of major prisoner of war exchanges&quot;</li>
+</ul>
+</li>
+<li><p><strong>virtually a strategic stalemate</strong> - 实质上是一场战略僵局</p>
+<ul>
+<li>解释：virtually 表&quot;实际上、几乎&quot;，常用于修正判断强度；stalemate 原为棋语&quot;和棋、僵局&quot;。</li>
+<li>原文：&quot;The battlefield is 'virtually a strategic stalemate'&quot;</li>
+</ul>
+</li>
+<li><p><strong>seek to break sb's will</strong> - 试图瓦解某人的意志</p>
+<ul>
+<li>解释：seek to do 为&quot;力图、设法&quot;的书面表达；break sb's will 为固定搭配&quot;摧毁意志&quot;。</li>
+<li>原文：&quot;Moscow's relentless missile and drone attacks seek to break Ukraine's will&quot;</li>
+</ul>
+</li>
+<li><p><strong>batter the oil sector</strong> - 重创石油产业</p>
+<ul>
+<li>解释：batter 指连续猛击，用于产业、城市时表&quot;反复打击致其受损&quot;；vital 强调&quot;要害、支柱性的&quot;。</li>
+<li>原文：&quot;Kyiv's long-range strikes batter Russia's vital oil sector&quot;</li>
+</ul>
+</li>
+<li><p><strong>in a social media post</strong> - 在一条社交媒体帖文中</p>
+<ul>
+<li>解释：post 指网络平台上的一条发布内容，in a post 常作消息来源状语。</li>
+<li>原文：&quot;In a social media post, Ukraine's Ministry of Defense said&quot;</li>
+</ul>
+</li>
+<li><p><strong>regain control of</strong> - 重新控制</p>
+<ul>
+<li>解释：regain 表&quot;重新获得&quot;，control of 后接被控制的对象；同义 take back control of。</li>
+<li>原文：&quot;regained control of 73 settlements&quot;</li>
+</ul>
+</li>
+<li><p><strong>according to</strong> - 据……所称</p>
+<ul>
+<li>解释：引出消息来源的介词短语，后可接人、机构或媒体；用于转述而非背书。</li>
+<li>原文：&quot;According to one military blog cited widely by the Ukrainian media&quot;</li>
+</ul>
+</li>
+<li><p><strong>cited widely by</strong> - 被……广泛引用</p>
+<ul>
+<li>解释：cite 的过去分词短语作后置定语，widely 表引用范围；被动 + by 说明引用者。</li>
+<li>原文：&quot;one military blog cited widely by the Ukrainian media&quot;</li>
+</ul>
+</li>
+<li><p><strong>at a much slower pace</strong> - 以慢得多的速度</p>
+<ul>
+<li>解释：at a...pace 表&quot;以……速度&quot;，much 修饰比较级 slower，是程度加强的常见搭配。</li>
+<li>原文：&quot;it was at a much slower pace&quot;</li>
+</ul>
+</li>
+</ul>
+<h2>3. 中文释义 <a id="h-3"></a></h2>
+<p>乌克兰指责俄罗斯在新年停火期间杀害 6 人，双方均称对方违反停火。</p>
+<p>基辅，乌克兰——乌克兰总参谋部周五表示，在旨在迎接新年假期的美国斡旋停火开始之后，俄罗斯对乌克兰各地的袭击造成 6 人死亡、15 人受伤。</p>
+<p>双方都指责对方违反了最新这份停火协议。该协议自周四生效，持续到莫斯科时间 1 月 2 日午夜，是白宫主导的莫斯科与基辅最新一轮谈判中为数不多的进展迹象之一。</p>
+<p>乌克兰总参谋部周五指责俄罗斯违反新年停火超过 5700 次，主要是在前线一带使用无人机。俄罗斯国防部也提出自己的指控，周五称乌军违反停火超过 4000 次。</p>
+<p>此前一次停火是在圣诞节前后。但双方互相指责对方违反停火，并在停火到期后恢复袭击。第三次停火定于 1 月 6 日至 1 月 8 日，以纪念东正教圣诞节。</p>
+<p>这场战争将在 2 月进入第六个年头，战事却毫无结束的迹象，尽管偶有妥协——包括多次大规模战俘交换，最近一次是在周三和周四，约 1400 名被关押者返回各自国家。</p>
+<p>美国中央情报局局长约翰·拉特克利夫近日表示，战场&quot;实际上是一场战略僵局&quot;；与此同时，俄方持续不断的导弹和无人机袭击试图瓦解乌克兰的意志，而基辅的远程打击则重创俄罗斯的支柱性石油产业。</p>
+<p>乌克兰国防部在一条社交媒体帖文中表示，2026 年期间，乌军从俄罗斯占领军手中&quot;解放了超过 1200 平方公里（463 平方英里）的领土，并重新控制了 73 个定居点&quot;。</p>
+<p>尽管乌克兰称其部队收复了数量可观的失地，但俄罗斯对这个邻国的整体推进在 2026 年仍在继续。不过，据一家被乌克兰媒体广泛引用的军事博客称，推进速度要慢得多。</p>
+<h2>4. 人名、地名、缩写词 <a id="h-4"></a></h2>
+<ul>
+<li><p><strong>Ukraine</strong> [juːˈkreɪn]</p>
+<ul>
+<li>乌克兰；文中作为被攻击方与战果发布方出现。</li>
+</ul>
+</li>
+<li><p><strong>Russia</strong> [ˈrʌʃə]</p>
+<ul>
+<li>俄罗斯；文中指发动袭击、并被指违反停火的一方。</li>
+</ul>
+</li>
+<li><p><strong>Kyiv</strong> [ˈkiːɪv]</p>
+<ul>
+<li>基辅，乌克兰首都；电头标明报道发出地。</li>
+</ul>
+</li>
+<li><p><strong>Moscow</strong> [ˈmɒskəʊ]</p>
+<ul>
+<li>莫斯科，俄罗斯首都；&quot;midnight Moscow time&quot;指以莫斯科时间为准的停火截止点。</li>
+</ul>
+</li>
+<li><p><strong>General Staff</strong> [ˈdʒenərəl stɑːf]</p>
+<ul>
+<li>总参谋部，军队最高作战指挥机构；此处指乌克兰武装力量总参谋部，为乌方消息来源。</li>
+</ul>
+</li>
+<li><p><strong>Defense Ministry</strong> [dɪˈfens ˈmɪnɪstri]</p>
+<ul>
+<li>国防部；文中指俄罗斯国防部与乌克兰国防部，两者均发布本方说法。</li>
+</ul>
+</li>
+<li><p><strong>White House</strong> [waɪt haʊs]</p>
+<ul>
+<li>白宫，美国总统官邸及行政中枢；此处指由美方牵头的谈判。</li>
+</ul>
+</li>
+<li><p><strong>CIA</strong> [ˌsiː aɪ ˈeɪ]</p>
+<ul>
+<li>Central Intelligence Agency 的缩写，美国中央情报局。</li>
+</ul>
+</li>
+<li><p><strong>John Ratcliffe</strong> [dʒɒn ˈrætklɪf]</p>
+<ul>
+<li>约翰·拉特克利夫，美国中央情报局局长；文中引其对战场态势的判断。</li>
+</ul>
+</li>
+<li><p><strong>Orthodox Christmas</strong> [ˈɔːθədɒks ˈkrɪsməs]</p>
+<ul>
+<li>东正教圣诞节，按儒略历在 1 月 7 日前后，故停火定在 1 月 6 日至 8 日。</li>
+</ul>
+</li>
+</ul>
+<h2>5. 时间、年代及发音 <a id="h-5"></a></h2>
+<ul>
+<li><p><strong>New Year holiday</strong> [ˌnjuː jɪə ˈhɒlədeɪ]</p>
+<ul>
+<li>新年假期，指 12 月末至 1 月初的元旦假期时段。</li>
+</ul>
+</li>
+<li><p><strong>Thursday</strong> [ˈθɜːzdeɪ] / <strong>Friday</strong> [ˈfraɪdeɪ]</p>
+<ul>
+<li>周四、周五，指报道当周的这两个工作日，原文未标具体日期。</li>
+</ul>
+</li>
+<li><p><strong>midnight Moscow time on Jan. 2</strong> [ˈmɪdnaɪt ˈmɒskəʊ taɪm ɒn ˈdʒænjuəri tuː]</p>
+<ul>
+<li>莫斯科时间 1 月 2 日零时，为本轮停火的截止时刻。</li>
+</ul>
+</li>
+<li><p><strong>Jan. 6 to Jan. 8</strong> [ˈdʒænjuəri sɪks tə ˈdʒænjuəri eɪt]</p>
+<ul>
+<li>1 月 6 日至 1 月 8 日，第三次停火的预定有效期，对应东正教圣诞节。</li>
+</ul>
+</li>
+<li><p><strong>February</strong> [ˈfebruəri]</p>
+<ul>
+<li>2 月，战争进入第六个年头的时间点。</li>
+</ul>
+</li>
+<li><p><strong>2026</strong> [ˌtwenti twenti ˈsɪks]</p>
+<ul>
+<li>2026 年，文中战果统计与俄军推进情况所覆盖的年份。</li>
+</ul>
+</li>
+</ul>
+
+</div>
+
+<script>
+// ========== 主题切换逻辑（localStorage记忆） ==========
+const htmlRoot = document.documentElement;
+const themeBtn = document.getElementById('themeBtn');
+const savedTheme = localStorage.getItem('theme');
+if(savedTheme){
+  htmlRoot.className = savedTheme;
+}
+themeBtn.addEventListener('click', ()=>{
+  if(htmlRoot.classList.contains('dark')){
+    htmlRoot.className = 'light';
+    localStorage.setItem('theme','light');
+  }else{
+    htmlRoot.className = 'dark';
+    localStorage.setItem('theme','dark');
+  }
+});
+
+// ========== 悬浮目录展开折叠 ==========
+const tocToggleBtn = document.getElementById('tocToggleBtn');
+const tocPanel = document.getElementById('tocPanel');
+tocToggleBtn.addEventListener('click', ()=>{
+  tocPanel.classList.toggle('open');
+});
+</script>
+</body>
+</html>
