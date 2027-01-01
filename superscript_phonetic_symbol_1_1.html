@@ -95,7 +95,11 @@
 
     <!-- 预览区域 -->
     <div class="wrap-item">
-        <label>预览效果</label>
+        <label>预览效果
+            <span style="font-size:13px;font-weight:normal;margin-left:10px;white-space:nowrap;">
+                <input type="checkbox" id="includeBrackets"> 带中括号
+            </span>
+        </label>
         <div id="previewArea"></div>
     </div>
 
@@ -111,9 +115,13 @@
     const sourceCode = document.getElementById('sourceCode');
     const sourceWrap = document.getElementById('sourceWrap');
     const previewArea = document.getElementById('previewArea');
+    const includeBrackets = document.getElementById('includeBrackets');
 
     // 源码区域默认隐藏
     sourceWrap.style.display = 'none';
+
+    // 监听“带中括号”复选框状态变化
+    includeBrackets.addEventListener('change', processText);
 
     // 切换输入框显示隐藏
     function toggleInput(){
@@ -151,7 +159,12 @@
             const paraTrim = para.trim();
             if(!paraTrim) continue;
             // 正则：支持连字符、点号、撇号等单词字符，如 state-of-the-art[xxx]、U.S.[xxx]、Mr.[xxx]、Trump's[xxx]
-            const converted = paraTrim.replace(/([^\s\[\]]+)[ \t]*\[([^\]]+)\]/g, '<ruby>$1<rt>$2</rt></ruby>');
+            let converted;
+            if(includeBrackets.checked){
+                converted = paraTrim.replace(/([^\s\[\]]+)[ \t]*\[([^\]]+)\]/g, '<ruby>$1<rt>[$2]</rt></ruby>');
+            }else{
+                converted = paraTrim.replace(/([^\s\[\]]+)[ \t]*\[([^\]]+)\]/g, '<ruby>$1<rt>$2</rt></ruby>');
+            }
             const pLine = `<p>${converted}</p>`;
             sourceHtml += pLine + '\n';
             previewHtml += pLine;
