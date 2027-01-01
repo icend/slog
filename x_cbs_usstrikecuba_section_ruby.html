@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>x_cbs_usstrikecuba_section_ruby</title>
+<style>
+/* ========== 主题CSS变量（亮/暗模式） ========== */
+:root {
+  --bg-light: #ffffff;
+  --text-main-light: #333333;
+  --text-secondary-light: #666666;
+  --accent-light: #3a6b94;
+
+  --bg-dark: #000000;
+  --text-main-dark: #d0d0d0;
+  --text-secondary-dark: #999999;
+  --accent-dark: #8ab8e6;
+}
+
+/* 用户手动class优先级最高 */
+html.light {
+  --bg: var(--bg-light);
+  --text-main: var(--text-main-light);
+  --text-secondary: var(--text-secondary-light);
+  --accent: var(--accent-light);
+}
+html.dark {
+  --bg: var(--bg-dark);
+  --text-main: var(--text-main-dark);
+  --text-secondary: var(--text-secondary-dark);
+  --accent: var(--accent-dark);
+}
+/* 系统偏好，没有手动设置时生效 */
+@media (prefers-color-scheme: dark) {
+  html:not(.light):not(.dark) {
+    --bg: var(--bg-dark);
+    --text-main: var(--text-main-dark);
+    --text-secondary: var(--text-secondary-dark);
+    --accent: var(--accent-dark);
+  }
+}
+@media (prefers-color-scheme: light) {
+  html:not(.light):not(.dark) {
+    --bg: var(--bg-light);
+    --text-main: var(--text-main-light);
+    --text-secondary: var(--text-secondary-light);
+    --accent: var(--accent-light);
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+body {
+  background-color: var(--bg);
+  color: var(--text-main);
+  font-size: 17px;
+  line-height: 1.75;
+  max-width: 920px;
+  margin: 0 auto;
+  padding: 24px 16px 80px 16px;
+  transition: background 0.25s ease, color 0.25s ease;
+}
+h1,h2,h3,h4,h5,h6 {
+  color: var(--text-main);
+  scroll-margin-top: 70px;
+}
+a {
+  color: var(--accent);
+}
+
+/* ========== 悬浮目录 左上角 ========== */
+.toc-float-wrap {
+  position: fixed;
+  top:16px;
+  left:12px;
+  z-index:999;
+  max-width: 260px;
+  font-size:14px;
+}
+.toc-toggle-btn {
+  padding: 6px 10px;
+  border-radius: 6px;
+  border:1px solid #88888860;
+  background: var(--bg);
+  color:var(--text-main);
+  cursor:pointer;
+}
+.toc-panel {
+  display:none;
+  margin-top:8px;
+  max-height: 70vh;
+  overflow-y:auto;
+  background: var(--bg);
+  border:1px solid #88888860;
+  border-radius: 8px;
+  padding:10px;
+}
+.toc-panel.open {
+  display:block;
+}
+.toc-panel ul {
+  padding-left:14px;
+  margin:4px 0;
+}
+.toc-panel li {
+  margin:4px 0;
+}
+.toc-panel a {
+  text-decoration:none;
+}
+
+/* ========== 右上角按钮组：主题切换 + 跳转按钮 ========== */
+.theme-group-wrap {
+  position: fixed;
+  top:16px;
+  right:12px;
+  z-index:999;
+  display: flex;
+  gap: 8px;
+}
+.btn-float {
+  padding: 6px 12px;
+  border-radius:6px;
+  border:1px solid #88888860;
+  background: var(--bg);
+  color:var(--text-main);
+  cursor:pointer;
+  font-size: 14px;
+  text-decoration: none;
+}
+.btn-float:hover {
+  opacity: 0.9;
+}
+
+/* 移动端适配 */
+@media (max-width:640px) {
+  .toc-float-wrap {
+    max-width:180px;
+  }
+  .theme-group-wrap {
+    top: auto;
+    bottom:14px;
+    right:10px;
+  }
+  .toc-float-wrap {
+    top:auto;
+    bottom:14px;
+    left:10px;
+  }
+}
+</style>
+<!-- 保留markdown内部嵌入的style -->
+<style>
+    p { color: #606060; font-size: 20px;}
+    p rt { color: #b45309; font-size: 0.8em;}
+</style>
+</head>
+<body>
+<!-- 悬浮目录组件 -->
+<div class="toc-float-wrap">
+  <button class="toc-toggle-btn" id="tocToggleBtn">📑目录</button>
+  <div class="toc-panel" id="tocPanel">
+    <ul><li><a href="#h-1">1. 英音音标</a></ul></li><ul><li><a href="#h-2">2. 美音音标</a></ul></li><ul><li><a href="#h-3">3. 固定搭配、固定用法及特殊语法</a></ul></li><ul><li><a href="#h-4">4. 中文释义</a></ul></li><ul><li><a href="#h-5">5. 人名、地名、缩写词</a></ul></li><ul><li><a href="#h-6">6. 时间、年代及发音</a></ul></li>
+  </div>
+</div>
+
+<!-- 右上角按钮组 -->
+<div class="theme-group-wrap">
+  <button class="btn-float" id="themeBtn">切换明暗</button>
+  <a href="./" class="btn-float" >主页</a>
+</div>
+
+<!-- markdown正文渲染输出 -->
+<div class="md-content">
+<h2>1. 英音音标 <a id="h-1"></a></h2>
+<p><ruby>Cuba<rt>[ˈkjuːbə]</rt></ruby> <ruby>Live<rt>[laɪv]</rt></ruby> <ruby>Updates<rt>[ʌpˈdeɪts]</rt></ruby>: <ruby>U.N.<rt>[ˌjuː ˈen]</rt></ruby> <ruby>chief<rt>[tʃiːf]</rt></ruby>, <ruby>U.S.<rt>[ˌjuː ˈes]</rt></ruby> <ruby>allies<rt>[ˈælaɪz]</rt></ruby> <ruby>condemn<rt>[kənˈdem]</rt></ruby> <ruby>Trump<rt>[trʌmp]</rt></ruby> <ruby>strikes<rt>[straɪks]</rt></ruby> at <ruby>emergency<rt>[ɪˈmɜːdʒənsi]</rt></ruby> <ruby>meeting<rt>[ˈmiːtɪŋ]</rt></ruby>.</p>
+<p><ruby>What<rt>[wɒt]</rt></ruby> to <ruby>know<rt>[nəʊ]</rt></ruby> <ruby>today<rt>[təˈdeɪ]</rt></ruby> <ruby>about<rt>[əˈbaʊt]</rt></ruby> the <ruby>fallout<rt>[ˈfɔːlaʊt]</rt></ruby> from the U.S. <ruby>strikes<rt>[straɪks]</rt></ruby> on Cuba:</p>
+<p>The U.N. <ruby>Security<rt>[sɪˈkjʊərəti]</rt></ruby> <ruby>Council<rt>[ˈkaʊnsl]</rt></ruby> on <ruby>Tuesday<rt>[ˈtjuːzdeɪ]</rt></ruby> held an <ruby>emergency<rt>[ɪˈmɜːdʒənsi]</rt></ruby> <ruby>meeting<rt>[ˈmiːtɪŋ]</rt></ruby> <ruby>following<rt>[ˈfɒləʊɪŋ]</rt></ruby> the U.S. <ruby>military<rt>[ˈmɪlɪtri]</rt></ruby> <ruby>airstrikes<rt>[ˈeəstreɪks]</rt></ruby> <ruby>against<rt>[əˈɡenst]</rt></ruby> Cuba. U.N. <ruby>Secretary-General<rt>[ˌsekrətri ˈdʒenrəl]</rt></ruby> <ruby>António<rt>[ænˈtoʊnioʊ]</rt></ruby> <ruby>Guterres<rt>[ɡuːˈtɛrɪs]</rt></ruby> <ruby>condemned<rt>[kənˈdemd]</rt></ruby> the <ruby>strikes<rt>[straɪks]</rt></ruby> and <ruby>emphasized<rt>[ˈemfəsaɪzd]</rt></ruby> the <ruby>importance<rt>[ɪmˈpɔːtns]</rt></ruby> of <ruby>using<rt>[ˈjuːzɪŋ]</rt></ruby> <ruby>diplomatic<rt>[ˌdɪpləˈmætɪk]</rt></ruby> <ruby>channels<rt>[ˈtʃænlz]</rt></ruby>.</p>
+<p>Cuba's <ruby>representative<rt>[ˌreprɪˈzentətɪv]</rt></ruby> to the U.N. <ruby>denied<rt>[dɪˈnaɪd]</rt></ruby> that the <ruby>country<rt>[ˈkʌntri]</rt></ruby> had <ruby>acquired<rt>[əˈkwaɪəd]</rt></ruby> or <ruby>developed<rt>[dɪˈveləpt]</rt></ruby> <ruby>offensive<rt>[əˈfensɪv]</rt></ruby> <ruby>weapons<rt>[ˈwepənz]</rt></ruby> to <ruby>attack<rt>[əˈtæk]</rt></ruby> the U.S., while U.S. <ruby>Ambassador<rt>[æmˈbæsədə]</rt></ruby> to the U.N. <ruby>Mike<rt>[maɪk]</rt></ruby> <ruby>Waltz<rt>[wɔːlts]</rt></ruby> said <ruby>President<rt>[ˈprezɪdənt]</rt></ruby> Trump was "damn right to give that order" to attack.</p>
+<p>During a <ruby>meeting<rt>[ˈmiːtɪŋ]</rt></ruby> <ruby>Tuesday<rt>[ˈtjuːzdeɪ]</rt></ruby> night at <ruby>Mar-a-Lago<rt>[ˌmɑːr ə ˈlɑːɡoʊ]</rt></ruby> with more than a <ruby>dozen<rt>[ˈdʌzn]</rt></ruby> <ruby>Latin<rt>[ˈlætɪn]</rt></ruby> <ruby>American<rt>[əˈmerɪkən]</rt></ruby> and <ruby>Caribbean<rt>[ˌkærɪˈbiːən]</rt></ruby> <ruby>leaders<rt>[ˈliːdəz]</rt></ruby>, <ruby>including<rt>[ɪnˈkluːdɪŋ]</rt></ruby> some who <ruby>backed<rt>[bækt]</rt></ruby> the <ruby>strikes<rt>[straɪks]</rt></ruby>, Mr. Trump said that <ruby>Secretary<rt>[ˈsekrətri]</rt></ruby> of <ruby>State<rt>[steɪt]</rt></ruby> <ruby>Marco<rt>[ˈmɑːkoʊ]</rt></ruby> <ruby>Rubio<rt>[ˈruːbioʊ]</rt></ruby> was in <ruby>touch<rt>[tʌtʃ]</rt></ruby> with Cuba's <ruby>government<rt>[ˈɡʌvənmənt]</rt></ruby> on an <ruby>"hourly<rt>[ˈaʊəli]</rt></ruby> <ruby>basis<rt>[ˈbeɪsɪs]</rt></ruby>" in what the <ruby>president<rt>[ˈprezɪdənt]</rt></ruby> <ruby>described<rt>[dɪˈskraɪbd]</rt></ruby> as <ruby>"extremely<rt>[ɪkˈstriːmli]</rt></ruby> <ruby>good<rt>[ɡʊd]</rt></ruby> <ruby>talks<rt>[tɔːks]</rt></ruby>."</p>
+<p>Monday's <ruby>strikes<rt>[straɪks]</rt></ruby> <ruby>targeted<rt>[ˈtɑːɡɪtɪd]</rt></ruby> Cuban <ruby>weapons<rt>[ˈwepənz]</rt></ruby>, which Mr. Trump <ruby>claimed<rt>[kleɪmd]</rt></ruby> <ruby>presented<rt>[prɪˈzentɪd]</rt></ruby> a "new and <ruby>deadly<rt>[ˈdedli]</rt></ruby> <ruby>threat<rt>[θret]</rt></ruby>," <ruby>although<rt>[ɔːlˈðəʊ]</rt></ruby> he later said <ruby>intelligence<rt>[ɪnˈtelɪdʒəns]</rt></ruby> did not <ruby>indicate<rt>[ˈɪndɪkeɪt]</rt></ruby> an <ruby>imminent<rt>[ˈɪmɪnənt]</rt></ruby> <ruby>attack<rt>[əˈtæk]</rt></ruby>. The Trump <ruby>administration<rt>[ədˌmɪnɪˈstreɪʃn]</rt></ruby> did not <ruby>provide<rt>[prəˈvaɪd]</rt></ruby> any <ruby>details<rt>[ˈdiːteɪlz]</rt></ruby> on the <ruby>drones'<rt>[drəʊnz]</rt></ruby> <ruby>capabilities<rt>[ˌkeɪpəˈbɪlɪtiz]</rt></ruby>, but <ruby>security<rt>[sɪˈkjʊərəti]</rt></ruby> <ruby>experts<rt>[ˈekspɜːts]</rt></ruby> have <ruby>questioned<rt>[ˈkwestʃənd]</rt></ruby> <ruby>whether<rt>[ˈweðə]</rt></ruby> the <ruby>weapons<rt>[ˈwepənz]</rt></ruby> shown in <ruby>declassified<rt>[ˌdiːˈklæsɪfaɪd]</rt></ruby> <ruby>images<rt>[ˈɪmɪdʒɪz]</rt></ruby> <ruby>posed<rt>[pəʊzd]</rt></ruby> a <ruby>major<rt>[ˈmeɪdʒə]</rt></ruby> <ruby>threat<rt>[θret]</rt></ruby> to the U.S.</p>
+<p>Some of the U.S.'s <ruby>closest<rt>[kləʊsɪst]</rt></ruby> <ruby>allies<rt>[ˈælaɪz]</rt></ruby> have also <ruby>condemned<rt>[kənˈdemd]</rt></ruby> the <ruby>strikes<rt>[straɪks]</rt></ruby>, with <ruby>British<rt>[ˈbrɪtɪʃ]</rt></ruby> <ruby>Prime<rt>[praɪm]</rt></ruby> <ruby>Minister<rt>[ˈmɪnɪstə]</rt></ruby> <ruby>Andy<rt>[ˈændi]</rt></ruby> <ruby>Burnham<rt>[ˈbɜːnəm]</rt></ruby> saying the U.K. had not "seen <ruby>evidence<rt>[ˈevɪdəns]</rt></ruby> to <ruby>justify<rt>[ˈdʒʌstɪfaɪ]</rt></ruby> U.S. <ruby>action<rt>[ˈækʃn]</rt></ruby> in Cuba and can't <ruby>support<rt>[səˈpɔːt]</rt></ruby> it" and <ruby>French<rt>[frentʃ]</rt></ruby> <ruby>President<rt>[ˈprezɪdənt]</rt></ruby> <ruby>Emmanuel<rt>[ɪˈmænjʊəl]</rt></ruby> <ruby>Macron<rt>[məˈkrɒn]</rt></ruby> calling the <ruby>strikes<rt>[straɪks]</rt></ruby> a <ruby>"violation<rt>[ˌvaɪəˈleɪʃn]</rt></ruby> of <ruby>international<rt>[ˌɪntəˈnæʃnəl]</rt></ruby> law."</p>
+
+<hr />
+<h2>2. 美音音标 <a id="h-2"></a></h2>
+<p><ruby>Cuba<rt>[ˈkjuːbə]</rt></ruby> <ruby>Live<rt>[laɪv]</rt></ruby> <ruby>Updates<rt>[ʌpˈdeɪts]</rt></ruby>: <ruby>U.N.<rt>[ˌjuː ˈen]</rt></ruby> <ruby>chief<rt>[tʃiːf]</rt></ruby>, <ruby>U.S.<rt>[ˌjuː ˈes]</rt></ruby> <ruby>allies<rt>[ˈælaɪz]</rt></ruby> <ruby>condemn<rt>[kənˈdem]</rt></ruby> <ruby>Trump<rt>[trʌmp]</rt></ruby> <ruby>strikes<rt>[straɪks]</rt></ruby> at <ruby>emergency<rt>[ɪˈmɜːrdʒənsi]</rt></ruby> <ruby>meeting<rt>[ˈmiːtɪŋ]</rt></ruby>.</p>
+<p><ruby>What<rt>[wʌt]</rt></ruby> to <ruby>know<rt>[noʊ]</rt></ruby> <ruby>today<rt>[təˈdeɪ]</rt></ruby> <ruby>about<rt>[əˈbaʊt]</rt></ruby> the <ruby>fallout<rt>[ˈfɔːlaʊt]</rt></ruby> from the U.S. <ruby>strikes<rt>[straɪks]</rt></ruby> on Cuba:</p>
+<p>The U.N. <ruby>Security<rt>[səˈkjʊrəti]</rt></ruby> <ruby>Council<rt>[ˈkaʊnsl]</rt></ruby> on <ruby>Tuesday<rt>[ˈtuːzdeɪ]</rt></ruby> held an <ruby>emergency<rt>[ɪˈmɜːrdʒənsi]</rt></ruby> <ruby>meeting<rt>[ˈmiːtɪŋ]</rt></ruby> <ruby>following<rt>[ˈfɑːloʊɪŋ]</rt></ruby> the U.S. <ruby>military<rt>[ˈmɪləteri]</rt></ruby> <ruby>airstrikes<rt>[ˈerstreɪks]</rt></ruby> <ruby>against<rt>[əˈɡenst]</rt></ruby> Cuba. U.N. <ruby>Secretary-General<rt>[ˌsekrəteri ˈdʒenrəl]</rt></ruby> <ruby>António<rt>[ænˈtoʊnioʊ]</rt></ruby> <ruby>Guterres<rt>[ɡuːˈtɛrɪs]</rt></ruby> <ruby>condemned<rt>[kənˈdemd]</rt></ruby> the <ruby>strikes<rt>[straɪks]</rt></ruby> and <ruby>emphasized<rt>[ˈemfəsaɪzd]</rt></ruby> the <ruby>importance<rt>[ɪmˈpɔːrtns]</rt></ruby> of <ruby>using<rt>[ˈjuːzɪŋ]</rt></ruby> <ruby>diplomatic<rt>[ˌdɪpləˈmætɪk]</rt></ruby> <ruby>channels<rt>[ˈtʃænlz]</rt></ruby>.</p>
+<p>Cuba's <ruby>representative<rt>[ˌreprɪˈzentətɪv]</rt></ruby> to the U.N. <ruby>denied<rt>[dɪˈnaɪd]</rt></ruby> that the <ruby>country<rt>[ˈkʌntri]</rt></ruby> had <ruby>acquired<rt>[əˈkwaɪərd]</rt></ruby> or <ruby>developed<rt>[dɪˈveləpt]</rt></ruby> <ruby>offensive<rt>[əˈfensɪv]</rt></ruby> <ruby>weapons<rt>[ˈwepənz]</rt></ruby> to <ruby>attack<rt>[əˈtæk]</rt></ruby> the U.S., while U.S. <ruby>Ambassador<rt>[æmˈbæsədər]</rt></ruby> to the U.N. <ruby>Mike<rt>[maɪk]</rt></ruby> <ruby>Waltz<rt>[wɔːlts]</rt></ruby> said <ruby>President<rt>[ˈprezɪdənt]</rt></ruby> Trump was "damn right to give that order" to attack.</p>
+<p>During a <ruby>meeting<rt>[ˈmiːtɪŋ]</rt></ruby> <ruby>Tuesday<rt>[ˈtuːzdeɪ]</rt></ruby> night at <ruby>Mar-a-Lago<rt>[ˌmɑːr ə ˈlɑːɡoʊ]</rt></ruby> with more than a <ruby>dozen<rt>[ˈdʌzn]</rt></ruby> <ruby>Latin<rt>[ˈlætɪn]</rt></ruby> <ruby>American<rt>[əˈmerɪkən]</rt></ruby> and <ruby>Caribbean<rt>[ˌkærɪˈbiːən]</rt></ruby> <ruby>leaders<rt>[ˈliːdərz]</rt></ruby>, <ruby>including<rt>[ɪnˈkluːdɪŋ]</rt></ruby> some who <ruby>backed<rt>[bækt]</rt></ruby> the <ruby>strikes<rt>[straɪks]</rt></ruby>, Mr. Trump said that <ruby>Secretary<rt>[ˈsekrəteri]</rt></ruby> of <ruby>State<rt>[steɪt]</rt></ruby> <ruby>Marco<rt>[ˈmɑːrkoʊ]</rt></ruby> <ruby>Rubio<rt>[ˈruːbioʊ]</rt></ruby> was in <ruby>touch<rt>[tʌtʃ]</rt></ruby> with Cuba's <ruby>government<rt>[ˈɡʌvərnmənt]</rt></ruby> on an <ruby>"hourly<rt>[ˈaʊərli]</rt></ruby> <ruby>basis<rt>[ˈbeɪsɪs]</rt></ruby>" in what the <ruby>president<rt>[ˈprezɪdənt]</rt></ruby> <ruby>described<rt>[dɪˈskraɪbd]</rt></ruby> as <ruby>"extremely<rt>[ɪkˈstriːmli]</rt></ruby> <ruby>good<rt>[ɡʊd]</rt></ruby> <ruby>talks<rt>[tɔːks]</rt></ruby>."</p>
+<p>Monday's <ruby>strikes<rt>[straɪks]</rt></ruby> <ruby>targeted<rt>[ˈtɑːrɡɪtɪd]</rt></ruby> Cuban <ruby>weapons<rt>[ˈwepənz]</rt></ruby>, which Mr. Trump <ruby>claimed<rt>[kleɪmd]</rt></ruby> <ruby>presented<rt>[prɪˈzentɪd]</rt></ruby> a "new and <ruby>deadly<rt>[ˈdedli]</rt></ruby> <ruby>threat<rt>[θret]</rt></ruby>," <ruby>although<rt>[ɔːlˈðoʊ]</rt></ruby> he later said <ruby>intelligence<rt>[ɪnˈtelɪdʒəns]</rt></ruby> did not <ruby>indicate<rt>[ˈɪndɪkeɪt]</rt></ruby> an <ruby>imminent<rt>[ˈɪmɪnənt]</rt></ruby> <ruby>attack<rt>[əˈtæk]</rt></ruby>. The Trump <ruby>administration<rt>[ədˌmɪnɪˈstreɪʃn]</rt></ruby> did not <ruby>provide<rt>[prəˈvaɪd]</rt></ruby> any <ruby>details<rt>[ˈdiːteɪlz]</rt></ruby> on the <ruby>drones'<rt>[droʊnz]</rt></ruby> <ruby>capabilities<rt>[ˌkeɪpəˈbɪlətiz]</rt></ruby>, but <ruby>security<rt>[səˈkjʊrəti]</rt></ruby> <ruby>experts<rt>[ˈekspɜːrts]</rt></ruby> have <ruby>questioned<rt>[ˈkwestʃənd]</rt></ruby> <ruby>whether<rt>[ˈweðər]</rt></ruby> the <ruby>weapons<rt>[ˈwepənz]</rt></ruby> shown in <ruby>declassified<rt>[ˌdiːˈklæsɪfaɪd]</rt></ruby> <ruby>images<rt>[ˈɪmɪdʒɪz]</rt></ruby> <ruby>posed<rt>[poʊzd]</rt></ruby> a <ruby>major<rt>[ˈmeɪdʒər]</rt></ruby> <ruby>threat<rt>[θret]</rt></ruby> to the U.S.</p>
+<p>Some of the U.S.'s <ruby>closest<rt>[kloʊsɪst]</rt></ruby> <ruby>allies<rt>[ˈælaɪz]</rt></ruby> have also <ruby>condemned<rt>[kənˈdemd]</rt></ruby> the <ruby>strikes<rt>[straɪks]</rt></ruby>, with <ruby>British<rt>[ˈbrɪtɪʃ]</rt></ruby> <ruby>Prime<rt>[praɪm]</rt></ruby> <ruby>Minister<rt>[ˈmɪnɪstər]</rt></ruby> <ruby>Andy<rt>[ˈændi]</rt></ruby> <ruby>Burnham<rt>[ˈbɜːrnəm]</rt></ruby> saying the U.K. had not "seen <ruby>evidence<rt>[ˈevɪdəns]</rt></ruby> to <ruby>justify<rt>[ˈdʒʌstɪfaɪ]</rt></ruby> U.S. <ruby>action<rt>[ˈækʃn]</rt></ruby> in Cuba and can't <ruby>support<rt>[səˈpɔːrt]</rt></ruby> it" and <ruby>French<rt>[frentʃ]</rt></ruby> <ruby>President<rt>[ˈprezɪdənt]</rt></ruby> <ruby>Emmanuel<rt>[ɪˈmænjʊəl]</rt></ruby> <ruby>Macron<rt>[məˈkrɑːn]</rt></ruby> calling the <ruby>strikes<rt>[straɪks]</rt></ruby> a <ruby>"violation<rt>[ˌvaɪəˈleɪʃn]</rt></ruby> of <ruby>international<rt>[ˌɪntərˈnæʃnəl]</rt></ruby> law."</p>
+
+<hr />
+<h2>3. 固定搭配、固定用法及特殊语法 <a id="h-3"></a></h2>
+<ul>
+<li><p>fallout from - ……的后果/余波</p>
+<ul>
+<li>解释：fallout 原指核辐射尘，引申为（不愉快事件的）后果、影响。</li>
+<li>原文：the fallout from the U.S. strikes on Cuba</li>
+</ul>
+</li>
+<li><p>hold an emergency meeting - 召开紧急会议</p>
+<ul>
+<li>解释：hold 在此处意为“举行、召开”，是正式场合的常用动词。</li>
+<li>原文：held an emergency meeting</li>
+</ul>
+</li>
+<li><p>on an hourly basis - 每小时一次；频繁地</p>
+<ul>
+<li>解释：on a ... basis 是固定结构，表示“以……为基础/频率”。</li>
+<li>原文：in touch with Cuba's government on an &quot;hourly basis&quot;</li>
+</ul>
+</li>
+<li><p>pose a threat - 构成威胁</p>
+<ul>
+<li>解释：pose 意为“造成、引起（问题、威胁等）”，常与 threat, risk, danger 搭配。</li>
+<li>原文：posed a major threat to the U.S.</li>
+</ul>
+</li>
+<li><p>justify action - 证明……行动是正当的</p>
+<ul>
+<li>解释：justify 意为“为……辩护、证明……有理”。</li>
+<li>原文：evidence to justify U.S. action</li>
+</ul>
+</li>
+<li><p>violation of international law - 违反国际法</p>
+<ul>
+<li>解释：violation 意为“违反、违背”，是法律和外交领域的标准术语。</li>
+<li>原文：a &quot;violation of international law&quot;</li>
+</ul>
+</li>
+</ul>
+<hr />
+<h2>4. 中文释义 <a id="h-4"></a></h2>
+<p>古巴局势实时更新：联合国秘书长及美国盟友在紧急会议上谴责特朗普发动的空袭</p>
+<p>今日关于美国空袭古巴后续影响的须知：</p>
+<p>周二，联合国安理会在美国对古巴发动军事空袭后召开了紧急会议。联合国秘书长安东尼奥·古特雷斯谴责了此次空袭，并强调了使用外交渠道的重要性。</p>
+<p>古巴驻联合国代表否认该国获取或开发了用于攻击美国的进攻性武器，而美国驻联合国大使迈克·华尔兹则表示，特朗普总统下令攻击是“该死的正确”。</p>
+<p>周二晚，在马阿拉歌庄园与十多位拉丁美洲和加勒比地区领导人举行的会议上，特朗普先生表示，国务卿马可·卢比奥正与古巴政府保持“每小时一次”的联系，总统将此举描述为“极好的会谈”。</p>
+<p>周一的空袭针对的是古巴武器，特朗普声称这些武器构成了“新的致命威胁”，尽管他后来表示情报并未显示有迫在眉睫的攻击。特朗普政府未提供有关无人机能力的任何细节，但安全专家质疑解密图像中显示的武器是否对美国构成了重大威胁。</p>
+<p>美国的一些最亲密盟友也谴责了此次空袭，英国首相安迪·伯纳姆表示，英国“没有看到证明美国在古巴采取行动是正当的证据，因此无法支持”，法国总统埃马纽埃尔·马克龙则称此次空袭是“违反国际法”的行为。</p>
+<hr />
+<h2>5. 人名、地名、缩写词 <a id="h-5"></a></h2>
+<p>- <ruby>U.N.<rt>[ˌjuː ˈen]</rt></ruby>  </p>
+  联合国（United Nations 的缩写）。
+
+<p>- <ruby>U.S.<rt>[ˌjuː ˈes]</rt></ruby>  </p>
+  美国（United States 的缩写）。
+
+<p>- António <ruby>Guterres<rt>[ænˈtoʊnioʊ ɡuːˈtɛrɪs]</rt></ruby>  </p>
+  安东尼奥·古特雷斯，现任联合国秘书长。
+
+<p>- Mike <ruby>Waltz<rt>[maɪk wɔːlts]</rt></ruby>  </p>
+  迈克·华尔兹，美国驻联合国大使。
+
+<p>- <ruby>Mar-a-Lago<rt>[ˌmɑːr ə ˈlɑːɡoʊ]</rt></ruby>  </p>
+  马阿拉歌庄园，位于佛罗里达州棕榈滩，是特朗普的私人俱乐部和住所，常被用作非官方外交场所。
+
+<p>- Marco <ruby>Rubio<rt>[ˈmɑːrkoʊ ˈruːbioʊ]</rt></ruby>  </p>
+  马可·卢比奥，美国国务卿。
+
+<p>- Andy <ruby>Burnham<rt>[ˈændi ˈbɜːrnəm]</rt></ruby>  </p>
+  安迪·伯纳姆，文中提及的英国首相（注：此处为文本设定，现实中英国首相并非此人，但按文本解析）。
+
+<p>- <ruby>U.K.<rt>[ˌjuː ˈkeɪ]</rt></ruby>  </p>
+  英国（United Kingdom 的缩写）。
+
+<p>- Emmanuel <ruby>Macron<rt>[ɪˈmænjʊəl məˈkrɑːn]</rt></ruby>  </p>
+  埃马纽埃尔·马克龙，法国总统。
+
+<hr />
+<h2>6. 时间、年代及发音 <a id="h-6"></a></h2>
+<p>- <ruby>Tuesday<rt>[ˈtuːzdeɪ / ˈtjuːzdeɪ]</rt></ruby>  </p>
+  释义：周二  
+  读法：Tuesday
+
+<p>- Tuesday <ruby>night<rt>[ˈtuːzdeɪ naɪt]</rt></ruby>  </p>
+  释义：周二晚上  
+  读法：Tuesday night
+
+<p>- <ruby>Monday<rt>[ˈmʌndeɪ]</rt></ruby>  </p>
+  释义：周一  
+  读法：Monday
+
+<p>- <ruby>hourly<rt>[ˈaʊərli / ˈaʊəli]</rt></ruby>  </p>
+  释义：每小时地（指联系频率）  
+  读法：hourly
+
+
+</div>
+
+<script>
+// ========== 主题切换逻辑（localStorage记忆） ==========
+const htmlRoot = document.documentElement;
+const themeBtn = document.getElementById('themeBtn');
+const savedTheme = localStorage.getItem('theme');
+if(savedTheme){
+  htmlRoot.className = savedTheme;
+}
+themeBtn.addEventListener('click', ()=>{
+  if(htmlRoot.classList.contains('dark')){
+    htmlRoot.className = 'light';
+    localStorage.setItem('theme','light');
+  }else{
+    htmlRoot.className = 'dark';
+    localStorage.setItem('theme','dark');
+  }
+});
+
+// ========== 悬浮目录展开折叠 ==========
+const tocToggleBtn = document.getElementById('tocToggleBtn');
+const tocPanel = document.getElementById('tocPanel');
+tocToggleBtn.addEventListener('click', ()=>{
+  tocPanel.classList.toggle('open');
+});
+</script>
+</body>
+</html>

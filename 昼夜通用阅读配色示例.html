@@ -1,0 +1,920 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>昼夜通用阅读配色 · 完整 HTML 示例</title>
+<script>
+(function(){
+  var root=document.documentElement,mode='auto';
+  try{ var s=localStorage.getItem('ll-theme'); if(s==='light'||s==='dark'||s==='auto') mode=s; }catch(e){}
+  var dark=false;
+  try{ dark = !!(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches); }catch(e){}
+  root.setAttribute('data-mode', mode);
+  root.setAttribute('data-theme', mode==='auto' ? (dark?'dark':'light') : mode);
+})();
+</script>
+<script src="https://aisearch-task.bj.bcebos.com/static/tailwindcss-3.4.17.js"></script>
+<style>
+/* ============ 主题变量：浅色为默认 ============ */
+:root{
+  color-scheme:light;
+  --bg:#F7F4EC;
+  --bg-glow:#FFFDF6;
+  --surface:#FDFBF5;
+  --surface-2:#F5F1E7;
+  --text:#2E2E2E;
+  --text-strong:#1A1A1A;
+  --muted:#6B6B6B;
+  --faint:#9A9488;
+  --line:#E4DFD3;
+  --line-strong:#D6CFBE;
+  --link:#1A6FB5;
+  --accent:#B4551B;
+  --code-bg:#EFEAE0;
+  --code-line:#DFD8C8;
+  --quote-bg:#F2EDE1;
+  --th-bg:#F0EBE0;
+  --tr-stripe:#FAF7EF;
+  --card-bg:#FCF6E8;
+  --card-line:#EBD9A8;
+  --c-com:#6E6A5C;
+  --c-sel:#9C4A14;
+  --c-prop:#15589A;
+  --c-val:#2A6E3D;
+  --c-punc:#6B6B6B;
+  --shadow:0 1px 2px rgba(74,62,40,.06),0 10px 26px rgba(74,62,40,.07);
+  --sans:'PingFang SC','HarmonyOS Sans SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif;
+  --mono:'SF Mono','Menlo','Consolas','Courier New',monospace;
+}
+/* ============ 深色：抬亮字色、压低底色 ============ */
+html[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#1C1C1E;
+  --bg-glow:#28282E;
+  --surface:#232326;
+  --surface-2:#2A2A2E;
+  --text:#D6D6D6;
+  --text-strong:#EDEDED;
+  --muted:#9A9A9A;
+  --faint:#6E6E74;
+  --line:#34343A;
+  --line-strong:#45454C;
+  --link:#7FB8E8;
+  --accent:#E2A06A;
+  --code-bg:#26262B;
+  --code-line:#34343A;
+  --quote-bg:#24242A;
+  --th-bg:#2A2A30;
+  --tr-stripe:#202024;
+  --card-bg:#2A2620;
+  --card-line:#4E422C;
+  --c-com:#8E8E96;
+  --c-sel:#E3A66E;
+  --c-prop:#7FB8E8;
+  --c-val:#8FCB9E;
+  --c-punc:#9A9A9A;
+  --shadow:0 1px 2px rgba(0,0,0,.45),0 12px 32px rgba(0,0,0,.35);
+}
+
+/* ============ 基础 ============ */
+*{ box-sizing:border-box; }
+html{ -webkit-text-size-adjust:100%; }
+body{
+  margin:0;
+  min-height:100vh;
+  background-color:var(--bg);
+  background-image:radial-gradient(880px 480px at 10% -10%, var(--bg-glow) 0%, rgba(0,0,0,0) 68%);
+  background-repeat:no-repeat;
+  color:var(--text);
+  font-family:var(--sans);
+  font-size:16px;
+  line-height:1.78;
+  transition:background-color .28s ease, color .28s ease;
+}
+::selection{ background:rgba(127,184,232,.34); }
+
+.wrap{ max-width:1080px; margin:0 auto; padding:30px 20px 110px; }
+
+/* ============ 入场动效：只做轻位移，不藏内容 ============ */
+@keyframes rise{
+  from{ opacity:.94; transform:translateY(7px); }
+  to{ opacity:1; transform:none; }
+}
+.hero,.block{ animation:rise .62s cubic-bezier(.2,.8,.2,1) both; }
+.hero{ animation-delay:.02s; }
+.wrap > .block:nth-of-type(1){ animation-delay:.08s; }
+.wrap > .block:nth-of-type(2){ animation-delay:.14s; }
+.wrap > .block:nth-of-type(3){ animation-delay:.20s; }
+.wrap > .block:nth-of-type(4){ animation-delay:.26s; }
+.wrap > .block:nth-of-type(5){ animation-delay:.32s; }
+.wrap > .block:nth-of-type(6){ animation-delay:.38s; }
+@media (prefers-reduced-motion: reduce){
+  .hero,.block{ animation:none; }
+}
+
+/* ============ Hero ============ */
+.hero{
+  display:grid;
+  gap:26px;
+  grid-template-columns:1fr;
+  padding:14px 0 26px;
+  border-bottom:1px solid var(--line);
+  margin-bottom:46px;
+}
+@media (min-width:880px){
+  .hero{ grid-template-columns:1.55fr 1fr; gap:44px; align-items:start; padding-top:8px; }
+}
+.eyebrow{
+  margin:0;
+  font-size:12px;
+  letter-spacing:.16em;
+  text-transform:uppercase;
+  font-weight:600;
+  color:var(--muted);
+}
+.hero__title{
+  margin:12px 0 14px;
+  font-size:clamp(28px,6vw,44px);
+  line-height:1.12;
+  font-weight:700;
+  letter-spacing:-.012em;
+  color:var(--text-strong);
+}
+.hero__title em{ font-style:normal; color:var(--accent); }
+.hero__lede{
+  margin:0;
+  max-width:46ch;
+  font-size:16px;
+  line-height:1.8;
+  color:var(--muted);
+}
+.panel{
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:14px;
+  padding:18px 18px 16px;
+  box-shadow:var(--shadow);
+}
+.panel__label{
+  margin:0 0 10px;
+  font-size:12px;
+  letter-spacing:.08em;
+  color:var(--muted);
+}
+.seg{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:6px;
+  background:var(--surface-2);
+  border:1px solid var(--line);
+  border-radius:11px;
+  padding:5px;
+}
+.seg__btn{
+  appearance:none;
+  border:0;
+  cursor:pointer;
+  background:transparent;
+  color:var(--muted);
+  font:inherit;
+  font-size:13px;
+  font-weight:600;
+  padding:8px 4px;
+  border-radius:7px;
+  transition:background-color .18s ease, color .18s ease, box-shadow .18s ease;
+}
+.seg__btn:hover{ color:var(--text); }
+.seg__btn[aria-pressed="true"]{
+  background:var(--bg);
+  color:var(--text-strong);
+  box-shadow:inset 0 0 0 1px var(--line-strong);
+}
+.seg__btn:focus-visible{ outline:2px solid var(--link); outline-offset:2px; }
+.panel__state{
+  margin:12px 0 0;
+  font-size:13px;
+  color:var(--muted);
+}
+.panel__state strong{ color:var(--text-strong); font-weight:600; }
+.panel__keys{
+  list-style:none;
+  margin:14px 0 0;
+  padding:12px 0 0;
+  border-top:1px dashed var(--line);
+  display:grid;
+  gap:9px;
+}
+.panel__keys li{
+  display:flex;
+  align-items:center;
+  gap:9px;
+  font-size:13px;
+}
+.dot{
+  width:12px; height:12px; border-radius:50%;
+  border:1px solid var(--line-strong);
+  flex:0 0 auto;
+}
+
+/* ============ 区块 ============ */
+.block{ margin-top:54px; }
+.block__head{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:baseline;
+  gap:8px 14px;
+  margin-bottom:20px;
+}
+.block__title{
+  position:relative;
+  margin:0;
+  padding-left:14px;
+  font-size:20px;
+  font-weight:700;
+  color:var(--text-strong);
+}
+.block__title::before{
+  content:"";
+  position:absolute;
+  left:0; top:.34em; bottom:.22em;
+  width:3px;
+  border-radius:2px;
+  background:var(--accent);
+}
+.block__sub{
+  margin:0;
+  font-size:13px;
+  color:var(--muted);
+}
+
+/* ============ 色卡 ============ */
+.token{
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:12px;
+  padding:14px;
+  box-shadow:var(--shadow);
+}
+.token__top{
+  display:flex;
+  justify-content:space-between;
+  align-items:baseline;
+  gap:8px;
+  margin-bottom:10px;
+}
+.token__name{
+  margin:0;
+  font-family:var(--mono);
+  font-size:13px;
+  font-weight:700;
+  color:var(--text-strong);
+}
+.token__use{ margin:0; font-size:12px; color:var(--muted); }
+.token__swatch{ display:grid; grid-template-columns:1fr 1fr; gap:7px; }
+.swatch-col{ display:flex; flex-direction:column; gap:5px; }
+.swatch{ height:42px; border-radius:8px; border:1px solid; }
+.swatch__tag{ font-size:11px; color:var(--muted); }
+.token__val{
+  margin:10px 0 0;
+  padding-top:9px;
+  border-top:1px dashed var(--line);
+  font-family:var(--mono);
+  font-size:12px;
+  color:var(--muted);
+}
+
+/* ============ 表格 ============ */
+.table-wrap{
+  overflow-x:auto;
+  border:1px solid var(--line);
+  border-radius:12px;
+  background:var(--surface);
+  box-shadow:var(--shadow);
+}
+.data-table{
+  border-collapse:collapse;
+  width:100%;
+  min-width:600px;
+  font-size:14px;
+}
+.data-table th,
+.data-table td{
+  text-align:left;
+  padding:11px 14px;
+  border-bottom:1px solid var(--line);
+  vertical-align:top;
+}
+.data-table thead th{
+  background:var(--th-bg);
+  font-size:13px;
+  font-weight:700;
+  letter-spacing:.02em;
+  color:var(--text-strong);
+  white-space:nowrap;
+}
+.data-table tbody tr:nth-child(even){ background:var(--tr-stripe); }
+.data-table tbody tr:last-child td{ border-bottom:0; }
+
+/* ============ 行内代码 / 代码块 ============ */
+code{
+  font-family:var(--mono);
+  font-size:.88em;
+  background:var(--code-bg);
+  border:1px solid var(--code-line);
+  border-radius:5px;
+  padding:1px 6px;
+  color:var(--text);
+  word-break:break-word;
+}
+pre{
+  margin:0;
+  font-family:var(--mono);
+  font-size:13.5px;
+  line-height:1.72;
+  color:var(--text);
+  background:var(--code-bg);
+  border:1px solid var(--code-line);
+  border-radius:10px;
+  padding:14px 16px;
+  overflow-x:auto;
+  -webkit-overflow-scrolling:touch;
+}
+pre code{
+  background:none;
+  border:0;
+  padding:0;
+  border-radius:0;
+  font-size:inherit;
+  color:inherit;
+}
+pre .tok-com{ color:var(--c-com); }
+pre .tok-sel{ color:var(--c-sel); }
+pre .tok-prop{ color:var(--c-prop); }
+pre .tok-val{ color:var(--c-val); }
+pre .tok-punc{ color:var(--c-punc); }
+
+/* ============ 文章示例区 ============ */
+.paper{
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:14px;
+  padding:clamp(18px,3vw,34px);
+  box-shadow:var(--shadow);
+}
+.paper h3{
+  margin:0 0 12px;
+  font-size:18px;
+  font-weight:700;
+  color:var(--text-strong);
+}
+.paper h3:not(:first-child){ margin-top:30px; }
+.paper p{ margin:0 0 16px; }
+.paper a{
+  color:var(--link);
+  text-decoration:none;
+  border-bottom:1px solid currentColor;
+}
+.paper a:hover{ opacity:.78; }
+.paper a:focus-visible{ outline:2px solid var(--link); outline-offset:2px; border-radius:3px; }
+.paper ul,.paper ol{ margin:0 0 16px; padding-left:1.45em; }
+.paper ul{ list-style:disc outside; }
+.paper ol{ list-style:decimal outside; }
+.paper li{ margin:6px 0; }
+.paper li::marker{ color:var(--accent); }
+.paper blockquote{
+  margin:0 0 16px;
+  background:var(--quote-bg);
+  border-left:3px solid var(--link);
+  border-radius:0 10px 10px 0;
+  padding:14px 18px;
+  color:var(--muted);
+  font-size:15px;
+  line-height:1.75;
+}
+.paper blockquote p{ margin:0; }
+.paper pre{ margin:0 0 16px; }
+.paper strong{ color:var(--text-strong); font-weight:600; }
+
+/* ============ 对比度卡片 ============ */
+.c-grid{ display:grid; gap:14px; grid-template-columns:1fr; }
+@media (min-width:760px){ .c-grid{ grid-template-columns:repeat(3,1fr); } }
+.c-card{
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:12px;
+  padding:12px;
+  box-shadow:var(--shadow);
+}
+.c-demo{
+  border-radius:9px;
+  padding:14px;
+  border:1px solid var(--line);
+  min-height:96px;
+  display:flex;
+  align-items:center;
+}
+.c-demo p{ margin:0; font-size:15px; line-height:1.7; }
+.c-ratio{
+  margin:12px 0 4px;
+  font-family:var(--mono);
+  font-size:13px;
+  font-weight:700;
+  color:var(--text-strong);
+}
+.c-note{ margin:0; font-size:12.5px; color:var(--muted); }
+
+/* ============ 字号层级 ============ */
+.scale{
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:14px;
+  padding:clamp(16px,2.4vw,26px);
+  box-shadow:var(--shadow);
+  display:grid;
+  gap:18px;
+}
+.scale__row{
+  display:grid;
+  gap:6px;
+  padding-bottom:16px;
+  border-bottom:1px dashed var(--line);
+}
+.scale__row:last-child{ padding-bottom:0; border-bottom:0; }
+@media (min-width:700px){
+  .scale__row{ grid-template-columns:1fr auto; align-items:baseline; gap:24px; }
+}
+.scale__meta{
+  font-family:var(--mono);
+  font-size:12px;
+  color:var(--muted);
+  white-space:nowrap;
+}
+
+/* ============ 完整代码区 ============ */
+.code-card{
+  border:1px solid var(--line);
+  border-radius:13px;
+  overflow:hidden;
+  background:var(--code-bg);
+  box-shadow:var(--shadow);
+}
+.code-head{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  padding:10px 14px;
+  background:var(--surface-2);
+  border-bottom:1px solid var(--code-line);
+}
+.code-head__name{
+  font-family:var(--mono);
+  font-size:12.5px;
+  color:var(--muted);
+}
+.copy-btn{
+  appearance:none;
+  font:inherit;
+  font-size:12px;
+  font-weight:600;
+  cursor:pointer;
+  border-radius:7px;
+  padding:6px 13px;
+  border:1px solid var(--line-strong);
+  background:var(--bg);
+  color:var(--text);
+  transition:background-color .18s ease, color .18s ease, border-color .18s ease;
+}
+.copy-btn:hover{ border-color:var(--link); color:var(--link); }
+.copy-btn:focus-visible{ outline:2px solid var(--link); outline-offset:2px; }
+.copy-btn.is-copied{ background:var(--link); border-color:var(--link); color:var(--bg); }
+.code-card pre{
+  border:0;
+  border-radius:0;
+  max-height:520px;
+  overflow:auto;
+}
+
+/* ============ 提示卡 ============ */
+.tips{ display:grid; gap:14px; grid-template-columns:1fr; }
+@media (min-width:760px){ .tips{ grid-template-columns:repeat(3,1fr); } }
+.tip{
+  background:var(--card-bg);
+  border:1px solid var(--card-line);
+  border-radius:12px;
+  padding:16px;
+}
+.tip__tag{
+  display:inline-block;
+  margin-bottom:8px;
+  font-family:var(--mono);
+  font-size:11px;
+  letter-spacing:.05em;
+  color:var(--accent);
+}
+.tip p{ margin:0; font-size:14px; line-height:1.72; color:var(--text); }
+
+/* ============ 页脚 ============ */
+.foot{
+  margin-top:56px;
+  padding-top:18px;
+  border-top:1px solid var(--line);
+  font-size:12.5px;
+  color:var(--muted);
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- 1 首屏 -->
+  <header class="hero">
+    <div class="hero__main">
+      <p class="eyebrow">HTML 排版方案 · 完整示例</p>
+      <h1 class="hero__title">昼看清晰<br><em>夜看不刺眼</em></h1>
+      <p class="hero__lede">浅色用暖米底配深灰字，深色用近黑底配浅灰字。这一整页就是方案本身——切到深色，代码块、表格、引用块会跟着一起换肤。</p>
+    </div>
+    <aside class="panel">
+      <p class="panel__label">显示模式</p>
+      <div class="seg" role="group" aria-label="显示模式切换">
+        <button type="button" class="seg__btn" data-mode="light" aria-pressed="false">浅色</button>
+        <button type="button" class="seg__btn" data-mode="dark" aria-pressed="false">深色</button>
+        <button type="button" class="seg__btn" data-mode="auto" aria-pressed="true">跟随系统</button>
+      </div>
+      <p class="panel__state">当前模式：<strong id="modeState">跟随系统</strong></p>
+      <ul class="panel__keys">
+        <li><span class="dot" style="background:#F7F4EC;border-color:#D6CFBE"></span>浅色底 <code>#F7F4EC</code></li>
+        <li><span class="dot" style="background:#2E2E2E;border-color:#2E2E2E"></span>浅色字 <code>#2E2E2E</code></li>
+        <li><span class="dot" style="background:#1C1C1E;border-color:#45454C"></span>深色底 <code>#1C1C1E</code></li>
+        <li><span class="dot" style="background:#D6D6D6;border-color:#D6D6D6"></span>深色字 <code>#D6D6D6</code></li>
+      </ul>
+    </aside>
+  </header>
+
+  <!-- 2 核心配色 -->
+  <section class="block">
+    <div class="block__head">
+      <h2 class="block__title">六个核心变量</h2>
+      <p class="block__sub">其余元素色都由它们派生，改一处全站跟着变</p>
+    </div>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+      <div class="token">
+        <div class="token__top"><p class="token__name">--bg</p><p class="token__use">页面底色</p></div>
+        <div class="token__swatch">
+          <div class="swatch-col"><span class="swatch" style="background:#F7F4EC;border-color:#E4DFD3"></span><span class="swatch__tag">浅色</span></div>
+          <div class="swatch-col"><span class="swatch" style="background:#1C1C1E;border-color:#34343A"></span><span class="swatch__tag">深色</span></div>
+        </div>
+        <p class="token__val">#F7F4EC / #1C1C1E</p>
+      </div>
+      <div class="token">
+        <div class="token__top"><p class="token__name">--surface</p><p class="token__use">卡片面</p></div>
+        <div class="token__swatch">
+          <div class="swatch-col"><span class="swatch" style="background:#FDFBF5;border-color:#E4DFD3"></span><span class="swatch__tag">浅色</span></div>
+          <div class="swatch-col"><span class="swatch" style="background:#232326;border-color:#34343A"></span><span class="swatch__tag">深色</span></div>
+        </div>
+        <p class="token__val">#FDFBF5 / #232326</p>
+      </div>
+      <div class="token">
+        <div class="token__top"><p class="token__name">--text</p><p class="token__use">正文色</p></div>
+        <div class="token__swatch">
+          <div class="swatch-col"><span class="swatch" style="background:#2E2E2E;border-color:#2E2E2E"></span><span class="swatch__tag">浅色</span></div>
+          <div class="swatch-col"><span class="swatch" style="background:#D6D6D6;border-color:#D6D6D6"></span><span class="swatch__tag">深色</span></div>
+        </div>
+        <p class="token__val">#2E2E2E / #D6D6D6</p>
+      </div>
+      <div class="token">
+        <div class="token__top"><p class="token__name">--muted</p><p class="token__use">辅助字</p></div>
+        <div class="token__swatch">
+          <div class="swatch-col"><span class="swatch" style="background:#6B6B6B;border-color:#6B6B6B"></span><span class="swatch__tag">浅色</span></div>
+          <div class="swatch-col"><span class="swatch" style="background:#9A9A9A;border-color:#9A9A9A"></span><span class="swatch__tag">深色</span></div>
+        </div>
+        <p class="token__val">#6B6B6B / #9A9A9A</p>
+      </div>
+      <div class="token">
+        <div class="token__top"><p class="token__name">--link</p><p class="token__use">链接与强调</p></div>
+        <div class="token__swatch">
+          <div class="swatch-col"><span class="swatch" style="background:#1A6FB5;border-color:#1A6FB5"></span><span class="swatch__tag">浅色</span></div>
+          <div class="swatch-col"><span class="swatch" style="background:#7FB8E8;border-color:#7FB8E8"></span><span class="swatch__tag">深色</span></div>
+        </div>
+        <p class="token__val">#1A6FB5 / #7FB8E8</p>
+      </div>
+      <div class="token">
+        <div class="token__top"><p class="token__name">--accent</p><p class="token__use">点缀色</p></div>
+        <div class="token__swatch">
+          <div class="swatch-col"><span class="swatch" style="background:#B4551B;border-color:#B4551B"></span><span class="swatch__tag">浅色</span></div>
+          <div class="swatch-col"><span class="swatch" style="background:#E2A06A;border-color:#E2A06A"></span><span class="swatch__tag">深色</span></div>
+        </div>
+        <p class="token__val">#B4551B / #E2A06A</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3 深色适配清单 -->
+  <section class="block">
+    <div class="block__head">
+      <h2 class="block__title">这些元素夜里最容易发白</h2>
+      <p class="block__sub">只改 body 一个字，它们不会跟着变</p>
+    </div>
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead>
+          <tr><th>元素</th><th>浅色背景</th><th>深色背景</th><th>取值理由</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>代码块 pre</td><td><code>#EFEAE0</code></td><td><code>#26262B</code></td><td>亮度略低于页面底色，避免整块抢眼</td></tr>
+          <tr><td>代码块边框</td><td><code>#DFD8C8</code></td><td><code>#34343A</code></td><td>深色下不做高对比描边，只留可辨的边界</td></tr>
+          <tr><td>表格表头</td><td><code>#F0EBE0</code></td><td><code>#2A2A30</code></td><td>比正文行略抬，形成层次而不刺眼</td></tr>
+          <tr><td>表格斑马行</td><td><code>#FAF7EF</code></td><td><code>#202024</code></td><td>隔行差异压到极低，只做视线引导</td></tr>
+          <tr><td>引用块</td><td><code>#F2EDE1</code></td><td><code>#24242A</code></td><td>加左侧主色竖条，用线条而非底色做标记</td></tr>
+          <tr><td>提示卡</td><td><code>#FCF6E8</code></td><td><code>#2A2620</code></td><td>暖色系在深色下压低饱和，保留色相</td></tr>
+          <tr><td>行内代码</td><td><code>#EFEAE0</code></td><td><code>#26262B</code></td><td>与代码块同色，保证同一语义同一观感</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 4 元素实样 -->
+  <section class="block">
+    <div class="block__head">
+      <h2 class="block__title">真实排版长什么样</h2>
+      <p class="block__sub">下面每一块都随主题切换，可以对照着看</p>
+    </div>
+    <article class="paper">
+      <h3>段落里的行内元素</h3>
+      <p>正文用深灰字坐在暖米色底上。这一段里混着<strong>加粗强调</strong>、<code>行内代码</code>、<a href="#css-code">一个链接</a>和<em>斜体</em>，它们在两种主题下都要保持清晰，任何一种在深色下掉进背景都会显得脏。</p>
+      <ul>
+        <li>无序列表用圆点，行距比段间距略紧</li>
+        <li>适合放并列的要点、参数、清单</li>
+      </ul>
+      <ol>
+        <li>有序列表用于步骤和阶段</li>
+        <li>编号是内容的一部分，不会随主题变色</li>
+      </ol>
+      <blockquote>
+        <p>引用块用更淡的字色和左侧一道主色竖条来区分。它比正文弱一档，但仍要守住可读性下限，不能淡到看不清。</p>
+      </blockquote>
+      <h3>代码块与行内代码</h3>
+      <p>语法高亮的每一档颜色都是为两套底色分别选的，浅色下取深、深色下取亮，所以同一份代码换个主题依然分得清。</p>
+<pre><code><span class="tok-com">/* 三块背景必须同步换肤 */</span>
+<span class="tok-sel">pre</span><span class="tok-punc">{</span>
+  <span class="tok-prop">background</span><span class="tok-punc">:</span><span class="tok-val">var(--code-bg)</span><span class="tok-punc">;</span>
+  <span class="tok-prop">color</span><span class="tok-punc">:</span><span class="tok-val">var(--text)</span><span class="tok-punc">;</span>
+<span class="tok-punc">}</span>
+<span class="tok-sel">blockquote</span><span class="tok-punc">{</span>
+  <span class="tok-prop">background</span><span class="tok-punc">:</span><span class="tok-val">var(--quote-bg)</span><span class="tok-punc">;</span>
+  <span class="tok-prop">border-left</span><span class="tok-punc">:</span><span class="tok-val">3px solid var(--link)</span><span class="tok-punc">;</span>
+<span class="tok-punc">}</span>
+<span class="tok-sel">thead th</span><span class="tok-punc">{</span>
+  <span class="tok-prop">background</span><span class="tok-punc">:</span><span class="tok-val">var(--th-bg)</span><span class="tok-punc">;</span>
+<span class="tok-punc">}</span></code></pre>
+    </article>
+  </section>
+
+  <!-- 5 字号层级 -->
+  <section class="block">
+    <div class="block__head">
+      <h2 class="block__title">字号、字重与行高</h2>
+      <p class="block__sub">不引外链字体，层次全靠这五档撑起来</p>
+    </div>
+    <div class="scale">
+      <div class="scale__row">
+        <span style="font-size:clamp(26px,4vw,40px);font-weight:700;line-height:1.15;color:var(--text-strong)">昼夜通用</span>
+        <span class="scale__meta">主标题 · clamp(26→40px) · 700</span>
+      </div>
+      <div class="scale__row">
+        <span style="font-size:21px;font-weight:700;line-height:1.3;color:var(--text-strong)">小节标题</span>
+        <span class="scale__meta">小节标题 · 21px · 700</span>
+      </div>
+      <div class="scale__row">
+        <span style="font-size:17px;font-weight:400;line-height:1.78">正文用 17px、行高 1.78，长段落读起来最松快</span>
+        <span class="scale__meta">正文 · 16–17px · 400 · 行高 1.75–1.8</span>
+      </div>
+      <div class="scale__row">
+        <span style="font-size:13px;color:var(--muted)">辅助说明、单位与来源注释</span>
+        <span class="scale__meta">辅助信息 · 13px · 400</span>
+      </div>
+      <div class="scale__row">
+        <span style="font-size:12px;color:var(--muted);letter-spacing:.08em">FOOTNOTE / 脚注</span>
+        <span class="scale__meta">脚注 · 12px · 字距 .08em</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6 对比度 -->
+  <section class="block">
+    <div class="block__head">
+      <h2 class="block__title">对比度落在哪一档</h2>
+      <p class="block__sub">三块示例配同样的文字，读着感觉完全不一样</p>
+    </div>
+    <div class="c-grid">
+      <div class="c-card">
+        <div class="c-demo" style="background:#FFFFFF;color:#000000">
+          <p>纯白底配纯黑字，字最清楚，代价是整屏亮度拉满，白天看久了晃眼。</p>
+        </div>
+        <p class="c-ratio">21 : 1</p>
+        <p class="c-note">极端档。清晰度无可挑剔，问题出在背景亮度。</p>
+      </div>
+      <div class="c-card">
+        <div class="c-demo" style="background:var(--bg);color:var(--text)">
+          <p>米底灰字，亮度压下来一截，字依然清清楚楚，这就是本方案的落点。</p>
+        </div>
+        <p class="c-ratio">12 : 1</p>
+        <p class="c-note">推荐档。昼夜两套都落在这一线，正好对称。</p>
+      </div>
+      <div class="c-card">
+        <div class="c-demo" style="background:var(--bg);color:var(--faint)">
+          <p>底色没变，字却淡下去了，阅读立刻变吃力，这就是过度降对比的结果。</p>
+        </div>
+        <p class="c-ratio">约 3 : 1</p>
+        <p class="c-note">反面档。降刺眼要动背景，不能把字调淡。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7 完整代码 -->
+  <section class="block" id="css-code">
+    <div class="block__head">
+      <h2 class="block__title">完整变量表</h2>
+      <p class="block__sub">整段复制进 &lt;style&gt; 即可跑，页面里所有元素都已按它落地</p>
+    </div>
+    <div class="code-card">
+      <div class="code-head">
+        <span class="code-head__name">theme.css</span>
+        <button type="button" id="copyBtn" class="copy-btn">复制代码</button>
+      </div>
+<pre id="cssCode"><code><span class="tok-com">/* —— 浅色为默认 —— */</span>
+<span class="tok-sel">:root</span><span class="tok-punc">{</span>
+  <span class="tok-prop">--bg</span><span class="tok-punc">:</span><span class="tok-val">#F7F4EC</span><span class="tok-punc">;</span>        <span class="tok-com">/* 页面底：暖米白，压住纯白的眩光 */</span>
+  <span class="tok-prop">--surface</span><span class="tok-punc">:</span><span class="tok-val">#FDFBF5</span><span class="tok-punc">;</span>     <span class="tok-com">/* 卡片面 */</span>
+  <span class="tok-prop">--text</span><span class="tok-punc">:</span><span class="tok-val">#2E2E2E</span><span class="tok-punc">;</span>        <span class="tok-com">/* 正文：深灰，不用纯黑 */</span>
+  <span class="tok-prop">--muted</span><span class="tok-punc">:</span><span class="tok-val">#6B6B6B</span><span class="tok-punc">;</span>       <span class="tok-com">/* 辅助字 */</span>
+  <span class="tok-prop">--line</span><span class="tok-punc">:</span><span class="tok-val">#E4DFD3</span><span class="tok-punc">;</span>
+  <span class="tok-prop">--link</span><span class="tok-punc">:</span><span class="tok-val">#1A6FB5</span><span class="tok-punc">;</span>
+  <span class="tok-prop">--accent</span><span class="tok-punc">:</span><span class="tok-val">#B4551B</span><span class="tok-punc">;</span>
+  <span class="tok-prop">--code-bg</span><span class="tok-punc">:</span><span class="tok-val">#EFEAE0</span><span class="tok-punc">;</span>
+  <span class="tok-prop">--code-line</span><span class="tok-punc">:</span><span class="tok-val">#DFD8C8</span><span class="tok-punc">;</span>
+  <span class="tok-prop">--quote-bg</span><span class="tok-punc">:</span><span class="tok-val">#F2EDE1</span><span class="tok-punc">;</span>
+  <span class="tok-prop">--th-bg</span><span class="tok-punc">:</span><span class="tok-val">#F0EBE0</span><span class="tok-punc">;</span>
+  <span class="tok-prop">--tr-stripe</span><span class="tok-punc">:</span><span class="tok-val">#FAF7EF</span><span class="tok-punc">;</span>
+<span class="tok-punc">}</span>
+
+<span class="tok-com">/* —— 深色：抬亮字色，压低底色 —— */</span>
+<span class="tok-sel">html[data-theme="dark"]</span><span class="tok-punc">{</span>
+  <span class="tok-prop">--bg</span><span class="tok-punc">:</span><span class="tok-val">#1C1C1E</span><span class="tok-punc">;</span>        <span class="tok-com">/* 近黑深灰，不用纯黑 */</span>
+  <span class="tok-prop">--surface</span><span class="tok-punc">:</span><span class="tok-val">#232326</span><span class="tok-punc">;</span>
+  <span class="tok-prop">--text</span><span class="tok-punc">:</span><span class="tok-val">#D6D6D6</span><span class="tok-punc">;</span>        <span class="tok-com">/* 浅灰，不用纯白 */</span>
+  <span class="tok-prop">--muted</span><span class="tok-punc">:</span><span class="tok-val">#9A9A9A</span><span class="tok-punc">;</span>
+  <span class="tok-prop">--line</span><span class="tok-punc">:</span><span class="tok-val">#34343A</span><span class="tok-punc">;</span>
+  <span class="tok-prop">--link</span><span class="tok-punc">:</span><span class="tok-val">#7FB8E8</span><span class="tok-punc">;</span>
+  <span class="tok-prop">--accent</span><span class="tok-punc">:</span><span class="tok-val">#E2A06A</span><span class="tok-punc">;</span>
+  <span class="tok-prop">--code-bg</span><span class="tok-punc">:</span><span class="tok-val">#26262B</span><span class="tok-punc">;</span>
+  <span class="tok-prop">--code-line</span><span class="tok-punc">:</span><span class="tok-val">#34343A</span><span class="tok-punc">;</span>
+  <span class="tok-prop">--quote-bg</span><span class="tok-punc">:</span><span class="tok-val">#24242A</span><span class="tok-punc">;</span>
+  <span class="tok-prop">--th-bg</span><span class="tok-punc">:</span><span class="tok-val">#2A2A30</span><span class="tok-punc">;</span>
+  <span class="tok-prop">--tr-stripe</span><span class="tok-punc">:</span><span class="tok-val">#202024</span><span class="tok-punc">;</span>
+<span class="tok-punc">}</span>
+
+<span class="tok-com">/* —— 基础 —— */</span>
+<span class="tok-sel">body</span><span class="tok-punc">{</span>
+  <span class="tok-prop">background</span><span class="tok-punc">:</span><span class="tok-val">var(--bg)</span><span class="tok-punc">;</span>
+  <span class="tok-prop">color</span><span class="tok-punc">:</span><span class="tok-val">var(--text)</span><span class="tok-punc">;</span>
+  <span class="tok-prop">font-family</span><span class="tok-punc">:</span><span class="tok-val">"PingFang SC","Microsoft YaHei",sans-serif</span><span class="tok-punc">;</span>
+  <span class="tok-prop">font-size</span><span class="tok-punc">:</span><span class="tok-val">16px</span><span class="tok-punc">;</span>
+  <span class="tok-prop">line-height</span><span class="tok-punc">:</span><span class="tok-val">1.78</span><span class="tok-punc">;</span>
+  <span class="tok-prop">transition</span><span class="tok-punc">:</span><span class="tok-val">background-color .28s ease, color .28s ease</span><span class="tok-punc">;</span>
+<span class="tok-punc">}</span>
+
+<span class="tok-com">/* —— 关键：这三块必须一起换 —— */</span>
+<span class="tok-sel">pre</span><span class="tok-punc">{</span>
+  <span class="tok-prop">background</span><span class="tok-punc">:</span><span class="tok-val">var(--code-bg)</span><span class="tok-punc">;</span>
+  <span class="tok-prop">color</span><span class="tok-punc">:</span><span class="tok-val">var(--text)</span><span class="tok-punc">;</span>
+  <span class="tok-prop">border</span><span class="tok-punc">:</span><span class="tok-val">1px solid var(--code-line)</span><span class="tok-punc">;</span>
+  <span class="tok-prop">border-radius</span><span class="tok-punc">:</span><span class="tok-val">10px</span><span class="tok-punc">;</span>
+  <span class="tok-prop">padding</span><span class="tok-punc">:</span><span class="tok-val">14px 16px</span><span class="tok-punc">;</span>
+  <span class="tok-prop">overflow-x</span><span class="tok-punc">:</span><span class="tok-val">auto</span><span class="tok-punc">;</span>
+<span class="tok-punc">}</span>
+<span class="tok-sel">blockquote</span><span class="tok-punc">{</span>
+  <span class="tok-prop">background</span><span class="tok-punc">:</span><span class="tok-val">var(--quote-bg)</span><span class="tok-punc">;</span>
+  <span class="tok-prop">border-left</span><span class="tok-punc">:</span><span class="tok-val">3px solid var(--link)</span><span class="tok-punc">;</span>
+  <span class="tok-prop">color</span><span class="tok-punc">:</span><span class="tok-val">var(--muted)</span><span class="tok-punc">;</span>
+  <span class="tok-prop">padding</span><span class="tok-punc">:</span><span class="tok-val">14px 18px</span><span class="tok-punc">;</span>
+<span class="tok-punc">}</span>
+<span class="tok-sel">table</span><span class="tok-punc">{</span> <span class="tok-prop">border-collapse</span><span class="tok-punc">:</span><span class="tok-val">collapse</span><span class="tok-punc">;</span> <span class="tok-punc">}</span>
+<span class="tok-sel">thead th</span><span class="tok-punc">{</span> <span class="tok-prop">background</span><span class="tok-punc">:</span><span class="tok-val">var(--th-bg)</span><span class="tok-punc">;</span> <span class="tok-punc">}</span>
+<span class="tok-sel">tbody tr:nth-child(even)</span><span class="tok-punc">{</span> <span class="tok-prop">background</span><span class="tok-punc">:</span><span class="tok-val">var(--tr-stripe)</span><span class="tok-punc">;</span> <span class="tok-punc">}</span></code></pre>
+    </div>
+  </section>
+
+  <!-- 8 提示 -->
+  <section class="block">
+    <div class="block__head">
+      <h2 class="block__title">落地时三个容易踩的点</h2>
+    </div>
+    <div class="tips">
+      <div class="tip">
+        <span class="tip__tag">01 IMAGE</span>
+        <p>深色下图片往往比页面亮很多，加一句 <code>filter: brightness(.9) saturate(.95)</code> 让它融进背景，不然每张图都像一块发光板。</p>
+      </div>
+      <div class="tip">
+        <span class="tip__tag">02 CONTRAST</span>
+        <p>刺眼来自背景亮度，不是对比度。所以是"把底压暗"而不是"把字调淡"——字一淡，两套主题的可读性同时塌掉。</p>
+      </div>
+      <div class="tip">
+        <span class="tip__tag">03 TUNING</span>
+        <p>想白天更透亮，把浅色底挪到 <code>#FAF8F2</code>；夜里嫌亮，把深色字降到 <code>#C8C8C8</code>。两个变量各调一档就够。</p>
+      </div>
+    </div>
+  </section>
+
+  <p class="foot">页面内所有色值均为可读性校验后的取值，浅色与深色正文对比度都落在 12:1 上下。</p>
+
+</div>
+
+<script>
+(function(){
+  var root = document.documentElement;
+  var buttons = document.querySelectorAll('.seg__btn');
+  var stateEl = document.getElementById('modeState');
+  var mq = window.matchMedia('(prefers-color-scheme: dark)');
+  var mode = 'auto';
+
+  try{
+    var saved = localStorage.getItem('ll-theme');
+    if(saved === 'light' || saved === 'dark' || saved === 'auto') mode = saved;
+  }catch(e){}
+
+  function resolve(m){
+    if(m === 'dark') return 'dark';
+    if(m === 'light') return 'light';
+    return mq.matches ? 'dark' : 'light';
+  }
+  function label(m, resolved){
+    if(m === 'auto') return '跟随系统（当前' + (resolved === 'dark' ? '深色' : '浅色') + '）';
+    return m === 'dark' ? '深色' : '浅色';
+  }
+  function render(){
+    var resolved = resolve(mode);
+    root.setAttribute('data-theme', resolved);
+    root.setAttribute('data-mode', mode);
+    for(var i = 0; i < buttons.length; i++){
+      var b = buttons[i];
+      b.setAttribute('aria-pressed', b.getAttribute('data-mode') === mode ? 'true' : 'false');
+    }
+    stateEl.textContent = label(mode, resolved);
+  }
+  function setMode(m){
+    mode = m;
+    try{ localStorage.setItem('ll-theme', m); }catch(e){}
+    render();
+  }
+  for(var j = 0; j < buttons.length; j++){
+    (function(b){
+      b.addEventListener('click', function(){ setMode(b.getAttribute('data-mode')); });
+    })(buttons[j]);
+  }
+  var onChange = function(){ if(mode === 'auto') render(); };
+  if(mq.addEventListener) mq.addEventListener('change', onChange);
+  else if(mq.addListener) mq.addListener(onChange);
+
+  render();
+
+  function copyText(text, done){
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done).catch(function(){ fallback(text, done); });
+      return;
+    }
+    fallback(text, done);
+  }
+  function fallback(text, done){
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly','');
+    ta.style.position = 'fixed';
+    ta.style.left = '-9999px';
+    document.body.appendChild(ta);
+    ta.select();
+    try{ document.execCommand('copy'); }catch(e){}
+    document.body.removeChild(ta);
+    done();
+  }
+
+  var copyBtn = document.getElementById('copyBtn');
+  var cssCode = document.getElementById('cssCode');
+  if(copyBtn && cssCode){
+    copyBtn.addEventListener('click', function(){
+      if(copyBtn.classList.contains('is-copied')) return;
+      copyText(cssCode.textContent, function(){
+        copyBtn.textContent = '已复制';
+        copyBtn.classList.add('is-copied');
+        window.setTimeout(function(){
+          copyBtn.textContent = '复制代码';
+          copyBtn.classList.remove('is-copied');
+        }, 1800);
+      });
+    });
+  }
+})();
+</script>
+</body>
+</html>
