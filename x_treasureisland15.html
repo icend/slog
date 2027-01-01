@@ -1,445 +1,181 @@
-<!doctype html>
-<html>
+<!DOCTYPE html>
+<html lang="zh-CN">
 <head>
-<meta charset='UTF-8'><meta name='viewport' content='width=device-width initial-scale=1'>
-<title>x_treasureisland15</title><style type='text/css'>html {overflow-x: initial !important;}:root { --bg-color:#ffffff; --text-color:#333333; --select-text-bg-color:#B5D6FC; --select-text-font-color:auto; --monospace:"Lucida Console",Consolas,"Courier",monospace; }
-html { font-size: 14px; background-color: var(--bg-color); color: var(--text-color); font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; -webkit-font-smoothing: antialiased; }
-body { margin: 0px; padding: 0px; height: auto; bottom: 0px; top: 0px; left: 0px; right: 0px; font-size: 1rem; line-height: 1.42857; overflow-x: hidden; background: inherit; tab-size: 4; }
-iframe { margin: auto; }
-a.url { word-break: break-all; }
-a:active, a:hover { outline: 0px; }
-.in-text-selection, ::selection { text-shadow: none; background: var(--select-text-bg-color); color: var(--select-text-font-color); }
-#write { margin: 0px auto; height: auto; width: inherit; word-break: normal; overflow-wrap: break-word; position: relative; white-space: normal; overflow-x: visible; padding-top: 40px; }
-#write.first-line-indent p { text-indent: 2em; }
-#write.first-line-indent li p, #write.first-line-indent p * { text-indent: 0px; }
-#write.first-line-indent li { margin-left: 2em; }
-.for-image #write { padding-left: 8px; padding-right: 8px; }
-body.typora-export { padding-left: 30px; padding-right: 30px; }
-.typora-export .footnote-line, .typora-export li, .typora-export p { white-space: pre-wrap; }
-@media screen and (max-width: 500px) {
-  body.typora-export { padding-left: 0px; padding-right: 0px; }
-  #write { padding-left: 20px; padding-right: 20px; }
-  .CodeMirror-sizer { margin-left: 0px !important; }
-  .CodeMirror-gutters { display: none !important; }
-}
-#write li > figure:last-child { margin-bottom: 0.5rem; }
-#write ol, #write ul { position: relative; }
-img { max-width: 100%; vertical-align: middle; }
-button, input, select, textarea { color: inherit; font: inherit; }
-input[type="checkbox"], input[type="radio"] { line-height: normal; padding: 0px; }
-*, ::after, ::before { box-sizing: border-box; }
-#write h1, #write h2, #write h3, #write h4, #write h5, #write h6, #write p, #write pre { width: inherit; }
-#write h1, #write h2, #write h3, #write h4, #write h5, #write h6, #write p { position: relative; }
-p { line-height: inherit; }
-h1, h2, h3, h4, h5, h6 { break-after: avoid-page; break-inside: avoid; orphans: 2; }
-p { orphans: 4; }
-h1 { font-size: 2rem; }
-h2 { font-size: 1.8rem; }
-h3 { font-size: 1.6rem; }
-h4 { font-size: 1.4rem; }
-h5 { font-size: 1.2rem; }
-h6 { font-size: 1rem; }
-.md-math-block, .md-rawblock, h1, h2, h3, h4, h5, h6, p { margin-top: 1rem; margin-bottom: 1rem; }
-.hidden { display: none; }
-.md-blockmeta { color: rgb(204, 204, 204); font-weight: 700; font-style: italic; }
-a { cursor: pointer; }
-sup.md-footnote { padding: 2px 4px; background-color: rgba(238, 238, 238, 0.7); color: rgb(85, 85, 85); border-radius: 4px; cursor: pointer; }
-sup.md-footnote a, sup.md-footnote a:hover { color: inherit; text-transform: inherit; text-decoration: inherit; }
-#write input[type="checkbox"] { cursor: pointer; width: inherit; height: inherit; }
-figure { overflow-x: auto; margin: 1.2em 0px; max-width: calc(100% + 16px); padding: 0px; }
-figure > table { margin: 0px !important; }
-tr { break-inside: avoid; break-after: auto; }
-thead { display: table-header-group; }
-table { border-collapse: collapse; border-spacing: 0px; width: 100%; overflow: auto; break-inside: auto; text-align: left; }
-table.md-table td { min-width: 32px; }
-.CodeMirror-gutters { border-right: 0px; background-color: inherit; }
-.CodeMirror-linenumber { user-select: none; }
-.CodeMirror { text-align: left; }
-.CodeMirror-placeholder { opacity: 0.3; }
-.CodeMirror pre { padding: 0px 4px; }
-.CodeMirror-lines { padding: 0px; }
-div.hr:focus { cursor: none; }
-#write pre { white-space: pre-wrap; }
-#write.fences-no-line-wrapping pre { white-space: pre; }
-#write pre.ty-contain-cm { white-space: normal; }
-.CodeMirror-gutters { margin-right: 4px; }
-.md-fences { font-size: 0.9rem; display: block; break-inside: avoid; text-align: left; overflow: visible; white-space: pre; background: inherit; position: relative !important; }
-.md-diagram-panel { width: 100%; margin-top: 10px; text-align: center; padding-top: 0px; padding-bottom: 8px; overflow-x: auto; }
-#write .md-fences.mock-cm { white-space: pre-wrap; }
-.md-fences.md-fences-with-lineno { padding-left: 0px; }
-#write.fences-no-line-wrapping .md-fences.mock-cm { white-space: pre; overflow-x: auto; }
-.md-fences.mock-cm.md-fences-with-lineno { padding-left: 8px; }
-.CodeMirror-line, twitterwidget { break-inside: avoid; }
-.footnotes { opacity: 0.8; font-size: 0.9rem; margin-top: 1em; margin-bottom: 1em; }
-.footnotes + .footnotes { margin-top: 0px; }
-.md-reset { margin: 0px; padding: 0px; border: 0px; outline: 0px; vertical-align: top; background: 0px 0px; text-decoration: none; text-shadow: none; float: none; position: static; width: auto; height: auto; white-space: nowrap; cursor: inherit; -webkit-tap-highlight-color: transparent; line-height: normal; font-weight: 400; text-align: left; box-sizing: content-box; direction: ltr; }
-li div { padding-top: 0px; }
-blockquote { margin: 1rem 0px; }
-li .mathjax-block, li p { margin: 0.5rem 0px; }
-li { margin: 0px; position: relative; }
-blockquote > :last-child { margin-bottom: 0px; }
-blockquote > :first-child, li > :first-child { margin-top: 0px; }
-.footnotes-area { color: rgb(136, 136, 136); margin-top: 0.714rem; padding-bottom: 0.143rem; white-space: normal; }
-#write .footnote-line { white-space: pre-wrap; }
-@media print {
-  body, html { border: 1px solid transparent; height: 99%; break-after: avoid; break-before: avoid; }
-  #write { margin-top: 0px; padding-top: 0px; border-color: transparent !important; }
-  .typora-export * { -webkit-print-color-adjust: exact; }
-  html.blink-to-pdf { font-size: 13px; }
-  .typora-export #write { padding-left: 32px; padding-right: 32px; padding-bottom: 0px; break-after: avoid; }
-  .typora-export #write::after { height: 0px; }
-}
-.footnote-line { margin-top: 0.714em; font-size: 0.7em; }
-a img, img a { cursor: pointer; }
-pre.md-meta-block { font-size: 0.8rem; min-height: 0.8rem; white-space: pre-wrap; background: rgb(204, 204, 204); display: block; overflow-x: hidden; }
-p > .md-image:only-child:not(.md-img-error) img, p > img:only-child { display: block; margin: auto; }
-p > .md-image:only-child { display: inline-block; width: 100%; }
-#write .MathJax_Display { margin: 0.8em 0px 0px; }
-.md-math-block { width: 100%; }
-.md-math-block:not(:empty)::after { display: none; }
-[contenteditable="true"]:active, [contenteditable="true"]:focus { outline: 0px; box-shadow: none; }
-.md-task-list-item { position: relative; list-style-type: none; }
-.task-list-item.md-task-list-item { padding-left: 0px; }
-.md-task-list-item > input { position: absolute; top: 0px; left: 0px; margin-left: -1.2em; margin-top: calc(1em - 10px); border: none; }
-.math { font-size: 1rem; }
-.md-toc { min-height: 3.58rem; position: relative; font-size: 0.9rem; border-radius: 10px; }
-.md-toc-content { position: relative; margin-left: 0px; }
-.md-toc-content::after, .md-toc::after { display: none; }
-.md-toc-item { display: block; color: rgb(65, 131, 196); }
-.md-toc-item a { text-decoration: none; }
-.md-toc-inner:hover { text-decoration: underline; }
-.md-toc-inner { display: inline-block; cursor: pointer; }
-.md-toc-h1 .md-toc-inner { margin-left: 0px; font-weight: 700; }
-.md-toc-h2 .md-toc-inner { margin-left: 2em; }
-.md-toc-h3 .md-toc-inner { margin-left: 4em; }
-.md-toc-h4 .md-toc-inner { margin-left: 6em; }
-.md-toc-h5 .md-toc-inner { margin-left: 8em; }
-.md-toc-h6 .md-toc-inner { margin-left: 10em; }
-@media screen and (max-width: 48em) {
-  .md-toc-h3 .md-toc-inner { margin-left: 3.5em; }
-  .md-toc-h4 .md-toc-inner { margin-left: 5em; }
-  .md-toc-h5 .md-toc-inner { margin-left: 6.5em; }
-  .md-toc-h6 .md-toc-inner { margin-left: 8em; }
-}
-a.md-toc-inner { font-size: inherit; font-style: inherit; font-weight: inherit; line-height: inherit; }
-.footnote-line a:not(.reversefootnote) { color: inherit; }
-.md-attr { display: none; }
-.md-fn-count::after { content: "."; }
-code, pre, samp, tt { font-family: var(--monospace); }
-kbd { margin: 0px 0.1em; padding: 0.1em 0.6em; font-size: 0.8em; color: rgb(36, 39, 41); background: rgb(255, 255, 255); border: 1px solid rgb(173, 179, 185); border-radius: 3px; box-shadow: rgba(12, 13, 14, 0.2) 0px 1px 0px, rgb(255, 255, 255) 0px 0px 0px 2px inset; white-space: nowrap; vertical-align: middle; }
-.md-comment { color: rgb(162, 127, 3); opacity: 0.8; font-family: var(--monospace); }
-code { text-align: left; vertical-align: initial; }
-a.md-print-anchor { white-space: pre !important; border-width: initial !important; border-style: none !important; border-color: initial !important; display: inline-block !important; position: absolute !important; width: 1px !important; right: 0px !important; outline: 0px !important; background: 0px 0px !important; text-decoration: initial !important; text-shadow: initial !important; }
-.md-inline-math .MathJax_SVG .noError { display: none !important; }
-.html-for-mac .inline-math-svg .MathJax_SVG { vertical-align: 0.2px; }
-.md-math-block .MathJax_SVG_Display { text-align: center; margin: 0px; position: relative; text-indent: 0px; max-width: none; max-height: none; min-height: 0px; min-width: 100%; width: auto; overflow-y: hidden; display: block !important; }
-.MathJax_SVG_Display, .md-inline-math .MathJax_SVG_Display { width: auto; margin: inherit; display: inline-block !important; }
-.MathJax_SVG .MJX-monospace { font-family: var(--monospace); }
-.MathJax_SVG .MJX-sans-serif { font-family: sans-serif; }
-.MathJax_SVG { display: inline; font-style: normal; font-weight: 400; line-height: normal; zoom: 90%; text-indent: 0px; text-align: left; text-transform: none; letter-spacing: normal; word-spacing: normal; overflow-wrap: normal; white-space: nowrap; float: none; direction: ltr; max-width: none; max-height: none; min-width: 0px; min-height: 0px; border: 0px; padding: 0px; margin: 0px; }
-.MathJax_SVG * { transition: none 0s ease 0s; }
-.MathJax_SVG_Display svg { vertical-align: middle !important; margin-bottom: 0px !important; margin-top: 0px !important; }
-.os-windows.monocolor-emoji .md-emoji { font-family: "Segoe UI Symbol", sans-serif; }
-.md-diagram-panel > svg { max-width: 100%; }
-[lang="mermaid"] svg, [lang="flow"] svg { max-width: 100%; height: auto; }
-[lang="mermaid"] .node text { font-size: 1rem; }
-table tr th { border-bottom: 0px; }
-video { max-width: 100%; display: block; margin: 0px auto; }
-iframe { max-width: 100%; width: 100%; border: none; }
-.highlight td, .highlight tr { border: 0px; }
-svg[id^="mermaidChart"] { line-height: 1em; }
-mark { background: rgb(255, 255, 0); color: rgb(0, 0, 0); }
-.md-html-inline .md-plain, .md-html-inline strong, mark .md-inline-math, mark strong { color: inherit; }
-mark .md-meta { color: rgb(0, 0, 0); opacity: 0.3 !important; }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>x_treasureisland15</title>
+<style>
+/* ========== 主题CSS变量（亮/暗模式） ========== */
+:root {
+  --bg-light: #ffffff;
+  --text-main-light: #333333;
+  --text-secondary-light: #666666;
+  --accent-light: #3a6b94;
 
-
-html {
-	font-size: 19px;
+  --bg-dark: #000000;
+  --text-main-dark: #d0d0d0;
+  --text-secondary-dark: #999999;
+  --accent-dark: #8ab8e6;
 }
 
-html, body {
-	margin: auto;
-	background: #fefefe;
+/* 用户手动class优先级最高 */
+html.light {
+  --bg: var(--bg-light);
+  --text-main: var(--text-main-light);
+  --text-secondary: var(--text-secondary-light);
+  --accent: var(--accent-light);
+}
+html.dark {
+  --bg: var(--bg-dark);
+  --text-main: var(--text-main-dark);
+  --text-secondary: var(--text-secondary-dark);
+  --accent: var(--accent-dark);
+}
+/* 系统偏好，没有手动设置时生效 */
+@media (prefers-color-scheme: dark) {
+  html:not(.light):not(.dark) {
+    --bg: var(--bg-dark);
+    --text-main: var(--text-main-dark);
+    --text-secondary: var(--text-secondary-dark);
+    --accent: var(--accent-dark);
+  }
+}
+@media (prefers-color-scheme: light) {
+  html:not(.light):not(.dark) {
+    --bg: var(--bg-light);
+    --text-main: var(--text-main-light);
+    --text-secondary: var(--text-secondary-light);
+    --accent: var(--accent-light);
+  }
+}
+
+* {
+  box-sizing: border-box;
 }
 body {
-	font-family: "Vollkorn", Palatino, Times;
-	color: #333;
-	line-height: 1.4;
-	text-align: justify;
+  background-color: var(--bg);
+  color: var(--text-main);
+  font-size: 17px;
+  line-height: 1.75;
+  max-width: 920px;
+  margin: 0 auto;
+  padding: 24px 16px 80px 16px;
+  transition: background 0.25s ease, color 0.25s ease;
 }
-#write {
-	max-width: 960px;
-	margin: 0 auto;
-	margin-bottom: 2em;
-	line-height: 1.53;
-	padding-top: 40px;
+h1,h2,h3,h4,h5,h6 {
+  color: var(--text-main);
+  scroll-margin-top: 70px;
 }
-
-/* Typography
--------------------------------------------------------- */
-
-#write>h1:first-child,
-h1 {
-	margin-top: 1.6em;
-	font-weight: normal;
-}
-
-h1 {
-	font-size:3em;
-}
-
-h2 {
-	margin-top:2em;
-	font-weight: normal;
-}
-
-h3 {
-	font-weight: normal;
-	font-style: italic;
-	margin-top: 3em;
-}
-
-h1, 
-h2, 
-h3{
-	text-align: center;
-}
-
-h2:after{
-	border-bottom: 1px solid #2f2f2f;
-    content: '';
-    width: 100px;
-    display: block;
-    margin: 0 auto;
-    height: 1px;
-}
-
-h1+h2, h2+h3 {
-	margin-top: 0.83em;
-}
-
-p,
-.mathjax-block {
-	margin-top: 0;
-	-webkit-hypens: auto;
-	-moz-hypens: auto;
-	hyphens: auto;
-}
-ul {
-	list-style: square;
-	padding-left: 1.2em;
-}
-ol {
-	padding-left: 1.2em;
-}
-blockquote {
-	margin-left: 1em;
-	padding-left: 1em;
-	border-left: 1px solid #ddd;
-}
-code,
-pre {
-	font-family: "Consolas", "Menlo", "Monaco", monospace, serif;
-	font-size: .9em;
-	background: white;
-}
-.md-fences{
-	margin-left: 1em;
-	padding-left: 1em;
-	border: 1px solid #ddd;
-	padding-bottom: 8px;
-	padding-top: 6px;
-	margin-bottom: 1.5em;
-}
-
 a {
-	color: #2484c1;
-	text-decoration: none;
-}
-a:hover {
-	text-decoration: underline;
-}
-a img {
-	border: none;
-}
-h1 a,
-h1 a:hover {
-	color: #333;
-	text-decoration: none;
-}
-hr {
-	color: #ddd;
-	height: 1px;
-	margin: 2em 0;
-	border-top: solid 1px #ddd;
-	border-bottom: none;
-	border-left: 0;
-	border-right: 0;
-}
-.ty-table-edit {
-	background: #ededed;
-    padding-top: 4px;
-}
-table {
-	margin-bottom: 1.333333rem
-}
-table th,
-table td {
-	padding: 8px;
-	line-height: 1.333333rem;
-	vertical-align: top;
-	border-top: 1px solid #ddd
-}
-table th {
-	font-weight: bold
-}
-table thead th {
-	vertical-align: bottom
-}
-table caption+thead tr:first-child th,
-table caption+thead tr:first-child td,
-table colgroup+thead tr:first-child th,
-table colgroup+thead tr:first-child td,
-table thead:first-child tr:first-child th,
-table thead:first-child tr:first-child td {
-	border-top: 0
-}
-table tbody+tbody {
-	border-top: 2px solid #ddd
+  color: var(--accent);
 }
 
-.task-list{
-	padding:0;
+/* ========== 悬浮目录 左上角 ========== */
+.toc-float-wrap {
+  position: fixed;
+  top:16px;
+  left:12px;
+  z-index:999;
+  max-width: 260px;
+  font-size:14px;
+}
+.toc-toggle-btn {
+  padding: 6px 10px;
+  border-radius: 6px;
+  border:1px solid #88888860;
+  background: var(--bg);
+  color:var(--text-main);
+  cursor:pointer;
+}
+.toc-panel {
+  display:none;
+  margin-top:8px;
+  max-height: 70vh;
+  overflow-y:auto;
+  background: var(--bg);
+  border:1px solid #88888860;
+  border-radius: 8px;
+  padding:10px;
+}
+.toc-panel.open {
+  display:block;
+}
+.toc-panel ul {
+  padding-left:14px;
+  margin:4px 0;
+}
+.toc-panel li {
+  margin:4px 0;
+}
+.toc-panel a {
+  text-decoration:none;
 }
 
-.md-task-list-item {
-	padding-left: 1.6rem;
+/* ========== 右上角按钮组：主题切换 + 跳转按钮 ========== */
+.theme-group-wrap {
+  position: fixed;
+  top:16px;
+  right:12px;
+  z-index:999;
+  display: flex;
+  gap: 8px;
+}
+.btn-float {
+  padding: 6px 12px;
+  border-radius:6px;
+  border:1px solid #88888860;
+  background: var(--bg);
+  color:var(--text-main);
+  cursor:pointer;
+  font-size: 14px;
+  text-decoration: none;
+}
+.btn-float:hover {
+  opacity: 0.9;
 }
 
-.md-task-list-item > input:before {
-	content: '\221A';
-	display: inline-block;
-	width: 1.33333333rem;
-  	height: 1.6rem;
-	vertical-align: middle;
-	text-align: center;
-	color: #ddd;
-	background-color: #fefefe;
+/* 移动端适配 */
+@media (max-width:640px) {
+  .toc-float-wrap {
+    max-width:180px;
+  }
+  .theme-group-wrap {
+    top: auto;
+    bottom:14px;
+    right:10px;
+  }
+  .toc-float-wrap {
+    top:auto;
+    bottom:14px;
+    left:10px;
+  }
 }
-
-.md-task-list-item > input:checked:before,
-.md-task-list-item > input[checked]:before{
-	color: inherit;
-}
-.md-tag {
-	color: inherit;
-	font: inherit;
-}
-#write pre.md-meta-block {
-	min-height: 35px;
-	padding: 0.5em 1em;
-}
-#write pre.md-meta-block {
-	white-space: pre;
-	background: #f8f8f8;
-	border: 0px;
-	color: #999;
-	
-	width: 100vw;
-	max-width: calc(100% + 60px);
-	margin-left: -30px;
-	border-left: 30px #f8f8f8 solid;
-	border-right: 30px #f8f8f8 solid;
-
-	margin-bottom: 2em;
-	margin-top: -1.3333333333333rem;
-	padding-top: 26px;
-	padding-bottom: 10px;
-	line-height: 1.8em;
-	font-size: 0.9em;
-	font-size: 0.76em;
-	padding-left: 0;
-}
-.md-img-error.md-image>.md-meta{
-	vertical-align: bottom;
-}
-#write>h5.md-focus:before {
-	top: 2px;
-}
-
-.md-toc {
-	margin-top: 40px;
-}
-
-.md-toc-content {
-	padding-bottom: 20px;
-}
-
-.outline-expander:before {
-	color: inherit;
-	font-size: 14px;
-	top: auto;
-	content: "\f0da";
-	font-family: FontAwesome;
-}
-
-.outline-expander:hover:before,
-.outline-item-open>.outline-item>.outline-expander:before {
-  	content: "\f0d7";
-}
-
-/** source code mode */
-#typora-source {
-	font-family: Courier, monospace;
-    color: #6A6A6A;
-}
-
-.html-for-mac #typora-sidebar {
-    -webkit-box-shadow: 0 6px 12px rgba(0, 0, 0, .175);
-    box-shadow: 0 6px 12px rgba(0, 0, 0, .175);
-}
-
-.cm-s-typora-default .cm-header, 
-.cm-s-typora-default .cm-property,
-.CodeMirror.cm-s-typora-default div.CodeMirror-cursor {
-	color: #428bca;
-}
-
-.cm-s-typora-default .cm-atom, .cm-s-typora-default .cm-number {
-	color: #777777;
-}
-
-.typora-node .file-list-item-parent-loc, 
-.typora-node .file-list-item-time, 
-.typora-node .file-list-item-summary {
-	font-family: arial, sans-serif;
-}
-
-.md-task-list-item>input {
-    margin-left: -1.3em;
-    margin-top: calc(1rem - 12px);
-}
-
-.md-mathjax-midline {
-	background: #fafafa;
-}
-
-.md-fences .code-tooltip {
-	bottom: -2em !important;
-}
-
-.dropdown-menu .divider {
-	border-color: #e5e5e5;
-}
-
-
 </style>
-</head>
-<body class='typora-export os-windows' >
-<div  id='write'  class = 'is-node'><h1><a name="treasure-island-15-the-man-of-the-island" class="md-header-anchor"></a><span>Treasure Island 15 The man of the island</span></h1><h2><a name="ruby" class="md-header-anchor"></a><span>Ruby</span></h2><style>
-  p { font-size: 20px;}
+<!-- 保留markdown内部嵌入的style -->
+<style>
+  p { color: #606060; font-size: 20px;}
   p rt { color: #b45309; font-size: 0.8em;}
 </style>
+</head>
+<body>
+<!-- 悬浮目录组件 -->
+<div class="toc-float-wrap">
+  <button class="toc-toggle-btn" id="tocToggleBtn">📑目录</button>
+  <div class="toc-panel" id="tocPanel">
+    <ul><li><a href="#h-1">Treasure Island 15 The man of the island</a><ul><li><a href="#h-2">Ruby</a></ul></li></ul></li>
+  </div>
+</div>
+
+<!-- 右上角按钮组 -->
+<div class="theme-group-wrap">
+  <button class="btn-float" id="themeBtn">切换明暗</button>
+  <a href="./" class="btn-float" >主页</a>
+</div>
+
+<!-- markdown正文渲染输出 -->
+<div class="md-content">
+<h1>Treasure Island 15 The man of the island <a id="h-1"></a></h1>
+<h2>Ruby <a id="h-2"></a></h2>
 <p>From the <ruby>side<rt>saɪd</rt></ruby> of the <ruby>hill<rt>hɪl</rt></ruby>, which was <ruby>here<rt>hiə</rt></ruby> <ruby>steep<rt>stiːp</rt></ruby> and <ruby>stony<rt>ˈstəʊni</rt></ruby>, a <ruby>spout<rt>spaʊt</rt></ruby> of <ruby>gravel<rt>ˈɡrævl</rt></ruby> was <ruby>dislodged<rt>dɪsˈlɒdʒd</rt></ruby>, and <ruby>fell<rt>fel</rt></ruby> <ruby>rattling<rt>ˈrætlɪŋ</rt></ruby> and <ruby>bounding<rt>ˈbaʊndɪŋ</rt></ruby> through the <ruby>trees<rt>triːz</rt></ruby>. My <ruby>eyes<rt>aɪz</rt></ruby> <ruby>turned<rt>tɜːnd</rt></ruby> <ruby>instinctively<rt>ɪnˈstɪŋktɪvli</rt></ruby> in that <ruby>direction<rt>dəˈrekʃn</rt></ruby>, and I <ruby>saw<rt>sɔː</rt></ruby> a <ruby>figure<rt>ˈfɪɡə</rt></ruby> <ruby>leap<rt>liːp</rt></ruby> with <ruby>great<rt>ɡreɪt</rt></ruby> <ruby>rapidity<rt>rəˈpɪdəti</rt></ruby> behind the <ruby>trunk<rt>trʌŋk</rt></ruby> of a <ruby>pine<rt>paɪn</rt></ruby>. What it was, whether <ruby>bear<rt>beə</rt></ruby>, or <ruby>man<rt>mæn</rt></ruby>, or <ruby>monkey<rt>ˈmʌŋki</rt></ruby>, I could in <ruby>nowise<rt>ˈnəʊwaɪz</rt></ruby> <ruby>tell<rt>tel</rt></ruby>. It <ruby>seemed<rt>siːmd</rt></ruby> <ruby>dark<rt>dɑːk</rt></ruby> and <ruby>shaggy<rt>ˈʃæɡi</rt></ruby>; more I <ruby>knew<rt>njuː</rt></ruby> not. But the <ruby>terror<rt>ˈterə</rt></ruby> of this <ruby>new<rt>njuː</rt></ruby> <ruby>apparition<rt>ˌæpəˈrɪʃn</rt></ruby> <ruby>brought<rt>brɔːt</rt></ruby> me to a <ruby>stand<rt>stænd</rt></ruby>.</p>
 <p>I was now, it seemed, <ruby>cut<rt>kʌt</rt></ruby> off upon both <ruby>sides<rt>saɪdz</rt></ruby>: behind me the <ruby>murderers<rt>ˈmɜːdərəz</rt></ruby>, before me this <ruby>lurking<rt>ˈlɜːkɪŋ</rt></ruby> <ruby>nondescript<rt>ˈnɒndɪskrɪpt</rt></ruby>. And <ruby>immediately<rt>ɪˈmiːdiətli</rt></ruby> I <ruby>began<rt>bɪˈɡæn</rt></ruby> to <ruby>prefer<rt>prɪˈfɜː</rt></ruby> the <ruby>dangers<rt>ˈdeɪndʒəz</rt></ruby> that I knew to those I knew not. <ruby>Silver<rt>ˈsɪlvə</rt></ruby> himself <ruby>appeared<rt>əˈpɪəd</rt></ruby> <ruby>less<rt>les</rt></ruby> <ruby>terrible<rt>ˈterəbl</rt></ruby> in <ruby>contrast<rt>ˈkɒntrɑːst</rt></ruby> with this <ruby>creature<rt>ˈkriːtʃə</rt></ruby> of the <ruby>woods<rt>wʊdz</rt></ruby>, and I turned on my <ruby>heel<rt>hiːl</rt></ruby>, and, <ruby>looking<rt>ˈlʊkɪŋ</rt></ruby> <ruby>sharply<rt>ˈʃɑːpli</rt></ruby> behind me over my <ruby>shoulder<rt>ˈʃəʊldə</rt></ruby>, began to <ruby>retrace<rt>rɪˈtreɪs</rt></ruby> my <ruby>steps<rt>steps</rt></ruby> in the direction of the <ruby>boats<rt>bəʊts</rt></ruby>.</p>
 <p><ruby>Instantly<rt>ˈɪnstəntli</rt></ruby> the figure <ruby>reappeared<rt>ˌriːəˈpɪəd</rt></ruby>, and, <ruby>making<rt>ˈmeɪkɪŋ</rt></ruby> a <ruby>wide<rt>waɪd</rt></ruby> <ruby>circuit<rt>ˈsɜːkɪt</rt></ruby>, began to <ruby>head<rt>hed</rt></ruby> me off. I was <ruby>tired<rt>ˈtaɪəd</rt></ruby>, at any <ruby>rate<rt>reɪt</rt></ruby>, but had I been as <ruby>fresh<rt>freʃ</rt></ruby> as when I <ruby>rose<rt>rəʊz</rt></ruby>, I could <ruby>see<rt>siː</rt></ruby> it was in <ruby>vain<rt>veɪn</rt></ruby> for me to <ruby>contend<rt>kənˈtend</rt></ruby> in <ruby>speed<rt>spiːd</rt></ruby> with such an <ruby>adversary<rt>ˈædvəsəri</rt></ruby>. From trunk to trunk the creature <ruby>flitted<rt>ˈflɪtɪd</rt></ruby> like a <ruby>deer<rt>dɪə</rt></ruby>, <ruby>running<rt>ˈrʌnɪŋ</rt></ruby> <ruby>man-like<rt>ˈmænlaɪk</rt></ruby> on two <ruby>legs<rt>leɡz</rt></ruby>, but <ruby>unlike<rt>ˌʌnˈlaɪk</rt></ruby> any man that I had <ruby>ever<rt>ˈevə</rt></ruby> <ruby>seen<rt>siːn</rt></ruby>, <ruby>stooping<rt>ˈstuːpɪŋ</rt></ruby> <ruby>almost<rt>ˈɔːlməʊst</rt></ruby> <ruby>double<rt>ˈdʌbl</rt></ruby> as it <ruby>ran<rt>ræn</rt></ruby>. Yet a man it was! I could no <ruby>longer<rt>ˈlɒŋɡə</rt></ruby> be in <ruby>doubt<rt>daʊt</rt></ruby> about that.</p>
@@ -500,6 +236,35 @@ table tbody+tbody {
 <p>There's where I <ruby>killed<rt>kɪld</rt></ruby> my <ruby>first<rt>fɜːst</rt></ruby> <ruby>goat<rt>ɡəʊt</rt></ruby>. They don't <ruby>come<rt>kʌm</rt></ruby> <ruby>down<rt>daʊn</rt></ruby> here <ruby>now<rt>naʊ</rt></ruby>; they're all <ruby>mastheaded<rt>ˈmæsthedɪd</rt></ruby> on them <ruby>mountings<rt>ˈmaʊntɪŋz</rt></ruby> for the <ruby>fear<rt>fɪə</rt></ruby> of <ruby>Benjamin<rt>ˈbendʒəmɪn</rt></ruby> <ruby>Gunn<rt>ɡʌn</rt></ruby>. Ah! and there's the <ruby>cetemery<rt>ˈsetəməri</rt></ruby><ruby>"—cemetery<rt>ˈsemətri</rt></ruby> he must have <ruby>meant<rt>ment</rt></ruby>. "You <ruby>see<rt>siː</rt></ruby> the <ruby>mounds<rt>maʊndz</rt></ruby>? I come here and <ruby>prayed<rt>preɪd</rt></ruby>, <ruby>nows<rt>naʊz</rt></ruby> and <ruby>thens<rt>ðenz</rt></ruby>, when I <ruby>thought<rt>θɔːt</rt></ruby> maybe a <ruby>Sunday<rt>ˈsʌndeɪ</rt></ruby> would be about <ruby>doo<rt>duː</rt></ruby>. It weren't <ruby>quite<rt>kwaɪt</rt></ruby> a <ruby>chapel<rt>ˈtʃæpl</rt></ruby>, but it <ruby>seemed<rt>siːmd</rt></ruby> more <ruby>solemn<rt>ˈsɒləm</rt></ruby> like; and then, says you, Ben Gunn was <ruby>shorthanded<rt>ˌʃɔːtˈhændɪd</rt></ruby>—no <ruby>chapling<rt>ˈtʃæplɪŋ</rt></ruby>, nor so much as a <ruby>Bible<rt>ˈbaɪbl</rt></ruby> and a <ruby>flag<rt>flæɡ</rt></ruby>, you says."</p>
 <p>So he kept <ruby>talking<rt>ˈtɔːkɪŋ</rt></ruby> as I <ruby>ran<rt>ræn</rt></ruby>, neither <ruby>expecting<rt>ɪkˈspektɪŋ</rt></ruby> nor <ruby>receiving<rt>rɪˈsiːvɪŋ</rt></ruby> any <ruby>answer<rt>ˈɑːnsə</rt></ruby>.</p>
 <p>The <ruby>cannon-shot<rt>ˈkænənʃɒt</rt></ruby> was <ruby>followed<rt>ˈfɒləʊd</rt></ruby>, after a <ruby>considerable<rt>kənˈsɪdərəbl</rt></ruby> <ruby>interval<rt>ˈɪntəvl</rt></ruby>, by a <ruby>volley<rt>ˈvɒli</rt></ruby> of <ruby>small<rt>smɔːl</rt></ruby> <ruby>arms<rt>ɑːmz</rt></ruby>.</p>
-<p>Another <ruby>pause<rt>pɔːz</rt></ruby>, and then, not a <ruby>quarter<rt>ˈkwɔːtə</rt></ruby> of a <ruby>mile<rt>maɪl</rt></ruby> in <ruby>front<rt>frʌnt</rt></ruby> of me, I <ruby>beheld<rt>bɪˈheld</rt></ruby> the <ruby>Union<rt>ˈjuːniən</rt></ruby> <ruby>Jack<rt>dʒæk</rt></ruby> <ruby>flutter<rt>ˈflʌtə</rt></ruby> in the <ruby>air<rt>eə</rt></ruby> <ruby>above<rt>əˈbʌv</rt></ruby> a <ruby>wood<rt>wʊd</rt></ruby>.</p><p>&nbsp;</p></div>
+<p>Another <ruby>pause<rt>pɔːz</rt></ruby>, and then, not a <ruby>quarter<rt>ˈkwɔːtə</rt></ruby> of a <ruby>mile<rt>maɪl</rt></ruby> in <ruby>front<rt>frʌnt</rt></ruby> of me, I <ruby>beheld<rt>bɪˈheld</rt></ruby> the <ruby>Union<rt>ˈjuːniən</rt></ruby> <ruby>Jack<rt>dʒæk</rt></ruby> <ruby>flutter<rt>ˈflʌtə</rt></ruby> in the <ruby>air<rt>eə</rt></ruby> <ruby>above<rt>əˈbʌv</rt></ruby> a <ruby>wood<rt>wʊd</rt></ruby>.</p>
+
+
+</div>
+
+<script>
+// ========== 主题切换逻辑（localStorage记忆） ==========
+const htmlRoot = document.documentElement;
+const themeBtn = document.getElementById('themeBtn');
+const savedTheme = localStorage.getItem('theme');
+if(savedTheme){
+  htmlRoot.className = savedTheme;
+}
+themeBtn.addEventListener('click', ()=>{
+  if(htmlRoot.classList.contains('dark')){
+    htmlRoot.className = 'light';
+    localStorage.setItem('theme','light');
+  }else{
+    htmlRoot.className = 'dark';
+    localStorage.setItem('theme','dark');
+  }
+});
+
+// ========== 悬浮目录展开折叠 ==========
+const tocToggleBtn = document.getElementById('tocToggleBtn');
+const tocPanel = document.getElementById('tocPanel');
+tocToggleBtn.addEventListener('click', ()=>{
+  tocPanel.classList.toggle('open');
+});
+</script>
 </body>
 </html>

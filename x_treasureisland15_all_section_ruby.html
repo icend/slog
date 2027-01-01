@@ -1,0 +1,1571 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>x_treasureisland15_all_section_ruby</title>
+<style>
+/* ========== 主题CSS变量（亮/暗模式） ========== */
+:root {
+  --bg-light: #ffffff;
+  --text-main-light: #333333;
+  --text-secondary-light: #666666;
+  --accent-light: #3a6b94;
+
+  --bg-dark: #000000;
+  --text-main-dark: #d0d0d0;
+  --text-secondary-dark: #999999;
+  --accent-dark: #8ab8e6;
+}
+
+/* 用户手动class优先级最高 */
+html.light {
+  --bg: var(--bg-light);
+  --text-main: var(--text-main-light);
+  --text-secondary: var(--text-secondary-light);
+  --accent: var(--accent-light);
+}
+html.dark {
+  --bg: var(--bg-dark);
+  --text-main: var(--text-main-dark);
+  --text-secondary: var(--text-secondary-dark);
+  --accent: var(--accent-dark);
+}
+/* 系统偏好，没有手动设置时生效 */
+@media (prefers-color-scheme: dark) {
+  html:not(.light):not(.dark) {
+    --bg: var(--bg-dark);
+    --text-main: var(--text-main-dark);
+    --text-secondary: var(--text-secondary-dark);
+    --accent: var(--accent-dark);
+  }
+}
+@media (prefers-color-scheme: light) {
+  html:not(.light):not(.dark) {
+    --bg: var(--bg-light);
+    --text-main: var(--text-main-light);
+    --text-secondary: var(--text-secondary-light);
+    --accent: var(--accent-light);
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+body {
+  background-color: var(--bg);
+  color: var(--text-main);
+  font-size: 17px;
+  line-height: 1.75;
+  max-width: 920px;
+  margin: 0 auto;
+  padding: 24px 16px 80px 16px;
+  transition: background 0.25s ease, color 0.25s ease;
+}
+h1,h2,h3,h4,h5,h6 {
+  color: var(--text-main);
+  scroll-margin-top: 70px;
+}
+a {
+  color: var(--accent);
+}
+
+/* ========== 悬浮目录 左上角 ========== */
+.toc-float-wrap {
+  position: fixed;
+  top:16px;
+  left:12px;
+  z-index:999;
+  max-width: 260px;
+  font-size:14px;
+}
+.toc-toggle-btn {
+  padding: 6px 10px;
+  border-radius: 6px;
+  border:1px solid #88888860;
+  background: var(--bg);
+  color:var(--text-main);
+  cursor:pointer;
+}
+.toc-panel {
+  display:none;
+  margin-top:8px;
+  max-height: 70vh;
+  overflow-y:auto;
+  background: var(--bg);
+  border:1px solid #88888860;
+  border-radius: 8px;
+  padding:10px;
+}
+.toc-panel.open {
+  display:block;
+}
+.toc-panel ul {
+  padding-left:14px;
+  margin:4px 0;
+}
+.toc-panel li {
+  margin:4px 0;
+}
+.toc-panel a {
+  text-decoration:none;
+}
+
+/* ========== 右上角按钮组：主题切换 + 跳转按钮 ========== */
+.theme-group-wrap {
+  position: fixed;
+  top:16px;
+  right:12px;
+  z-index:999;
+  display: flex;
+  gap: 8px;
+}
+.btn-float {
+  padding: 6px 12px;
+  border-radius:6px;
+  border:1px solid #88888860;
+  background: var(--bg);
+  color:var(--text-main);
+  cursor:pointer;
+  font-size: 14px;
+  text-decoration: none;
+}
+.btn-float:hover {
+  opacity: 0.9;
+}
+
+/* 移动端适配 */
+@media (max-width:640px) {
+  .toc-float-wrap {
+    max-width:180px;
+  }
+  .theme-group-wrap {
+    top: auto;
+    bottom:14px;
+    right:10px;
+  }
+  .toc-float-wrap {
+    top:auto;
+    bottom:14px;
+    left:10px;
+  }
+}
+</style>
+<!-- 保留markdown内部嵌入的style -->
+<style>
+    p { color: #606060; font-size: 20px;}
+    p rt { color: #b45309; font-size: 0.8em;}
+</style>
+</head>
+<body>
+<!-- 悬浮目录组件 -->
+<div class="toc-float-wrap">
+  <button class="toc-toggle-btn" id="tocToggleBtn">📑目录</button>
+  <div class="toc-panel" id="tocPanel">
+    <ul><li><a href="#h-1">Treasure Island 15 The man of the island</a><ul><li><a href="#h-2">1. 英音音标</a></ul></li><ul><li><a href="#h-3">2. 固定搭配、固定用法及特殊语法</a></ul></li><ul><li><a href="#h-4">3. 中文释义</a></ul></li><ul><li><a href="#h-5">4. 人名、地名、缩写词</a></ul></li><ul><li><a href="#h-6">5. 时间、年代及发音</a></ul></li><ul><li><a href="#h-7">1. 英音音标</a></ul></li><ul><li><a href="#h-8">2. 固定搭配、固定用法及特殊语法</a></ul></li><ul><li><a href="#h-9">3. 中文释义</a></ul></li><ul><li><a href="#h-10">4. 人名、地名、缩写词</a></ul></li><ul><li><a href="#h-11">5. 时间、年代及发音</a></ul></li><ul><li><a href="#h-12">1. 英音音标</a></ul></li><ul><li><a href="#h-13">2. 固定搭配、固定用法及特殊语法</a></ul></li><ul><li><a href="#h-14">3. 中文释义</a></ul></li><ul><li><a href="#h-15">4. 人名、地名、缩写词</a></ul></li><ul><li><a href="#h-16">5. 时间、年代及发音</a></ul></li><ul><li><a href="#h-17">1. 英音音标</a></ul></li><ul><li><a href="#h-18">2. 固定搭配、固定用法及特殊语法</a></ul></li><ul><li><a href="#h-19">3. 中文释义</a></ul></li><ul><li><a href="#h-20">4. 人名、地名、缩写词</a></ul></li><ul><li><a href="#h-21">5. 时间、年代及发音</a></ul></li><ul><li><a href="#h-22">1. 英音音标</a></ul></li><ul><li><a href="#h-23">2. 固定搭配、固定用法及特殊语法</a></ul></li><ul><li><a href="#h-24">3. 中文释义</a></ul></li><ul><li><a href="#h-25">4. 人名、地名、缩写词</a></ul></li><ul><li><a href="#h-26">5. 时间、年代及发音</a></ul></li><ul><li><a href="#h-27">1. 英音音标</a></ul></li><ul><li><a href="#h-28">2. 固定搭配、固定用法及特殊语法</a></ul></li><ul><li><a href="#h-29">3. 中文释义</a></ul></li><ul><li><a href="#h-30">4. 人名、地名、缩写词</a></ul></li><ul><li><a href="#h-31">5. 时间、年代及发音</a></ul></li></ul></li>
+  </div>
+</div>
+
+<!-- 右上角按钮组 -->
+<div class="theme-group-wrap">
+  <button class="btn-float" id="themeBtn">切换明暗</button>
+  <a href="./" class="btn-float" >主页</a>
+</div>
+
+<!-- markdown正文渲染输出 -->
+<div class="md-content">
+<h1>Treasure Island 15 The man of the island <a id="h-1"></a></h1>
+<h2>1. 英音音标 <a id="h-2"></a></h2>
+<p>From the <ruby>side<rt>[saɪd]</rt></ruby> of the <ruby>hill<rt>[hɪl]</rt></ruby>, which was <ruby>here<rt>[hiə]</rt></ruby> <ruby>steep<rt>[stiːp]</rt></ruby> and <ruby>stony<rt>[ˈstəʊni]</rt></ruby>, a <ruby>spout<rt>[spaʊt]</rt></ruby> of <ruby>gravel<rt>[ˈɡrævl]</rt></ruby> was <ruby>dislodged<rt>[dɪsˈlɒdʒd]</rt></ruby>, and <ruby>fell<rt>[fel]</rt></ruby> <ruby>rattling<rt>[ˈrætlɪŋ]</rt></ruby> and <ruby>bounding<rt>[ˈbaʊndɪŋ]</rt></ruby> through the <ruby>trees<rt>[triːz]</rt></ruby>. My <ruby>eyes<rt>[aɪz]</rt></ruby> <ruby>turned<rt>[tɜːnd]</rt></ruby> <ruby>instinctively<rt>[ɪnˈstɪŋktɪvli]</rt></ruby> in that <ruby>direction<rt>[dəˈrekʃn]</rt></ruby>, and I <ruby>saw<rt>[sɔː]</rt></ruby> a <ruby>figure<rt>[ˈfɪɡə]</rt></ruby> <ruby>leap<rt>[liːp]</rt></ruby> with <ruby>great<rt>[ɡreɪt]</rt></ruby> <ruby>rapidity<rt>[rəˈpɪdəti]</rt></ruby> behind the <ruby>trunk<rt>[trʌŋk]</rt></ruby> of a <ruby>pine<rt>[paɪn]</rt></ruby>. What it was, whether <ruby>bear<rt>[beə]</rt></ruby>, or <ruby>man<rt>[mæn]</rt></ruby>, or <ruby>monkey<rt>[ˈmʌŋki]</rt></ruby>, I could in <ruby>nowise<rt>[ˈnəʊwaɪz]</rt></ruby> <ruby>tell<rt>[tel]</rt></ruby>. It <ruby>seemed<rt>[siːmd]</rt></ruby> <ruby>dark<rt>[dɑːk]</rt></ruby> and <ruby>shaggy<rt>[ˈʃæɡi]</rt></ruby>; more I <ruby>knew<rt>[njuː]</rt></ruby> not. But the <ruby>terror<rt>[ˈterə]</rt></ruby> of this <ruby>new<rt>[njuː]</rt></ruby> <ruby>apparition<rt>[ˌæpəˈrɪʃn]</rt></ruby> <ruby>brought<rt>[brɔːt]</rt></ruby> me to a <ruby>stand<rt>[stænd]</rt></ruby>.</p>
+
+<p>I was now, it seemed, <ruby>cut<rt>[kʌt]</rt></ruby> off upon both <ruby>sides<rt>[saɪdz]</rt></ruby>: behind me the <ruby>murderers<rt>[ˈmɜːdərəz]</rt></ruby>, before me this <ruby>lurking<rt>[ˈlɜːkɪŋ]</rt></ruby> <ruby>nondescript<rt>[ˈnɒndɪskrɪpt]</rt></ruby>. And <ruby>immediately<rt>[ɪˈmiːdiətli]</rt></ruby> I <ruby>began<rt>[bɪˈɡæn]</rt></ruby> to <ruby>prefer<rt>[prɪˈfɜː]</rt></ruby> the <ruby>dangers<rt>[ˈdeɪndʒəz]</rt></ruby> that I knew to those I knew not. <ruby>Silver<rt>[ˈsɪlvə]</rt></ruby> himself <ruby>appeared<rt>[əˈpɪəd]</rt></ruby> <ruby>less<rt>[les]</rt></ruby> <ruby>terrible<rt>[ˈterəbl]</rt></ruby> in <ruby>contrast<rt>[ˈkɒntrɑːst]</rt></ruby> with this <ruby>creature<rt>[ˈkriːtʃə]</rt></ruby> of the <ruby>woods<rt>[wʊdz]</rt></ruby>, and I turned on my <ruby>heel<rt>[hiːl]</rt></ruby>, and, <ruby>looking<rt>[ˈlʊkɪŋ]</rt></ruby> <ruby>sharply<rt>[ˈʃɑːpli]</rt></ruby> behind me over my <ruby>shoulder<rt>[ˈʃəʊldə]</rt></ruby>, began to <ruby>retrace<rt>[rɪˈtreɪs]</rt></ruby> my <ruby>steps<rt>[steps]</rt></ruby> in the direction of the <ruby>boats<rt>[bəʊts]</rt></ruby>.</p>
+
+<p><ruby>Instantly<rt>[ˈɪnstəntli]</rt></ruby> the figure <ruby>reappeared<rt>[ˌriːəˈpɪəd]</rt></ruby>, and, <ruby>making<rt>[ˈmeɪkɪŋ]</rt></ruby> a <ruby>wide<rt>[waɪd]</rt></ruby> <ruby>circuit<rt>[ˈsɜːkɪt]</rt></ruby>, began to <ruby>head<rt>[hed]</rt></ruby> me off. I was <ruby>tired<rt>[ˈtaɪəd]</rt></ruby>, at any <ruby>rate<rt>[reɪt]</rt></ruby>, but had I been as <ruby>fresh<rt>[freʃ]</rt></ruby> as when I <ruby>rose<rt>[rəʊz]</rt></ruby>, I could <ruby>see<rt>[siː]</rt></ruby> it was in <ruby>vain<rt>[veɪn]</rt></ruby> for me to <ruby>contend<rt>[kənˈtend]</rt></ruby> in <ruby>speed<rt>[spiːd]</rt></ruby> with such an <ruby>adversary<rt>[ˈædvəsəri]</rt></ruby>. From trunk to trunk the creature <ruby>flitted<rt>[ˈflɪtɪd]</rt></ruby> like a <ruby>deer<rt>[dɪə]</rt></ruby>, <ruby>running<rt>[ˈrʌnɪŋ]</rt></ruby> <ruby>man-like<rt>[ˈmænlaɪk]</rt></ruby> on two <ruby>legs<rt>[leɡz]</rt></ruby>, but <ruby>unlike<rt>[ˌʌnˈlaɪk]</rt></ruby> any man that I had <ruby>ever<rt>[ˈevə]</rt></ruby> <ruby>seen<rt>[siːn]</rt></ruby>, <ruby>stooping<rt>[ˈstuːpɪŋ]</rt></ruby> <ruby>almost<rt>[ˈɔːlməʊst]</rt></ruby> <ruby>double<rt>[ˈdʌbl]</rt></ruby> as it <ruby>ran<rt>[ræn]</rt></ruby>. Yet a man it was! I could no <ruby>longer<rt>[ˈlɒŋɡə]</rt></ruby> be in <ruby>doubt<rt>[daʊt]</rt></ruby> about that.</p>
+
+<p>I began to <ruby>recall<rt>[rɪˈkɔːl]</rt></ruby> what I had <ruby>heard<rt>[hɜːd]</rt></ruby> of <ruby>cannibals<rt>[ˈkænɪblz]</rt></ruby>. I was within an <ruby>ace<rt>[eɪs]</rt></ruby> of <ruby>calling<rt>[ˈkɔːlɪŋ]</rt></ruby> for <ruby>help<rt>[help]</rt></ruby>. But the <ruby>mere<rt>[mɪə]</rt></ruby> <ruby>fact<rt>[fækt]</rt></ruby> that he was a man, however <ruby>wild<rt>[waɪld]</rt></ruby>, had <ruby>somewhat<rt>[ˈsʌmwɒt]</rt></ruby> <ruby>reassured<rt>[ˌriːəˈʃʊəd]</rt></ruby> me, and my <ruby>fear<rt>[fɪə]</rt></ruby> of Silver began to <ruby>revive<rt>[rɪˈvaɪv]</rt></ruby> in <ruby>proportion<rt>[prəˈpɔːʃn]</rt></ruby>. I <ruby>stood<rt>[stʊd]</rt></ruby> <ruby>still<rt>[stɪl]</rt></ruby>, <ruby>therefore<rt>[ˈðeəfɔː]</rt></ruby>, and <ruby>cast<rt>[kɑːst]</rt></ruby> about for some <ruby>method<rt>[ˈmeθəd]</rt></ruby> of <ruby>escape<rt>[ɪˈskeɪp]</rt></ruby>, and as I was so <ruby>thinking<rt>[ˈθɪŋkɪŋ]</rt></ruby>, the <ruby>recollection<rt>[ˌrekəˈlekʃn]</rt></ruby> of my <ruby>pistol<rt>[ˈpɪstl]</rt></ruby> <ruby>flashed<rt>[flæʃt]</rt></ruby> into my <ruby>mind<rt>[maɪnd]</rt></ruby>. As soon as I <ruby>remembered<rt>[rɪˈmembəd]</rt></ruby> I was not <ruby>defenseless<rt>[dɪˈfensləs]</rt></ruby>, <ruby>courage<rt>[ˈkʌrɪdʒ]</rt></ruby> <ruby>glowed<rt>[ɡləʊd]</rt></ruby> <ruby>again<rt>[əˈɡen]</rt></ruby> in my <ruby>heart<rt>[hɑːt]</rt></ruby>, and I <ruby>set<rt>[set]</rt></ruby> my <ruby>face<rt>[feɪs]</rt></ruby> <ruby>resolutely<rt>[ˈrezəluːtli]</rt></ruby> for this man of the <ruby>island<rt>[ˈaɪlənd]</rt></ruby>, and <ruby>walked<rt>[wɔːkt]</rt></ruby> <ruby>briskly<rt>[ˈbrɪskli]</rt></ruby> <ruby>toward<rt>[təˈwɔːd]</rt></ruby> him.</p>
+
+<p>He was <ruby>concealed<rt>[kənˈsiːld]</rt></ruby> by this <ruby>time<rt>[taɪm]</rt></ruby>, behind another <ruby>tree-trunk<rt>[ˈtriːtrʌŋk]</rt></ruby>, but he must have been <ruby>watching<rt>[ˈwɒtʃɪŋ]</rt></ruby> me <ruby>closely<rt>[ˈkləʊsli]</rt></ruby>, for as soon as I began to <ruby>move<rt>[muːv]</rt></ruby> in his direction he reappeared and <ruby>took<rt>[tʊk]</rt></ruby> a <ruby>step<rt>[step]</rt></ruby> to <ruby>meet<rt>[miːt]</rt></ruby> me. <ruby>Then<rt>[ðen]</rt></ruby> he <ruby>hesitated<rt>[ˈhezɪteɪtɪd]</rt></ruby>, <ruby>drew<rt>[druː]</rt></ruby> <ruby>back<rt>[bæk]</rt></ruby>, <ruby>came<rt>[keɪm]</rt></ruby> <ruby>forward<rt>[ˈfɔːwəd]</rt></ruby> again, and, at last, to my <ruby>wonder<rt>[ˈwʌndə]</rt></ruby> and <ruby>confusion<rt>[kənˈfjuːʒn]</rt></ruby>, <ruby>threw<rt>[θruː]</rt></ruby> himself on his <ruby>knees<rt>[niːz]</rt></ruby> and <ruby>held<rt>[held]</rt></ruby> out his <ruby>clasped<rt>[klɑːpt]</rt></ruby> <ruby>hands<rt>[hændz]</rt></ruby> in <ruby>supplication<rt>[ˌsʌplɪˈkeɪʃn]</rt></ruby>.</p>
+
+<p>At that I <ruby>once<rt>[wʌns]</rt></ruby> more <ruby>stopped<rt>[stɒpt]</rt></ruby>.</p>
+
+<h2>2. 固定搭配、固定用法及特殊语法 <a id="h-3"></a></h2>
+<ul>
+<li><p><strong>a spout of gravel was dislodged</strong> - 一股砾石被冲落下来</p>
+<ul>
+<li>解释：dislodge 意为&quot;使（从原位置）移动、冲落&quot;，此处用被动语态，重心落在&quot;砾石自己滑落&quot;的结果上。</li>
+<li>原文：&quot;a spout of gravel was dislodged&quot;</li>
+</ul>
+</li>
+<li><p><strong>fell rattling and bounding</strong> - 哗啦啦地弹跳着落下来</p>
+<ul>
+<li>解释：fall 后接现在分词作伴随状语，描写同时发生的动作方式；rattle 为拟声，bound 指&quot;弹跳、跳跃前进&quot;。</li>
+<li>原文：&quot;fell rattling and bounding through the trees&quot;</li>
+</ul>
+</li>
+<li><p><strong>saw a figure leap</strong> - 看见一个身影窜出去</p>
+<ul>
+<li>解释：see + 宾语 + 动词原形，感官动词后接不带 to 的不定式，强调看见动作的全程或瞬间；用动名词 seeing sb leaping 则强调正在进行。</li>
+<li>原文：&quot;I saw a figure leap with great rapidity&quot;</li>
+</ul>
+</li>
+<li><p><strong>in nowise</strong> - 无论如何也（不）</p>
+<ul>
+<li>解释：nowise = no way，古旧书面用法，常与 can/could 连用构成全盘否定。</li>
+<li>原文：&quot;I could in nowise tell&quot;</li>
+</ul>
+</li>
+<li><p><strong>I knew not</strong> - 我不知道</p>
+<ul>
+<li>解释：古体否定语序，否定词 not 直接后置于动词之后而不借助 do；现代英语作 I did not know。</li>
+<li>原文：&quot;more I knew not&quot;</li>
+</ul>
+</li>
+<li><p><strong>bring sb to a stand</strong> - 使某人停住脚步</p>
+<ul>
+<li>解释：固定搭配，stand 在此为名词&quot;停住、站定&quot;，同 come to a stand 表&quot;停止不动&quot;。</li>
+<li>原文：&quot;the terror of this new apparition brought me to a stand&quot;</li>
+</ul>
+</li>
+<li><p><strong>cut off upon both sides</strong> - 两面被切断、进退无路</p>
+<ul>
+<li>解释：cut off 为&quot;切断、隔断&quot;的短语动词；on/upon both sides 表&quot;两侧&quot;，此处指身后与身前都被堵住。</li>
+<li>原文：&quot;I was now, it seemed, cut off upon both sides&quot;</li>
+</ul>
+</li>
+<li><p><strong>prefer A to B</strong> - 宁愿 A 而不愿 B</p>
+<ul>
+<li>解释：prefer 与 to 搭配，不用 than；此处 A、B 为两个 dangers 短语，后一短语带定语从句 that I knew not。</li>
+<li>原文：&quot;I began to prefer the dangers that I knew to those I knew not&quot;</li>
+</ul>
+</li>
+<li><p><strong>less terrible in contrast with</strong> - 相比之下不那么可怕</p>
+<ul>
+<li>解释：less + 形容词构成降级比较；in contrast with/to 为&quot;与……相比&quot;的固定介词短语。</li>
+<li>原文：&quot;Silver himself appeared less terrible in contrast with this creature of the woods&quot;</li>
+</ul>
+</li>
+<li><p><strong>turn on one's heel</strong> - 脚跟一转、回身</p>
+<ul>
+<li>解释：on one's heel 表转身的支点，属固定习语，同 turn on one's toes。</li>
+<li>原文：&quot;I turned on my heel&quot;</li>
+</ul>
+</li>
+<li><p><strong>look over one's shoulder</strong> - 回头看、扭头张望</p>
+<ul>
+<li>解释：over one's shoulder 表&quot;越过肩头&quot;，常与 look、glance 连用，含警觉意味。</li>
+<li>原文：&quot;looking sharply behind me over my shoulder&quot;</li>
+</ul>
+</li>
+<li><p><strong>retrace one's steps</strong> - 原路折返</p>
+<ul>
+<li>解释：retrace 意为&quot;重走、追溯&quot;，steps 指走过的脚步，固定搭配不可换成 way。</li>
+<li>原文：&quot;began to retrace my steps in the direction of the boats&quot;</li>
+</ul>
+</li>
+<li><p><strong>make a wide circuit</strong> - 绕一个大圈</p>
+<ul>
+<li>解释：make a circuit（of）表&quot;绕行一周&quot;，wide 修饰绕行半径，用于包抄。</li>
+<li>原文：&quot;making a wide circuit&quot;</li>
+</ul>
+</li>
+<li><p><strong>head sb off</strong> - 拦住某人去路、抄前拦截</p>
+<ul>
+<li>解释：短语动词，head 作动词表&quot;朝……方向前进&quot;，off 补充&quot;截断&quot;义；亦作&quot;阻止、预先防止&quot;。</li>
+<li>原文：&quot;began to head me off&quot;</li>
+</ul>
+</li>
+<li><p><strong>at any rate</strong> - 无论如何、至少</p>
+<ul>
+<li>解释：插入性副词短语，用于让步后转折，此处表&quot;不管怎样，我已经累了&quot;。</li>
+<li>原文：&quot;I was tired, at any rate&quot;</li>
+</ul>
+</li>
+<li><p><strong>had I been as fresh as when I rose</strong> - 即便我像刚起身时那样精力充沛</p>
+<ul>
+<li>解释：省略 if 的虚拟条件句倒装，把 had 提到主语前；as fresh as 为同级比较，when I rose 为时间状语从句。</li>
+<li>原文：&quot;but had I been as fresh as when I rose&quot;</li>
+</ul>
+</li>
+<li><p><strong>it was in vain for sb to do sth</strong> - 某人做某事是徒劳的</p>
+<ul>
+<li>解释：in vain 为&quot;徒劳&quot;的固定短语；for sb to do 构成不定式复合结构作真正主语，it 为形式主语。</li>
+<li>原文：&quot;I could see it was in vain for me to contend in speed with such an adversary&quot;</li>
+</ul>
+</li>
+<li><p><strong>contend with sb in sth</strong> - 在……方面与某人较量</p>
+<ul>
+<li>解释：contend with 表&quot;与……竞争、抗衡&quot;，in 引出较量项目（此处为 speed）。</li>
+<li>原文：&quot;contend in speed with such an adversary&quot;</li>
+</ul>
+</li>
+<li><p><strong>stooping almost double</strong> - 几乎弯成两折</p>
+<ul>
+<li>解释：stoop 表&quot;弯腰、弓身&quot;，double 为形容词/副词&quot;折叠成两重&quot;，为形象化补语。</li>
+<li>原文：&quot;stooping almost double as it ran&quot;</li>
+</ul>
+</li>
+<li><p><strong>be in doubt about</strong> - 对……有怀疑</p>
+<ul>
+<li>解释：in doubt 为&quot;不确定&quot;的状态短语；no longer 表状态终止，与 be in doubt 构成&quot;不再怀疑&quot;。</li>
+<li>原文：&quot;I could no longer be in doubt about that&quot;</li>
+</ul>
+</li>
+<li><p><strong>be within an ace of doing sth</strong> - 差一点就……、几乎要……</p>
+<ul>
+<li>解释：ace 原指骰子的&quot;一点&quot;，within an ace of 为习语&quot;相差无几、几乎&quot;，多接动名词。</li>
+<li>原文：&quot;I was within an ace of calling for help&quot;</li>
+</ul>
+</li>
+<li><p><strong>call for help</strong> - 呼救</p>
+<ul>
+<li>解释：call for 表&quot;大声呼喊以求&quot;，与 call on（拜访、号召）、call off（取消）区分。</li>
+<li>原文：&quot;within an ace of calling for help&quot;</li>
+</ul>
+</li>
+<li><p><strong>however wild</strong> - 不管多野</p>
+<ul>
+<li>解释：however + 形容词，引导让步状语从句（此处省略主语与 be），相当于 no matter how wild he was。</li>
+<li>原文：&quot;that he was a man, however wild&quot;</li>
+</ul>
+</li>
+<li><p><strong>in proportion</strong> - 相应地、按比例地</p>
+<ul>
+<li>解释：固定短语，表两事物此消彼长；此处指对西尔弗的恐惧随对方&quot;是人&quot;的判断而回升。</li>
+<li>原文：&quot;my fear of Silver began to revive in proportion&quot;</li>
+</ul>
+</li>
+<li><p><strong>cast about for</strong> - 四处设法寻找</p>
+<ul>
+<li>解释：cast about 本义&quot;四处张望、转来转去&quot;，后接 for 引出所求之物，含急切、无头绪的意味。</li>
+<li>原文：&quot;cast about for some method of escape&quot;</li>
+</ul>
+</li>
+<li><p><strong>flash into one's mind</strong> - 闪过某人的脑海</p>
+<ul>
+<li>解释：flash 表&quot;闪现&quot;，into one's mind 为&quot;进入心里&quot;，常与 memory、thought、recollection 搭配。</li>
+<li>原文：&quot;the recollection of my pistol flashed into my mind&quot;</li>
+</ul>
+</li>
+<li><p><strong>set one's face resolutely for</strong> - 断然朝……而去</p>
+<ul>
+<li>解释：set one's face 原指&quot;把脸朝向&quot;，引申为&quot;下定决心、决意前往&quot;，后可接 for/to/towards。</li>
+<li>原文：&quot;I set my face resolutely for this man of the island&quot;</li>
+</ul>
+</li>
+<li><p><strong>throw oneself on one's knees</strong> - 双膝跪下</p>
+<ul>
+<li>解释：throw oneself + 介词短语，表猛然做出某一姿势；on one's knees 为固定姿势短语。</li>
+<li>原文：&quot;threw himself on his knees&quot;</li>
+</ul>
+</li>
+<li><p><strong>hold out one's clasped hands in supplication</strong> - 伸出合十的双手哀求</p>
+<ul>
+<li>解释：hold out 表&quot;伸出、递出&quot;；in supplication 为&quot;以哀求的姿态&quot;，介词短语作方式状语。</li>
+<li>原文：&quot;held out his clasped hands in supplication&quot;</li>
+</ul>
+</li>
+</ul>
+<h2>3. 中文释义 <a id="h-4"></a></h2>
+<p>山坡这一侧又陡又多石，一股砾石被冲落下来，哗啦啦地弹跳着穿过林子。我的眼睛本能地朝那个方向转去，只见一个身影飞快地窜到一棵松树后面。那是什么，是熊，是人，还是猴子，我无论如何也说不清。它看上去黑糊糊、毛蓬蓬的；别的我就不知道了。可这新出现的怪物带来的恐惧，让我站住了脚。</p>
+<p>这下我似乎两面都被切断了：身后是那些杀人凶手，面前是这个潜伏着的说不清的东西。我立刻开始觉得，已知的危险总比未知的好些。跟这林中怪物一比，连西尔弗本人也不那么可怕了；我脚跟一转，一边扭头朝身后留神张望，一边顺着回小船的方向原路往回走。</p>
+<p>那身影立刻又出现了，绕了个大圈，开始拦住我的去路。反正我已经累了；可即便我像刚起身时那样精神，我也看得出，跟这样的对手比脚力是白费力气。那东西在树干之间像鹿一样穿来穿去，用两条腿像人一样地跑，却又跟我见过的任何人都不一样：跑起来几乎弯成两折。可它确实是个人！这一点我再也不怀疑了。</p>
+<p>我开始想起听说过的吃人番。我差一点就要喊救命。但只消想到他是个人，不管多野，我心里便稍稍安定下来，而对西尔弗的恐惧也随之回升。于是我站住不动，盘算着逃走的办法；正这么想着，手枪的影子忽然闪过我的脑海。一想到自己并非手无寸铁，勇气又在我心里燃起来；我下定决心要面对这个岛上的人，快步朝他走去。</p>
+<p>这时他已经藏到另一棵树干后面，不过他一定一直紧紧盯着我，因为我一朝他的方向挪动，他就又出现了，还迈出一步迎上来。接着他迟疑了一下，退了回去，又上前来，最后——让我惊奇又惶惑——他双膝跪下，伸出合十的双手向我哀求。</p>
+<p>看到这里，我又一次停住了。</p>
+<h2>4. 人名、地名、缩写词 <a id="h-5"></a></h2>
+<ul>
+<li><p><strong>Silver</strong> [ˈsɪlvə]</p>
+<ul>
+<li>长约翰·西尔弗（Long John Silver），一艘帆船上叛变海盗的头目，独腿、持拐，在海盗与水手中威名极盛；此处叙述者以他为衡量恐惧的标尺。</li>
+</ul>
+</li>
+<li><p><strong>the island</strong> [ði ˈaɪlənd]</p>
+<ul>
+<li>藏宝的荒岛（即书名所指的&quot;金银岛&quot;），叙述者此刻正被海盗弃置或逃离于岛上。</li>
+</ul>
+</li>
+</ul>
+<p>文中&quot;the murderers&quot;指叛变后追杀叙述者的海盗同伙，&quot;this man of the island&quot;即后文揭示的本·冈恩，二者均为指代性描述，非专名。</p>
+<h2>5. 时间、年代及发音 <a id="h-6"></a></h2>
+<ul>
+<li><strong>as when I rose</strong> [əz wen aɪ rəʊz]<ul>
+<li>指当日清晨起身之时，用以比较体力状态，属相对时间，不指向具体日期。</li>
+</ul>
+</li>
+</ul>
+<h2>1. 英音音标 <a id="h-7"></a></h2>
+<p>"Who are you?" I <ruby>asked<rt>[ɑːskt]</rt></ruby>.</p>
+
+<p><ruby>"Ben<rt>[ben]</rt></ruby> <ruby>Gunn<rt>[ɡʌn]</rt></ruby>," he <ruby>answered<rt>[ˈɑːnsəd]</rt></ruby>, and his <ruby>voice<rt>[vɔɪs]</rt></ruby> <ruby>sounded<rt>[ˈsaʊndɪd]</rt></ruby> <ruby>hoarse<rt>[hɔːs]</rt></ruby> and <ruby>awkward<rt>[ˈɔːkwəd]</rt></ruby>, like a <ruby>rusty<rt>[ˈrʌsti]</rt></ruby> <ruby>lock<rt>[lɒk]</rt></ruby>. "I'm <ruby>poor<rt>[pɔː]</rt></ruby> Ben Gunn, I am; and I haven't <ruby>spoke<rt>[spəʊk]</rt></ruby> with a <ruby>Christian<rt>[ˈkrɪstʃən]</rt></ruby> these three <ruby>years<rt>[jɪəz]</rt></ruby>."</p>
+
+<p>I could now see that he was a <ruby>white<rt>[waɪt]</rt></ruby> man like myself, and that his <ruby>features<rt>[ˈfiːtʃəz]</rt></ruby> were <ruby>even<rt>[ˈiːvn]</rt></ruby> <ruby>pleasing<rt>[ˈpliːzɪŋ]</rt></ruby>. His <ruby>skin<rt>[skɪn]</rt></ruby>, <ruby>wherever<rt>[weərˈevə]</rt></ruby> it was <ruby>exposed<rt>[ɪkˈspəʊzd]</rt></ruby>, was <ruby>burned<rt>[bɜːnd]</rt></ruby> by the <ruby>sun<rt>[sʌn]</rt></ruby>; even his <ruby>lips<rt>[lɪps]</rt></ruby> were <ruby>black<rt>[blæk]</rt></ruby>, and his <ruby>fair<rt>[feə]</rt></ruby> <ruby>eyes<rt>[aɪz]</rt></ruby> <ruby>looked<rt>[lʊkt]</rt></ruby> <ruby>quite<rt>[kwaɪt]</rt></ruby> <ruby>startling<rt>[ˈstɑːtlɪŋ]</rt></ruby> in so <ruby>dark<rt>[dɑːk]</rt></ruby> a <ruby>face<rt>[feɪs]</rt></ruby>. Of all the <ruby>beggar-men<rt>[ˈbeɡəmen]</rt></ruby> that I had <ruby>seen<rt>[siːn]</rt></ruby> or <ruby>fancied<rt>[ˈfænsid]</rt></ruby>, he was the <ruby>chief<rt>[tʃiːf]</rt></ruby> for <ruby>raggedness<rt>[ˈræɡɪdnəs]</rt></ruby>. He was <ruby>clothed<rt>[kləʊðd]</rt></ruby> with <ruby>tatters<rt>[ˈtætəz]</rt></ruby> of <ruby>old<rt>[əʊld]</rt></ruby> <ruby>ships'<rt>[ʃɪps]</rt></ruby> <ruby>canvas<rt>[ˈkænvəs]</rt></ruby> and old <ruby>sea-cloth<rt>[ˈsiːklɒθ]</rt></ruby>, and this <ruby>extraordinary<rt>[ɪkˈstrɔːdnri]</rt></ruby> <ruby>patchwork<rt>[ˈpætʃwɜːk]</rt></ruby> was all <ruby>held<rt>[held]</rt></ruby> <ruby>together<rt>[təˈɡeðə]</rt></ruby> by a <ruby>system<rt>[ˈsɪstəm]</rt></ruby> of the <ruby>most<rt>[məʊst]</rt></ruby> <ruby>various<rt>[ˈveəriəs]</rt></ruby> and <ruby>incongruous<rt>[ɪnˈkɒŋɡruəs]</rt></ruby> <ruby>fastenings<rt>[ˈfɑːsnɪŋz]</rt></ruby>, <ruby>brass<rt>[brɑːs]</rt></ruby> <ruby>buttons<rt>[ˈbʌtnz]</rt></ruby>, <ruby>bits<rt>[bɪts]</rt></ruby> of <ruby>stick<rt>[stɪk]</rt></ruby>, and <ruby>loops<rt>[luːps]</rt></ruby> of <ruby>tarry<rt>[ˈtɑːri]</rt></ruby> <ruby>gaskin<rt>[ˈɡæskɪn]</rt></ruby>. About his <ruby>waist<rt>[weɪst]</rt></ruby> he <ruby>wore<rt>[wɔː]</rt></ruby> an old <ruby>brass-buckled<rt>[ˌbrɑːsˈbʌkld]</rt></ruby> <ruby>leather<rt>[ˈleðə]</rt></ruby> <ruby>belt<rt>[belt]</rt></ruby>, which was the one <ruby>thing<rt>[θɪŋ]</rt></ruby> <ruby>solid<rt>[ˈsɒlɪd]</rt></ruby> in his <ruby>whole<rt>[həʊl]</rt></ruby> <ruby>accouterment<rt>[əˈkuːtəmənt]</rt></ruby>.</p>
+
+<p>"Three years!" I <ruby>cried<rt>[kraɪd]</rt></ruby>. "Were you <ruby>shipwrecked<rt>[ˈʃɪprekt]</rt></ruby>?"</p>
+
+<p><ruby>"Nay<rt>[neɪ]</rt></ruby>, <ruby>mate<rt>[meɪt]</rt></ruby>," <ruby>said<rt>[sed]</rt></ruby> he, <ruby>"marooned<rt>[məˈruːnd]</rt></ruby>."</p>
+
+<p>I had <ruby>heard<rt>[hɜːd]</rt></ruby> the <ruby>word<rt>[wɜːd]</rt></ruby> and I <ruby>knew<rt>[njuː]</rt></ruby> it <ruby>stood<rt>[stʊd]</rt></ruby> for a <ruby>horrible<rt>[ˈhɒrəbl]</rt></ruby> <ruby>kind<rt>[kaɪnd]</rt></ruby> of <ruby>punishment<rt>[ˈpʌnɪʃmənt]</rt></ruby> <ruby>common<rt>[ˈkɒmən]</rt></ruby> <ruby>enough<rt>[ɪˈnʌf]</rt></ruby> among the <ruby>buccaneers<rt>[ˌbʌkəˈnɪəz]</rt></ruby>, in which the <ruby>offender<rt>[əˈfendə]</rt></ruby> is <ruby>put<rt>[pʊt]</rt></ruby> <ruby>ashore<rt>[əˈʃɔː]</rt></ruby> with a <ruby>little<rt>[ˈlɪtl]</rt></ruby> <ruby>powder<rt>[ˈpaʊdə]</rt></ruby> and <ruby>shot<rt>[ʃɒt]</rt></ruby> and <ruby>left<rt>[left]</rt></ruby> behind on some <ruby>desolate<rt>[ˈdesələt]</rt></ruby> and <ruby>distant<rt>[ˈdɪstənt]</rt></ruby> <ruby>island<rt>[ˈaɪlənd]</rt></ruby>.</p>
+
+<p>"Marooned three years <ruby>agone<rt>[əˈɡɒn]</rt></ruby>," he <ruby>continued<rt>[kənˈtɪnjuːd]</rt></ruby>, "and <ruby>lived<rt>[lɪvd]</rt></ruby> on <ruby>goats<rt>[ɡəʊts]</rt></ruby> since <ruby>then<rt>[ðen]</rt></ruby>, and <ruby>berries<rt>[ˈberiz]</rt></ruby> and <ruby>oysters<rt>[ˈɔɪstəz]</rt></ruby>. Wherever a <ruby>man<rt>[mæn]</rt></ruby> is, <ruby>says<rt>[sez]</rt></ruby> I, a man can <ruby>do<rt>[duː]</rt></ruby> for himself. But, mate, my <ruby>heart<rt>[hɑːt]</rt></ruby> is <ruby>sore<rt>[sɔː]</rt></ruby> for Christian <ruby>diet<rt>[ˈdaɪət]</rt></ruby>. You <ruby>mightn't<rt>[ˈmaɪtnt]</rt></ruby> <ruby>happen<rt>[ˈhæpən]</rt></ruby> to have a <ruby>piece<rt>[piːs]</rt></ruby> of <ruby>cheese<rt>[tʃiːz]</rt></ruby> about you, now? No? <ruby>Well<rt>[wel]</rt></ruby>, many's the <ruby>long<rt>[lɒŋ]</rt></ruby> <ruby>night<rt>[naɪt]</rt></ruby> I've <ruby>dreamed<rt>[driːmd]</rt></ruby> of <ruby>cheese—toasted<rt>[ˈtəʊstɪd]</rt></ruby>, <ruby>mostly<rt>[ˈməʊstli]</rt></ruby>— and <ruby>woke<rt>[wəʊk]</rt></ruby> up <ruby>again<rt>[əˈɡen]</rt></ruby>, and <ruby>here<rt>[hiə]</rt></ruby> I were."</p>
+
+<p>"If <ruby>ever<rt>[ˈevə]</rt></ruby> I can <ruby>get<rt>[ɡet]</rt></ruby> <ruby>aboard<rt>[əˈbɔːd]</rt></ruby> again," said I, "you shall have cheese by the <ruby>stone<rt>[stəʊn]</rt></ruby>."</p>
+
+<p>All this <ruby>time<rt>[taɪm]</rt></ruby> he had been <ruby>feeling<rt>[ˈfiːlɪŋ]</rt></ruby> the <ruby>stuff<rt>[stʌf]</rt></ruby> of my <ruby>jacket<rt>[ˈdʒækɪt]</rt></ruby>, <ruby>smoothing<rt>[ˈsmuːðɪŋ]</rt></ruby> my <ruby>hands<rt>[hændz]</rt></ruby>, <ruby>looking<rt>[ˈlʊkɪŋ]</rt></ruby> at my <ruby>boots<rt>[buːts]</rt></ruby>, and <ruby>generally<rt>[ˈdʒenərəli]</rt></ruby>, in the <ruby>intervals<rt>[ˈɪntəvlz]</rt></ruby> of his <ruby>speech<rt>[spiːtʃ]</rt></ruby>, <ruby>showing<rt>[ˈʃəʊɪŋ]</rt></ruby> a <ruby>childish<rt>[ˈtʃaɪldɪʃ]</rt></ruby> <ruby>pleasure<rt>[ˈpleʒə]</rt></ruby> in the <ruby>presence<rt>[ˈprezns]</rt></ruby> of a <ruby>fellow-creature<rt>[ˈfeləʊˌkriːtʃə]</rt></ruby>. But at my <ruby>last<rt>[lɑːst]</rt></ruby> <ruby>words<rt>[wɜːdz]</rt></ruby> he <ruby>perked<rt>[pɜːkt]</rt></ruby> up into a kind of <ruby>startled<rt>[ˈstɑːtld]</rt></ruby> <ruby>slyness<rt>[ˈslaɪnəs]</rt></ruby>.</p>
+
+<p>"If ever you get aboard again, says you?" he <ruby>repeated<rt>[rɪˈpiːtɪd]</rt></ruby>. "Why, now, who's to <ruby>hinder<rt>[ˈhɪndə]</rt></ruby> you?"</p>
+
+<p>"Not you, I <ruby>know<rt>[nəʊ]</rt></ruby>," was my <ruby>reply<rt>[rɪˈplaɪ]</rt></ruby>.</p>
+
+<h2>2. 固定搭配、固定用法及特殊语法 <a id="h-8"></a></h2>
+<ul>
+<li><p><strong>sound + 形容词</strong> - 听起来……</p>
+<ul>
+<li>解释：sound 作系动词，后接形容词描述声音给人的印象，同 hear/listen 只表动作不同。</li>
+<li>原文：&quot;his voice sounded hoarse and awkward, like a rusty lock&quot;</li>
+</ul>
+</li>
+<li><p><strong>like a rusty lock</strong> - 像一把锈住的锁</p>
+<ul>
+<li>解释：明喻，like + 名词短语；rusty 由&quot;生锈的&quot;引申为&quot;干涩、不灵活的&quot;，常形容嗓音或机械。</li>
+<li>原文：&quot;like a rusty lock&quot;</li>
+</ul>
+</li>
+<li><p><strong>haven't spoke with a Christian these three years</strong> - 这三年没跟一个文明人说过话</p>
+<ul>
+<li>解释：口语、方言色彩的非标准结构：have + 过去分词处误作过去式 spoke；&quot;these three years&quot; 与现在完成时连用，表示持续到现在的整段时间，标准表达为 for the last three years。</li>
+<li>原文：&quot;and I haven't spoke with a Christian these three years&quot;</li>
+</ul>
+</li>
+<li><p><strong>even pleasing</strong> - 甚至还算讨喜</p>
+<ul>
+<li>解释：even 修饰形容词，表示&quot;比预期还要……&quot;，用于让步性的评价；前文&quot;a white man like myself&quot;给出预期下限。</li>
+<li>原文：&quot;his features were even pleasing&quot;</li>
+</ul>
+</li>
+<li><p><strong>wherever it was exposed</strong> - 凡是露出来的地方</p>
+<ul>
+<li>解释：wherever 引导让步/条件性的地点状语从句，相当于 in any place where，主句用一般过去时表示长期状态。</li>
+<li>原文：&quot;His skin, wherever it was exposed, was burned by the sun&quot;</li>
+</ul>
+</li>
+<li><p><strong>the chief for + 名词</strong> - 在……方面数第一</p>
+<ul>
+<li>解释：chief 在此为名词&quot;首领、头一号&quot;，介词 for 引出比较的方面（同类中居首）。</li>
+<li>原文：&quot;he was the chief for raggedness&quot;</li>
+</ul>
+</li>
+<li><p><strong>be clothed with</strong> - 身上裹着</p>
+<ul>
+<li>解释：be clothed in/with + 衣物，书面语色彩，比 wear 更强调&quot;被覆盖&quot;的状态；用 with 时后接材料、破片等。</li>
+<li>原文：&quot;He was clothed with tatters of old ships' canvas&quot;</li>
+</ul>
+</li>
+<li><p><strong>hold together by</strong> - 靠……连在一起</p>
+<ul>
+<li>解释：hold together 为不及物短语&quot;不散开&quot;，被动语态后由 by 引出连接手段。</li>
+<li>原文：&quot;this extraordinary patchwork was all held together by a system of ... fastenings&quot;</li>
+</ul>
+</li>
+<li><p><strong>the one thing solid</strong> - 唯一结实的东西</p>
+<ul>
+<li>解释：thing、something、anything、nothing 等不定代词由形容词后置修饰，故 solid 置于名词之后。</li>
+<li>原文：&quot;which was the one thing solid in his whole accouterment&quot;</li>
+</ul>
+</li>
+<li><p><strong>stand for</strong> - 表示，代表</p>
+<ul>
+<li>解释：短语动词，后可接名词或动名词；亦作&quot;主张、容忍&quot;解，此处取&quot;指称含义&quot;义。</li>
+<li>原文：&quot;I knew it stood for a horrible kind of punishment&quot;</li>
+</ul>
+</li>
+<li><p><strong>be put ashore / be left behind</strong> - 被送上岸／被丢下</p>
+<ul>
+<li>解释：put sb ashore 的被动形式， ashore 为表方向的老式副词；left behind 为 leave behind 的被动，表&quot;弃置不顾&quot;。</li>
+<li>原文：&quot;the offender is put ashore with a little powder and shot and left behind&quot;</li>
+</ul>
+</li>
+<li><p><strong>do for himself</strong> - 自己养活自己、自己想办法</p>
+<ul>
+<li>解释：do for sb 意为&quot;为某人料理、供养&quot;，反身代词作宾语，是口语中&quot;自力更生&quot;的固定说法。</li>
+<li>原文：&quot;a man can do for himself&quot;</li>
+</ul>
+</li>
+<li><p><strong>my heart is sore for</strong> - 心里馋得慌、急于想要</p>
+<ul>
+<li>解释：sore 本义&quot;疼痛的&quot;，be sore for/at 引申为&quot;为……难受、渴望&quot;，多见于古语与方言。</li>
+<li>原文：&quot;my heart is sore for Christian diet&quot;</li>
+</ul>
+</li>
+<li><p><strong>mightn't happen to have</strong> - 也许碰巧带着……吧</p>
+<ul>
+<li>解释：might not + happen to do，用双重弱化使请求显得委婉试探；句末 now 为口语缓冲词。</li>
+<li>原文：&quot;You mightn't happen to have a piece of cheese about you, now?&quot;</li>
+</ul>
+</li>
+<li><p><strong>many's the + 单数名词</strong> - 多少个……啊</p>
+<ul>
+<li>解释：固定倒装句式（many is the time/night...），谓语用单数，表&quot;有许多次&quot;，文学与口语中均见。</li>
+<li>原文：&quot;many's the long night I've dreamed of cheese&quot;</li>
+</ul>
+</li>
+<li><p><strong>by the + 计量名词</strong> - 按……计、论……卖</p>
+<ul>
+<li>解释：by the pound/stone/dozen 表示计量单位；stone 为英制重量单位（约 6.35 公斤），此处戏言&quot;整块整块地给&quot;。</li>
+<li>原文：&quot;you shall have cheese by the stone&quot;</li>
+</ul>
+</li>
+<li><p><strong>who's to hinder you</strong> - 谁拦得住你</p>
+<ul>
+<li>解释：be to do 结构用于疑问句，表&quot;该由谁、谁能够&quot;，带反问语气。</li>
+<li>原文：&quot;Why, now, who's to hinder you?&quot;</li>
+</ul>
+</li>
+</ul>
+<h2>3. 中文释义 <a id="h-9"></a></h2>
+<p>“你是谁？”我问。</p>
+<p>“本·冈恩，”他答道。他的声音沙哑而艰涩，像一把锈住的锁。“我就是可怜的本·冈恩，没错，我这三年没跟一个文明人说过话。”</p>
+<p>这时我看清了，他是个白人，跟我一样，五官甚至还算讨喜。他身上凡是露出来的皮肤都被太阳晒得黝黑；连嘴唇都是黑的，那双浅色的眼睛嵌在这样一张黑脸上，显得格外惊人。我见过或想象过的乞丐汉中，论衣衫褴褛，他要算头一个。他身上裹着旧船帆和旧船布的破片，这件离奇的拼凑之物，全靠一堆五花八门、极不相称的东西拴在一起：铜扣子、小木棍、涂了焦油的绳索环。腰间系一条旧皮带，铜扣已经发暗，这是他全身上下唯一结实的东西。</p>
+<p>“三年！”我叫道，“你是遇了船难？”</p>
+<p>“不，伙计，”他说，“是被放逐的。”</p>
+<p>我听过这个词，知道它指的是海盗中间相当常见的一种可怕刑罚：把犯事的人连同一小份火药和枪弹送到岸上，丢在某个荒凉偏远的岛上。</p>
+<p>“被丢在荒岛上三年了，”他接着说，“这以后就靠山羊、浆果和牡蛎过活。我常说，人不管在哪儿，总能自己对付过去。可是，伙计，我这心里馋得难受，就想吃口文明人的饭食。你身上碰巧带着一块奶酪吗？没有？唉，多少个漫漫长夜我梦见奶酪——多半是烤过的——醒来还在这儿。”</p>
+<p>“只要我能再上船，”我说，“奶酪管你吃，整块整块地给。”</p>
+<p>这期间他一直摸我上衣的料子，抚我的手，端详我的靴子，在他说话的间隙里，总体上流露出一种孩子气的欢喜，因为眼前有个同类。可听了我最后那句话，他忽然警觉起来，露出一副受惊似的狡黠神情。</p>
+<p>“只要你能再上船，你是这么说的？”他重复道，“咦，那么，谁拦得住你？”</p>
+<p>“反正不是你，我知道，”我答道。</p>
+<h2>4. 人名、地名、缩写词 <a id="h-10"></a></h2>
+<ul>
+<li><p><strong>Ben Gunn</strong> [ben ɡʌn]</p>
+<ul>
+<li>《金银岛》中被同伴弃于荒岛三年的水手，后与吉姆·霍金斯相遇；文中&quot;poor Ben Gunn&quot;是其自称。</li>
+</ul>
+</li>
+<li><p><strong>Christian</strong> [ˈkrɪstʃən]</p>
+<ul>
+<li>基督徒；在海盗与流落荒岛者的口中转指&quot;文明人、有正常饮食起居的人&quot;，与&quot;吃山羊、牡蛎&quot;的野蛮处境相对。</li>
+</ul>
+</li>
+<li><p><strong>buccaneers</strong> [ˌbʌkəˈnɪəz]</p>
+<ul>
+<li>原指 17 世纪西印度群岛一带劫掠西班牙船只的海盗，此处泛指海盗。</li>
+</ul>
+</li>
+</ul>
+<h2>5. 时间、年代及发音 <a id="h-11"></a></h2>
+<ul>
+<li><p><strong>these three years</strong> [ðiːz θriː jɪəz]</p>
+<ul>
+<li>指本·冈恩被放逐荒岛至今的整段三年，与现在完成时连用，强调持续到现在。</li>
+</ul>
+</li>
+<li><p><strong>three years agone</strong> [θriː jɪəz əˈɡɒn]</p>
+<ul>
+<li>agone 为 ago 的古体/方言写法，&quot;三年前&quot;；此处指被放逐那一刻，与上句&quot;这三年&quot;首尾相合。</li>
+</ul>
+</li>
+</ul>
+<h2>1. 英音音标 <a id="h-12"></a></h2>
+<p>"And <ruby>right<rt>[raɪt]</rt></ruby> you was," he <ruby>cried<rt>[kraɪd]</rt></ruby>. "Now you—what do you <ruby>call<rt>[kɔːl]</rt></ruby> yourself, <ruby>mate<rt>[meɪt]</rt></ruby>?"</p>
+
+<p>"Jim," I <ruby>told<rt>[təʊld]</rt></ruby> him.</p>
+
+<p>"Jim, Jim," <ruby>says<rt>[sez]</rt></ruby> he, <ruby>quite<rt>[kwaɪt]</rt></ruby> <ruby>pleased<rt>[pliːzd]</rt></ruby>, <ruby>apparently<rt>[əˈpærəntli]</rt></ruby>. "Well, now, Jim, I've <ruby>lived<rt>[lɪvd]</rt></ruby> that <ruby>rough<rt>[rʌf]</rt></ruby> as you'd be <ruby>ashamed<rt>[əˈʃeɪmd]</rt></ruby> to <ruby>hear<rt>[hiə]</rt></ruby> of. Now, for <ruby>instance<rt>[ˈɪnstəns]</rt></ruby>, you wouldn't <ruby>think<rt>[θɪŋk]</rt></ruby> I had had a <ruby>pious<rt>[ˈpaɪəs]</rt></ruby> <ruby>mother<rt>[ˈmʌðə]</rt></ruby>—to <ruby>look<rt>[lʊk]</rt></ruby> at me?" he <ruby>asked<rt>[ɑːskt]</rt></ruby>.</p>
+
+<p>"Why, no, not in <ruby>particular<rt>[pəˈtɪkjələ]</rt></ruby>," I <ruby>answered<rt>[ˈɑːnsəd]</rt></ruby>.</p>
+
+<p>"Ah, well," <ruby>said<rt>[sed]</rt></ruby> he, "but I <ruby>had—remarkable<rt>[rɪˈmɑːkəbl]</rt></ruby> pious. And I was a <ruby>civil<rt>[ˈsɪvl]</rt></ruby>, pious <ruby>boy<rt>[bɔɪ]</rt></ruby>, and could <ruby>rattle<rt>[ˈrætl]</rt></ruby> off my <ruby>catechism<rt>[ˈkætəkɪzəm]</rt></ruby> that <ruby>fast<rt>[fɑːst]</rt></ruby> as you couldn't <ruby>tell<rt>[tel]</rt></ruby> one <ruby>word<rt>[wɜːd]</rt></ruby> from another.</p>
+
+<p>And here's what it <ruby>come<rt>[kʌm]</rt></ruby> to, Jim, and it <ruby>begun<rt>[bɪˈɡʌn]</rt></ruby> with <ruby>chuck-farthen<rt>[ˈtʃʌkˌfɑːðən]</rt></ruby> on the <ruby>blessed<rt>[ˈblesɪd]</rt></ruby> <ruby>gravestones<rt>[ˈɡreɪvstəʊnz]</rt></ruby>! That's what it begun with, but it <ruby>went<rt>[went]</rt></ruby> <ruby>further<rt>[ˈfɜːðə]</rt></ruby>'n that, and so my mother told me, and <ruby>predicked<rt>[prɪˈdɪktɪd]</rt></ruby> the <ruby>whole<rt>[həʊl]</rt></ruby>, she did, the pious <ruby>woman<rt>[ˈwʊmən]</rt></ruby>. But it were <ruby>Providence<rt>[ˈprɒvɪdəns]</rt></ruby> that <ruby>put<rt>[pʊt]</rt></ruby> me here. I've <ruby>thought<rt>[θɔːt]</rt></ruby> it all out in this here <ruby>lonely<rt>[ˈləʊnli]</rt></ruby> <ruby>island<rt>[ˈaɪlənd]</rt></ruby> and I'm <ruby>back<rt>[bæk]</rt></ruby> on <ruby>piety<rt>[ˈpaɪəti]</rt></ruby>.</p>
+
+<p>You can't <ruby>catch<rt>[kætʃ]</rt></ruby> me <ruby>tasting<rt>[ˈteɪstɪŋ]</rt></ruby> <ruby>rum<rt>[rʌm]</rt></ruby> so <ruby>much<rt>[mʌtʃ]</rt></ruby>, but just a <ruby>thimbleful<rt>[ˈθɪmblfʊl]</rt></ruby> for <ruby>luck<rt>[lʌk]</rt></ruby>, of <ruby>course<rt>[kɔːs]</rt></ruby>, the <ruby>first<rt>[fɜːst]</rt></ruby> <ruby>chance<rt>[tʃɑːns]</rt></ruby> I have. I'm <ruby>bound<rt>[baʊnd]</rt></ruby> I'll be <ruby>good<rt>[ɡʊd]</rt></ruby>, and I <ruby>see<rt>[siː]</rt></ruby> the <ruby>way<rt>[weɪ]</rt></ruby> to. And, <ruby>Jim"—looking<rt>[ˈlʊkɪŋ]</rt></ruby> all <ruby>round<rt>[raʊnd]</rt></ruby> him and <ruby>lowering<rt>[ˈləʊərɪŋ]</rt></ruby> his <ruby>voice<rt>[vɔɪs]</rt></ruby> to a <ruby>whisper<rt>[ˈwɪspə]</rt></ruby>—"I'm <ruby>rich<rt>[rɪtʃ]</rt></ruby>."</p>
+
+<p>I now <ruby>felt<rt>[felt]</rt></ruby> <ruby>sure<rt>[ʃɔː]</rt></ruby> that the <ruby>poor<rt>[pɔː]</rt></ruby> <ruby>fellow<rt>[ˈfeləʊ]</rt></ruby> had <ruby>gone<rt>[ɡɒn]</rt></ruby> <ruby>crazy<rt>[ˈkreɪzi]</rt></ruby> in his <ruby>solitude<rt>[ˈsɒlɪtjuːd]</rt></ruby>, and I <ruby>suppose<rt>[səˈpəʊz]</rt></ruby> I must have <ruby>shown<rt>[ʃəʊn]</rt></ruby> the <ruby>feeling<rt>[ˈfiːlɪŋ]</rt></ruby> in my <ruby>face<rt>[feɪs]</rt></ruby>, for he <ruby>repeated<rt>[rɪˈpiːtɪd]</rt></ruby> the <ruby>statement<rt>[ˈsteɪtmənt]</rt></ruby> <ruby>hotly<rt>[ˈhɒtli]</rt></ruby>: "Rich! rich! I says. And I'll tell you what, I'll <ruby>make<rt>[meɪk]</rt></ruby> a man of you, Jim. Ah, Jim, you'll <ruby>bless<rt>[bles]</rt></ruby> your <ruby>stars<rt>[stɑːz]</rt></ruby>, you will, you was the first that <ruby>found<rt>[faʊnd]</rt></ruby> me!"</p>
+
+<p>And at this there <ruby>came<rt>[keɪm]</rt></ruby> <ruby>suddenly<rt>[ˈsʌdənli]</rt></ruby> a <ruby>lowering<rt>[ˈlaʊərɪŋ]</rt></ruby> <ruby>shadow<rt>[ˈʃædəʊ]</rt></ruby> over his face and he <ruby>tightened<rt>[ˈtaɪtnd]</rt></ruby> his <ruby>grasp<rt>[ɡrɑːsp]</rt></ruby> upon my <ruby>hand<rt>[hænd]</rt></ruby> and <ruby>raised<rt>[reɪzd]</rt></ruby> a <ruby>forefinger<rt>[ˈfɔːfɪŋɡə]</rt></ruby> <ruby>threateningly<rt>[ˈθretnɪŋli]</rt></ruby> before my <ruby>eyes<rt>[aɪz]</rt></ruby>.</p>
+
+<p>"Now, Jim, you tell me <ruby>true<rt>[truː]</rt></ruby>; that ain't <ruby>Flint<rt>[flɪnt]</rt></ruby>'s <ruby>ship<rt>[ʃɪp]</rt></ruby>?" he asked.</p>
+
+<p>At this I had a <ruby>happy<rt>[ˈhæpi]</rt></ruby> <ruby>inspiration<rt>[ˌɪnspəˈreɪʃn]</rt></ruby>. I began to <ruby>believe<rt>[bɪˈliːv]</rt></ruby> that I had found an <ruby>ally<rt>[ˈælaɪ]</rt></ruby> and I answered him at <ruby>once<rt>[wʌns]</rt></ruby>.</p>
+
+<p>"It's not Flint's ship and Flint is <ruby>dead<rt>[ded]</rt></ruby>, but I'll tell you true, as you <ruby>ask<rt>[ɑːsk]</rt></ruby> me—there are some of Flint's <ruby>hands<rt>[hændz]</rt></ruby> <ruby>aboard<rt>[əˈbɔːd]</rt></ruby>; <ruby>worse<rt>[wɜːs]</rt></ruby> luck for the <ruby>rest<rt>[rest]</rt></ruby> of us."</p>
+
+<p>"Not a man—with <ruby>one—leg<rt>[leɡ]</rt></ruby>?" he <ruby>gasped<rt>[ɡɑːspt]</rt></ruby>.</p>
+
+<p><ruby>"Silver<rt>[ˈsɪlvə]</rt></ruby>?" I asked.</p>
+
+<p>"Ah, Silver!" says he, "that were his <ruby>name<rt>[neɪm]</rt></ruby>."</p>
+
+<h2>2. 固定搭配、固定用法及特殊语法 <a id="h-13"></a></h2>
+<ul>
+<li><p><strong>right you was</strong> - 你说得对</p>
+<ul>
+<li>解释：right 作表语形容词&quot;正确的&quot;，句子用方言语序把表语前置（应为 you was right）；was 与 you 搭配属非标准用法，是水手口语特征。</li>
+<li>原文：&quot;And right you was,&quot; he cried.</li>
+</ul>
+</li>
+<li><p><strong>what do you call yourself</strong> - 你叫什么名字</p>
+<ul>
+<li>解释：call oneself + 名字，问姓名时的口语说法，比 What's your name 更随意。</li>
+<li>原文：&quot;Now you—what do you call yourself, mate?&quot;</li>
+</ul>
+</li>
+<li><p><strong>live rough</strong> - 过得苦、露宿风餐</p>
+<ul>
+<li>解释：live + 形容词表生活方式，rough 指&quot;粗陋、艰苦无定所&quot;，英式口语常见。</li>
+<li>原文：&quot;I've lived that rough as you'd be ashamed to hear of&quot;</li>
+</ul>
+</li>
+<li><p><strong>that rough as</strong> - 苦得（你听了都要脸红）</p>
+<ul>
+<li>解释：方言中 that 兼作程度副词（= so），并把 so...that 换成 so...as，构成&quot;如此……以致&quot;的变体结构。</li>
+<li>原文：&quot;I've lived that rough as you'd be ashamed to hear of&quot;</li>
+</ul>
+</li>
+<li><p><strong>not in particular</strong> - 也不见得、不算特别</p>
+<ul>
+<li>解释：in particular 表&quot;尤其、特别&quot;，否定式用作含糊的否认，相当于 not especially。</li>
+<li>原文：&quot;Why, no, not in particular,&quot; I answered.</li>
+</ul>
+</li>
+<li><p><strong>rattle off</strong> - 一口气背出、飞快说出</p>
+<ul>
+<li>解释：短语动词，指不加思索地快速念出一长串内容，常接 list、names、prayer 等。</li>
+<li>原文：&quot;could rattle off my catechism&quot;</li>
+</ul>
+</li>
+<li><p><strong>that fast as you couldn't tell one word from another</strong> - 快得你一个字都分不清</p>
+<ul>
+<li>解释：方言 so...as 结构再次出现；tell A from B 为&quot;分辨 A 与 B&quot;的固定搭配。</li>
+<li>原文：&quot;could rattle off my catechism that fast as you couldn't tell one word from another&quot;</li>
+</ul>
+</li>
+<li><p><strong>chuck-farthen</strong> - 掷钱游戏</p>
+<ul>
+<li>解释：英国方言名，即 pitch-and-toss，把硬币掷向墙或线，比谁落点更近，常在街头、墓地边玩耍。</li>
+<li>原文：&quot;it begun with chuck-farthen on the blessed gravestones&quot;</li>
+</ul>
+</li>
+<li><p><strong>it come to / it begun</strong> - 事情落到……地步／起于</p>
+<ul>
+<li>解释：come to 表&quot;发展到（某种结局）&quot;；此处动词用原形或过去分词代替过去式（come、begun），是水手与乡下人的非标准时态。</li>
+<li>原文：&quot;And here's what it come to, Jim, and it begun with chuck-farthen&quot;</li>
+</ul>
+</li>
+<li><p><strong>further'n that</strong> - 还不止于此</p>
+<ul>
+<li>解释：further than that 的口语缩略，than 弱读作 'n；表程度更进一步。</li>
+<li>原文：&quot;but it went further'n that&quot;</li>
+</ul>
+</li>
+<li><p><strong>predicked the whole</strong> - 把一切都预言到了</p>
+<ul>
+<li>解释：predicked 是 predicted 的方言拼读，whole 作名词表示&quot;全部、整个情形&quot;。</li>
+<li>原文：&quot;and predicked the whole, she did, the pious woman&quot;</li>
+</ul>
+</li>
+<li><p><strong>it were Providence that...</strong> - 是老天把我安排在这儿的</p>
+<ul>
+<li>解释：强调句式 It was...that；方言把 was 说成 were（不分人称），并省去先行 it 的标准形式。</li>
+<li>原文：&quot;But it were Providence that put me here&quot;</li>
+</ul>
+</li>
+<li><p><strong>this here</strong> - 这个（加强指示）</p>
+<ul>
+<li>解释：here 作后置加强词，属俚俗语，相当于 this...right here。</li>
+<li>原文：&quot;in this here lonely island&quot;</li>
+</ul>
+</li>
+<li><p><strong>be back on piety</strong> - 又虔诚起来了</p>
+<ul>
+<li>解释：be back on + 名词，表&quot;重新回到某种状态、重新拾起某事&quot;，如 back on speaking terms。</li>
+<li>原文：&quot;I'm back on piety&quot;</li>
+</ul>
+</li>
+<li><p><strong>can't catch me doing sth</strong> - 别想让我做某事</p>
+<ul>
+<li>解释：catch sb doing sth 本义&quot;当场抓住某人做某事&quot;，否定式用于表示&quot;我不会干那种事&quot;。</li>
+<li>原文：&quot;You can't catch me tasting rum so much&quot;</li>
+</ul>
+</li>
+<li><p><strong>a thimbleful</strong> - 一丁点儿（酒）</p>
+<ul>
+<li>解释：thimble（顶针）+ -ful 构成容量名词，喻极少量。</li>
+<li>原文：&quot;but just a thimbleful for luck&quot;</li>
+</ul>
+</li>
+<li><p><strong>be bound (that)...</strong> - 打定主意、一定</p>
+<ul>
+<li>解释：bound 为 bind 的过去分词作形容词&quot;有义务的、决意的&quot;，后可接 that 从句或 to do。</li>
+<li>原文：&quot;I'm bound I'll be good&quot;</li>
+</ul>
+</li>
+<li><p><strong>see the way to</strong> - 看出门路、找到办法</p>
+<ul>
+<li>解释：see the way to do sth 表&quot;看出做某事的可行途径&quot;；此处 to 后省略动词。</li>
+<li>原文：&quot;and I see the way to&quot;</li>
+</ul>
+</li>
+<li><p><strong>make a man of sb</strong> - 把某人造就成男子汉</p>
+<ul>
+<li>解释：make sth of sb 意为&quot;把某人培养成……&quot;，此短语带提携、磨炼之意。</li>
+<li>原文：&quot;I'll make a man of you, Jim&quot;</li>
+</ul>
+</li>
+<li><p><strong>bless your stars</strong> - 谢天谢地、庆幸自己的运气</p>
+<ul>
+<li>解释：stars 指&quot;命星、运势&quot;，bless 表感恩，属常见口语祝贺语。</li>
+<li>原文：&quot;you'll bless your stars, you will, you was the first that found me&quot;</li>
+</ul>
+</li>
+<li><p><strong>lower one's voice to a whisper</strong> - 把声音压低到耳语</p>
+<ul>
+<li>解释：lower...to + 名词，表降到某一程度；whisper 在此为可数名词&quot;耳语声&quot;。</li>
+<li>原文：&quot;lowering his voice to a whisper&quot;</li>
+</ul>
+</li>
+<li><p><strong>tighten one's grasp upon</strong> - 抓紧、握紧</p>
+<ul>
+<li>解释：grasp 作名词&quot;抓握&quot;，upon 与 on 通用，常见于 tighten one's grip/grasp on sth。</li>
+<li>原文：&quot;he tightened his grasp upon my hand&quot;</li>
+</ul>
+</li>
+<li><p><strong>ain't</strong> - 不是（非标准缩写）</p>
+<ul>
+<li>解释：am/is/are/has/have not 的俚俗合写，标准语中不用，此处用于水手口语。</li>
+<li>原文：&quot;that ain't Flint's ship?&quot;</li>
+</ul>
+</li>
+<li><p><strong>a happy inspiration</strong> - 灵机一动</p>
+<ul>
+<li>解释：inspiration 指突如其来的好主意，happy 修饰它表&quot;凑巧、幸运的&quot;，为书面惯用搭配。</li>
+<li>原文：&quot;At this I had a happy inspiration&quot;</li>
+</ul>
+</li>
+<li><p><strong>at once</strong> - 立刻</p>
+<ul>
+<li>解释：固定副词短语；注意与 at once（同时）在否定句中的另一义区分。</li>
+<li>原文：&quot;I answered him at once&quot;</li>
+</ul>
+</li>
+<li><p><strong>worse luck</strong> - 更倒霉的是</p>
+<ul>
+<li>解释：插入语，表&quot;运气更坏的是&quot;，常独立使用，后接说明不利情况的句子。</li>
+<li>原文：&quot;worse luck for the rest of us&quot;</li>
+</ul>
+</li>
+</ul>
+<h2>3. 中文释义 <a id="h-14"></a></h2>
+<p>“你说得对，”他叫道。“那么你——你叫什么名字，伙计？”</p>
+<p>“吉姆，”我告诉他。</p>
+<p>“吉姆，吉姆，”他说，看样子挺高兴。“那么，吉姆，我过的日子苦得你听了都要脸红。就说眼前吧，你看我这一身，会想到我也有过一位虔诚的母亲吗？”他问。</p>
+<p>“呃，不会，也不见得，”我答道。</p>
+<p>“唉，好吧，”他说，“可我确实有过——虔诚得不得了。我原先是个斯文、虔诚的孩子，教理问答能一口气背下来，快得你一个字都分不清。</p>
+<p>后来弄到什么地步，吉姆，都是从在那些神圣的墓碑上掷钱玩开始的！就是从那儿起的头，可后来还不止于此，这是我母亲告诉我的，她全都预言到了，这位虔诚的妇人。不过把我弄到这儿来的是天意。我在这座孤岛上把一切都想明白了，我又虔诚信教了。</p>
+<p>你别想让我多喝朗姆酒，当然，只喝一小杯图个吉利，一有机会就喝。我打定了主意要学好，而且我看清了该走的路。还有，吉姆”——他四下张望，把声音压低成耳语——“我发财了。”</p>
+<p>这时我确信这可怜人在孤独中发了疯，我大概在脸上露出了这种神色，因为他激动地把这话又说了一遍：“发财了！发财了！我说的。我告诉你，我要把你造就成个人物，吉姆。啊，吉姆，你要谢天谢地，你是头一个找到我的人！”</p>
+<p>说到这里，他脸上忽然罩上一层阴沉的暗影，他抓紧我的手，在我眼前威胁似的竖起一根食指。</p>
+<p>“喂，吉姆，你跟我说实话；那不是弗林特的船吧？”他问。</p>
+<p>这时我灵机一动。我开始相信自己找到了一个帮手，就立刻回答他。</p>
+<p>“不是弗林特的船，弗林特已经死了；不过我跟你说实话，既然你问我——船上有几个弗林特手下的人；这对我们其余这些人可是倒霉事。”</p>
+<p>“没有一个——独腿的？”他倒抽一口气。</p>
+<p>“西尔弗？”我问。</p>
+<p>“啊，西尔弗！”他说，“他就叫这个名字。”</p>
+<h2>4. 人名、地名、缩写词 <a id="h-15"></a></h2>
+<ul>
+<li><p><strong>Jim</strong> [dʒɪm]</p>
+<ul>
+<li>吉姆，即本书叙述者吉姆·霍金斯（Jim Hawkins），本·冈恩在此初次问其姓名。</li>
+</ul>
+</li>
+<li><p><strong>Flint</strong> [flɪnt]</p>
+<ul>
+<li>弗林特，已死的海盗船长，藏宝图的原主；其名在海盗中仍具威慑力。</li>
+</ul>
+</li>
+<li><p><strong>Silver</strong> [ˈsɪlvə]</p>
+<ul>
+<li>长约翰·西尔弗（Long John Silver），独腿海盗，厨房总管，本段以&quot;独腿&quot;暗示身份。</li>
+</ul>
+</li>
+<li><p><strong>Providence</strong> [ˈprɒvɪdəns]</p>
+<ul>
+<li>天意、上天安排（首字母大写，指上帝对世事的安排），非地名。</li>
+</ul>
+</li>
+<li><p><strong>catechism</strong> [ˈkætəkɪzəm]</p>
+<ul>
+<li>教理问答，基督教用以传授信仰要点的问答体手册，儿童须背诵；此处指本·冈恩幼年所受的宗教训练。</li>
+</ul>
+</li>
+</ul>
+<h2>5. 时间、年代及发音 <a id="h-16"></a></h2>
+<ul>
+<li><strong>the first chance I have</strong> [ðə fɜːst tʃɑːns aɪ hæv]<ul>
+<li>指&quot;一有机会（就喝一杯）&quot;，为条件性时间，不指向具体日期。</li>
+</ul>
+</li>
+</ul>
+<h2>1. 英音音标 <a id="h-17"></a></h2>
+<p>"He's the <ruby>cook<rt>[kʊk]</rt></ruby>, and the <ruby>ringleader<rt>[ˈraɪŋliːdə]</rt></ruby>, too."</p>
+
+<p>He was still <ruby>holding<rt>[ˈhəʊldɪŋ]</rt></ruby> me by the <ruby>wrist<rt>[rɪst]</rt></ruby>, and at that he <ruby>gave<rt>[ɡeɪv]</rt></ruby> it <ruby>quite<rt>[kwaɪt]</rt></ruby> a <ruby>wring<rt>[rɪŋ]</rt></ruby>. "If you was <ruby>sent<rt>[sent]</rt></ruby> by <ruby>Long<rt>[lɒŋ]</rt></ruby> <ruby>John<rt>[dʒɒn]</rt></ruby>," he said, "I'm as <ruby>good<rt>[ɡʊd]</rt></ruby> as <ruby>pork<rt>[pɔːk]</rt></ruby> and I <ruby>know<rt>[nəʊ]</rt></ruby> it. But where was you, do you <ruby>suppose<rt>[səˈpəʊz]</rt></ruby>?"</p>
+
+<p>I had <ruby>made<rt>[meɪd]</rt></ruby> my <ruby>mind<rt>[maɪnd]</rt></ruby> up in a <ruby>moment<rt>[ˈməʊmənt]</rt></ruby>, and by <ruby>way<rt>[weɪ]</rt></ruby> of <ruby>answer<rt>[ˈɑːnsə]</rt></ruby> <ruby>told<rt>[təʊld]</rt></ruby> him the <ruby>whole<rt>[həʊl]</rt></ruby> <ruby>story<rt>[ˈstɔːri]</rt></ruby> of our <ruby>voyage<rt>[ˈvɔɪɪdʒ]</rt></ruby> and the <ruby>predicament<rt>[prɪˈdɪkəmənt]</rt></ruby> in which we <ruby>found<rt>[faʊnd]</rt></ruby> ourselves. He <ruby>heard<rt>[hɜːd]</rt></ruby> me with the <ruby>keenest<rt>[ˈkiːnɪst]</rt></ruby> <ruby>interest<rt>[ˈɪntrəst]</rt></ruby>, and when I had <ruby>done<rt>[dʌn]</rt></ruby> he <ruby>patted<rt>[ˈpætɪd]</rt></ruby> me on the <ruby>head<rt>[hed]</rt></ruby>.</p>
+
+<p>"You're a good <ruby>lad<rt>[læd]</rt></ruby>, Jim," he said, "and you're all in a <ruby>clove<rt>[kləʊv]</rt></ruby> <ruby>hitch<rt>[hɪtʃ]</rt></ruby>, ain't you? Well, you just <ruby>put<rt>[pʊt]</rt></ruby> your <ruby>trust<rt>[trʌst]</rt></ruby> in <ruby>Ben<rt>[ben]</rt></ruby> <ruby>Gunn<rt>[ɡʌn]</rt></ruby>—Ben Gunn's the <ruby>man<rt>[mæn]</rt></ruby> to do it. Would you <ruby>think<rt>[θɪŋk]</rt></ruby> it <ruby>likely<rt>[ˈlaɪkli]</rt></ruby>, now, that your <ruby>squire<rt>[ˈskwaɪə]</rt></ruby> would <ruby>prove<rt>[pruːv]</rt></ruby> a <ruby>liberal-minded<rt>[ˈlɪbərəlˌmaɪndɪd]</rt></ruby> one in <ruby>case<rt>[keɪs]</rt></ruby> of <ruby>help<rt>[help]</rt></ruby>—him being in a clove hitch, as you <ruby>remark<rt>[rɪˈmɑːk]</rt></ruby>?"</p>
+
+<p>I told him the squire was the <ruby>most<rt>[məʊst]</rt></ruby> <ruby>liberal<rt>[ˈlɪbərəl]</rt></ruby> of <ruby>men<rt>[men]</rt></ruby>.</p>
+
+<p><ruby>"Ay<rt>[aɪ]</rt></ruby>, but you see," <ruby>returned<rt>[rɪˈtɜːnd]</rt></ruby> Ben Gunn, "I didn't <ruby>mean<rt>[miːn]</rt></ruby> <ruby>giving<rt>[ˈɡɪvɪŋ]</rt></ruby> me a <ruby>gate<rt>[ɡeɪt]</rt></ruby> to <ruby>keep<rt>[kiːp]</rt></ruby> and a <ruby>suit<rt>[suːt]</rt></ruby> of <ruby>livery<rt>[ˈlɪvəri]</rt></ruby> <ruby>clothes<rt>[kləʊðz]</rt></ruby>, and such; that's not my <ruby>mark<rt>[mɑːk]</rt></ruby>, Jim. What I mean is, would he be likely to <ruby>come<rt>[kʌm]</rt></ruby> down to the <ruby>toon<rt>[tuːn]</rt></ruby> of, <ruby>say<rt>[seɪ]</rt></ruby>, one <ruby>thousand<rt>[ˈθaʊznd]</rt></ruby> <ruby>pounds<rt>[paʊndz]</rt></ruby> out of <ruby>money<rt>[ˈmʌni]</rt></ruby> that's as good as a man's own <ruby>already<rt>[ɔːlˈredi]</rt></ruby>?"</p>
+
+<p>"I am <ruby>sure<rt>[ʃɔː]</rt></ruby> he would," said I. "As it was, all <ruby>hands<rt>[hændz]</rt></ruby> were to <ruby>share<rt>[ʃeə]</rt></ruby>."</p>
+
+<p>"And a <ruby>passage<rt>[ˈpæsɪdʒ]</rt></ruby> <ruby>home<rt>[həʊm]</rt></ruby>?" he <ruby>added<rt>[ˈædɪd]</rt></ruby>, with a <ruby>look<rt>[lʊk]</rt></ruby> of <ruby>great<rt>[ɡreɪt]</rt></ruby> <ruby>shrewdness<rt>[ˈʃruːdnəs]</rt></ruby>.</p>
+
+<p>"Why," I <ruby>cried<rt>[kraɪd]</rt></ruby>, "the squire's a <ruby>gentleman<rt>[ˈdʒentlmən]</rt></ruby>. And, <ruby>besides<rt>[bɪˈsaɪdz]</rt></ruby>, if we <ruby>got<rt>[ɡɒt]</rt></ruby> <ruby>rid<rt>[rɪd]</rt></ruby> of the <ruby>others<rt>[ˈʌðəz]</rt></ruby>, we should <ruby>want<rt>[wɒnt]</rt></ruby> you to help <ruby>work<rt>[wɜːk]</rt></ruby> the <ruby>vessel<rt>[ˈvesl]</rt></ruby> home."</p>
+
+<p>"Ah," said he, "so you would." And he <ruby>seemed<rt>[siːmd]</rt></ruby> <ruby>very<rt>[ˈveri]</rt></ruby> <ruby>much<rt>[mʌtʃ]</rt></ruby> <ruby>relieved<rt>[rɪˈliːvd]</rt></ruby>.</p>
+
+<p>"Now, I'll <ruby>tell<rt>[tel]</rt></ruby> you what," he <ruby>went<rt>[went]</rt></ruby> on. "So much I'll tell you, and no more. I were in <ruby>Flint<rt>[flɪnt]</rt></ruby>'s <ruby>ship<rt>[ʃɪp]</rt></ruby> when he <ruby>buried<rt>[ˈberid]</rt></ruby> the <ruby>treasure<rt>[ˈtreʒə]</rt></ruby>; he and six <ruby>along<rt>[əˈlɒŋ]</rt></ruby>—six <ruby>strong<rt>[strɒŋ]</rt></ruby> <ruby>seamen<rt>[ˈsiːmən]</rt></ruby>. They was <ruby>ashore<rt>[əˈʃɔː]</rt></ruby> <ruby>nigh<rt>[naɪ]</rt></ruby> on a <ruby>week<rt>[wiːk]</rt></ruby>, and us <ruby>standing<rt>[ˈstændɪŋ]</rt></ruby> off and on in the old <ruby>Walrus<rt>[ˈwɔːlrəs]</rt></ruby>. One <ruby>fine<rt>[faɪn]</rt></ruby> <ruby>day<rt>[deɪ]</rt></ruby> up went the <ruby>signal<rt>[ˈsɪɡnəl]</rt></ruby>, and here come Flint by himself in a <ruby>little<rt>[ˈlɪtl]</rt></ruby> <ruby>boat<rt>[bəʊt]</rt></ruby>, and his head done up in a <ruby>blue<rt>[bluː]</rt></ruby> <ruby>scarf<rt>[skɑːf]</rt></ruby>. The <ruby>sun<rt>[sʌn]</rt></ruby> was <ruby>getting<rt>[ˈɡetɪŋ]</rt></ruby> up, and <ruby>mortal<rt>[ˈmɔːtl]</rt></ruby> <ruby>white<rt>[waɪt]</rt></ruby> he <ruby>looked<rt>[lʊkt]</rt></ruby> about the <ruby>cutwater<rt>[ˈkʌtwɔːtə]</rt></ruby>.</p>
+
+<p>But, there he was, you mind, and the six all <ruby>dead<rt>[ded]</rt></ruby>—dead and buried. How had he done it, not a man <ruby>aboard<rt>[əˈbɔːd]</rt></ruby> us could <ruby>make<rt>[meɪk]</rt></ruby> out. It was <ruby>battle<rt>[ˈbætl]</rt></ruby>, <ruby>murder<rt>[ˈmɜːdə]</rt></ruby>, and <ruby>sudden<rt>[ˈsʌdn]</rt></ruby> <ruby>death<rt>[deθ]</rt></ruby>, <ruby>leastways<rt>[ˈliːstweɪz]</rt></ruby>—him against six. <ruby>Billy<rt>[ˈbɪli]</rt></ruby> <ruby>Bones<rt>[bəʊnz]</rt></ruby> was the <ruby>mate<rt>[meɪt]</rt></ruby>; Long John, he was <ruby>quartermaster<rt>[ˈkwɔːtəmɑːstə]</rt></ruby>; and they <ruby>asked<rt>[ɑːskt]</rt></ruby> him where the treasure was. 'Ah,' <ruby>says<rt>[sez]</rt></ruby> he, 'you can <ruby>go<rt>[ɡəʊ]</rt></ruby> ashore, if you <ruby>like<rt>[laɪk]</rt></ruby>, and <ruby>stay<rt>[steɪ]</rt></ruby>,' he says; 'but as for the ship, she'll <ruby>beat<rt>[biːt]</rt></ruby> up for more, by <ruby>thunder<rt>[ˈθʌndə]</rt></ruby>!' That's what he <ruby>said<rt>[sed]</rt></ruby>.</p>
+
+<h2>2. 固定搭配、固定用法及特殊语法 <a id="h-18"></a></h2>
+<ul>
+<li><p><strong>hold sb by the wrist</strong> - 抓着某人的手腕</p>
+<ul>
+<li>解释：hold/take/seize sb by the + 身体部位，介词 by 表抓握部位，该部位前用 the 而非物主代词。</li>
+<li>原文：&quot;He was still holding me by the wrist&quot;</li>
+</ul>
+</li>
+<li><p><strong>give it a wring</strong> - 使劲拧了一下</p>
+<ul>
+<li>解释：give + 名词 + a + 动作名词，构成&quot;做一个短暂动作&quot;的口语结构（如 give it a pull/try），比动词原形更显动作干脆。</li>
+<li>原文：&quot;he gave it quite a wring&quot;</li>
+</ul>
+</li>
+<li><p><strong>If you was sent</strong> - 假如你是被派来的</p>
+<ul>
+<li>解释：方言与水平不高的口语中，was 通用于各人称，不用 were；虚拟条件句里仍用 was，属非标准用法。</li>
+<li>原文：&quot;If you was sent by Long John&quot;</li>
+</ul>
+</li>
+<li><p><strong>be as good as pork</strong> - 完蛋了、没命了</p>
+<ul>
+<li>解释：英国水手俚语，pork 指&quot;待宰的猪&quot;，as good as 表&quot;和……一样（即等于）&quot;，合起来意即&quot;死定了&quot;。</li>
+<li>原文：&quot;I'm as good as pork and I know it&quot;</li>
+</ul>
+</li>
+<li><p><strong>make up one's mind</strong> - 下定决心</p>
+<ul>
+<li>解释：固定短语，后可接 up 的宾语或 that 从句、to do；此处用过去完成时表当时已决。</li>
+<li>原文：&quot;I had made my mind up in a moment&quot;</li>
+</ul>
+</li>
+<li><p><strong>by way of answer</strong> - 作为回答</p>
+<ul>
+<li>解释：by way of + 名词，表&quot;当作、作为……的一种方式&quot;，常见 by way of apology/introduction。</li>
+<li>原文：&quot;by way of answer told him the whole story&quot;</li>
+</ul>
+</li>
+<li><p><strong>find oneself in a predicament</strong> - 发现自己陷入困境</p>
+<ul>
+<li>解释：find oneself + 介词短语，表&quot;意识到自己处于某种处境&quot;；predicament 为可数名词，常与 in 连用。</li>
+<li>原文：&quot;the predicament in which we found ourselves&quot;</li>
+</ul>
+</li>
+<li><p><strong>pat sb on the head</strong> - 拍拍某人的头</p>
+<ul>
+<li>解释：与 hold sb by the wrist 同类的&quot;动词 + sb + 介词 + the + 部位&quot;结构，表接触部位。</li>
+<li>原文：&quot;he patted me on the head&quot;</li>
+</ul>
+</li>
+<li><p><strong>be in a clove hitch</strong> - 陷在死结里、被缠住脱不开身</p>
+<ul>
+<li>解释：clove hitch 本义&quot;双半结&quot;（航海常用绳结），水手口语借此喻&quot;进退两难、被捆住&quot;。</li>
+<li>原文：&quot;you're all in a clove hitch, ain't you?&quot;</li>
+</ul>
+</li>
+<li><p><strong>put one's trust in sb</strong> - 信赖某人</p>
+<ul>
+<li>解释：trust 作名词，介词固定用 in；亦可 put one's faith in。</li>
+<li>原文：&quot;you just put your trust in Ben Gunn&quot;</li>
+</ul>
+</li>
+<li><p><strong>the man to do it</strong> - 办这事的人</p>
+<ul>
+<li>解释：名词后接不定式作定语，表&quot;适合／负责做某事的人&quot;；此处 do it 指把此事办成。</li>
+<li>原文：&quot;Ben Gunn's the man to do it&quot;</li>
+</ul>
+</li>
+<li><p><strong>in case of help</strong> - 万一有人帮忙／一旦得到帮助</p>
+<ul>
+<li>解释：in case of + 名词，表&quot;遇有……情形时&quot;；与 in case + 从句（以防）用法不同。</li>
+<li>原文：&quot;in case of help&quot;</li>
+</ul>
+</li>
+<li><p><strong>him being in a clove hitch</strong> - 他自己也陷在死结里</p>
+<ul>
+<li>解释：独立主格结构（代词 + 现在分词），补充说明原因或伴随状况，相当于 since he is in a clove hitch。</li>
+<li>原文：&quot;him being in a clove hitch, as you remark&quot;</li>
+</ul>
+</li>
+<li><p><strong>the most liberal of men</strong> - 为人最大方的人</p>
+<ul>
+<li>解释：最高级 + of + 复数名词，表在同一群体中居首；此处 men 泛指&quot;人&quot;。</li>
+<li>原文：&quot;the squire was the most liberal of men&quot;</li>
+</ul>
+</li>
+<li><p><strong>a gate to keep</strong> - 一份看门的差事</p>
+<ul>
+<li>解释：gate 此处指&quot;大门、门房&quot;，to keep 为不定式作定语，表职责，即&quot;要看守的门&quot;。</li>
+<li>原文：&quot;giving me a gate to keep&quot;</li>
+</ul>
+</li>
+<li><p><strong>a suit of livery clothes</strong> - 一套仆役制服</p>
+<ul>
+<li>解释：livery 指贵族或大户人家发给仆从的成套号衣，a suit of 为&quot;一套&quot;的量词搭配。</li>
+<li>原文：&quot;a suit of livery clothes, and such&quot;</li>
+</ul>
+</li>
+<li><p><strong>that's not my mark</strong> - 那不是我要的</p>
+<ul>
+<li>解释：mark 在口语中指&quot;目标、靶子&quot;，not my mark 即&quot;不合我的目标&quot;，与 hit the mark（中的）同源。</li>
+<li>原文：&quot;that's not my mark, Jim&quot;</li>
+</ul>
+</li>
+<li><p><strong>come down to the toon of one thousand pounds</strong> - 肯出到一千镑之数</p>
+<ul>
+<li>解释：toon 为 tune 的方言拼写，to the tune of + 金额是固定说法&quot;达到……之数&quot;；come down to 表&quot;让步、降价到&quot;。</li>
+<li>原文：&quot;would he be likely to come down to the toon of, say one thousand pounds&quot;</li>
+</ul>
+</li>
+<li><p><strong>as good as a man's own</strong> - 几乎等于他自己的东西</p>
+<ul>
+<li>解释：as good as + 名词/形容词，表&quot;实际上等于、差不多就是&quot;，非比较级。</li>
+<li>原文：&quot;out of money that's as good as a man's own already&quot;</li>
+</ul>
+</li>
+<li><p><strong>all hands were to share</strong> - 全体人员都要分一份</p>
+<ul>
+<li>解释：all hands 为&quot;全体船员&quot;的固定说法；be to do 表事先约定、按计划应当发生。</li>
+<li>原文：&quot;all hands were to share&quot;</li>
+</ul>
+</li>
+<li><p><strong>a passage home</strong> - 搭船回家的名额</p>
+<ul>
+<li>解释：passage 指&quot;船上的舱位、搭乘权&quot;，home 为副词&quot;回家&quot;，book a passage 为常见搭配。</li>
+<li>原文：&quot;And a passage home?&quot;</li>
+</ul>
+</li>
+<li><p><strong>with a look of great shrewdness</strong> - 一副很精明的神情</p>
+<ul>
+<li>解释：with + 抽象名词短语作方式状语；shrewdness 指&quot;精于算计、不易受骗&quot;。</li>
+<li>原文：&quot;with a look of great shrewdness&quot;</li>
+</ul>
+</li>
+<li><p><strong>get rid of</strong> - 摆脱、除掉</p>
+<ul>
+<li>解释：固定短语动词，of 后接摆脱的对象，可用于人、物或麻烦。</li>
+<li>原文：&quot;if we got rid of the others&quot;</li>
+</ul>
+</li>
+<li><p><strong>help (to) work the vessel</strong> - 帮忙把船开回去</p>
+<ul>
+<li>解释：help 后接省 to 的不定式（美式亦常保留 to）；work 作动词指&quot;操作、驾驶（船）&quot;。</li>
+<li>原文：&quot;we should want you to help work the vessel home&quot;</li>
+</ul>
+</li>
+<li><p><strong>So much I'll tell you, and no more</strong> - 我只讲这么多，不再多讲</p>
+<ul>
+<li>解释：宾语 so much 前置以加强&quot;到此为止&quot;的语气；and no more 为追加限制。</li>
+<li>原文：&quot;So much I'll tell you, and no more&quot;</li>
+</ul>
+</li>
+<li><p><strong>six along</strong> - 连同六个随从</p>
+<ul>
+<li>解释：along 在此为副词&quot;随行、同行&quot;，相当于 in company，属水手口语用法。</li>
+<li>原文：&quot;he and six along—six strong seamen&quot;</li>
+</ul>
+</li>
+<li><p><strong>nigh on a week</strong> - 将近一个星期</p>
+<ul>
+<li>解释：nigh on 为&quot;将近、差不多&quot;的方言说法，后接时间或数量。</li>
+<li>原文：&quot;They was ashore nigh on a week&quot;</li>
+</ul>
+</li>
+<li><p><strong>standing off and on</strong> - 在离岸不远处来回游弋</p>
+<ul>
+<li>解释：航海术语 stand off（驶离岸边等候）与 stand on（继续航行）并用，off and on 表反复交替。</li>
+<li>原文：&quot;us standing off and on in the old Walrus&quot;</li>
+</ul>
+</li>
+<li><p><strong>up went the signal</strong> - 信号升起来了</p>
+<ul>
+<li>解释：完全倒装，把方向副词 up 提至句首，谓语动词与主语倒置，用于突出动作的突然性。</li>
+<li>原文：&quot;One fine day up went the signal&quot;</li>
+</ul>
+</li>
+<li><p><strong>here come Flint</strong> - 弗林特就这样来了</p>
+<ul>
+<li>解释：here/there + 动词 + 主语 的倒装句式，主语为名词时不加助动词；用 come 而非 came 是口语叙事习惯。</li>
+<li>原文：&quot;here come Flint by himself in a little boat&quot;</li>
+</ul>
+</li>
+<li><p><strong>his head done up in a blue scarf</strong> - 头上用蓝围巾包着</p>
+<ul>
+<li>解释：done up 为 do up 的过去分词，表&quot;包扎、捆扎&quot;；此句为省略 be 的独立结构。</li>
+<li>原文：&quot;his head done up in a blue scarf&quot;</li>
+</ul>
+</li>
+<li><p><strong>mortal white</strong> - 白得吓人</p>
+<ul>
+<li>解释：mortal 在方言与口语中作程度副词，相当于 very、extremely；white 指脸色惨白。</li>
+<li>原文：&quot;mortal white he looked about the cutwater&quot;</li>
+</ul>
+</li>
+<li><p><strong>make out</strong> - 弄明白、辨认出</p>
+<ul>
+<li>解释：短语动词，此处取&quot;理解、搞清楚&quot;义；另可表&quot;辨认字迹&quot;&quot;装作&quot;。</li>
+<li>原文：&quot;not a man aboard us could make out&quot;</li>
+</ul>
+</li>
+<li><p><strong>leastways</strong> - 至少可以这么说</p>
+<ul>
+<li>解释：方言连词，等于 at least、or rather，用于修正或补足前面说过的话。</li>
+<li>原文：&quot;It was battle, murder, and sudden death, leastways&quot;</li>
+</ul>
+</li>
+<li><p><strong>as for</strong> - 至于</p>
+<ul>
+<li>解释：介词短语，用于转换话题、提出对比对象，常带&quot;撇开其他不谈&quot;的意味。</li>
+<li>原文：&quot;but as for the ship, she'll beat up for more&quot;</li>
+</ul>
+</li>
+<li><p><strong>beat up for more</strong> - 顶风开去再招些人手</p>
+<ul>
+<li>解释：beat up 为航海语&quot;逆风航行、抢风前进&quot;；此处指船只驶往别处补充船员，暗含威胁：别以为能困住船。</li>
+<li>原文：&quot;she'll beat up for more, by thunder!&quot;</li>
+</ul>
+</li>
+<li><p><strong>by thunder</strong> - 老天作证、岂有此理</p>
+<ul>
+<li>解释：以自然现象为借的代誓语，语气强于 by Jove，属水手们常用的粗豪感叹。</li>
+<li>原文：&quot;by thunder!&quot;</li>
+</ul>
+</li>
+</ul>
+<h2>3. 中文释义 <a id="h-19"></a></h2>
+<p>“他是船上的厨子，也是那伙人的头儿。”</p>
+<p>他还攥着我的手腕，听了这话，使劲一拧。“要是你是长约翰派来的，”他说，“那我就死定了，这我心里清楚。可你说说，你究竟是从哪儿来的？”</p>
+<p>我当机立断，就把我们这趟出海的经过、以及我们眼下陷进去的困境，一五一十讲给他听。他听得极有兴味，等我说完，他拍了拍我的头。</p>
+<p>“你是个好孩子，吉姆，”他说，“可你们全缠在一个死结里了，是不是？那么，你就信本·冈恩吧——这事本·冈恩能办。你说，万一他得到人帮忙，你们那位乡绅会不会是个大方的人？——他自己也陷在死结里，就像你说的。”</p>
+<p>我告诉他，这位乡绅是最大方不过的人。</p>
+<p>“唉，可你听我说，”本·冈恩答道，“我不是说要他给我个看门的差事、一套仆役号衣什么的；那不是我要的，吉姆。我是说，他会不会肯出到，比如说，一千镑之数——从那笔本来就算是他自己的钱里出？”</p>
+<p>“我敢说他肯，”我说，“按原来说定的，全体船员都要分一份。”</p>
+<p>“那回家的船位呢？”他又问，脸上带着一副极精明的神色。</p>
+<p>“嗨，”我叫道，“乡绅是位绅士。再说，要是我们把那帮人甩掉了，还得靠你帮忙把船开回去呢。”</p>
+<p>“啊，”他说，“那倒是。”他显得放心了许多。</p>
+<p>“那么，我跟你说，”他接着说，“我只说这么多，不再多讲。弗林特埋那批财宝的时候，我在他的船上；他和六个人一起——六个壮实的海员。他们在岸上待了将近一个星期，我们就在老‘海象号’上离岸不远来回游弋等着。有一天天气晴好，信号升起来了，弗林特一个人坐着条小船来了，头上用一块蓝围巾包着。太阳正往上升，他站在船头破浪的地方，脸色白得吓人。</p>
+<p>可你记着，他就在那儿，那六个人全死了——死了，也埋了。他是怎么下的手，我们船上没有一个人能弄明白。反正是一场搏斗、谋杀加猝死，至少也得这么讲——他一个人对六个。比利·彭斯是大副；长约翰是舵手；他们问他财宝在哪儿。‘啊，’他说，‘你们愿意就上岸去待着，’他说，‘至于船，她还得顶风开出去再招些人来，老天作证！’他就是这么说的。”</p>
+<h2>4. 人名、地名、缩写词 <a id="h-20"></a></h2>
+<ul>
+<li><p><strong>Long John</strong> [lɒŋ dʒɒn]</p>
+<ul>
+<li>长约翰，即长约翰·西尔弗（Long John Silver），独腿海盗头目、船上厨子；本·冈恩最提防的人。</li>
+</ul>
+</li>
+<li><p><strong>Ben Gunn</strong> [ben ɡʌn]</p>
+<ul>
+<li>本·冈恩，被同伴弃于荒岛三年的水手，自称能办成这件事，条件是金钱与回家的船位。</li>
+</ul>
+</li>
+<li><p><strong>Flint</strong> [flɪnt]</p>
+<ul>
+<li>弗林特船长，已死的海盗头目，生前把财宝埋在岛上，以凶狠著称；本段讲他带六名船员上岸埋宝、独自归来之事。</li>
+</ul>
+</li>
+<li><p><strong>Walrus</strong> [ˈwɔːlrəs]</p>
+<ul>
+<li>“海象号”，弗林特的船；此处作船名，非动物。</li>
+</ul>
+</li>
+<li><p><strong>Billy Bones</strong> [ˈbɪli bəʊnz]</p>
+<ul>
+<li>比利·彭斯，弗林特船上的大副，后携藏宝图流落英国海岸旅店，故事开篇即死于此。</li>
+</ul>
+</li>
+<li><p><strong>squire</strong> [ˈskwaɪə]</p>
+<ul>
+<li>乡绅，指资助此次航海的乡绅特里劳尼先生（Squire Trelawney），非专名而作称谓使用。</li>
+</ul>
+</li>
+<li><p><strong>clove hitch</strong> [kləʊv hɪtʃ]</p>
+<ul>
+<li>双半结，航海常用绳结，水手口语借指“缠死、脱不了身”的处境。</li>
+</ul>
+</li>
+<li><p><strong>livery</strong> [ˈlɪvəri]</p>
+<ul>
+<li>仆役号衣，大户人家发给仆从的成套制服，本·冈恩以此说明自己不要这种赏赐。</li>
+</ul>
+</li>
+</ul>
+<h2>5. 时间、年代及发音 <a id="h-21"></a></h2>
+<ul>
+<li><p><strong>in a moment</strong> [ɪn ə ˈməʊmənt]</p>
+<ul>
+<li>片刻之间、当即，表动作之快，不指具体时刻。</li>
+</ul>
+</li>
+<li><p><strong>nigh on a week</strong> [naɪ ɒn ə wiːk]</p>
+<ul>
+<li>将近一个星期，指弗林特等七人上岸埋宝所耗的时间。</li>
+</ul>
+</li>
+<li><p><strong>One fine day</strong> [wʌn faɪn deɪ]</p>
+<ul>
+<li>某一天（天气晴好的一天），叙事中常用的不确定时间标记，不作具体日期。</li>
+</ul>
+</li>
+</ul>
+<h2>1. 英音音标 <a id="h-22"></a></h2>
+<p>"Well, I was in another <ruby>ship<rt>[ʃɪp]</rt></ruby> three years back, and we <ruby>sighted<rt>[ˈsaɪtɪd]</rt></ruby> this <ruby>island<rt>[ˈaɪlənd]</rt></ruby>. <ruby>'Boys<rt>[bɔɪz]</rt></ruby>,' said I, 'here's <ruby>Flint<rt>[flɪnt]</rt></ruby>'s <ruby>treasure<rt>[ˈtreʒə]</rt></ruby>; let's <ruby>land<rt>[lænd]</rt></ruby> and <ruby>find<rt>[faɪnd]</rt></ruby> it.' The <ruby>cap'n<rt>[ˈkæpən]</rt></ruby> was <ruby>displeased<rt>[dɪsˈpliːzd]</rt></ruby> at that; but my <ruby>messmates<rt>[ˈmesmeɪts]</rt></ruby> were all of a <ruby>mind<rt>[maɪnd]</rt></ruby>, and <ruby>landed<rt>[ˈlændɪd]</rt></ruby>. Twelve <ruby>days<rt>[deɪz]</rt></ruby> they <ruby>looked<rt>[lʊkt]</rt></ruby> for it, and every <ruby>day<rt>[deɪ]</rt></ruby> they had the <ruby>worse<rt>[wɜːs]</rt></ruby> <ruby>word<rt>[wɜːd]</rt></ruby> for me, until one <ruby>fine<rt>[faɪn]</rt></ruby> <ruby>morning<rt>[ˈmɔːnɪŋ]</rt></ruby> all <ruby>hands<rt>[hændz]</rt></ruby> <ruby>went<rt>[went]</rt></ruby> <ruby>aboard<rt>[əˈbɔːd]</rt></ruby>. 'As for you, <ruby>Benjamin<rt>[ˈbendʒəmɪn]</rt></ruby> <ruby>Gunn<rt>[ɡʌn]</rt></ruby>,' <ruby>says<rt>[sez]</rt></ruby> they, 'here's a <ruby>musket<rt>[ˈmʌskɪt]</rt></ruby>,' they says, 'and a <ruby>spade<rt>[speɪd]</rt></ruby>, and a <ruby>pickax<rt>[ˈpɪkæks]</rt></ruby>. You can <ruby>stay<rt>[steɪ]</rt></ruby> here and find Flint's <ruby>money<rt>[ˈmʌni]</rt></ruby> for yourself,' they says.</p>
+
+<p>"Well, Jim, three <ruby>years<rt>[jɪəz]</rt></ruby> have I been here, and not a <ruby>bite<rt>[baɪt]</rt></ruby> of <ruby>Christian<rt>[ˈkrɪstʃən]</rt></ruby> <ruby>diet<rt>[ˈdaɪət]</rt></ruby> from that day to this. But now, you <ruby>look<rt>[lʊk]</rt></ruby> here; look at me. Do I look like a <ruby>man<rt>[mæn]</rt></ruby> before the <ruby>mast<rt>[mɑːst]</rt></ruby>?</p>
+<p>No, says you. Nor I <ruby>weren't<rt>[wɜːnt]</rt></ruby>, <ruby>neither<rt>[ˈnaɪðə]</rt></ruby>, I says."</p>
+
+<p>And with that he <ruby>winked<rt>[wɪŋkt]</rt></ruby> and <ruby>pinched<rt>[pɪntʃt]</rt></ruby> me <ruby>hard<rt>[hɑːd]</rt></ruby>.</p>
+
+<p>"Just you <ruby>mention<rt>[ˈmenʃn]</rt></ruby> them words to your <ruby>squire<rt>[ˈskwaɪə]</rt></ruby>, Jim," he went on. "Nor he weren't neither—that's the words. Three years he were the man of this island, <ruby>light<rt>[laɪt]</rt></ruby> and <ruby>dark<rt>[dɑːk]</rt></ruby>, <ruby>fair<rt>[feə]</rt></ruby> and <ruby>rain<rt>[reɪn]</rt></ruby>; and <ruby>sometimes<rt>[ˈsʌmtaɪmz]</rt></ruby> he would, may be, <ruby>think<rt>[θɪŋk]</rt></ruby> upon a <ruby>prayer<rt>[preə]</rt></ruby> (says you), and sometimes he would, may be, think of his <ruby>old<rt>[əʊld]</rt></ruby> <ruby>mother<rt>[ˈmʌðə]</rt></ruby>, so be as she's <ruby>alive<rt>[əˈlaɪv]</rt></ruby> (you'll say); but the <ruby>most<rt>[məʊst]</rt></ruby> <ruby>part<rt>[pɑːt]</rt></ruby> of Gunn's <ruby>time<rt>[taɪm]</rt></ruby> (this is what you'll say)—the most part of his time was <ruby>took<rt>[tʊk]</rt></ruby> up with another <ruby>matter<rt>[ˈmætə]</rt></ruby>. And then you'll <ruby>give<rt>[ɡɪv]</rt></ruby> him a <ruby>nip<rt>[nɪp]</rt></ruby>, like I do."</p>
+
+<p>And he pinched me <ruby>again<rt>[əˈɡen]</rt></ruby>, in the most <ruby>confidential<rt>[ˌkɒnfɪˈdenʃl]</rt></ruby> <ruby>manner<rt>[ˈmænə]</rt></ruby>.</p>
+
+<p><ruby>"Then<rt>[ðen]</rt></ruby>," he <ruby>continued<rt>[kənˈtɪnjuːd]</rt></ruby>, "then you'll <ruby>up<rt>[ʌp]</rt></ruby>, and you'll say this: Gunn is a <ruby>good<rt>[ɡʊd]</rt></ruby> man (you'll say), and he <ruby>puts<rt>[pʊts]</rt></ruby> a <ruby>precious<rt>[ˈpreʃəs]</rt></ruby> <ruby>sight<rt>[saɪt]</rt></ruby> more <ruby>confidence<rt>[ˈkɒnfɪdəns]</rt></ruby>—a precious sight, mind that—in a <ruby>gen'leman<rt>[ˈdʒenlmən]</rt></ruby> <ruby>born<rt>[bɔːn]</rt></ruby> than in these <ruby>gen'lemen<rt>[ˈdʒenlmən]</rt></ruby> of <ruby>fortune<rt>[ˈfɔːtʃuːn]</rt></ruby>, <ruby>having<rt>[ˈhævɪŋ]</rt></ruby> been one hisself."</p>
+
+<p>"Well," I said, "I don't <ruby>understand<rt>[ˌʌndəˈstænd]</rt></ruby> one word that you've been <ruby>saying<rt>[ˈseɪɪŋ]</rt></ruby>. But that's neither <ruby>here<rt>[hiə]</rt></ruby> nor there; for how am I to get on board?"</p>
+
+<p>"Ah," said he, "that's the <ruby>hitch<rt>[hɪtʃ]</rt></ruby>, for <ruby>sure<rt>[ʃɔː]</rt></ruby>. Well, there's my <ruby>boat<rt>[bəʊt]</rt></ruby> that I <ruby>made<rt>[meɪd]</rt></ruby> with my two hands. I <ruby>keep<rt>[kiːp]</rt></ruby> her under the <ruby>white<rt>[waɪt]</rt></ruby> <ruby>rock<rt>[rɒk]</rt></ruby>. If the <ruby>worst<rt>[wɜːst]</rt></ruby> come to the worst, we might <ruby>try<rt>[traɪ]</rt></ruby> that after dark. Hi!" he <ruby>broke<rt>[brəʊk]</rt></ruby> out, "what's that?"</p>
+
+<p>For just <ruby>then<rt>[ðen]</rt></ruby>, <ruby>although<rt>[ɔːlˈðəʊ]</rt></ruby> the <ruby>sun<rt>[sʌn]</rt></ruby> had still an <ruby>hour<rt>[ˈaʊə]</rt></ruby> or two to <ruby>run<rt>[rʌn]</rt></ruby>, all the <ruby>echoes<rt>[ˈekəʊz]</rt></ruby> of the island <ruby>awoke<rt>[əˈwəʊk]</rt></ruby> and <ruby>bellowed<rt>[ˈbeləʊd]</rt></ruby> to the <ruby>thunder<rt>[ˈθʌndə]</rt></ruby> of a <ruby>cannon<rt>[ˈkænən]</rt></ruby>.</p>
+
+<p>"They have <ruby>begun<rt>[bɪˈɡʌn]</rt></ruby> to <ruby>fight<rt>[faɪt]</rt></ruby>!" I <ruby>cried<rt>[kraɪd]</rt></ruby>. <ruby>"Follow<rt>[ˈfɒləʊ]</rt></ruby> me!"</p>
+
+<h2>2. 固定搭配、固定用法及特殊语法 <a id="h-23"></a></h2>
+<ul>
+<li><p><strong>three years back</strong> - 三年前</p>
+<ul>
+<li>解释：back 作副词置于时间名词之后，表&quot;以前&quot;，多见于口语，相当 three years ago。</li>
+<li>原文：&quot;I was in another ship three years back&quot;</li>
+</ul>
+</li>
+<li><p><strong>be all of a mind</strong> - 想法一致、一条心</p>
+<ul>
+<li>解释：of a mind 表&quot;意见相同&quot;，all 加强&quot;全体&quot;；亦作 of one mind。</li>
+<li>原文：&quot;my messmates were all of a mind, and landed&quot;</li>
+</ul>
+</li>
+<li><p><strong>have the worse word for sb</strong> - 对某人没好话</p>
+<ul>
+<li>解释：the worse word 指&quot;更难听的话&quot;，have...for sb 表&quot;对某人说／抱某种话&quot;，属口语搭配。</li>
+<li>原文：&quot;every day they had the worse word for me&quot;</li>
+</ul>
+</li>
+<li><p><strong>go aboard</strong> - 上船</p>
+<ul>
+<li>解释：aboard 为副词／介词，表&quot;在船上、上船&quot;，go/get aboard 与 go ashore（上岸）相对。</li>
+<li>原文：&quot;until one fine morning all hands went aboard&quot;</li>
+</ul>
+</li>
+<li><p><strong>as for you</strong> - 至于你</p>
+<ul>
+<li>解释：介词短语引出对比对象，常带责备或另作处置的意味。</li>
+<li>原文：&quot;'As for you, Benjamin Gunn,' says they&quot;</li>
+</ul>
+</li>
+<li><p><strong>before the mast</strong> - 当普通水手</p>
+<ul>
+<li>解释：航海习语，普通水手住在前桅之前的舱室，故 before the mast 代指&quot;做普通水手&quot;；与当官、当舵手相对。</li>
+<li>原文：&quot;Do I look like a man before the mast?&quot;</li>
+</ul>
+</li>
+<li><p><strong>nor I weren't, neither</strong> - 我也不是</p>
+<ul>
+<li>解释：nor...neither 叠用并配 weren't，属三重否定的方言口语，标准语只需 Neither was I。</li>
+<li>原文：&quot;Nor I weren't, neither, I says.&quot;</li>
+</ul>
+</li>
+<li><p><strong>light and dark, fair and rain</strong> - 不分昼夜、不管晴雨</p>
+<ul>
+<li>解释：两组反义名词并列，构成&quot;无论何种天气与时辰&quot;的涵盖性表达，属口语铺陈。</li>
+<li>原文：&quot;Three years he were the man of this island, light and dark, fair and rain&quot;</li>
+</ul>
+</li>
+<li><p><strong>think upon</strong> - 想到、念及</p>
+<ul>
+<li>解释：古旧／方言用法，相当于 think of；upon 在此非方位义。</li>
+<li>原文：&quot;sometimes he would, may be, think upon a prayer&quot;</li>
+</ul>
+</li>
+<li><p><strong>so be as she's alive</strong> - 只要她还活着</p>
+<ul>
+<li>解释：方言连词，等于 so long as、as long as，引导条件状语从句。</li>
+<li>原文：&quot;so be as she's alive (you'll say)&quot;</li>
+</ul>
+</li>
+<li><p><strong>the most part of</strong> - 大部分</p>
+<ul>
+<li>解释：古旧表达，等于 most of；后接不可数名词 time 时尤常见。</li>
+<li>原文：&quot;the most part of Gunn's time&quot;</li>
+</ul>
+</li>
+<li><p><strong>be took up with</strong> - 全都用在……上、忙于</p>
+<ul>
+<li>解释：take up with 表&quot;把时间精力花在&quot;，此处用被动的 took（应为 taken），是方言时态误用。</li>
+<li>原文：&quot;the most part of his time was took up with another matter&quot;</li>
+</ul>
+</li>
+<li><p><strong>give sb a nip</strong> - 掐某人一下</p>
+<ul>
+<li>解释：nip 作名词指&quot;一掐、一拧&quot;，give sb a + 动作名词，表短暂而有力的动作。</li>
+<li>原文：&quot;And then you'll give him a nip, like I do&quot;</li>
+</ul>
+</li>
+<li><p><strong>in the most confidential manner</strong> - 极其推心置腹的样子</p>
+<ul>
+<li>解释：in a...manner 表&quot;以……的方式&quot;，最高级修饰 manner 时加 the，带戏谑的郑重感。</li>
+<li>原文：&quot;in the most confidential manner&quot;</li>
+</ul>
+</li>
+<li><p><strong>you'll up</strong> - 你就站起来</p>
+<ul>
+<li>解释：up 在此作动词，口语中表&quot;起身、站起来（说话）&quot;，与 get up 同义而更简省。</li>
+<li>原文：&quot;then you'll up, and you'll say this&quot;</li>
+</ul>
+</li>
+<li><p><strong>put confidence in sb</strong> - 信任某人</p>
+<ul>
+<li>解释：confidence 与 in 搭配，put/place confidence in 为固定说法，可加 more、a sight more 表程度。</li>
+<li>原文：&quot;he puts a precious sight more confidence ... in a gen'leman born&quot;</li>
+</ul>
+</li>
+<li><p><strong>a precious sight more</strong> - 多得多、强得多</p>
+<ul>
+<li>解释：a sight 为口语程度副词&quot;相当、很&quot;，precious 再加强，构成&quot;极其&quot;的双重强调。</li>
+<li>原文：&quot;a precious sight more confidence—a precious sight, mind that&quot;</li>
+</ul>
+</li>
+<li><p><strong>a gen'leman born</strong> - 出身绅士的人</p>
+<ul>
+<li>解释：born 为过去分词后置修饰名词，表&quot;生来如此的&quot;，gen'leman 是 gentleman 的方言拼读。</li>
+<li>原文：&quot;in a gen'leman born&quot;</li>
+</ul>
+</li>
+<li><p><strong>gentlemen of fortune</strong> - &quot;走运的绅士&quot;，即海盗</p>
+<ul>
+<li>解释：委婉语，海盗自称的说法；of fortune 借&quot;靠运气、冒险谋生&quot;为遮掩。</li>
+<li>原文：&quot;than in these gen'lemen of fortune&quot;</li>
+</ul>
+</li>
+<li><p><strong>having been one himself</strong> - 因为他自己就当过那样的人</p>
+<ul>
+<li>解释：现在分词的完成式作原因状语，逻辑主语与主句主语一致。</li>
+<li>原文：&quot;having been one hisself&quot;</li>
+</ul>
+</li>
+<li><p><strong>neither here nor there</strong> - 无关紧要、不相干</p>
+<ul>
+<li>解释：固定习语，表&quot;与本题无关&quot;，常用于承认某事却不影响结论。</li>
+<li>原文：&quot;But that's neither here nor there&quot;</li>
+</ul>
+</li>
+<li><p><strong>get on board</strong> - 上船</p>
+<ul>
+<li>解释：get on board（the ship）为&quot;登船&quot;的口语说法；board 指甲板。</li>
+<li>原文：&quot;how am I to get on board?&quot;</li>
+</ul>
+</li>
+<li><p><strong>if the worst come to the worst</strong> - 万一事情坏到极点</p>
+<ul>
+<li>解释：固定条件句，意为&quot;到了最坏的地步&quot;；come 用原形属虚拟语气残余，现代亦作 if the worst comes to the worst。</li>
+<li>原文：&quot;If the worst come to the worst, we might try that after dark&quot;</li>
+</ul>
+</li>
+<li><p><strong>after dark</strong> - 天黑以后</p>
+<ul>
+<li>解释：after + 表状态的名词（dark、darkness），不加冠词，为固定时间短语。</li>
+<li>原文：&quot;we might try that after dark&quot;</li>
+</ul>
+</li>
+<li><p><strong>break out</strong> - 突然说出、爆出</p>
+<ul>
+<li>解释：短语动词，表话语或情绪骤然迸发，后接引语；另可表&quot;爆发（战争、火灾）&quot;。</li>
+<li>原文：&quot;he broke out, 'what's that?'&quot;</li>
+</ul>
+</li>
+<li><p><strong>an hour or two to run</strong> - 还有一两个钟头</p>
+<ul>
+<li>解释：have + 时间 + to run，run 表&quot;（时间）流逝、走完&quot;，表余下的时间。</li>
+<li>原文：&quot;the sun had still an hour or two to run&quot;</li>
+</ul>
+</li>
+<li><p><strong>awoke and bellowed to the thunder of a cannon</strong> - 被一声炮响震醒、随之轰鸣</p>
+<ul>
+<li>解释：awake 与 bellow 并列作谓语，to 引出声音来源，thunder 借指炮声的轰隆。</li>
+<li>原文：&quot;all the echoes of the island awoke and bellowed to the thunder of a cannon&quot;</li>
+</ul>
+</li>
+</ul>
+<h2>3. 中文释义 <a id="h-24"></a></h2>
+<p>“唉，三年前我在另一条船上，我们望见了这个岛。‘弟兄们，’我说，‘这儿就是弗林特的财宝；咱们上岸去找。’船长听了很不高兴；可我的伙计们都是一个心思，就上了岸。他们找了十二天，一天比一天对我没好话，直到有天早上，大伙儿都上了船。‘至于你，本杰明·冈恩，’他们说，‘这儿有一支火枪，’他们说，‘还有一把铲子、一把镐。你就留在这儿，自己给弗林特找钱去吧，’他们说。</p>
+<p>“唉，吉姆，我在这儿待了三年，从那天到今天，没吃过一口文明人的饭食。可现在，你瞧；瞧瞧我。我像个在前桅当差的水手吗？
+不像，你会这么说。我也不是，我也这么说。”</p>
+<p>说着他眨了眨眼，使劲掐了我一下。</p>
+<p>“你就把这些话跟你们乡绅提一提，吉姆，”他接着说。“他也不是——就是这么个说法。三年里他一直就是这岛上的人，不分昼夜，不管晴雨；他有时候也许会念上一句祷告（你就这么说），有时候也许会想起他老娘，只要她还活着（你就这么说）；可冈恩多半时间（你就这么说）——他多半时间都花在另一件事上了。然后你就掐他一下，像我这样。”</p>
+<p>他又掐了我一下，那副神气亲密极了。</p>
+<p>“然后，”他接着说，“你就站起来，这么说：冈恩是个好人（你就说），他信得过出身绅士的人，比信这些‘走运的绅士’强得多——强得多，你记住了——因为他自己就当过那样的人。”</p>
+<p>“唉，”我说，“你说的这些话，我一个字也没听明白。可那也不要紧；问题是我怎么上得了船？”</p>
+<p>“啊，”他说，“难就难在这儿，一点不假。不过，我这条小船是我亲手做的。我把它藏在白岩石底下。万一事情坏到极点，天黑以后咱们可以试试那条船。嗨！”他忽然嚷起来，“那是什么？”</p>
+<p>因为就在这时，虽然太阳还得一两个钟头才落，岛上所有的回声都醒了，跟着一声炮响轰然回荡。</p>
+<p>“他们打起来了！”我叫道。“跟我来！”</p>
+<h2>4. 人名、地名、缩写词 <a id="h-25"></a></h2>
+<ul>
+<li><p><strong>Benjamin Gunn</strong> [ˈbendʒəmɪn ɡʌn]</p>
+<ul>
+<li>本杰明·冈恩，即本·冈恩的全名；他曾与弗林特同船，后因寻宝无果被同伴弃于岛上。</li>
+</ul>
+</li>
+<li><p><strong>Flint</strong> [flɪnt]</p>
+<ul>
+<li>弗林特，已死的海盗船长，财宝的原主；&quot;Flint's money&quot;即他埋下的那批钱财。</li>
+</ul>
+</li>
+<li><p><strong>Christian</strong> [ˈkrɪstʃən]</p>
+<ul>
+<li>基督徒；在流落荒岛者口中转指&quot;文明人的饭食&quot;，与山羊、浆果、牡蛎相对。</li>
+</ul>
+</li>
+<li><p><strong>gentlemen of fortune</strong> [ˈdʒenlmən əv ˈfɔːtʃuːn]</p>
+<ul>
+<li>&quot;走运的绅士&quot;，海盗的委婉自称，冈恩用它把自己与这伙人区分开。</li>
+</ul>
+</li>
+</ul>
+<h2>5. 时间、年代及发音 <a id="h-26"></a></h2>
+<ul>
+<li><p><strong>three years back</strong> [θriː jɪəz bæk]</p>
+<ul>
+<li>三年前，指冈恩随另一条船望见该岛、提议上岸寻宝的那一趟航行。</li>
+</ul>
+</li>
+<li><p><strong>Twelve days</strong> [twelv deɪz]</p>
+<ul>
+<li>十二天，指同船伙伴在岛上搜寻财宝的时长。</li>
+</ul>
+</li>
+<li><p><strong>from that day to this</strong> [frəm ðæt deɪ tə ðɪs]</p>
+<ul>
+<li>从那天一直到今天，指被弃岛上之后的整段三年。</li>
+</ul>
+</li>
+<li><p><strong>after dark</strong> [ˈɑːftə dɑːk]</p>
+<ul>
+<li>天黑以后，指他打算试船的时间。</li>
+</ul>
+</li>
+<li><p><strong>an hour or two to run</strong> [ən ˈaʊə ɔː tuː tə rʌn]</p>
+<ul>
+<li>太阳还有一两个钟头才落，表当日傍晚的剩余时间。</li>
+</ul>
+</li>
+</ul>
+<h2>1. 英音音标 <a id="h-27"></a></h2>
+<p>And I <ruby>began<rt>[bɪˈɡæn]</rt></ruby> to <ruby>run<rt>[rʌn]</rt></ruby> <ruby>toward<rt>[təˈwɔːd]</rt></ruby> the <ruby>anchorage<rt>[ˈæŋkərɪdʒ]</rt></ruby>, my <ruby>terrors<rt>[ˈterəz]</rt></ruby> all <ruby>forgotten<rt>[fəˈɡɒtn]</rt></ruby>; while, <ruby>close<rt>[kləʊs]</rt></ruby> at my <ruby>side<rt>[saɪd]</rt></ruby>, the <ruby>marooned<rt>[məˈruːnd]</rt></ruby> <ruby>man<rt>[mæn]</rt></ruby> in his <ruby>goat-skins<rt>[ˈɡəʊtskɪnz]</rt></ruby> <ruby>trotted<rt>[ˈtrɒtɪd]</rt></ruby> <ruby>easily<rt>[ˈiːzəli]</rt></ruby> and <ruby>lightly<rt>[ˈlaɪtli]</rt></ruby>.</p>
+
+<p><ruby>"Left<rt>[left]</rt></ruby>, left," <ruby>says<rt>[sez]</rt></ruby> he; <ruby>"keep<rt>[kiːp]</rt></ruby> to your left <ruby>hand<rt>[hænd]</rt></ruby>, <ruby>mate<rt>[meɪt]</rt></ruby> Jim! Under the <ruby>trees<rt>[triːz]</rt></ruby> with you!</p>
+<p>There's where I <ruby>killed<rt>[kɪld]</rt></ruby> my <ruby>first<rt>[fɜːst]</rt></ruby> <ruby>goat<rt>[ɡəʊt]</rt></ruby>. They don't <ruby>come<rt>[kʌm]</rt></ruby> <ruby>down<rt>[daʊn]</rt></ruby> here <ruby>now<rt>[naʊ]</rt></ruby>; they're all <ruby>mastheaded<rt>[ˈmæsthedɪd]</rt></ruby> on them <ruby>mountings<rt>[ˈmaʊntɪŋz]</rt></ruby> for the <ruby>fear<rt>[fɪə]</rt></ruby> of <ruby>Benjamin<rt>[ˈbendʒəmɪn]</rt></ruby> <ruby>Gunn<rt>[ɡʌn]</rt></ruby>. Ah! and there's the <ruby>cetemery[ˈsetəməri]"—cemetery<rt>[ˈsemətri]</rt></ruby> he must have <ruby>meant<rt>[ment]</rt></ruby>. "You <ruby>see<rt>[siː]</rt></ruby> the <ruby>mounds<rt>[maʊndz]</rt></ruby>? I come here and <ruby>prayed<rt>[preɪd]</rt></ruby>, <ruby>nows<rt>[naʊz]</rt></ruby> and <ruby>thens<rt>[ðenz]</rt></ruby>, when I <ruby>thought<rt>[θɔːt]</rt></ruby> maybe a <ruby>Sunday<rt>[ˈsʌndeɪ]</rt></ruby> would be about <ruby>doo<rt>[duː]</rt></ruby>. It weren't <ruby>quite<rt>[kwaɪt]</rt></ruby> a <ruby>chapel<rt>[ˈtʃæpl]</rt></ruby>, but it <ruby>seemed<rt>[siːmd]</rt></ruby> more <ruby>solemn<rt>[ˈsɒləm]</rt></ruby> like; and then, says you, Ben Gunn was <ruby>shorthanded<rt>[ˌʃɔːtˈhændɪd]</rt></ruby>—no <ruby>chapling<rt>[ˈtʃæplɪŋ]</rt></ruby>, nor so much as a <ruby>Bible<rt>[ˈbaɪbl]</rt></ruby> and a <ruby>flag<rt>[flæɡ]</rt></ruby>, you says."</p>
+
+<p>So he kept <ruby>talking<rt>[ˈtɔːkɪŋ]</rt></ruby> as I <ruby>ran<rt>[ræn]</rt></ruby>, neither <ruby>expecting<rt>[ɪkˈspektɪŋ]</rt></ruby> nor <ruby>receiving<rt>[rɪˈsiːvɪŋ]</rt></ruby> any <ruby>answer<rt>[ˈɑːnsə]</rt></ruby>.</p>
+
+<p>The <ruby>cannon-shot<rt>[ˈkænənʃɒt]</rt></ruby> was <ruby>followed<rt>[ˈfɒləʊd]</rt></ruby>, after a <ruby>considerable<rt>[kənˈsɪdərəbl]</rt></ruby> <ruby>interval<rt>[ˈɪntəvl]</rt></ruby>, by a <ruby>volley<rt>[ˈvɒli]</rt></ruby> of <ruby>small<rt>[smɔːl]</rt></ruby> <ruby>arms<rt>[ɑːmz]</rt></ruby>.</p>
+
+<p>Another <ruby>pause<rt>[pɔːz]</rt></ruby>, and then, not a <ruby>quarter<rt>[ˈkwɔːtə]</rt></ruby> of a <ruby>mile<rt>[maɪl]</rt></ruby> in <ruby>front<rt>[frʌnt]</rt></ruby> of me, I <ruby>beheld<rt>[bɪˈheld]</rt></ruby> the <ruby>Union<rt>[ˈjuːniən]</rt></ruby> <ruby>Jack<rt>[dʒæk]</rt></ruby> <ruby>flutter<rt>[ˈflʌtə]</rt></ruby> in the <ruby>air<rt>[eə]</rt></ruby> <ruby>above<rt>[əˈbʌv]</rt></ruby> a <ruby>wood<rt>[wʊd]</rt></ruby>.</p>
+
+<h2>2. 固定搭配、固定用法及特殊语法 <a id="h-28"></a></h2>
+<ul>
+<li><p><strong>run toward the anchorage</strong> - 朝停泊处跑去</p>
+<ul>
+<li>解释：anchorage 指&quot;船只下锚停泊的水域&quot;，与 anchor（锚）同源，是航海叙述中的常用名词。</li>
+<li>原文：&quot;began to run toward the anchorage&quot;</li>
+</ul>
+</li>
+<li><p><strong>my terrors all forgotten</strong> - 恐惧全被抛在脑后</p>
+<ul>
+<li>解释：名词 + 过去分词构成的独立结构（绝对短语），表伴随状态，相当于 since my terrors were all forgotten。</li>
+<li>原文：&quot;my terrors all forgotten&quot;</li>
+</ul>
+</li>
+<li><p><strong>close at my side</strong> - 紧挨在我身边</p>
+<ul>
+<li>解释：close 作副词表&quot;贴近地&quot;，at one's side 为&quot;在某人身旁&quot;的固定介词短语。</li>
+<li>原文：&quot;close at my side&quot;</li>
+</ul>
+</li>
+<li><p><strong>keep to your left hand</strong> - 靠你左手那边走</p>
+<ul>
+<li>解释：keep to + 名词，表&quot;保持在某侧、不偏离&quot;；left hand 在此指行进方向的左侧，非字面&quot;左手&quot;。</li>
+<li>原文：&quot;keep to your left hand, mate Jim!&quot;</li>
+</ul>
+</li>
+<li><p><strong>Under the trees with you!</strong> - 你快到树下去！</p>
+<ul>
+<li>解释：方位短语 + with you 构成祈使句，为口语中催促、驱赶的句式（同 Off with you!）。</li>
+<li>原文：&quot;Under the trees with you!&quot;</li>
+</ul>
+</li>
+<li><p><strong>mastheaded on them mountings</strong> - 被赶在那些山头的高处</p>
+<ul>
+<li>解释：masthead 本为&quot;把犯错的水手押上桅顶受罚&quot;，此处戏用作&quot;被赶到高处&quot;；them 为方言代替 those。</li>
+<li>原文：&quot;they're all mastheaded on them mountings&quot;</li>
+</ul>
+</li>
+<li><p><strong>for the fear of sb</strong> - 因为怕某人</p>
+<ul>
+<li>解释：for fear of + 名词／that 从句，表&quot;唯恐&quot;，此处插入 the 带方言色彩。</li>
+<li>原文：&quot;for the fear of Benjamin Gunn&quot;</li>
+</ul>
+</li>
+<li><p><strong>be about doo</strong> - 差不多该做（礼拜）了</p>
+<ul>
+<li>解释：be about to do 的方言变体，doo 即 do；about 表&quot;即将、正要&quot;。</li>
+<li>原文：&quot;when I thought maybe a Sunday would be about doo&quot;</li>
+</ul>
+</li>
+<li><p><strong>nows and thens</strong> - 时不时地</p>
+<ul>
+<li>解释：固定短语 now and then 的方言复数化，把两个时间副词都加上 -s。</li>
+<li>原文：&quot;I come here and prayed, nows and thens&quot;</li>
+</ul>
+</li>
+<li><p><strong>more solemn like</strong> - 显得更庄严些</p>
+<ul>
+<li>解释：like 作口语后缀，相当于 -ish、somewhat，附于形容词后表&quot;有点……的样子&quot;。</li>
+<li>原文：&quot;but it seemed more solemn like&quot;</li>
+</ul>
+</li>
+<li><p><strong>be shorthanded</strong> - 人手不够</p>
+<ul>
+<li>解释：复合形容词，short（缺）+ handed（人手），多用于船、店铺、工地等。</li>
+<li>原文：&quot;Ben Gunn was shorthanded&quot;</li>
+</ul>
+</li>
+<li><p><strong>nor so much as</strong> - 连……都没有</p>
+<ul>
+<li>解释：not/nor so much as + 名词或动词，表最低限度也未达到，语气强于 not even。</li>
+<li>原文：&quot;nor so much as a Bible and a flag&quot;</li>
+</ul>
+</li>
+<li><p><strong>be followed by</strong> - 随后出现、接着是</p>
+<ul>
+<li>解释：被动结构 follow...by，用于叙述连续发生的事件；after a considerable interval 插在中间表时间间隔。</li>
+<li>原文：&quot;The cannon-shot was followed, after a considerable interval, by a volley of small arms&quot;</li>
+</ul>
+</li>
+<li><p><strong>a volley of small arms</strong> - 一阵轻武器的排枪</p>
+<ul>
+<li>解释：volley 指齐射；small arms 为军事术语&quot;轻武器&quot;（枪械，与火炮相对）。</li>
+<li>原文：&quot;a volley of small arms&quot;</li>
+</ul>
+</li>
+<li><p><strong>not a quarter of a mile in front of me</strong> - 在我前方不足四分之一英里</p>
+<ul>
+<li>解释：not a + 数量词，表&quot;不到&quot;；in front of 为方位短语，quarter of a mile 约 400 米。</li>
+<li>原文：&quot;not a quarter of a mile in front of me&quot;</li>
+</ul>
+</li>
+<li><p><strong>beheld the Union Jack flutter</strong> - 望见英国国旗飘扬</p>
+<ul>
+<li>解释：behold + 宾语 + 动词原形，与 see 同类的感官动词结构；behold 为文言色彩浓厚的&quot;看见&quot;。</li>
+<li>原文：&quot;I beheld the Union Jack flutter in the air&quot;</li>
+</ul>
+</li>
+<li><p><strong>in the air above a wood</strong> - 在一片树林上空</p>
+<ul>
+<li>解释：above 表&quot;高于某物的正上方&quot;，与 over 近似而更强调位置高度；wood 此处指&quot;树林&quot;。</li>
+<li>原文：&quot;flutter in the air above a wood&quot;</li>
+</ul>
+</li>
+</ul>
+<h2>3. 中文释义 <a id="h-29"></a></h2>
+<p>我便朝停泊处跑去，恐惧全抛在脑后；那个穿山羊皮的被放逐者就在我身边，脚步轻快地小跑着。</p>
+<p>“往左，往左，”他说，“靠你左手那边走，吉姆伙计！到树底下去！</p>
+<p>我头一只山羊就是在那儿打死的。如今它们不下这儿来了；因为怕本杰明·冈恩，它们全给赶到那些山头上去了。啊！还有那个‘墓园’”——他准是想说“墓地”。“你看见那些土堆了吧？我常来这儿祷告，时不时的，心里想着也许哪天是礼拜天，该做礼拜了。这儿算不上礼拜堂，可瞧着更庄严些；于是，你会说，本·冈恩人手不够——没有牧师，连一本《圣经》、一面旗子都没有，你会这么说。”</p>
+<p>他就这样在我跑着的时候一直说下去，既不指望、也不曾得到任何回答。</p>
+<p>炮声之后，隔了好一阵，又响起一阵轻武器的排枪。</p>
+<p>又是一阵沉寂。随后，在我前方不到四分之一英里的地方，我望见英国国旗在一片树林上空飘扬。</p>
+<h2>4. 人名、地名、缩写词 <a id="h-30"></a></h2>
+<ul>
+<li><p><strong>Benjamin Gunn</strong> [ˈbendʒəmɪn ɡʌn]</p>
+<ul>
+<li>本杰明·冈恩，本·冈恩的全名；此处他以自己的名字吓阻山羊，也借此夸口自己在岛上的&quot;威名&quot;。</li>
+</ul>
+</li>
+<li><p><strong>Union Jack</strong> [ˈjuːniən dʒæk]</p>
+<ul>
+<li>英国国旗（米字旗）；故事中它出现在木寨上空，说明乡绅一方占据着那处据点，为叙事提供关键方位线索。</li>
+</ul>
+</li>
+<li><p><strong>Bible</strong> [ˈbaɪbl]</p>
+<ul>
+<li>《圣经》；冈恩抱怨岛上连一本《圣经》也没有，是他自嘲&quot;无人主持礼拜&quot;的话头。</li>
+</ul>
+</li>
+<li><p><strong>cetemery / cemetery</strong> [ˈsetəməri] / [ˈsemətri]</p>
+<ul>
+<li>前者为冈恩把 cemetery（墓地）念错的方言发音，后者是正确形式；文中由叙述者点明这一口误。</li>
+</ul>
+</li>
+</ul>
+<h2>5. 时间、年代及发音 <a id="h-31"></a></h2>
+<ul>
+<li><p><strong>after a considerable interval</strong> [ˈɑːftər ə kənˈsɪdərəbl ˈɪntəvl]</p>
+<ul>
+<li>隔了相当长一段时间，表炮声与排枪之间的间隔，长度不定。</li>
+</ul>
+</li>
+<li><p><strong>a Sunday</strong> [ə ˈsʌndeɪ]</p>
+<ul>
+<li>某一个礼拜天；冈恩记不清日子，只想在&quot;像是礼拜天&quot;的时候祷告。</li>
+</ul>
+</li>
+</ul>
+
+</div>
+
+<script>
+// ========== 主题切换逻辑（localStorage记忆） ==========
+const htmlRoot = document.documentElement;
+const themeBtn = document.getElementById('themeBtn');
+const savedTheme = localStorage.getItem('theme');
+if(savedTheme){
+  htmlRoot.className = savedTheme;
+}
+themeBtn.addEventListener('click', ()=>{
+  if(htmlRoot.classList.contains('dark')){
+    htmlRoot.className = 'light';
+    localStorage.setItem('theme','light');
+  }else{
+    htmlRoot.className = 'dark';
+    localStorage.setItem('theme','dark');
+  }
+});
+
+// ========== 悬浮目录展开折叠 ==========
+const tocToggleBtn = document.getElementById('tocToggleBtn');
+const tocPanel = document.getElementById('tocPanel');
+tocToggleBtn.addEventListener('click', ()=>{
+  tocPanel.classList.toggle('open');
+});
+</script>
+</body>
+</html>
