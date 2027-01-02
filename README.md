@@ -31,7 +31,9 @@
 ## x news
 - [x_starlink](x_starlink.html)
 - [x_cineculture](x_cineculture.html)
+
 ## cbs news
+- [x_news_cbs_USIsraellaunchrenewed](x_news_cbs_USIsraellaunchrenewed.html)
 - [x_news_cbs_ukrainerussiawar](x_news_cbs_ukrainerussiawar.html)
 - [x_cbs_usstrikecuba_section_ruby](x_cbs_usstrikecuba_section_ruby.html)
 - [x_cbs_cubandrones_section_ruby](x_cbs_cubandrones_section_ruby.html)

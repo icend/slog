@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>x_news_cbs_USIsraellaunchrenewed_section_ruby</title>
+<style>
+/* ========== 主题CSS变量（亮/暗模式） ========== */
+:root {
+  --bg-light: #ffffff;
+  --text-main-light: #333333;
+  --text-secondary-light: #666666;
+  --accent-light: #3a6b94;
+
+  --bg-dark: #000000;
+  --text-main-dark: #d0d0d0;
+  --text-secondary-dark: #999999;
+  --accent-dark: #8ab8e6;
+}
+
+/* 用户手动class优先级最高 */
+html.light {
+  --bg: var(--bg-light);
+  --text-main: var(--text-main-light);
+  --text-secondary: var(--text-secondary-light);
+  --accent: var(--accent-light);
+}
+html.dark {
+  --bg: var(--bg-dark);
+  --text-main: var(--text-main-dark);
+  --text-secondary: var(--text-secondary-dark);
+  --accent: var(--accent-dark);
+}
+/* 系统偏好，没有手动设置时生效 */
+@media (prefers-color-scheme: dark) {
+  html:not(.light):not(.dark) {
+    --bg: var(--bg-dark);
+    --text-main: var(--text-main-dark);
+    --text-secondary: var(--text-secondary-dark);
+    --accent: var(--accent-dark);
+  }
+}
+@media (prefers-color-scheme: light) {
+  html:not(.light):not(.dark) {
+    --bg: var(--bg-light);
+    --text-main: var(--text-main-light);
+    --text-secondary: var(--text-secondary-light);
+    --accent: var(--accent-light);
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+body {
+  background-color: var(--bg);
+  color: var(--text-main);
+  font-size: 17px;
+  line-height: 1.75;
+  max-width: 920px;
+  margin: 0 auto;
+  padding: 24px 16px 80px 16px;
+  transition: background 0.25s ease, color 0.25s ease;
+}
+h1,h2,h3,h4,h5,h6 {
+  color: var(--text-main);
+  scroll-margin-top: 70px;
+}
+a {
+  color: var(--accent);
+}
+
+/* ========== 悬浮目录 左上角 ========== */
+.toc-float-wrap {
+  position: fixed;
+  top:16px;
+  left:12px;
+  z-index:999;
+  max-width: 260px;
+  font-size:14px;
+}
+.toc-toggle-btn {
+  padding: 6px 10px;
+  border-radius: 6px;
+  border:1px solid #88888860;
+  background: var(--bg);
+  color:var(--text-main);
+  cursor:pointer;
+}
+.toc-panel {
+  display:none;
+  margin-top:8px;
+  max-height: 70vh;
+  overflow-y:auto;
+  background: var(--bg);
+  border:1px solid #88888860;
+  border-radius: 8px;
+  padding:10px;
+}
+.toc-panel.open {
+  display:block;
+}
+.toc-panel ul {
+  padding-left:14px;
+  margin:4px 0;
+}
+.toc-panel li {
+  margin:4px 0;
+}
+.toc-panel a {
+  text-decoration:none;
+}
+
+/* ========== 右上角按钮组：主题切换 + 跳转按钮 ========== */
+.theme-group-wrap {
+  position: fixed;
+  top:16px;
+  right:12px;
+  z-index:999;
+  display: flex;
+  gap: 8px;
+}
+.btn-float {
+  padding: 6px 12px;
+  border-radius:6px;
+  border:1px solid #88888860;
+  background: var(--bg);
+  color:var(--text-main);
+  cursor:pointer;
+  font-size: 14px;
+  text-decoration: none;
+}
+.btn-float:hover {
+  opacity: 0.9;
+}
+
+/* 移动端适配 */
+@media (max-width:640px) {
+  .toc-float-wrap {
+    max-width:180px;
+  }
+  .theme-group-wrap {
+    top: auto;
+    bottom:14px;
+    right:10px;
+  }
+  .toc-float-wrap {
+    top:auto;
+    bottom:14px;
+    left:10px;
+  }
+}
+</style>
+<!-- 保留markdown内部嵌入的style -->
+<style>
+    p { color: #606060; font-size: 20px;}
+    p rt { color: #b45309; font-size: 0.8em;}
+</style>
+</head>
+<body>
+<!-- 悬浮目录组件 -->
+<div class="toc-float-wrap">
+  <button class="toc-toggle-btn" id="tocToggleBtn">📑目录</button>
+  <div class="toc-panel" id="tocPanel">
+    <ul><li><a href="#h-1">1. 英音音标</a></ul></li><ul><li><a href="#h-2">2. 固定搭配、固定用法及特殊语法</a></ul></li><ul><li><a href="#h-3">3. 中文释义</a></ul></li><ul><li><a href="#h-4">4. 人名、地名、缩写词</a></ul></li><ul><li><a href="#h-5">5. 时间、年代及发音</a></ul></li>
+  </div>
+</div>
+
+<!-- 右上角按钮组 -->
+<div class="theme-group-wrap">
+  <button class="btn-float" id="themeBtn">切换明暗</button>
+  <a href="./" class="btn-float" >主页</a>
+</div>
+
+<!-- markdown正文渲染输出 -->
+<div class="md-content">
+<h2>1. 英音音标 <a id="h-1"></a></h2>
+<p><ruby>U.S.<rt>[ˌjuː ˈes]</rt></ruby>, <ruby>Israel<rt>[ˈɪzreɪl]</rt></ruby> <ruby>launch<rt>[lɔːntʃ]</rt></ruby> <ruby>renewed<rt>[rɪˈnjuːd]</rt></ruby> <ruby>airstrikes<rt>[ˈeəstraɪks]</rt></ruby> <ruby>on<rt>[ɒn]</rt></ruby> <ruby>Iran<rt>[ɪˈrɑːn]</rt></ruby> <ruby>targeting<rt>[ˈtɑːɡɪtɪŋ]</rt></ruby> <ruby>Iranian<rt>[ɪˈreɪniən]</rt></ruby> <ruby>supreme<rt>[suːˈpriːm]</rt></ruby> <ruby>leader<rt>[ˈliːdə]</rt></ruby>。</p>
+<p><ruby>The<rt>[ðə]</rt></ruby> U.S. <ruby>military<rt>[ˈmɪlətəri]</rt></ruby> <ruby>launched<rt>[lɔːntʃt]</rt></ruby> <ruby>missile<rt>[ˈmɪsaɪl]</rt></ruby>, <ruby>aerial<rt>[ˈeəriəl]</rt></ruby>, <ruby>and<rt>[ænd]</rt></ruby> <ruby>drone<rt>[drəʊn]</rt></ruby> <ruby>attacks<rt>[əˈtæks]</rt></ruby> <ruby>in<rt>[ɪn]</rt></ruby> <ruby>multiple<rt>[ˈmʌltɪpl]</rt></ruby> <ruby>cities<rt>[ˈsɪtiz]</rt></ruby> <ruby>across<rt>[əˈkrɒs]</rt></ruby> Iran, <ruby>President<rt>[ˈprezɪdənt]</rt></ruby> <ruby>Trump<rt>[trʌmp]</rt></ruby> <ruby>confirmed<rt>[kənˈfɜːmd]</rt></ruby> in <ruby>a<rt>[ə]</rt></ruby> <ruby>social<rt>[ˈsəʊʃl]</rt></ruby> <ruby>media<rt>[ˈmiːdiə]</rt></ruby> <ruby>post<rt>[pəʊst]</rt></ruby> on <ruby>Friday<rt>[ˈfraɪdeɪ]</rt></ruby>.</p>
+<p>The <ruby>latest<rt>[ˈleɪtɪst]</rt></ruby> <ruby>joint<rt>[dʒɔɪnt]</rt></ruby> <ruby>U.S.-Israeli<rt>[ˌjuː ˈes ɪzˈreɪli]</rt></ruby> <ruby>strikes<rt>[straɪks]</rt></ruby> <ruby>targeted<rt>[ˈtɑːɡɪtɪd]</rt></ruby> the Iranian supreme leader, <ruby>officials<rt>[əˈfɪʃlz]</rt></ruby> <ruby>say<rt>[seɪ]</rt></ruby>, <ruby>as<rt>[əz]</rt></ruby> <ruby>well<rt>[wel]</rt></ruby> as Iranian military <ruby>assets<rt>[ˈæsets]</rt></ruby>, <ruby>including<rt>[ɪnˈkluːdɪŋ]</rt></ruby> military <ruby>commanders<rt>[kəˈmɑːndəz]</rt></ruby>, missile launch <ruby>sites<rt>[saɪts]</rt></ruby> and aerial <ruby>defense<rt>[dɪˈfens]</rt></ruby> <ruby>systems<rt>[ˈsɪstəmz]</rt></ruby>.</p>
+<p><ruby>Explosions<rt>[ɪkˈspləʊʒnz]</rt></ruby> <ruby>were<rt>[wə]</rt></ruby> <ruby>reported<rt>[rɪˈpɔːtɪd]</rt></ruby> in <ruby>other<rt>[ˈʌðə]</rt></ruby> <ruby>Gulf<rt>[ɡʌlf]</rt></ruby> <ruby>nations<rt>[ˈneɪʃnz]</rt></ruby>, including the <ruby>United<rt>[juˈnaɪtɪd]</rt></ruby> <ruby>Arab<rt>[ˈærəb]</rt></ruby> <ruby>Emirates<rt>[ˈemərəts]</rt></ruby> and <ruby>Iraq<rt>[ɪˈrɑːk]</rt></ruby>, <ruby>following<rt>[ˈfɒləʊɪŋ]</rt></ruby> the joint U.S.-Israeli strikes on Iran.</p>
+<p><ruby>Mr.<rt>[ˈmɪstə]</rt></ruby> Trump <ruby>will<rt>[wɪl]</rt></ruby> <ruby>host<rt>[həʊst]</rt></ruby> a <ruby>press<rt>[pres]</rt></ruby> <ruby>conference<rt>[ˈkɒnfərəns]</rt></ruby> <ruby>at<rt>[ət]</rt></ruby> 9 <ruby>a.m.<rt>[ˌeɪ ˈem]</rt></ruby> <ruby>EST<rt>[ˌiː es ˈtiː]</rt></ruby> on <ruby>Saturday<rt>[ˈsætədeɪ]</rt></ruby> at <ruby>Mar-a-Lago<rt>[ˌmɑːr əˈlɑːɡəʊ]</rt></ruby>. <ruby>It<rt>[ɪt]</rt></ruby> will <ruby>be<rt>[bi]</rt></ruby> <ruby>broadcast<rt>[ˈbrɔːdkɑːst]</rt></ruby> on <ruby>CBS<rt>[ˌsiː biː ˈes]</rt></ruby> <ruby>News<rt>[njuːz]</rt></ruby> and <ruby>streamed<rt>[striːmd]</rt></ruby> on CBS <ruby>24/7<rt>[ˌtwenti fɔː ˈsevən]</rt></ruby>.</p>
+<p><ruby>Saudi<rt>[ˈsaʊdi]</rt></ruby> <ruby>Arabia<rt>[əˈreɪbiə]</rt></ruby> <ruby>says<rt>[sez]</rt></ruby> it <ruby>intercepted<rt>[ˌɪntəˈseptɪd]</rt></ruby> 5 <ruby>ballistic<rt>[bəˈlɪstɪk]</rt></ruby> <ruby>missiles<rt>[ˈmɪsaɪlz]</rt></ruby> launched <ruby>from<rt>[frɒm]</rt></ruby> Iran.</p>
+<p>Saudi <ruby>Arabia's<rt>[əˈreɪbiəz]</rt></ruby> <ruby>Ministry<rt>[ˈmɪnɪstri]</rt></ruby> <ruby>of<rt>[əv]</rt></ruby> Defense <ruby>said<rt>[sed]</rt></ruby> <ruby>its<rt>[ɪts]</rt></ruby> <ruby>forces<rt>[ˈfɔːsɪz]</rt></ruby> <ruby>have<rt>[həv]</rt></ruby> intercepted and <ruby>destroyed<rt>[dɪˈstrɔɪd]</rt></ruby> <ruby>five<rt>[faɪv]</rt></ruby> ballistic missiles launched from Iran <ruby>towards<rt>[təˈwɔːdz]</rt></ruby> <ruby>al-Kharj<rt>[ˌæl ˈkɑːdʒ]</rt></ruby> <ruby>governorate<rt>[ˈɡʌvənərət]</rt></ruby>, <ruby>south<rt>[saʊθ]</rt></ruby> of the <ruby>capital<rt>[ˈkæpɪtl]</rt></ruby>, <ruby>Riyadh<rt>[riˈjɑːd]</rt></ruby>.</p>
+<p><ruby>Earlier<rt>[ˈɜːliə]</rt></ruby>, Saudi <ruby>Civil<rt>[ˈsɪvl]</rt></ruby> Defense <ruby>issued<rt>[ˈɪʃuːd]</rt></ruby> <ruby>an<rt>[ən]</rt></ruby> <ruby>emergency<rt>[ɪˈmɜːdʒənsi]</rt></ruby> <ruby>alert<rt>[əˈlɜːt]</rt></ruby> in al-Kharj <ruby>before<rt>[bɪˈfɔː]</rt></ruby> <ruby>announcing<rt>[əˈnaʊnsɪŋ]</rt></ruby> <ruby>that<rt>[ðət]</rt></ruby> the <ruby>danger<rt>[ˈdeɪndʒə]</rt></ruby> <ruby>had<rt>[həd]</rt></ruby> <ruby>passed<rt>[pɑːst]</rt></ruby>.</p>
+<p>Al-Kharj <ruby>is<rt>[ɪz]</rt></ruby> <ruby>home<rt>[həʊm]</rt></ruby> <ruby>to<rt>[tə]</rt></ruby> <ruby>Prince<rt>[prɪns]</rt></ruby> <ruby>Sultan<rt>[ˈsʌltən]</rt></ruby> <ruby>Air<rt>[eə]</rt></ruby> <ruby>Base<rt>[beɪs]</rt></ruby>, <ruby>which<rt>[wɪtʃ]</rt></ruby> <ruby>hosts<rt>[həʊsts]</rt></ruby> U.S. military <ruby>personnel<rt>[ˌpɜːsəˈnel]</rt></ruby> and <ruby>has<rt>[həz]</rt></ruby> <ruby>come<rt>[kʌm]</rt></ruby> <ruby>under<rt>[ˈʌndə]</rt></ruby> <ruby>repeated<rt>[rɪˈpiːtɪd]</rt></ruby> Iranian attacks <ruby>since<rt>[sɪns]</rt></ruby> the <ruby>war<rt>[wɔː]</rt></ruby> <ruby>began<rt>[bɪˈɡæn]</rt></ruby>.</p>
+<p>In <ruby>March<rt>[mɑːtʃ]</rt></ruby> 2026, 10 U.S. <ruby>service<rt>[ˈsɜːvɪs]</rt></ruby> <ruby>members<rt>[ˈmembəz]</rt></ruby> were <ruby>injured<rt>[ˈɪndʒəd]</rt></ruby> in an <ruby>attack<rt>[əˈtæk]</rt></ruby> at the <ruby>airbase<rt>[ˈeəbeɪs]</rt></ruby>.</p>
+
+<h2>2. 固定搭配、固定用法及特殊语法 <a id="h-2"></a></h2>
+<ul>
+<li><p><strong>launch strikes / airstrikes on sb</strong> - 对某方发动打击、空袭</p>
+<ul>
+<li>解释：launch 后接具体打击形式，on 引出受击对象，可换为 carry out / conduct strikes on</li>
+<li>原文：“renewed airstrikes on Iran”</li>
+</ul>
+</li>
+<li><p><strong>target sb/sth</strong> - 以……为目标、针对</p>
+<ul>
+<li>解释：及物动词，可接人或设施；此处 targeting 为现在分词作伴随状语，说明打击意图</li>
+<li>原文：“targeting Iranian supreme leader”</li>
+</ul>
+</li>
+<li><p><strong>as well as</strong> - 以及、除……之外还</p>
+<ul>
+<li>解释：并列连词，连接的两个成分通常前重后轻；此处并列“最高领袖”与“军事资产”两类目标</li>
+<li>原文：“targeted the Iranian supreme leader ... as well as Iranian military assets”</li>
+</ul>
+</li>
+<li><p><strong>following + 名词</strong> - 在……之后（因……而发生）</p>
+<ul>
+<li>解释：此处为介词而非分词，等于 after，新闻体中常用于交代因果先后</li>
+<li>原文：“following the joint U.S.-Israeli strikes on Iran”</li>
+</ul>
+</li>
+<li><p><strong>host a press conference</strong> - 举行记者招待会</p>
+<ul>
+<li>解释：host 后接活动名词；press conference 为固定说法，美式亦作 news conference</li>
+<li>原文：“will host a press conference at 9 a.m. EST on Saturday”</li>
+</ul>
+</li>
+<li><p><strong>be broadcast on / be streamed on</strong> - 在……播出、在……平台直播</p>
+<ul>
+<li>解释：被动语态并列两个传播渠道，on 接媒体名；streamed 强调网络流媒体</li>
+<li>原文：“It will be broadcast on CBS News and streamed on CBS 24/7.”</li>
+</ul>
+</li>
+<li><p><strong>intercept missiles launched from</strong> - 拦截从……发射的导弹</p>
+<ul>
+<li>解释：launched from 为过去分词短语作后置定语，修饰 missiles；intercept 为军事新闻高频动词</li>
+<li>原文：“intercepted 5 ballistic missiles launched from Iran”</li>
+</ul>
+</li>
+<li><p><strong>say (that) + 从句</strong> - 称、表示（that 可省略）</p>
+<ul>
+<li>解释：新闻报道转述惯用结构，此处省略 that；主句用一般现在时 says 表示“据称”</li>
+<li>原文：“Saudi Arabia says it intercepted 5 ballistic missiles”</li>
+</ul>
+</li>
+<li><p><strong>be home to</strong> - 是……的所在地、驻有</p>
+<ul>
+<li>解释：后接地点内的重要设施或机构；比 there is 更强调承载关系</li>
+<li>原文：“Al-Kharj is home to Prince Sultan Air Base”</li>
+</ul>
+</li>
+<li><p><strong>come under attack</strong> - 遭到攻击</p>
+<ul>
+<li>解释：come under + 名词表示“处于某种状态”，如 come under pressure / fire</li>
+<li>原文：“has come under repeated Iranian attacks”</li>
+</ul>
+</li>
+<li><p><strong>since + 一般过去时从句</strong> - 自……以来</p>
+<ul>
+<li>解释：主句用现在完成时（has come under），since 从句用一般过去时（began），时态配合固定</li>
+<li>原文：“since the war began”</li>
+</ul>
+</li>
+<li><p><strong>be injured in an attack</strong> - 在袭击中受伤</p>
+<ul>
+<li>解释：in 表示事件发生的场合；同类表达 be killed / wounded in an attack</li>
+<li>原文：“10 U.S. service members were injured in an attack”</li>
+</ul>
+</li>
+</ul>
+<h2>3. 中文释义 <a id="h-3"></a></h2>
+<p>美国与以色列再度对伊朗发动空袭，打击目标指向伊朗最高领袖。</p>
+<p>特朗普总统周五在社交媒体发文中证实，美军对伊朗多座城市实施了导弹、空中和无人机袭击。</p>
+<p>官员称，美以最新一轮联合打击的目标包括伊朗最高领袖，还包括伊朗的军事资产，其中涵盖军事指挥官、导弹发射场和防空系统。</p>
+<p>美以联合打击伊朗之后，阿拉伯联合酋长国、伊拉克等其他海湾国家也传出爆炸声。</p>
+<p>特朗普将于周六美东时间上午 9 点在马阿拉歌庄园举行记者会，由 CBS 新闻播出，并在 CBS 24/7 流媒体平台直播。</p>
+<p>沙特阿拉伯称，其拦截了 5 枚从伊朗发射的弹道导弹。</p>
+<p>沙特国防部表示，其部队已拦截并摧毁 5 枚从伊朗射向首都利雅得以南哈尔吉省的弹道导弹。</p>
+<p>此前，沙特民防部门曾在哈尔吉发布紧急警报，随后宣布危险已经解除。</p>
+<p>哈尔吉是苏尔坦亲王空军基地所在地，该基地驻有美军人员，自战争爆发以来已多次遭到伊朗袭击。</p>
+<p>2026 年 3 月，该基地遭到袭击，10 名美军人员受伤。</p>
+<h2>4. 人名、地名、缩写词 <a id="h-4"></a></h2>
+<ul>
+<li><p><strong>U.S.</strong> [ˌjuː ˈes]</p>
+<ul>
+<li>United States 的缩写，即美国；此处作定语指“美国的”，U.S.-Israeli 表示“美以的”。</li>
+</ul>
+</li>
+<li><p><strong>Israel</strong> [ˈɪzreɪl]</p>
+<ul>
+<li>以色列，中东国家，本轮打击的联合发起方之一。</li>
+</ul>
+</li>
+<li><p><strong>Iran</strong> [ɪˈrɑːn]</p>
+<ul>
+<li>伊朗，中东国家，本轮打击的对象国；Iranian 为其形容词及国民称谓。</li>
+</ul>
+</li>
+<li><p><strong>Trump</strong> [trʌmp]</p>
+<ul>
+<li>唐纳德·特朗普，美国总统；文中 President Trump、Mr. Trump 为同一人的不同称谓。</li>
+</ul>
+</li>
+<li><p><strong>Mar-a-Lago</strong> [ˌmɑːr əˈlɑːɡəʊ]</p>
+<ul>
+<li>马阿拉歌庄园，位于佛罗里达州棕榈滩的特朗普私人俱乐部兼居所，常被用作总统活动场地。</li>
+</ul>
+</li>
+<li><p><strong>EST</strong> [ˌiː es ˈtiː]</p>
+<ul>
+<li>Eastern Standard Time 的缩写，美国东部标准时间，UTC−5。</li>
+</ul>
+</li>
+<li><p><strong>CBS News / CBS 24/7</strong></p>
+<ul>
+<li>美国哥伦比亚广播公司（Columbia Broadcasting System）旗下的新闻部门及其全天候流媒体新闻频道。</li>
+</ul>
+</li>
+<li><p><strong>Saudi Arabia</strong> [ˈsaʊdi əˈreɪbiə]</p>
+<ul>
+<li>沙特阿拉伯，海湾国家；文中 Saudi 为其形容词形式，Ministry of Defense 指沙特国防部，Saudi Civil Defense 指沙特民防部门。</li>
+</ul>
+</li>
+<li><p><strong>al-Kharj</strong> [ˌæl ˈkɑːdʒ]</p>
+<ul>
+<li>哈尔吉（又译海尔季），沙特阿拉伯首都利雅得以南的省（governorate）。</li>
+</ul>
+</li>
+<li><p><strong>Riyadh</strong> [riˈjɑːd]</p>
+<ul>
+<li>利雅得，沙特阿拉伯首都。</li>
+</ul>
+</li>
+<li><p><strong>Prince Sultan Air Base</strong></p>
+<ul>
+<li>苏尔坦亲王空军基地，位于哈尔吉附近，驻有美军人员，是美军在海湾地区的重要据点。</li>
+</ul>
+</li>
+<li><p><strong>United Arab Emirates / Iraq</strong></p>
+<ul>
+<li>阿拉伯联合酋长国（简称阿联酋）；伊拉克，均为海湾地区国家，文中指爆炸发生地。</li>
+</ul>
+</li>
+<li><p><strong>Gulf</strong> [ɡʌlf]</p>
+<ul>
+<li>文中 Gulf nations 指海湾（波斯湾）国家，即海湾阿拉伯国家合作委员会成员国一带。</li>
+</ul>
+</li>
+</ul>
+<h2>5. 时间、年代及发音 <a id="h-5"></a></h2>
+<ul>
+<li><p><strong>Friday</strong> [ˈfraɪdeɪ]</p>
+<ul>
+<li>星期五，指特朗普发文证实袭击的当天。</li>
+</ul>
+</li>
+<li><p><strong>Saturday</strong> [ˈsætədeɪ]</p>
+<ul>
+<li>星期六，指记者会举行的日期，即发文次日。</li>
+</ul>
+</li>
+<li><p><strong>9 a.m. EST</strong> [ˌeɪ ˈem ˌiː es ˈtiː]</p>
+<ul>
+<li>美东时间上午 9 点，对应北京时间当日 22 点（冬令时 UTC−5 换算）。</li>
+</ul>
+</li>
+<li><p><strong>24/7</strong> [ˌtwenti fɔː ˈsevən]</p>
+<ul>
+<li>原意为“一周七天、一天二十四小时”，此处是 CBS 全天候新闻频道的品牌名称。</li>
+</ul>
+</li>
+<li><p><strong>March 2026</strong></p>
+<ul>
+<li>2026 年 3 月，指该空军基地上一次遭袭、美军人员受伤的时间。</li>
+</ul>
+</li>
+</ul>
+
+</div>
+
+<script>
+// ========== 主题切换逻辑（localStorage记忆） ==========
+const htmlRoot = document.documentElement;
+const themeBtn = document.getElementById('themeBtn');
+const savedTheme = localStorage.getItem('theme');
+if(savedTheme){
+  htmlRoot.className = savedTheme;
+}
+themeBtn.addEventListener('click', ()=>{
+  if(htmlRoot.classList.contains('dark')){
+    htmlRoot.className = 'light';
+    localStorage.setItem('theme','light');
+  }else{
+    htmlRoot.className = 'dark';
+    localStorage.setItem('theme','dark');
+  }
+});
+
+// ========== 悬浮目录展开折叠 ==========
+const tocToggleBtn = document.getElementById('tocToggleBtn');
+const tocPanel = document.getElementById('tocPanel');
+tocToggleBtn.addEventListener('click', ()=>{
+  tocPanel.classList.toggle('open');
+});
+</script>
+</body>
+</html>
