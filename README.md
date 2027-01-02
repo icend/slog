@@ -29,6 +29,8 @@
 - [DANKOE_Howtofixyourentirelifein1day_03](DANKOE_Howtofixyourentirelifein1day_03.html)
 
 ## x news
+- [x_news_teslarobot](x_news_teslarobot.html)
+- [x_news_nycsubway](x_news_nycsubway.html)
 - [x_starlink](x_starlink.html)
 - [x_cineculture](x_cineculture.html)
 

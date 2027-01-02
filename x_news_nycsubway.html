@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>x_news_nycsubway</title>
+<style>
+/* ========== 主题CSS变量（亮/暗模式） ========== */
+:root {
+  --bg-light: #ffffff;
+  --text-main-light: #333333;
+  --text-secondary-light: #666666;
+  --accent-light: #3a6b94;
+
+  --bg-dark: #000000;
+  --text-main-dark: #d0d0d0;
+  --text-secondary-dark: #999999;
+  --accent-dark: #8ab8e6;
+}
+
+/* 用户手动class优先级最高 */
+html.light {
+  --bg: var(--bg-light);
+  --text-main: var(--text-main-light);
+  --text-secondary: var(--text-secondary-light);
+  --accent: var(--accent-light);
+}
+html.dark {
+  --bg: var(--bg-dark);
+  --text-main: var(--text-main-dark);
+  --text-secondary: var(--text-secondary-dark);
+  --accent: var(--accent-dark);
+}
+/* 系统偏好，没有手动设置时生效 */
+@media (prefers-color-scheme: dark) {
+  html:not(.light):not(.dark) {
+    --bg: var(--bg-dark);
+    --text-main: var(--text-main-dark);
+    --text-secondary: var(--text-secondary-dark);
+    --accent: var(--accent-dark);
+  }
+}
+@media (prefers-color-scheme: light) {
+  html:not(.light):not(.dark) {
+    --bg: var(--bg-light);
+    --text-main: var(--text-main-light);
+    --text-secondary: var(--text-secondary-light);
+    --accent: var(--accent-light);
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+body {
+  background-color: var(--bg);
+  color: var(--text-main);
+  font-size: 17px;
+  line-height: 1.75;
+  max-width: 920px;
+  margin: 0 auto;
+  padding: 24px 16px 80px 16px;
+  transition: background 0.25s ease, color 0.25s ease;
+}
+h1,h2,h3,h4,h5,h6 {
+  color: var(--text-main);
+  scroll-margin-top: 70px;
+}
+a {
+  color: var(--accent);
+}
+
+/* ========== 悬浮目录 左上角 ========== */
+.toc-float-wrap {
+  position: fixed;
+  top:16px;
+  left:12px;
+  z-index:999;
+  max-width: 260px;
+  font-size:14px;
+}
+.toc-toggle-btn {
+  padding: 6px 10px;
+  border-radius: 6px;
+  border:1px solid #88888860;
+  background: var(--bg);
+  color:var(--text-main);
+  cursor:pointer;
+}
+.toc-panel {
+  display:none;
+  margin-top:8px;
+  max-height: 70vh;
+  overflow-y:auto;
+  background: var(--bg);
+  border:1px solid #88888860;
+  border-radius: 8px;
+  padding:10px;
+}
+.toc-panel.open {
+  display:block;
+}
+.toc-panel ul {
+  padding-left:14px;
+  margin:4px 0;
+}
+.toc-panel li {
+  margin:4px 0;
+}
+.toc-panel a {
+  text-decoration:none;
+}
+
+/* ========== 右上角按钮组：主题切换 + 跳转按钮 ========== */
+.theme-group-wrap {
+  position: fixed;
+  top:16px;
+  right:12px;
+  z-index:999;
+  display: flex;
+  gap: 8px;
+}
+.btn-float {
+  padding: 6px 12px;
+  border-radius:6px;
+  border:1px solid #88888860;
+  background: var(--bg);
+  color:var(--text-main);
+  cursor:pointer;
+  font-size: 14px;
+  text-decoration: none;
+}
+.btn-float:hover {
+  opacity: 0.9;
+}
+
+/* 移动端适配 */
+@media (max-width:640px) {
+  .toc-float-wrap {
+    max-width:180px;
+  }
+  .theme-group-wrap {
+    top: auto;
+    bottom:14px;
+    right:10px;
+  }
+  .toc-float-wrap {
+    top:auto;
+    bottom:14px;
+    left:10px;
+  }
+}
+</style>
+<!-- 保留markdown内部嵌入的style -->
+<style>
+    p { color: #606060; font-size: 20px;}
+    p rt { color: #b45309; font-size: 0.8em;}
+</style>
+</head>
+<body>
+<!-- 悬浮目录组件 -->
+<div class="toc-float-wrap">
+  <button class="toc-toggle-btn" id="tocToggleBtn">📑目录</button>
+  <div class="toc-panel" id="tocPanel">
+    <ul><li><a href="#h-1">1. 英音音标</a></ul></li><ul><li><a href="#h-2">2. 固定搭配、固定用法及特殊语法</a></ul></li><ul><li><a href="#h-3">3. 中文释义</a></ul></li><ul><li><a href="#h-4">4. 专有名词与缩写</a></ul></li><ul><li><a href="#h-5">5. 时间、年代及发音</a></ul></li>
+  </div>
+</div>
+
+<!-- 右上角按钮组 -->
+<div class="theme-group-wrap">
+  <button class="btn-float" id="themeBtn">切换明暗</button>
+  <a href="./" class="btn-float" >主页</a>
+</div>
+
+<!-- markdown正文渲染输出 -->
+<div class="md-content">
+<h2>1. 英音音标 <a id="h-1"></a></h2>
+<p><ruby>New<rt>[njuː]</rt></ruby> <ruby>Year's<rt>[jɪəz]</rt></ruby> <ruby>Subway<rt>[ˈsʌbweɪ]</rt></ruby> <ruby>Clashes<rt>[ˈklæʃɪz]</rt></ruby> <ruby>Spark<rt>[spɑːk]</rt></ruby> <ruby>Safety<rt>[ˈseɪfti]</rt></ruby> <ruby>Fears<rt>[fɪəz]</rt></ruby> <ruby>in<rt>[ɪn]</rt></ruby> <ruby>NYC<rt>[ˌen waɪ ˈsiː]</rt></ruby> <ruby>and<rt>[ænd]</rt></ruby> <ruby>LA<rt>[ˌel ˈeɪ]</rt></ruby>.</p>
+<p><ruby>Videos<rt>[ˈvɪdiəʊz]</rt></ruby> <ruby>from<rt>[frɒm]</rt></ruby> New Year's <ruby>show<rt>[ʃəʊ]</rt></ruby> <ruby>a<rt>[ə]</rt></ruby> <ruby>white<rt>[waɪt]</rt></ruby> <ruby>man<rt>[mæn]</rt></ruby> <ruby>punched<rt>[pʌntʃt]</rt></ruby> <ruby>on<rt>[ɒn]</rt></ruby> <ruby>the<rt>[ðə]</rt></ruby> NYC <ruby>L<rt>[el]</rt></ruby> <ruby>train<rt>[treɪn]</rt></ruby> <ruby>as<rt>[əz]</rt></ruby> <ruby>his<rt>[hɪz]</rt></ruby> <ruby>Asian<rt>[ˈeɪʃn]</rt></ruby> <ruby>wife<rt>[waɪf]</rt></ruby> <ruby>intervenes<rt>[ˌɪntəˈviːnz]</rt></ruby>; <ruby>he<rt>[hi]</rt></ruby> <ruby>stays<rt>[steɪz]</rt></ruby> <ruby>calm<rt>[kɑːm]</rt></ruby>, <ruby>sits<rt>[sɪts]</rt></ruby> <ruby>down<rt>[daʊn]</rt></ruby>, and <ruby>exits<rt>[ˈeksɪts]</rt></ruby> <ruby>at<rt>[ət]</rt></ruby> the <ruby>next<rt>[nekst]</rt></ruby> <ruby>stop<rt>[stɒp]</rt></ruby>. In <ruby>Los<rt>[ˈlɒs]</rt></ruby> <ruby>Angeles<rt>[ˈændʒələs]</rt></ruby>, <ruby>an<rt>[ən]</rt></ruby> Asian man <ruby>wrestles<rt>[ˈreslz]</rt></ruby> a <ruby>harasser<rt>[həˈræsə]</rt></ruby> to the <ruby>ground<rt>[ɡraʊnd]</rt></ruby> on the <ruby>Metro<rt>[ˈmetrəʊ]</rt></ruby> to <ruby>defend<rt>[dɪˈfend]</rt></ruby> a <ruby>woman<rt>[ˈwʊmən]</rt></ruby>, <ruby>earning<rt>[ˈɜːnɪŋ]</rt></ruby> <ruby>praise<rt>[preɪz]</rt></ruby> <ruby>for<rt>[fɔː]</rt></ruby> his <ruby>quick<rt>[kwɪk]</rt></ruby> <ruby>action<rt>[ˈækʃn]</rt></ruby>. <ruby>These<rt>[ðiːz]</rt></ruby> <ruby>clips<rt>[klɪps]</rt></ruby> <ruby>follow<rt>[ˈfɒləʊ]</rt></ruby> the <ruby>November<rt>[nəʊˈvembə]</rt></ruby> 2026 <ruby>death<rt>[deθ]</rt></ruby> <ruby>of<rt>[əv]</rt></ruby> <ruby>chef<rt>[ʃef]</rt></ruby> Jacky Jie Cai <ruby>Liang<rt>[ˈdʒæki ˌdʒje ˌtsaɪ liˈæŋ]</rt></ruby> from a <ruby>brutal<rt>[ˈbruːtl]</rt></ruby> subway <ruby>beating<rt>[ˈbiːtɪŋ]</rt></ruby> in <ruby>Brooklyn<rt>[ˈbrʊklɪn]</rt></ruby>, <ruby>fueling<rt>[ˈfjuːəlɪŋ]</rt></ruby> <ruby>talks<rt>[tɔːks]</rt></ruby> on <ruby>de-escalation<rt>[ˌdiː eskəˈleɪʃn]</rt></ruby>, <ruby>self-defense<rt>[ˌself dɪˈfens]</rt></ruby>, <ruby>bystander<rt>[ˈbaɪstændə]</rt></ruby> <ruby>roles<rt>[rəʊlz]</rt></ruby>, and the <ruby>need<rt>[niːd]</rt></ruby> for <ruby>safer<rt>[ˈseɪfə]</rt></ruby> <ruby>transit<rt>[ˈtrænzɪt]</rt></ruby> <ruby>amid<rt>[əˈmɪd]</rt></ruby> <ruby>rising<rt>[ˈraɪzɪŋ]</rt></ruby> <ruby>concerns<rt>[kənˈsɜːnz]</rt></ruby>.</p>
+<p><ruby>Asians<rt>[ˈeɪʃnz]</rt></ruby> <ruby>refusing<rt>[rɪˈfjuːzɪŋ]</rt></ruby> to <ruby>be<rt>[bi]</rt></ruby> subway <ruby>murder<rt>[ˈmɜːdə]</rt></ruby> <ruby>statistics<rt>[ˌstætɪstsɪks]</rt></ruby> <ruby>anymore<rt>[ˌeniˈmɔː]</rt></ruby>.</p>
+<p>NYC — L train at 3rd <ruby>Ave<rt>[ˈævnjuː]</rt></ruby>, New Year's <ruby>morning<rt>[ˈmɔːnɪŋ]</rt></ruby>. A white <ruby>guy<rt>[ɡaɪ]</rt></ruby> <ruby>riding<rt>[ˈraɪdɪŋ]</rt></ruby> <ruby>with<rt>[wɪð]</rt></ruby> his Asian wife <ruby>gets<rt>[ɡets]</rt></ruby> <ruby>smacked<rt>[smækt]</rt></ruby> across the <ruby>head<rt>[hed]</rt></ruby> <ruby>by<rt>[baɪ]</rt></ruby> <ruby>another<rt>[əˈnʌðə]</rt></ruby> <ruby>rider<rt>[ˈraɪdə]</rt></ruby> <ruby>while<rt>[waɪl]</rt></ruby> <ruby>she<rt>[ʃi]</rt></ruby> <ruby>holding<rt>[ˈhəʊldɪŋ]</rt></ruby> <ruby>him<rt>[hɪm]</rt></ruby> <ruby>back<rt>[bæk]</rt></ruby> <ruby>yelling<rt>[ˈjelɪŋ]</rt></ruby> "stop." He <ruby>doesn't<rt>[ˈdʌznt]</rt></ruby> <ruby>swing<rt>[swɪŋ]</rt></ruby> back, <ruby>just<rt>[dʒʌst]</rt></ruby> sits down and <ruby>walks<rt>[wɔːks]</rt></ruby> <ruby>off<rt>[ɒf]</rt></ruby>. <ruby>After<rt>[ˈɑːftə]</rt></ruby> Jacky Liang, <ruby>how<rt>[haʊ]</rt></ruby> <ruby>many<rt>[ˈmeni]</rt></ruby> <ruby>more<rt>[mɔː]</rt></ruby> of these on the subway?</p>
+
+<h2>2. 固定搭配、固定用法及特殊语法 <a id="h-2"></a></h2>
+<ul>
+<li><p><strong>spark fears / spark safety fears</strong> - 引发担忧、引发安全方面的忧虑</p>
+<ul>
+<li>解释：spark 本义“点燃火花”，新闻标题中作及物动词表示“激起、引发”，后可接 fears / debate / protests 等抽象名词</li>
+<li>原文：“Subway Clashes Spark Safety Fears in NYC and LA”</li>
+</ul>
+</li>
+<li><p><strong>punch sb (across the head) / smack sb across the head</strong> - 打某人（一记头部）</p>
+<ul>
+<li>解释：across the head 为“横击头部”的部位状语；smack 比 punch 更强调“掌击、拍击”，语气更口语化</li>
+<li>原文：“a white man punched on the NYC L train”、“gets smacked across the head by another rider”</li>
+</ul>
+</li>
+<li><p><strong>as his wife intervenes</strong> - 在他妻子上前干预时</p>
+<ul>
+<li>解释：as 引导时间状语从句，表示“在……的同时”；intervene 为不及物动词，指第三人介入劝阻或制止</li>
+<li>原文：“as his Asian wife intervenes”</li>
+</ul>
+</li>
+<li><p><strong>stay calm / sit down / walk off</strong> - 保持冷静、坐下、走开</p>
+<ul>
+<li>解释：三个并列的谓语动词构成连续动作，均为不及物或短语动词；walk off 强调“转身离开、一走了之”，不含对抗</li>
+<li>原文：“he stays calm, sits down, and exits at the next stop”</li>
+</ul>
+</li>
+<li><p><strong>wrestle sb to the ground</strong> - 把某人摔倒在地</p>
+<ul>
+<li>解释：wrestle 后接宾语，to the ground 表示动作结果；同类结构如 pin sb to the ground、drag sb to the ground</li>
+<li>原文：“an Asian man wrestles a harasser to the ground on the Metro”</li>
+</ul>
+</li>
+<li><p><strong>defend sb / earn praise for sth</strong> - 保护某人；因某事获得赞誉</p>
+<ul>
+<li>解释：earn 后接 praise / respect / a reputation，for 引出获得赞誉的原因；此处 earning 为现在分词作结果状语</li>
+<li>原文：“to defend a woman, earning praise for his quick action”</li>
+</ul>
+</li>
+<li><p><strong>follow sth</strong> - 在……之后发生、紧随……而来</p>
+<ul>
+<li>解释：新闻报道常用 follow 表示时间与因果上的承接，主语为后续事件；此处 These clips follow the death...</li>
+<li>原文：“These clips follow the November 2026 death of chef Jacky Jie Cai Liang”</li>
+</ul>
+</li>
+<li><p><strong>fuel talks on / fuel debate over</strong> - 推动有关……的讨论</p>
+<ul>
+<li>解释：fuel 作动词表示“助长、加剧”，后接 talks、debate、speculation 等；此处 fueling 为现在分词作结果状语</li>
+<li>原文：“fueling talks on de-escalation, self-defense, bystander roles”</li>
+</ul>
+</li>
+<li><p><strong>the need for + 名词</strong> - 对……的必要性</p>
+<ul>
+<li>解释：need for 后接抽象名词或动名词，常用于新闻评论的收束句</li>
+<li>原文：“the need for safer transit amid rising concerns”</li>
+</ul>
+</li>
+<li><p><strong>amid + 名词</strong> - 在……之中、伴随……的背景</p>
+<ul>
+<li>解释：介词，后接名词性成分，多用于交代背景氛围，如 amid rising concerns / amid growing tensions</li>
+<li>原文：“amid rising concerns”</li>
+</ul>
+</li>
+<li><p><strong>refuse to be + 名词</strong> - 拒绝成为……、不甘沦为……</p>
+<ul>
+<li>解释：refuse to do 结构中 to be 后接身份名词，此处为带愤怒情绪的口号式表达</li>
+<li>原文：“Asians refusing to be subway murder statistics anymore”</li>
+</ul>
+</li>
+<li><p><strong>hold sb back</strong> - 拦住某人、阻止某人上前</p>
+<ul>
+<li>解释：可指物理上的拉住，也可指抽象意义上的阻挠；此处为前者</li>
+<li>原文：“while she's holding him back yelling 'stop'”</li>
+</ul>
+</li>
+<li><p><strong>swing back</strong> - 还手、回击</p>
+<ul>
+<li>解释：swing 指挥拳动作，back 表示“反过来、回敬”；口语中常见 swing back at sb</li>
+<li>原文：“He doesn't swing back, just sits down and walks off.”</li>
+</ul>
+</li>
+<li><p><strong>省略式新闻句（NYC — L train at 3rd Ave, New Year's morning.）</strong> - 电报体省略</p>
+<ul>
+<li>解释：以破折号分隔地名与场景，省略动词，仅保留名词短语，营造现场速写式的口语节奏</li>
+<li>原文：“NYC — L train at 3rd Ave, New Year's morning.”</li>
+</ul>
+</li>
+<li><p><strong>how many more of these...?</strong> - 还要再来多少这样的事？</p>
+<ul>
+<li>解释：省略主谓的修辞性反问，用于表达愤慨与追问，常见于社媒评论</li>
+<li>原文：“After Jacky Liang, how many more of these on the subway?”</li>
+</ul>
+</li>
+</ul>
+<h2>3. 中文释义 <a id="h-3"></a></h2>
+<p>跨年夜的地铁冲突引发纽约与洛杉矶的安全担忧。</p>
+<p>跨年夜的视频显示，纽约 L 线列车上，一名白人男子被另一名乘客打了一记头部，他的亚裔妻子上前干预；他保持冷静，坐了下来，并在下一站下车。在洛杉矶，一名亚裔男子在地铁上为保护一名女子，把骚扰者摔倒在地，因反应迅速而广受称赞。这些片段出现在 2026 年 11 月厨师 Jacky Jie Cai Liang 在布鲁克林遭地铁暴力殴打致死之后，推动人们讨论如何缓和冲突、自我防卫、旁观者的角色，以及在担忧不断加剧之际让公共交通更安全的必要性。</p>
+<p>亚裔不再甘愿当下一个地铁凶案的统计数字。</p>
+<p>纽约——跨年清晨，第三大道 L 线列车。一名白人男子与亚裔妻子同行，被另一名乘客打了头部，妻子一边拉着他一边喊“住手”。他没有还手，只是坐下，然后走开。Jacky Liang 之后，地铁上还要再出现多少这样的事？</p>
+<h2>4. 专有名词与缩写 <a id="h-4"></a></h2>
+<ul>
+<li><p><strong>NYC</strong> [ˌen waɪ ˈsiː]</p>
+<ul>
+<li>New York City 的缩写，纽约市，美国人口最多的城市。</li>
+</ul>
+</li>
+<li><p><strong>LA / Los Angeles</strong> [ˌel ˈeɪ / ˈlɒs ˈændʒələs]</p>
+<ul>
+<li>洛杉矶，美国加利福尼亚州最大城市；文中另以 Metro 指其城市轨道交通系统。</li>
+</ul>
+</li>
+<li><p><strong>L train</strong> [el treɪn]</p>
+<ul>
+<li>纽约地铁 L 线，横贯曼哈顿与布鲁克林的东西向线路，因客流量大、治安事件频发而常被媒体关注。</li>
+</ul>
+</li>
+<li><p><strong>3rd Ave</strong> [ˌθɜːd ˈævnjuː]</p>
+<ul>
+<li>第三大道（Third Avenue），曼哈顿东侧主干道，L 线在此设有第三大道站。</li>
+</ul>
+</li>
+<li><p><strong>Metro</strong></p>
+<ul>
+<li>洛杉矶县大都会交通局（LA Metro）运营的轨道交通系统的通称。</li>
+</ul>
+</li>
+<li><p><strong>Brooklyn</strong> [ˈbrʊklɪn]</p>
+<ul>
+<li>布鲁克林，纽约市五大区之一，文中为 2026 年 11 月地铁殴打致死案的发生地。</li>
+</ul>
+</li>
+<li><p><strong>Jacky Jie Cai Liang</strong></p>
+<ul>
+<li>新闻中的遇害厨师姓名，中文名对应“梁杰才（音）”，其死亡成为纽约地铁治安讨论的触发点。</li>
+</ul>
+</li>
+<li><p><strong>Asian</strong> [ˈeɪʃn]</p>
+<ul>
+<li>亚裔、亚洲人的；在美媒语境中通常指东亚及东南亚裔群体。</li>
+</ul>
+</li>
+<li><p><strong>New Year's</strong></p>
+<ul>
+<li>新年（New Year's Day / New Year's Eve 的口语简称），此处指跨年夜至元旦清晨的时段。</li>
+</ul>
+</li>
+</ul>
+<h2>5. 时间、年代及发音 <a id="h-5"></a></h2>
+<ul>
+<li><p><strong>New Year's</strong> [ˌnjuː ˈjɪəz]</p>
+<ul>
+<li>元旦前后的跨年时段，即 12 月 31 日夜至 1 月 1 日；结合当前时间，指最近一次跨年。</li>
+</ul>
+</li>
+<li><p><strong>November 2026</strong> [nəʊˈvembə ˌtwenti twenti ˈsɪks]</p>
+<ul>
+<li>2026 年 11 月，Jacky Jie Cai Liang 在布鲁克林地铁遭殴打身亡的时间，距文中事件约两个月。</li>
+</ul>
+</li>
+<li><p><strong>New Year's morning</strong> [ˌnjuː ˈjɪəz ˈmɔːnɪŋ]</p>
+<ul>
+<li>元旦清晨，指纽约 L 线冲突发生的具体时段。</li>
+</ul>
+</li>
+<li><p><strong>3rd Ave（第三大道站）</strong></p>
+<ul>
+<li>语料中仅作地点标识，未附加时间信息。</li>
+</ul>
+</li>
+</ul>
+
+</div>
+
+<script>
+// ========== 主题切换逻辑（localStorage记忆） ==========
+const htmlRoot = document.documentElement;
+const themeBtn = document.getElementById('themeBtn');
+const savedTheme = localStorage.getItem('theme');
+if(savedTheme){
+  htmlRoot.className = savedTheme;
+}
+themeBtn.addEventListener('click', ()=>{
+  if(htmlRoot.classList.contains('dark')){
+    htmlRoot.className = 'light';
+    localStorage.setItem('theme','light');
+  }else{
+    htmlRoot.className = 'dark';
+    localStorage.setItem('theme','dark');
+  }
+});
+
+// ========== 悬浮目录展开折叠 ==========
+const tocToggleBtn = document.getElementById('tocToggleBtn');
+const tocPanel = document.getElementById('tocPanel');
+tocToggleBtn.addEventListener('click', ()=>{
+  tocPanel.classList.toggle('open');
+});
+</script>
+</body>
+</html>

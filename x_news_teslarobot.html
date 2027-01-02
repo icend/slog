@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>x_news_teslarobot_ruby</title>
+<style>
+/* ========== 主题CSS变量（亮/暗模式） ========== */
+:root {
+  --bg-light: #ffffff;
+  --text-main-light: #333333;
+  --text-secondary-light: #666666;
+  --accent-light: #3a6b94;
+
+  --bg-dark: #000000;
+  --text-main-dark: #d0d0d0;
+  --text-secondary-dark: #999999;
+  --accent-dark: #8ab8e6;
+}
+
+/* 用户手动class优先级最高 */
+html.light {
+  --bg: var(--bg-light);
+  --text-main: var(--text-main-light);
+  --text-secondary: var(--text-secondary-light);
+  --accent: var(--accent-light);
+}
+html.dark {
+  --bg: var(--bg-dark);
+  --text-main: var(--text-main-dark);
+  --text-secondary: var(--text-secondary-dark);
+  --accent: var(--accent-dark);
+}
+/* 系统偏好，没有手动设置时生效 */
+@media (prefers-color-scheme: dark) {
+  html:not(.light):not(.dark) {
+    --bg: var(--bg-dark);
+    --text-main: var(--text-main-dark);
+    --text-secondary: var(--text-secondary-dark);
+    --accent: var(--accent-dark);
+  }
+}
+@media (prefers-color-scheme: light) {
+  html:not(.light):not(.dark) {
+    --bg: var(--bg-light);
+    --text-main: var(--text-main-light);
+    --text-secondary: var(--text-secondary-light);
+    --accent: var(--accent-light);
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+body {
+  background-color: var(--bg);
+  color: var(--text-main);
+  font-size: 17px;
+  line-height: 1.75;
+  max-width: 920px;
+  margin: 0 auto;
+  padding: 24px 16px 80px 16px;
+  transition: background 0.25s ease, color 0.25s ease;
+}
+h1,h2,h3,h4,h5,h6 {
+  color: var(--text-main);
+  scroll-margin-top: 70px;
+}
+a {
+  color: var(--accent);
+}
+
+/* ========== 悬浮目录 左上角 ========== */
+.toc-float-wrap {
+  position: fixed;
+  top:16px;
+  left:12px;
+  z-index:999;
+  max-width: 260px;
+  font-size:14px;
+}
+.toc-toggle-btn {
+  padding: 6px 10px;
+  border-radius: 6px;
+  border:1px solid #88888860;
+  background: var(--bg);
+  color:var(--text-main);
+  cursor:pointer;
+}
+.toc-panel {
+  display:none;
+  margin-top:8px;
+  max-height: 70vh;
+  overflow-y:auto;
+  background: var(--bg);
+  border:1px solid #88888860;
+  border-radius: 8px;
+  padding:10px;
+}
+.toc-panel.open {
+  display:block;
+}
+.toc-panel ul {
+  padding-left:14px;
+  margin:4px 0;
+}
+.toc-panel li {
+  margin:4px 0;
+}
+.toc-panel a {
+  text-decoration:none;
+}
+
+/* ========== 右上角按钮组：主题切换 + 跳转按钮 ========== */
+.theme-group-wrap {
+  position: fixed;
+  top:16px;
+  right:12px;
+  z-index:999;
+  display: flex;
+  gap: 8px;
+}
+.btn-float {
+  padding: 6px 12px;
+  border-radius:6px;
+  border:1px solid #88888860;
+  background: var(--bg);
+  color:var(--text-main);
+  cursor:pointer;
+  font-size: 14px;
+  text-decoration: none;
+}
+.btn-float:hover {
+  opacity: 0.9;
+}
+
+/* 移动端适配 */
+@media (max-width:640px) {
+  .toc-float-wrap {
+    max-width:180px;
+  }
+  .theme-group-wrap {
+    top: auto;
+    bottom:14px;
+    right:10px;
+  }
+  .toc-float-wrap {
+    top:auto;
+    bottom:14px;
+    left:10px;
+  }
+}
+</style>
+<!-- 保留markdown内部嵌入的style -->
+<style>
+    p { color: #606060; font-size: 20px;}
+    p rt { color: #b45309; font-size: 0.8em;}
+</style>
+</head>
+<body>
+<!-- 悬浮目录组件 -->
+<div class="toc-float-wrap">
+  <button class="toc-toggle-btn" id="tocToggleBtn">📑目录</button>
+  <div class="toc-panel" id="tocPanel">
+    <ul><li><a href="#h-1">1. 英音音标</a></ul></li><ul><li><a href="#h-2">2. 固定搭配、固定用法及特殊语法</a></ul></li><ul><li><a href="#h-3">3. 中文释义</a></ul></li><ul><li><a href="#h-4">4. 专有名词与缩写</a></ul></li><ul><li><a href="#h-5">5. 时间、年代及发音</a></ul></li><ul><li><a href="#h-6">1. 英音音标</a></ul></li><ul><li><a href="#h-7">2. 固定搭配、固定用法及特殊语法</a></ul></li><ul><li><a href="#h-8">3. 中文释义</a></ul></li><ul><li><a href="#h-9">4. 专有名词与缩写</a></ul></li><ul><li><a href="#h-10">5. 时间、年代及发音</a></ul></li>
+  </div>
+</div>
+
+<!-- 右上角按钮组 -->
+<div class="theme-group-wrap">
+  <button class="btn-float" id="themeBtn">切换明暗</button>
+  <a href="./" class="btn-float" >主页</a>
+</div>
+
+<!-- markdown正文渲染输出 -->
+<div class="md-content">
+<h2>1. 英音音标 <a id="h-1"></a></h2>
+<p><ruby>Trump<rt>[trʌmp]</rt></ruby> <ruby>Signs<rt>[saɪnz]</rt></ruby> <ruby>Ban<rt>[bæn]</rt></ruby> <ruby>on<rt>[ɒn]</rt></ruby> <ruby>Chinese<rt>[ˌtʃaɪˈniːz]</rt></ruby> <ruby>Cars<rt>[kɑːz]</rt></ruby> <ruby>Through<rt>[θruː]</rt></ruby> 2042.</p>
+<p><ruby>The<rt>[ðə]</rt></ruby> <ruby>Connected<rt>[kəˈnektɪd]</rt></ruby> <ruby>Vehicle<rt>[ˈviːəkl]</rt></ruby> <ruby>Security<rt>[sɪˈkjʊərəti]</rt></ruby> <ruby>Act<rt>[ækt]</rt></ruby> <ruby>bars<rt>[bɑːz]</rt></ruby> the <ruby>import<rt>[ˈɪmpɔːt]</rt></ruby>, <ruby>sale<rt>[seɪl]</rt></ruby>, <ruby>and<rt>[ænd]</rt></ruby> <ruby>manufacture<rt>[ˌmænjuˈfæktʃə]</rt></ruby> <ruby>of<rt>[əv]</rt></ruby> cars connected <ruby>to<rt>[tə]</rt></ruby> <ruby>China<rt>[ˈtʃaɪnə]</rt></ruby>, <ruby>Russia<rt>[ˈrʌʃə]</rt></ruby>, <ruby>Iran<rt>[ɪˈrɑːn]</rt></ruby>, <ruby>or<rt>[ɔː]</rt></ruby> <ruby>North<rt>[nɔːθ]</rt></ruby> <ruby>Korea<rt>[kəˈrɪə]</rt></ruby>, <ruby>due<rt>[djuː]</rt></ruby> to <ruby>risks<rt>[rɪsks]</rt></ruby> <ruby>from<rt>[frɒm]</rt></ruby> <ruby>data-collecting<rt>[ˈdeɪtə kəˌlektɪŋ]</rt></ruby> <ruby>technology<rt>[tekˈnɒlədʒi]</rt></ruby>. <ruby>It<rt>[ɪt]</rt></ruby> <ruby>also<rt>[ˈɔːlsəʊ]</rt></ruby> <ruby>prevents<rt>[prɪˈvents]</rt></ruby> <ruby>Chinese-linked<rt>[ˌtʃaɪˈniːz ˈlɪŋkt]</rt></ruby> <ruby>firms<rt>[fɜːmz]</rt></ruby> from <ruby>building<rt>[ˈbɪldɪŋ]</rt></ruby> <ruby>U.S.<rt>[ˌjuː ˈes]</rt></ruby> <ruby>factories<rt>[ˈfæktəriz]</rt></ruby> and <ruby>phases<rt>[ˈfeɪzɪz]</rt></ruby> <ruby>out<rt>[aʊt]</rt></ruby> <ruby>related<rt>[rɪˈleɪtɪd]</rt></ruby> <ruby>software<rt>[ˈsɒftweə]</rt></ruby>, <ruby>while<rt>[waɪl]</rt></ruby> <ruby>giving<rt>[ˈɡɪvɪŋ]</rt></ruby> <ruby>companies<rt>[ˈkʌmpəniz]</rt></ruby> <ruby>like<rt>[laɪk]</rt></ruby> <ruby>Tesla<rt>[ˈteslə]</rt></ruby> <ruby>a<rt>[ə]</rt></ruby> <ruby>grace<rt>[ɡreɪs]</rt></ruby> <ruby>period<rt>[ˈpɪəriəd]</rt></ruby> <ruby>until<rt>[ənˈtɪl]</rt></ruby> 2030 <ruby>for<rt>[fɔː]</rt></ruby> <ruby>some<rt>[sʌm]</rt></ruby> <ruby>models<rt>[ˈmɒdlz]</rt></ruby>. China <ruby>vowed<rt>[vaʊd]</rt></ruby> <ruby>countermeasures<rt>[ˈkaʊntəˌmeʒəz]</rt></ruby>, <ruby>as<rt>[əz]</rt></ruby> <ruby>supporters<rt>[səˈpɔːtəz]</rt></ruby> <ruby>hail<rt>[heɪl]</rt></ruby> <ruby>job<rt>[dʒɒb]</rt></ruby> <ruby>protection<rt>[prəˈtekʃn]</rt></ruby>, <ruby>critics<rt>[ˈkrɪtɪks]</rt></ruby> <ruby>warn<rt>[wɔːn]</rt></ruby> of <ruby>higher<rt>[ˈhaɪə]</rt></ruby> <ruby>prices<rt>[ˈpraɪsɪz]</rt></ruby>, <ruby>less<rt>[les]</rt></ruby> <ruby>choice<rt>[tʃɔɪs]</rt></ruby> for <ruby>American<rt>[əˈmerɪkən]</rt></ruby> <ruby>families<rt>[ˈfæmɪliz]</rt></ruby>.</p>
+
+<p><ruby>Would<rt>[wʊd]</rt></ruby> <ruby>you<rt>[juː]</rt></ruby> <ruby>buy<rt>[baɪ]</rt></ruby> a <ruby>new<rt>[njuː]</rt></ruby> <ruby>car<rt>[kɑː]</rt></ruby> for $10,000? <ruby>I<rt>[aɪ]</rt></ruby> <ruby>can<rt>[kæn]</rt></ruby> <ruby>see<rt>[siː]</rt></ruby> <ruby>why<rt>[waɪ]</rt></ruby> <ruby>you'd<rt>[juːd]</rt></ruby> <ruby>say<rt>[seɪ]</rt></ruby> <ruby>yes<rt>[jes]</rt></ruby>. <ruby>But<rt>[bʌt]</rt></ruby> <ruby>what<rt>[wɒt]</rt></ruby> <ruby>happens<rt>[ˈhæpənz]</rt></ruby> <ruby>if<rt>[ɪf]</rt></ruby> the <ruby>factory<rt>[ˈfæktəri]</rt></ruby> down the <ruby>road<rt>[rəʊd]</rt></ruby> <ruby>closes<rt>[ˈkləʊzɪz]</rt></ruby> and the <ruby>bargain<rt>[ˈbɑːɡɪn]</rt></ruby> <ruby>disappears<rt>[ˌdɪsəˈpɪəz]</rt></ruby>? I <ruby>use<rt>[juːz]</rt></ruby> a <ruby>50-cent<rt>[ˈfɪfti sent]</rt></ruby> <ruby>gallon<rt>[ˈɡælən]</rt></ruby> of <ruby>milk<rt>[mɪlk]</rt></ruby> to <ruby>explain<rt>[ɪkˈspleɪn]</rt></ruby> why I <ruby>think<rt>[θɪŋk]</rt></ruby> a <ruby>cheap<rt>[tʃiːp]</rt></ruby> Chinese car <ruby>could<rt>[kʊd]</rt></ruby> <ruby>cost<rt>[kɒst]</rt></ruby> you <ruby>money<rt>[ˈmʌni]</rt></ruby>, <ruby>even<rt>[ˈiːvn]</rt></ruby> if you <ruby>never<rt>[ˈnevə]</rt></ruby> buy <ruby>one<rt>[wʌn]</rt></ruby>.</p>
+
+<p>If American <ruby>automakers<rt>[ˈɔːtəʊˌmeɪkəz]</rt></ruby> <ruby>get<rt>[ɡet]</rt></ruby> 15 <ruby>years<rt>[jɪəz]</rt></ruby> of protection, what <ruby>should<rt>[ʃʊd]</rt></ruby> <ruby>they<rt>[ðeɪ]</rt></ruby> <ruby>owe<rt>[əʊ]</rt></ruby> families <ruby>who<rt>[huː]</rt></ruby> <ruby>can't<rt>[kɑːnt]</rt></ruby> <ruby>afford<rt>[əˈfɔːd]</rt></ruby> a new car?</p>
+
+<h2>2. 固定搭配、固定用法及特殊语法 <a id="h-2"></a></h2>
+<ul>
+<li><p><strong>sign a ban on sth</strong> - 签署对某物的禁令</p>
+<ul>
+<li>解释：ban 作名词，on 引出禁止对象；可替换为 impose / lift a ban on</li>
+<li>原文：“Trump Signs Ban on Chinese Cars”</li>
+</ul>
+</li>
+<li><p><strong>bar the import, sale, and manufacture of</strong> - 禁止……的进口、销售和制造</p>
+<ul>
+<li>解释：bar 为及物动词，后接名词或动名词；此处并列三个法律文书中的标准用词，体现立法文体</li>
+<li>原文：“bars the import, sale, and manufacture of cars connected to China”</li>
+</ul>
+</li>
+<li><p><strong>be connected to</strong> - 与……相连、与……有关联</p>
+<ul>
+<li>解释：connected 为过去分词作后置定语，修饰 cars；to 引出关联对象，可指技术连接也可指股权、供应链关联</li>
+<li>原文：“cars connected to China, Russia, Iran, or North Korea”</li>
+</ul>
+</li>
+<li><p><strong>due to + 名词</strong> - 由于、因……所致</p>
+<ul>
+<li>解释：介词短语作原因状语，比 because of 更书面；后可接 risks from... 进一步说明风险来源</li>
+<li>原文：“due to risks from data-collecting technology”</li>
+</ul>
+</li>
+<li><p><strong>prevent sb from doing sth</strong> - 阻止某人做某事</p>
+<ul>
+<li>解释：固定搭配，from 后接动名词；被动形式为 be prevented from doing</li>
+<li>原文：“prevents Chinese-linked firms from building U.S. factories”</li>
+</ul>
+</li>
+<li><p><strong>phase out</strong> - 逐步淘汰、分阶段停用</p>
+<ul>
+<li>解释：短语动词，强调渐进过程而非一次性禁止；常见于政策与产业转型语境</li>
+<li>原文：“phases out related software”</li>
+</ul>
+</li>
+<li><p><strong>give sb a grace period</strong> - 给某人一段宽限期</p>
+<ul>
+<li>解释：grace period 指过渡、缓冲的豁免期；可替换为 grant / allow a grace period</li>
+<li>原文：“giving companies like Tesla a grace period until 2030”</li>
+</ul>
+</li>
+<li><p><strong>vow countermeasures</strong> - 誓言采取反制措施</p>
+<ul>
+<li>解释：vow 后接名词或 that 从句，语气强硬；countermeasures 在外交与贸易报道中为固定说法</li>
+<li>原文：“China vowed countermeasures”</li>
+</ul>
+</li>
+<li><p><strong>hail A and warn of B</strong> - 一方面称赞 A，另一方面警告 B</p>
+<ul>
+<li>解释：hail 与 warn of 构成对照，as 引导伴随状语，是新闻中呈现两方立场的典型句式</li>
+<li>原文：“as supporters hail job protection and critics warn of higher prices”</li>
+</ul>
+</li>
+<li><p><strong>see why + 从句</strong> - 明白为什么……</p>
+<ul>
+<li>解释：口语中表示“能理解某人的想法”，常用于先让步、再转折的议论结构</li>
+<li>原文：“I can see why you'd say yes.”</li>
+</ul>
+</li>
+<li><p><strong>down the road</strong> - 沿路那边的、附近的</p>
+<ul>
+<li>解释：此处为地点义（沿街的那家厂），与表示“将来”的 down the road 不同，需按上下文判断</li>
+<li>原文：“if the factory down the road closes”</li>
+</ul>
+</li>
+<li><p><strong>cost you money</strong> - 让你花钱、使你蒙受损失</p>
+<ul>
+<li>解释：cost 后接双宾语（cost sb sth），此处 you 为间接宾语、money 为直接宾语</li>
+<li>原文：“a cheap Chinese car could cost you money even if you never buy one”</li>
+</ul>
+</li>
+<li><p><strong>even if</strong> - 即使、哪怕</p>
+<ul>
+<li>解释：引导让步状语从句，与 even though 不同，even if 所述情况未必为事实</li>
+<li>原文：“even if you never buy one”</li>
+</ul>
+</li>
+<li><p><strong>owe sb sth</strong> - 欠某人某物、对某人负有义务</p>
+<ul>
+<li>解释：双宾语结构；此处引申为“应当给家庭什么样的交代”，带有道义追问的意味</li>
+<li>原文：“what should they owe families who can't afford a new car?”</li>
+</ul>
+</li>
+<li><p><strong>连串反问的论证结构</strong> - 连续设问推进观点</p>
+<ul>
+<li>解释：Would you...? / But what happens if...? / what should they owe...? 三处疑问句并非求答，而是引导读者自行得出“保护车企的代价由消费者承担”的结论</li>
+<li>原文：“Would you buy a new car for $10,000? ... But what happens if the factory down the road closes and the bargain disappears?”</li>
+</ul>
+</li>
+</ul>
+<h2>3. 中文释义 <a id="h-3"></a></h2>
+<p>特朗普签署法案，对中国产汽车实施禁令至 2042 年。</p>
+<p>《联网汽车安全法案》禁止进口、销售和制造与中国、俄罗斯、伊朗或朝鲜相关联的汽车，理由是数据采集技术带来的风险。该法案还阻止与中国有关联的企业在美国建厂，并逐步淘汰相关软件，同时给特斯拉等公司部分车型留出到 2030 年的宽限期。中国方面誓言采取反制措施；支持者称赞此举保护了就业，批评者则警告，这会让美国家庭面临更高的价格和更少的选择。</p>
+<p>你会花 1 万美元买一辆新车吗？我明白你为什么会说会。可如果沿街那家工厂关门、便宜车不见了，又会怎样？我用一加仑 50 美分的牛奶来说明：为什么即便你从不买中国车，一辆廉价的中国车也可能让你多花钱。</p>
+<p>如果美国车企获得 15 年的保护期，那它们该给买不起新车的家庭什么样的交代？</p>
+<h2>4. 专有名词与缩写 <a id="h-4"></a></h2>
+<ul>
+<li><p><strong>Trump</strong> [trʌmp]</p>
+<ul>
+<li>唐纳德·特朗普，美国总统，文中法案的签署者。</li>
+</ul>
+</li>
+<li><p><strong>Connected Vehicle Security Act</strong> [kəˈnektɪd ˈviːəkl sɪˈkjʊərəti ækt]</p>
+<ul>
+<li>《联网汽车安全法案》，针对搭载联网与数据采集功能的车辆设立安全审查与进口限制的美国立法。</li>
+</ul>
+</li>
+<li><p><strong>China / Chinese</strong> [ˈtʃaɪnə / ˌtʃaɪˈniːz]</p>
+<ul>
+<li>中国；Chinese 在此作定语，指“中国的、与中国有关的”，Chinese-linked 则指“与中国有关联的”。</li>
+</ul>
+</li>
+<li><p><strong>Russia / Iran / North Korea</strong> [ˈrʌʃə / ɪˈrɑːn / nɔːθ kəˈrɪə]</p>
+<ul>
+<li>俄罗斯、伊朗、朝鲜，与法案并列点名的另外三个受限制国家。</li>
+</ul>
+</li>
+<li><p><strong>U.S.</strong> [ˌjuː ˈes]</p>
+<ul>
+<li>United States 的缩写，即美国；文中 U.S. factories 指设在美国境内的工厂。</li>
+</ul>
+</li>
+<li><p><strong>Tesla</strong> [ˈteslə]</p>
+<ul>
+<li>特斯拉，美国电动车制造商，被单列为获得过渡期安排的代表企业。</li>
+</ul>
+</li>
+<li><p><strong>American</strong> [əˈmerɪkən]</p>
+<ul>
+<li>美国的、美国人的；American automakers 即美国汽车制造商，American families 即美国家庭。</li>
+</ul>
+</li>
+</ul>
+<h2>5. 时间、年代及发音 <a id="h-5"></a></h2>
+<ul>
+<li><p><strong>2042</strong> [ˌtwenti ˈfɔːti tuː]</p>
+<ul>
+<li>禁令的期限终点，即相关限制延续至 2042 年。</li>
+</ul>
+</li>
+<li><p><strong>2030</strong> [ˌtwenti ˈθɜːti]</p>
+<ul>
+<li>宽限期截止年份，特斯拉等企业的部分车型可在此期间继续适用原有安排。</li>
+</ul>
+</li>
+<li><p><strong>15 years</strong> [ˌfɪfˈtiːn ˈjɪəz]</p>
+<ul>
+<li>15 年，指文中假设美国车企所获得的保护期长度。</li>
+</ul>
+</li>
+</ul>
+<h2>1. 英音音标 <a id="h-6"></a></h2>
+<p><ruby>Tesla's<rt>[ˈtesləz]</rt></ruby> <ruby>Optimus<rt>[ˈɒptɪməs]</rt></ruby> <ruby>Gen<rt>[dʒen]</rt></ruby> 3 <ruby>Robots<rt>[ˈrəʊbɒts]</rt></ruby> <ruby>Play<rt>[pleɪ]</rt></ruby> <ruby>Autonomous<rt>[ɔːˈtɒnəməs]</rt></ruby> <ruby>Soccer<rt>[ˈsɒkə]</rt></ruby> <ruby>Match<rt>[mætʃ]</rt></ruby>.</p>
+<p>Tesla <ruby>released<rt>[rɪˈliːst]</rt></ruby> <ruby>New<rt>[njuː]</rt></ruby> <ruby>Year's<rt>[jɪəz]</rt></ruby> <ruby>Eve<rt>[iːv]</rt></ruby> <ruby>videos<rt>[ˈvɪdiəʊz]</rt></ruby> of Optimus Gen 3 <ruby>bots<rt>[bɒts]</rt></ruby> <ruby>in<rt>[ɪn]</rt></ruby> <ruby>a<rt>[ə]</rt></ruby> <ruby>one-on-one<rt>[ˌwʌn ɒn ˈwʌn]</rt></ruby> soccer <ruby>game<rt>[ɡeɪm]</rt></ruby>, <ruby>plus<rt>[plʌs]</rt></ruby> <ruby>clips<rt>[klɪps]</rt></ruby> of <ruby>them<rt>[ðem]</rt></ruby> <ruby>carrying<rt>[ˈkæriɪŋ]</rt></ruby> <ruby>couches<rt>[ˈkaʊtʃɪz]</rt></ruby>, <ruby>stocking<rt>[ˈstɒkɪŋ]</rt></ruby> <ruby>shelves<rt>[ʃelvz]</rt></ruby>, <ruby>and<rt>[ænd]</rt></ruby> <ruby>stepping<rt>[ˈstepɪŋ]</rt></ruby> <ruby>into<rt>[ˈɪntə]</rt></ruby> <ruby>vehicles<rt>[ˈviːəklz]</rt></ruby>, <ruby>all<rt>[ɔːl]</rt></ruby> <ruby>running<rt>[ˈrʌnɪŋ]</rt></ruby> <ruby>fully<rt>[ˈfʊli]</rt></ruby> <ruby>autonomously<rt>[ɔːˈtɒnəməsli]</rt></ruby>. <ruby>Elon<rt>[ˈiːlɒn]</rt></ruby> <ruby>Musk<rt>[mʌsk]</rt></ruby> <ruby>confirmed<rt>[kənˈfɜːmd]</rt></ruby> <ruby>the<rt>[ðə]</rt></ruby> <ruby>demos<rt>[ˈdeməʊz]</rt></ruby> <ruby>are<rt>[ɑː]</rt></ruby> <ruby>real<rt>[rɪəl]</rt></ruby>, <ruby>with<rt>[wɪð]</rt></ruby> the robots <ruby>performing<rt>[pəˈfɔːmɪŋ]</rt></ruby> <ruby>tasks<rt>[tɑːsks]</rt></ruby> all <ruby>day<rt>[deɪ]</rt></ruby>, and <ruby>predicted<rt>[prɪˈdɪktɪd]</rt></ruby> <ruby>they<rt>[ðeɪ]</rt></ruby> <ruby>could<rt>[kʊd]</rt></ruby> <ruby>reach<rt>[riːtʃ]</rt></ruby> <ruby>FIFA<rt>[ˈfiːfə]</rt></ruby> <ruby>elite<rt>[eɪˈliːt]</rt></ruby> <ruby>level<rt>[ˈlevl]</rt></ruby> <ruby>within<rt>[wɪˈðɪn]</rt></ruby> a <ruby>year<rt>[jɪə]</rt></ruby>. <ruby>While<rt>[waɪl]</rt></ruby> <ruby>some<rt>[sʌm]</rt></ruby> <ruby>praised<rt>[preɪzd]</rt></ruby> the <ruby>fluid<rt>[ˈfluːɪd]</rt></ruby> <ruby>movements<rt>[ˈmuːvmənts]</rt></ruby>, <ruby>skeptics<rt>[ˈskeptɪks]</rt></ruby> <ruby>questioned<rt>[ˈkwestʃənd]</rt></ruby> the <ruby>footage's<rt>[ˈfʊtɪdʒɪz]</rt></ruby> <ruby>authenticity<rt>[ˌɔːθenˈtɪsəti]</rt></ruby>, <ruby>though<rt>[ðəʊ]</rt></ruby> Tesla <ruby>engineers<rt>[ˌendʒɪˈnɪəz]</rt></ruby> <ruby>stood<rt>[stʊd]</rt></ruby> <ruby>by<rt>[baɪ]</rt></ruby> the <ruby>genuine<rt>[ˈdʒenjuɪn]</rt></ruby> <ruby>autonomy<rt>[ɔːˈtɒnəmi]</rt></ruby> <ruby>trained<rt>[treɪnd]</rt></ruby> <ruby>on<rt>[ɒn]</rt></ruby> <ruby>varied<rt>[ˈveərid]</rt></ruby> <ruby>terrains<rt>[təˈreɪnz]</rt></ruby>.</p>
+Optimus Gen 3.
+<p><ruby>Everything<rt>[ˈevriθɪŋ]</rt></ruby> <ruby>you<rt>[juː]</rt></ruby> <ruby>see<rt>[siː]</rt></ruby> <ruby>is<rt>[ɪz]</rt></ruby> autonomous & <ruby>no<rt>[nəʊ]</rt></ruby> <ruby>teleop<rt>[ˈteliɒp]</rt></ruby>, running fully <ruby>based<rt>[beɪst]</rt></ruby> on the <ruby>cameras<rt>[ˈkæmərəz]</rt></ruby> & the <ruby>AI<rt>[ˌeɪ ˈaɪ]</rt></ruby> <ruby>compute<rt>[ˈkɒmpjuːt]</rt></ruby> on the <ruby>bot<rt>[bɒt]</rt></ruby> <ruby>itself<rt>[ɪtˈself]</rt></ruby>.</p>
+<p><ruby>These<rt>[ðiːz]</rt></ruby> are <ruby>not<rt>[nɒt]</rt></ruby> <ruby>canned<rt>[kænd]</rt></ruby> demos. <ruby>Optimi<rt>[ˈɒptɪmaɪ]</rt></ruby> <ruby>do<rt>[duː]</rt></ruby> these tasks autonomously all day.</p>
+
+<h2>2. 固定搭配、固定用法及特殊语法 <a id="h-7"></a></h2>
+<ul>
+<li><p><strong>release videos of</strong> - 发布关于……的视频</p>
+<ul>
+<li>解释：release 作动词表示“公开、放出”素材，of 引出视频内容；同类表达 post / publish footage of</li>
+<li>原文：“Tesla released New Year's Eve videos of Optimus Gen 3 bots”</li>
+</ul>
+</li>
+<li><p><strong>one-on-one</strong> - 一对一的、单人对抗单人的</p>
+<ul>
+<li>解释：复合形容词，此处修饰 soccer game，指两台机器人直接对踢；同类结构还有 head-to-head、man-to-man</li>
+<li>原文：“in a one-on-one soccer game”</li>
+</ul>
+</li>
+<li><p><strong>plus + 名词</strong> - 此外还有、再加上</p>
+<ul>
+<li>解释：口语化的并列连接词，用于追加信息，比 and 更突显“附带还有别的”</li>
+<li>原文：“plus clips of them carrying couches, stocking shelves, and stepping into vehicles”</li>
+</ul>
+</li>
+<li><p><strong>stock shelves / step into vehicles</strong> - 上货摆架、跨步进入车内</p>
+<ul>
+<li>解释：stock 作动词表示“上货、备货”，shelves 为其宾语；step into 强调抬脚跨入的动作方式，与 get into 有别</li>
+<li>原文：“carrying couches, stocking shelves, and stepping into vehicles”</li>
+</ul>
+</li>
+<li><p><strong>all running fully autonomously（独立主格）</strong> - 全部完全自主运行</p>
+<ul>
+<li>解释：all + 现在分词构成独立主格结构，对前面的多个动作作总括性补充说明，逻辑主语为前文的 bots</li>
+<li>原文：“all running fully autonomously”</li>
+</ul>
+</li>
+<li><p><strong>with + 名词 + 现在分词（with 复合结构）</strong> - 伴随情况：机器人们整天都在执行任务</p>
+<ul>
+<li>解释：with 引导的复合结构作伴随状语，说明 confirmed 的具体情形；同类如 with the engine running</li>
+<li>原文：“with the robots performing tasks all day”</li>
+</ul>
+</li>
+<li><p><strong>reach elite level within a year</strong> - 一年内达到顶尖水平</p>
+<ul>
+<li>解释：within + 时间表示“在……之内”，强调期限；reach 后接抽象水平名词，如 reach world-class level</li>
+<li>原文：“they could reach FIFA elite level within a year”</li>
+</ul>
+</li>
+<li><p><strong>predicted (that) they could...</strong> - 预测它们能够……</p>
+<ul>
+<li>解释：过去时 reported speech 中用 could 表示当时对未来的推测；that 可省略</li>
+<li>原文：“predicted they could reach FIFA elite level”</li>
+</ul>
+</li>
+<li><p><strong>stand by sth</strong> - 坚持（某种说法）、为……辩护</p>
+<ul>
+<li>解释：短语动词，宾语为被质疑的立场或陈述；与 stand by sb（支持某人）同形不同义</li>
+<li>原文：“Tesla engineers stood by the genuine autonomy”</li>
+</ul>
+</li>
+<li><p><strong>question the authenticity of / the footage's authenticity</strong> - 质疑（视频）的真实性</p>
+<ul>
+<li>解释：question 作动词表示“对……提出疑问”；footage's 为名词所有格，正式文体更常说 the authenticity of the footage</li>
+<li>原文：“skeptics questioned the footage's authenticity”</li>
+</ul>
+</li>
+<li><p><strong>though 引导让步从句</strong> - 尽管、虽说</p>
+<ul>
+<li>解释：though 位于句尾部分时表转折让步，可与 although 互换，但更口语；此处引出公司方的回应</li>
+<li>原文：“though Tesla engineers stood by the genuine autonomy trained on varied terrains”</li>
+</ul>
+</li>
+<li><p><strong>trained on varied terrains（过去分词短语作定语）</strong> - 在多种地形上训练出来的</p>
+<ul>
+<li>解释：train on + 数据/地形，强调训练素材；过去分词短语后置修饰 autonomy，说明其来源</li>
+<li>原文：“the genuine autonomy trained on varied terrains”</li>
+</ul>
+</li>
+<li><p><strong>based on</strong> - 基于、依据</p>
+<ul>
+<li>解释：介词性短语，说明信息来源或运行依据；此处强调完全依靠本体摄像头与算力，而非外部遥控</li>
+<li>原文：“running fully based on the cameras &amp; the AI compute on the bot itself”</li>
+</ul>
+</li>
+<li><p><strong>no teleop</strong> - 无遥控操作</p>
+<ul>
+<li>解释：teleop 为 teleoperation 的口语缩写，机器人领域术语；no + 名词构成否定名词短语，常见于技术说明</li>
+<li>原文：“autonomous &amp; no teleop”</li>
+</ul>
+</li>
+<li><p><strong>canned demos</strong> - 套路的、预录好的演示</p>
+<ul>
+<li>解释：canned 本义“罐装的”，引申为“预先准备好的、千篇一律的”；canned laughter 为其同源用法</li>
+<li>原文：“These are not canned demos.”</li>
+</ul>
+</li>
+<li><p><strong>on the bot itself</strong> - 就在机器人本体上</p>
+<ul>
+<li>解释：itself 为反身代词作强调，凸显算力部署在端侧而非云端</li>
+<li>原文：“the AI compute on the bot itself”</li>
+</ul>
+</li>
+<li><p><strong>&amp; 符号的替代用法</strong> - 用符号代替 and</p>
+<ul>
+<li>解释：社媒与技术短文常用 &amp; 节省字符，正式写作中应写 and；此处保留原样</li>
+<li>原文：“autonomous &amp; no teleop ... the cameras &amp; the AI compute”</li>
+</ul>
+</li>
+</ul>
+<h2>3. 中文释义 <a id="h-8"></a></h2>
+<p>特斯拉 Optimus 第三代机器人上演自主足球赛。</p>
+<p>特斯拉发布了跨年夜视频：Optimus 第三代机器人在进行一对一足球比赛，另有它们搬运沙发、给货架上货、跨步进入车内的片段，全部为完全自主运行。埃隆·马斯克确认这些演示是真实的，机器人们整天都在执行任务，并预测它们有可能在一年内达到国际足联的顶尖水平。有人称赞其动作流畅，怀疑者则质疑视频的真实性，不过特斯拉工程师坚持认为，这是基于多种地形训练出来的真实自主能力。</p>
+<p>Optimus 第三代。</p>
+<p>你看到的一切都是自主运行，没有遥控操作，完全依靠机器人自身的摄像头和人工智能算力。</p>
+<p>这些不是预录好的套路演示。Optimus 们整天都在自主完成这些任务。</p>
+<h2>4. 专有名词与缩写 <a id="h-9"></a></h2>
+<ul>
+<li><p><strong>Tesla</strong> [ˈteslə]</p>
+<ul>
+<li>特斯拉，美国电动车与人形机器人制造商，文中为 Optimus 项目的开发方。</li>
+</ul>
+</li>
+<li><p><strong>Optimus Gen 3 / Optimi</strong> [ˈɒptɪməs dʒen θriː / ˈɒptɪmaɪ]</p>
+<ul>
+<li>特斯拉人形机器人“擎天柱”的第三代产品；Gen 为 Generation 的缩写，Optimi 为其仿拉丁语式的复数形式。</li>
+</ul>
+</li>
+<li><p><strong>Elon Musk</strong> [ˈiːlɒn mʌsk]</p>
+<ul>
+<li>埃隆·马斯克，特斯拉首席执行官，文中为演示真实性的确认者与性能预测的给出者。</li>
+</ul>
+</li>
+<li><p><strong>FIFA</strong> [ˈfiːfə]</p>
+<ul>
+<li>Fédération Internationale de Football Association 的缩写，国际足联；文中 FIFA elite level 借指世界顶级足球水准。</li>
+</ul>
+</li>
+<li><p><strong>teleop</strong> [ˈteliɒp]</p>
+<ul>
+<li>teleoperation（遥操作、远程遥控）的口语缩写，机器人领域常用术语，指由人远程操控机器人动作。</li>
+</ul>
+</li>
+<li><p><strong>AI compute</strong> [ˌeɪ ˈaɪ ˈkɒmpjuːt]</p>
+<ul>
+<li>人工智能算力，即运行 AI 模型所需的计算资源；此处强调算力位于机器人本体端侧。</li>
+</ul>
+</li>
+</ul>
+<h2>5. 时间、年代及发音 <a id="h-10"></a></h2>
+<ul>
+<li><p><strong>New Year's Eve</strong> [ˌnjuː jɪəz ˈiːv]</p>
+<ul>
+<li>跨年夜，即 12 月 31 日晚；结合当前时间，指最近一次跨年夜发布的视频。</li>
+</ul>
+</li>
+<li><p><strong>all day</strong> [ɔːl deɪ]</p>
+<ul>
+<li>整天、全天，指机器人全天候持续执行任务。</li>
+</ul>
+</li>
+<li><p><strong>within a year</strong> [wɪˈðɪn ə jɪə]</p>
+<ul>
+<li>一年之内，指马斯克对达到国际足联顶尖水平的预测期限，即从现在起一年内。</li>
+</ul>
+</li>
+</ul>
+
+</div>
+
+<script>
+// ========== 主题切换逻辑（localStorage记忆） ==========
+const htmlRoot = document.documentElement;
+const themeBtn = document.getElementById('themeBtn');
+const savedTheme = localStorage.getItem('theme');
+if(savedTheme){
+  htmlRoot.className = savedTheme;
+}
+themeBtn.addEventListener('click', ()=>{
+  if(htmlRoot.classList.contains('dark')){
+    htmlRoot.className = 'light';
+    localStorage.setItem('theme','light');
+  }else{
+    htmlRoot.className = 'dark';
+    localStorage.setItem('theme','dark');
+  }
+});
+
+// ========== 悬浮目录展开折叠 ==========
+const tocToggleBtn = document.getElementById('tocToggleBtn');
+const tocPanel = document.getElementById('tocPanel');
+tocToggleBtn.addEventListener('click', ()=>{
+  tocPanel.classList.toggle('open');
+});
+</script>
+</body>
+</html>
